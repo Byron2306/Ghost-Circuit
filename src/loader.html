@@ -1,0 +1,23 @@
+<script>
+const assets16=[]
+function cache16(type,total){
+ const node=document.currentScript.previousElementSibling
+ const s=node.textContent
+ node.remove()
+ let bytes
+ if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(s)
+ else{
+ const raw=atob(s)
+ bytes=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+ }
+ assets16.push(URL.createObjectURL(new Blob([bytes],{type})))
+ document.querySelector('b').textContent='GHOST CIRCUIT   /   '+(assets16.length===total?'INITIALISING…':'LOADING   '+Math.round(assets16.length/total*100)+'%')
+ const g=document.querySelector('canvas').getContext('2d')
+ g.fillStyle='#101630';g.fillRect(0,0,480,270)
+ g.fillStyle='#f0629b';g.fillRect(118,138,244,2)
+ g.fillStyle='#6dfff5';g.fillRect(118,138,244*assets16.length/total,2)
+ g.font='bold 14px monospace';g.textAlign='center';g.fillText('G H O S T   C I R C U I T',240,122)
+ document.currentScript.remove()
+}
+</script>

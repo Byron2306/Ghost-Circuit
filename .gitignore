@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/Ghost-Circuit-R*.html
+.DS_Store

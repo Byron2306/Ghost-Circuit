@@ -1,0 +1,88 @@
+let slot='gc-selene-3'
+const makeParty14=()=>['VEX','BIT','ORRA','SENNA','KESH','ATLAS'].map((n,i)=>({n,i,max:[118,92,108,96,128,162][i]}))
+const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V • Cathedral','VI • Pier Nine'],suffix14=['','-preview','-glass','-orchard','-cathedral','-pier9']
+const bank14=f=>f.preview15?5:f.preview13?4:f.preview12?3:f.preview11?2:f.preview10?1:0
+const key14=(b,type='')=>slot+suffix14[b]+type
+let steps14=0,last14='',toast14='',until14=0,shelf14=0,home14=false,rows14=[],pending14=null
+function snapshot14(){return {format:'Ghost Circuit',version:15,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}}
+function check14(d){
+ const num=(n,m=1e7)=>Number.isInteger(n)&&n>=0&&n<=m
+ const fail=()=>{throw Error('Invalid save')}
+ if(!d||typeof d!=='object'||Array.isArray(d))fail()
+ if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15].includes(d.version)||!num(d.time,9e14)))fail()
+ if(![d.xp,d.credits,d.smoke,d.kit,d.boost].every(n=>num(n))||!['','hack','fight'].includes(d.route)||![d.ward,d.distance,d.X,d.Y].every(Number.isFinite)||d.ward<0||d.ward>1e8||Math.abs(d.distance)>1e5)fail()
+ if(!num(d.zone,names.length-1)||d.X<0||d.Y<0||d.X>72||d.Y>54)fail()
+ if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>6||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
+ while(d.equip.length<6)d.equip.push([0,0])
+ const f=d.flags
+ if(!f||typeof f!=='object'||Array.isArray(f))fail()
+ for(let [k,v] of Object.entries(f)){
+ if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
+ else if(/^mod14[0-5]$/.test(k)){if(!num(v,3))fail()}
+ else if(typeof v!=='boolean'&&!num(v,1e9)&&!(typeof v==='string'&&v.length<=100))fail()
+ }
+ if(['preview10','preview11','preview12','preview13','preview15'].filter(k=>f[k]).length>1)fail();if(f.end15&&!['rain','stay','both'].includes(f.end15))fail();if(d.zone>=35&&(!f.enter15||!f.senn||!f.end13))fail();let prior=flags
+ try{flags=f;if(![1,2,3,6].includes(tile(Math.round(d.X),Math.round(d.Y),d.zone)))fail()}finally{flags=prior}
+ return d
+}
+function damaged20(i){try{return localStorage.getItem(key14(shelf14,['','.auto','.old'][i]))!==null}catch{return true}}
+function read14(b,type=''){try{let s=localStorage.getItem(key14(b,type));let d=s&&check14(JSON.parse(s));return d&&bank14(d.flags)===b?d:null}catch{return null}}
+function newest14(b){return [read14(b),read14(b,'.auto'),read14(b,'.old')].filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
+function saved(){return !!newest14(0)}
+function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(!read14(b)&&!read14(b,'.auto'))flash14('BACKUP RESTORED')}else vault14(true,b)}
+function stamp14(){return JSON.stringify([flags,zone,xp,credits,equip,smoke,kit,boost,route])}
+function restore14(data){
+ let d=check14(JSON.parse(JSON.stringify(data)))
+ reset();flush15();party=makeParty14();stage=0;loot=false;x=dest=60
+ ;({credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}=d)
+ last14=stamp14();keys={};silence();walk();flash14('RESUMED')
+}
+function flash14(msg){toast14=msg;until14=t+2.4}
+function write14(type=''){if(tour21)return
+ let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
+ if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
+ localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
+}
+function checkpoint14(force=false){if(tour21)return
+ let tag=stamp14()
+ if(!force&&(!last14||last14===tag)){last14=tag;return}
+ try{write14('.auto');flash14('CHECKPOINT  ◆')}catch{flash14('SAVE FAILED • EXPORT FILE')}
+}
+function saveGame(){let msg;try{write14();msg=files14[bank14(flags)]+' saved. The previous manual save is kept in Saves.'}catch{msg='Storage unavailable. Use Saves → Export to keep a copy.'}talk(['BIT|'+msg],walk)}
+function vault14(home=false,b=bank14(flags),note=''){
+ silence();home14=home;shelf14=(b+6)%6;mode='vault';keys={};pending14=null
+ rows14=['','.auto','.old'].map(k=>read14(shelf14,k))
+ ui('SAVE FILES  /  '+files14[shelf14],note||'Select a record to load or export. Keep a JSON copy when changing browsers or game files.',
+ ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
+ ...(!home?[['Save now',shelf14===bank14(flags)?saveGame:null],['Export run',()=>export14(snapshot14())]]:[]),['Import',import14],['Back',home?title:walk],...(!home?[['Title',()=>ui('RETURN TO TITLE','Unsaved changes will be lost.',['Cancel',()=>vault14(false,shelf14)],['Title',title])]]:[]))
+}
+function confirm14(d,label){
+ pending14=d
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],names[d.zone]+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
+}
+function import14(){
+ let input=document.createElement('input');input.type='file';input.accept='.json,application/json'
+ input.onchange=async()=>{let file=input.files[0];if(!file)return
+ try{if(file.size>262144)throw Error();let d=check14(JSON.parse(await file.text()));if(mode==='vault')confirm14(d,'Import')}
+ catch{if(mode==='vault')vault14(home14,shelf14,'Invalid or incompatible save. Nothing was changed.')}}
+ input.click()
+}
+function export14(d){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(check14(d))],{type:'application/json'}))
+ a.download='Ghost-Circuit-'+(bank14(d.flags)+1)+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function archiveArt14(){
+ rect(0,0,480,270,'#070b20');txt('GHOST CIRCUIT   /   SAVE FILES',23,28,13,aqua,'left')
+ txt('0'+(shelf14+1)+' / 06',456,28,12,gold,'right')
+ rows14.forEach((d,i)=>{
+ let y=44+i*65;rect(20,y,440,58,'#141f40');rect(20,y,3,58,[aqua,gold,pink][i])
+ txt(['MANUAL','CHECKPOINT','BACKUP'][i],34,y+23,11,[aqua,gold,pink][i],'left')
+ if(!d)return txt(damaged20(i)?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damaged20(i)?pink:'#8596be')
+ txt(names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
+ txt(d.time?new Date(d.time).toLocaleString():'Legacy save',144,y+43,10,'#bdd1ed','left');txt(d.credits+' CR',443,y+43,10,aqua,'right')
+ })
+ txt('◆   '+(pending14?'CONFIRM  /  '+names[pending14.zone]:files14[shelf14]),240,256,11,gold)
+}
+

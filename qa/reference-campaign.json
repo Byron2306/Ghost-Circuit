@@ -1,0 +1,2099 @@
+{
+ "battles": [
+  {
+   "chapter": 1,
+   "steps": 61,
+   "back": 22,
+   "zone": 0,
+   "credits": 125,
+   "xp": 0,
+   "kit": 2,
+   "t": 18.22314399999981,
+   "pack": [
+    "CHROME FANG",
+    "DUNE MAW"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 2,
+    "SENNA": 2
+   },
+   "damage": 19,
+   "healed": 0,
+   "duration": 12.65
+  },
+  {
+   "chapter": 1,
+   "steps": 104,
+   "back": 22,
+   "zone": 3,
+   "credits": 203,
+   "xp": 40,
+   "kit": 2,
+   "t": 39.19314399999981,
+   "pack": [
+    "PALE TITHE",
+    "BLOOD MOTH"
+   ],
+   "turns": {
+    "VEX": 4,
+    "BIT": 3,
+    "SENNA": 3
+   },
+   "damage": 87,
+   "healed": 78,
+   "duration": 20.3
+  },
+  {
+   "chapter": 1,
+   "steps": 154,
+   "back": 47,
+   "zone": 3,
+   "credits": 296,
+   "xp": 84,
+   "kit": 2,
+   "t": 69.53314399999942,
+   "pack": [
+    "MIND SQUID",
+    "BLOOD MOTH",
+    "PRISM SHELL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 53,
+   "healed": 0,
+   "duration": 20.35
+  },
+  {
+   "chapter": 1,
+   "steps": 202,
+   "back": 74,
+   "zone": 0,
+   "credits": 408,
+   "xp": 135,
+   "kit": 2,
+   "t": 99.36314399999975,
+   "pack": [
+    "MIND SQUID"
+   ],
+   "turns": {
+    "VEX": 1,
+    "BIT": 1,
+    "ORRA": 1
+   },
+   "damage": 0,
+   "healed": 0,
+   "duration": 4.5
+  },
+  {
+   "chapter": 1,
+   "steps": 255,
+   "back": 74,
+   "zone": 2,
+   "credits": 456,
+   "xp": 164,
+   "kit": 2,
+   "t": 114.30314400000113,
+   "pack": [
+    "PILE DRIVER",
+    "DUST STINGER",
+    "ARC WISP"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 1
+   },
+   "damage": 44,
+   "healed": 0,
+   "duration": 14
+  },
+  {
+   "chapter": 1,
+   "steps": 307,
+   "back": 117,
+   "zone": 0,
+   "credits": 559,
+   "xp": 213,
+   "kit": 2,
+   "t": 138.5431439999984,
+   "pack": [
+    "CHROME FANG",
+    "RAZOR JACKAL"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 1,
+    "SENNA": 1
+   },
+   "damage": 15,
+   "healed": 0,
+   "duration": 10.2
+  },
+  {
+   "chapter": 1,
+   "steps": 364,
+   "back": 132,
+   "zone": 8,
+   "credits": 626,
+   "xp": 249,
+   "kit": 3,
+   "t": 160.3431439999984,
+   "pack": [
+    "HEX ROTOR",
+    "PILE DRIVER",
+    "DEBT COLLECTOR"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 42,
+   "healed": 0,
+   "duration": 17.6
+  },
+  {
+   "chapter": 1,
+   "steps": 434,
+   "back": 132,
+   "zone": 9,
+   "credits": 747,
+   "xp": 303,
+   "kit": 3,
+   "t": 191.86314399999964,
+   "pack": [
+    "BROOD WIDOW",
+    "BLOOD MOTH",
+    "SKYCOIL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 56,
+   "healed": 0,
+   "duration": 16.65
+  },
+  {
+   "chapter": 1,
+   "steps": 528,
+   "back": 143,
+   "zone": 10,
+   "credits": 864,
+   "xp": 356,
+   "kit": 3,
+   "t": 227.03314399999974,
+   "pack": [
+    "BULWARK",
+    "PILE DRIVER",
+    "NULL PROXY"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 33,
+   "healed": 0,
+   "duration": 15.8
+  },
+  {
+   "chapter": 1,
+   "steps": 603,
+   "back": 157,
+   "zone": 5,
+   "credits": 993,
+   "xp": 413,
+   "kit": 4,
+   "t": 257.47314400000147,
+   "pack": [
+    "DUST STINGER",
+    "DEBT COLLECTOR",
+    "PILE DRIVER"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 42,
+   "healed": 0,
+   "duration": 15.8
+  },
+  {
+   "chapter": 1,
+   "steps": 649,
+   "back": 157,
+   "zone": 5,
+   "credits": 1114,
+   "xp": 467,
+   "kit": 4,
+   "t": 282.47314400000977,
+   "pack": [
+    "DEBT COLLECTOR"
+   ],
+   "turns": {
+    "VEX": 1,
+    "BIT": 1,
+    "ORRA": 1,
+    "SENNA": 1
+   },
+   "damage": 0,
+   "healed": 0,
+   "duration": 5.6
+  },
+  {
+   "chapter": 1,
+   "steps": 667,
+   "back": 157,
+   "zone": 5,
+   "credits": 1185,
+   "xp": 503,
+   "kit": 4,
+   "t": 291.6731440000129,
+   "pack": [
+    "PORT AUTHORITY IX"
+   ],
+   "turns": {
+    "VEX": 5,
+    "BIT": 4,
+    "ORRA": 4,
+    "SENNA": 4
+   },
+   "damage": 265,
+   "healed": 156,
+   "duration": 31.15
+  },
+  {
+   "chapter": 2,
+   "steps": 674,
+   "back": 157,
+   "zone": 11,
+   "credits": 1185,
+   "xp": 503,
+   "kit": 4,
+   "t": 324.2631440000207,
+   "pack": [
+    "RIFT CRAB",
+    "COLLECTOR",
+    "BLIND TITAN"
+   ],
+   "turns": {
+    "VEX": 5,
+    "BIT": 4,
+    "ORRA": 4,
+    "SENNA": 4
+   },
+   "damage": 152,
+   "healed": 76,
+   "duration": 30.1
+  },
+  {
+   "chapter": 2,
+   "steps": 764,
+   "back": 163,
+   "zone": 12,
+   "credits": 1529,
+   "xp": 600,
+   "kit": 6,
+   "t": 372.6431440000369,
+   "pack": [
+    "NULL PROXY",
+    "REDACTOR",
+    "ARC WISP"
+   ],
+   "turns": {
+    "VEX": 6,
+    "BIT": 6,
+    "ORRA": 5,
+    "SENNA": 4
+   },
+   "damage": 225,
+   "healed": 181,
+   "duration": 43.85
+  },
+  {
+   "chapter": 3,
+   "steps": 888,
+   "back": 163,
+   "zone": 15,
+   "credits": 1828,
+   "xp": 710,
+   "kit": 6,
+   "t": 441.45314400005964,
+   "pack": [
+    "KILN KNIGHT",
+    "GAVEL MARSHAL",
+    "SHEARWING"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 10,
+   "healed": 0,
+   "duration": 13.15
+  },
+  {
+   "chapter": 3,
+   "steps": 1164,
+   "back": 235,
+   "zone": 14,
+   "credits": 2597,
+   "xp": 935,
+   "kit": 6,
+   "t": 510.2031440000911,
+   "pack": [
+    "APPEALS ANGEL",
+    "THE QUORUM",
+    "ROOF WARDEN"
+   ],
+   "turns": {
+    "VEX": 8,
+    "BIT": 7,
+    "ORRA": 6,
+    "SENNA": 6
+   },
+   "damage": 409,
+   "healed": 393,
+   "duration": 51.15
+  },
+  {
+   "chapter": 4,
+   "steps": 1283,
+   "back": 235,
+   "zone": 23,
+   "credits": 3049,
+   "xp": 1093,
+   "kit": 6,
+   "t": 585.1131440000249,
+   "pack": [
+    "GLASS KNELL",
+    "INVERTED HART"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 1,
+    "SENNA": 2
+   },
+   "damage": 16,
+   "healed": 0,
+   "duration": 11.95
+  },
+  {
+   "chapter": 4,
+   "steps": 1348,
+   "back": 245,
+   "zone": 23,
+   "credits": 3197,
+   "xp": 1154,
+   "kit": 6,
+   "t": 610.0231440000023,
+   "pack": [
+    "INVERTED HART",
+    "PUPIL MOTH",
+    "GLASS KNELL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 69,
+   "healed": 69,
+   "duration": 20.45
+  },
+  {
+   "chapter": 4,
+   "steps": 1384,
+   "back": 246,
+   "zone": 23,
+   "credits": 3370,
+   "xp": 1225,
+   "kit": 6,
+   "t": 637.753143999977,
+   "pack": [
+    "PUPIL MOTH",
+    "INVERTED HART",
+    "GLASS KNELL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 40,
+   "healed": 0,
+   "duration": 17.6
+  },
+  {
+   "chapter": 4,
+   "steps": 1405,
+   "back": 266,
+   "zone": 23,
+   "credits": 3542,
+   "xp": 1295,
+   "kit": 6,
+   "t": 659.5131439999573,
+   "pack": [
+    "WIDOW BLOOM"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 1,
+    "ORRA": 1,
+    "SENNA": 1
+   },
+   "damage": 15,
+   "healed": 0,
+   "duration": 8.7
+  },
+  {
+   "chapter": 4,
+   "steps": 1487,
+   "back": 273,
+   "zone": 25,
+   "credits": 3644,
+   "xp": 1341,
+   "kit": 6,
+   "t": 684.4531439999346,
+   "pack": [
+    "STAR SNAIL",
+    "SKY PITCHER"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 18,
+   "healed": 0,
+   "duration": 13.15
+  },
+  {
+   "chapter": 4,
+   "steps": 1553,
+   "back": 273,
+   "zone": 25,
+   "credits": 3816,
+   "xp": 1410,
+   "kit": 6,
+   "t": 710.6831439999107,
+   "pack": [
+    "CORTEX CHOIR"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 1,
+    "SENNA": 2
+   },
+   "damage": 16,
+   "healed": 0,
+   "duration": 11.95
+  },
+  {
+   "chapter": 4,
+   "steps": 1559,
+   "back": 273,
+   "zone": 25,
+   "credits": 3948,
+   "xp": 1465,
+   "kit": 6,
+   "t": 723.9531439998987,
+   "pack": [
+    "STAR SNAIL",
+    "CORTEX CHOIR",
+    "HALO EEL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 64,
+   "healed": 46,
+   "duration": 20.45
+  },
+  {
+   "chapter": 4,
+   "steps": 1680,
+   "back": 280,
+   "zone": 24,
+   "credits": 4153,
+   "xp": 1546,
+   "kit": 6,
+   "t": 768.2431439998584,
+   "pack": [
+    "HONEY MASK",
+    "HUSK CRAB",
+    "WAILING CAP"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 41,
+   "healed": 0,
+   "duration": 17.6
+  },
+  {
+   "chapter": 4,
+   "steps": 1729,
+   "back": 285,
+   "zone": 24,
+   "credits": 4343,
+   "xp": 1622,
+   "kit": 6,
+   "t": 795.8031439998333,
+   "pack": [
+    "HUSK CRAB",
+    "PALE FISHER",
+    "WAILING CAP"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 37,
+   "healed": 0,
+   "duration": 17.6
+  },
+  {
+   "chapter": 4,
+   "steps": 1746,
+   "back": 288,
+   "zone": 24,
+   "credits": 4536,
+   "xp": 1699,
+   "kit": 6,
+   "t": 816.8431439998142,
+   "pack": [
+    "PALE FISHER",
+    "HONEY MASK",
+    "WAILING CAP"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 37,
+   "healed": 0,
+   "duration": 17.6
+  },
+  {
+   "chapter": 4,
+   "steps": 1916,
+   "back": 352,
+   "zone": 27,
+   "credits": 4732,
+   "xp": 1777,
+   "kit": 6,
+   "t": 868.0431439997676,
+   "pack": [
+    "ANTLER SAINT",
+    "FIRST MOUTH",
+    "ROOT SERAPH"
+   ],
+   "turns": {
+    "VEX": 10,
+    "BIT": 9,
+    "ORRA": 8,
+    "SENNA": 9
+   },
+   "damage": 848,
+   "healed": 551,
+   "duration": 73.95
+  },
+  {
+   "chapter": 5,
+   "steps": 2002,
+   "back": 358,
+   "zone": 29,
+   "credits": 5310,
+   "xp": 1974,
+   "kit": 6,
+   "t": 959.0331439996849,
+   "pack": [
+    "ASH NOVICE",
+    "SUTURE ANGEL",
+    "IRON LUNG"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 57,
+   "healed": 57,
+   "duration": 20.45
+  },
+  {
+   "chapter": 5,
+   "steps": 2062,
+   "back": 375,
+   "zone": 29,
+   "credits": 5513,
+   "xp": 2054,
+   "kit": 6,
+   "t": 991.6031439996552,
+   "pack": [
+    "IRON LUNG",
+    "SYSTOLE",
+    "SUTURE ANGEL"
+   ],
+   "turns": {
+    "VEX": 8,
+    "BIT": 7,
+    "ORRA": 6,
+    "SENNA": 6
+   },
+   "damage": 455,
+   "healed": 342,
+   "duration": 53.7
+  },
+  {
+   "chapter": 5,
+   "steps": 2067,
+   "back": 380,
+   "zone": 29,
+   "credits": 5974,
+   "xp": 2215,
+   "kit": 6,
+   "t": 1046.3831439996054,
+   "pack": [
+    "ASH NOVICE"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 1,
+    "ORRA": 1,
+    "SENNA": 1
+   },
+   "damage": 18,
+   "healed": 0,
+   "duration": 8.7
+  },
+  {
+   "chapter": 5,
+   "steps": 2179,
+   "back": 398,
+   "zone": 31,
+   "credits": 6090,
+   "xp": 2265,
+   "kit": 6,
+   "t": 1077.0831439995775,
+   "pack": [
+    "TOLL KEEPER",
+    "WICK SPIDER"
+   ],
+   "turns": {
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2,
+    "SENNA": 2
+   },
+   "damage": 19,
+   "healed": 0,
+   "duration": 13.15
+  },
+  {
+   "chapter": 5,
+   "steps": 2259,
+   "back": 438,
+   "zone": 31,
+   "credits": 6274,
+   "xp": 2338,
+   "kit": 7,
+   "t": 1106.313143999551,
+   "pack": [
+    "TOLL KEEPER",
+    "WICK SPIDER",
+    "BONE FIDDLER"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 73,
+   "healed": 66,
+   "duration": 20.45
+  },
+  {
+   "chapter": 5,
+   "steps": 2276,
+   "back": 438,
+   "zone": 31,
+   "credits": 6495,
+   "xp": 2424,
+   "kit": 7,
+   "t": 1130.2431439995291,
+   "pack": [
+    "TOLL KEEPER",
+    "CANTOR",
+    "BONE FIDDLER"
+   ],
+   "turns": {
+    "VEX": 7,
+    "BIT": 6,
+    "ORRA": 5,
+    "SENNA": 6
+   },
+   "damage": 447,
+   "healed": 184,
+   "duration": 47.6
+  },
+  {
+   "chapter": 5,
+   "steps": 2397,
+   "back": 455,
+   "zone": 30,
+   "credits": 6966,
+   "xp": 2588,
+   "kit": 7,
+   "t": 1201.7231439994641,
+   "pack": [
+    "VESPER HOUND",
+    "JAW CENSER",
+    "LIVING MISSAL"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 75,
+   "healed": 0,
+   "duration": 20.35
+  },
+  {
+   "chapter": 5,
+   "steps": 2454,
+   "back": 456,
+   "zone": 30,
+   "credits": 7185,
+   "xp": 2673,
+   "kit": 7,
+   "t": 1233.5931439994351,
+   "pack": [
+    "HEADSMAN",
+    "VIGIL",
+    "MERCY SHELL"
+   ],
+   "turns": {
+    "VEX": 7,
+    "BIT": 6,
+    "ORRA": 6,
+    "SENNA": 6
+   },
+   "damage": 504,
+   "healed": 306,
+   "duration": 50.6
+  },
+  {
+   "chapter": 5,
+   "steps": 2460,
+   "back": 460,
+   "zone": 30,
+   "credits": 7665,
+   "xp": 2840,
+   "kit": 8,
+   "t": 1285.313143999388,
+   "pack": [
+    "VESPER HOUND",
+    "JAW CENSER",
+    "HEADSMAN"
+   ],
+   "turns": {
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 2,
+    "SENNA": 3
+   },
+   "damage": 79,
+   "healed": 61,
+   "duration": 20.45
+  },
+  {
+   "chapter": 5,
+   "steps": 2736,
+   "back": 569,
+   "zone": 34,
+   "credits": 7883,
+   "xp": 2925,
+   "kit": 9,
+   "t": 1360.20314399932,
+   "pack": [
+    "LIVING MISSAL",
+    "THE VICAR",
+    "BASILICA TANK"
+   ],
+   "turns": {
+    "VEX": 10,
+    "BIT": 9,
+    "ORRA": 8,
+    "SENNA": 9
+   },
+   "damage": 1258,
+   "healed": 587,
+   "duration": 74.8
+  },
+  {
+   "chapter": 6,
+   "steps": 2843,
+   "back": 573,
+   "zone": 36,
+   "credits": 8631,
+   "xp": 3175,
+   "kit": 9,
+   "t": 1456.2831439992326,
+   "pack": [
+    "HOUR SPIDER",
+    "LEFT LUGGAGE"
+   ],
+   "turns": {
+    "SENNA": 2,
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2
+   },
+   "damage": 19,
+   "healed": 0,
+   "duration": 13.65
+  },
+  {
+   "chapter": 6,
+   "steps": 2921,
+   "back": 577,
+   "zone": 36,
+   "credits": 8830,
+   "xp": 3252,
+   "kit": 9,
+   "t": 1485.533143999206,
+   "pack": [
+    "HOUR SPIDER"
+   ],
+   "turns": {
+    "SENNA": 2,
+    "VEX": 2,
+    "BIT": 1,
+    "ORRA": 1
+   },
+   "damage": 27,
+   "healed": 0,
+   "duration": 9.95
+  },
+  {
+   "chapter": 6,
+   "steps": 2923,
+   "back": 577,
+   "zone": 36,
+   "credits": 8974,
+   "xp": 3311,
+   "kit": 9,
+   "t": 1496.0031439991965,
+   "pack": [
+    "HOUR SPIDER",
+    "TIMEKEEPER",
+    "TICKET MOTH"
+   ],
+   "turns": {
+    "SENNA": 7,
+    "VEX": 7,
+    "BIT": 6,
+    "ORRA": 5
+   },
+   "damage": 657,
+   "healed": 368,
+   "duration": 56.45
+  },
+  {
+   "chapter": 6,
+   "steps": 3085,
+   "back": 585,
+   "zone": 37,
+   "credits": 9459,
+   "xp": 3479,
+   "kit": 9,
+   "t": 1584.573143999116,
+   "pack": [
+    "LAST USHER",
+    "STILL LIFE"
+   ],
+   "turns": {
+    "SENNA": 2,
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2
+   },
+   "damage": 54,
+   "healed": 0,
+   "duration": 14.5
+  },
+  {
+   "chapter": 6,
+   "steps": 3133,
+   "back": 585,
+   "zone": 37,
+   "credits": 9678,
+   "xp": 3563,
+   "kit": 9,
+   "t": 1608.793143999094,
+   "pack": [
+    "DIAL TONE",
+    "EAVESDROPPER",
+    "STILL LIFE"
+   ],
+   "turns": {
+    "SENNA": 7,
+    "VEX": 7,
+    "BIT": 6,
+    "ORRA": 6
+   },
+   "damage": 526,
+   "healed": 260,
+   "duration": 51.5
+  },
+  {
+   "chapter": 6,
+   "steps": 3174,
+   "back": 586,
+   "zone": 37,
+   "credits": 10189,
+   "xp": 3739,
+   "kit": 9,
+   "t": 1668.5331439990396,
+   "pack": [
+    "STILL LIFE"
+   ],
+   "turns": {
+    "SENNA": 2,
+    "VEX": 2,
+    "BIT": 2,
+    "ORRA": 2
+   },
+   "damage": 70,
+   "healed": 30,
+   "duration": 14.6
+  },
+  {
+   "chapter": 6,
+   "steps": 3298,
+   "back": 589,
+   "zone": 38,
+   "credits": 10361,
+   "xp": 3807,
+   "kit": 9,
+   "t": 1707.613143999004,
+   "pack": [
+    "EMPTY COAT"
+   ],
+   "turns": {
+    "SENNA": 2,
+    "VEX": 2,
+    "BIT": 1,
+    "ORRA": 1
+   },
+   "damage": 26,
+   "healed": 0,
+   "duration": 9.95
+  },
+  {
+   "chapter": 6,
+   "steps": 3346,
+   "back": 589,
+   "zone": 38,
+   "credits": 10506,
+   "xp": 3866,
+   "kit": 9,
+   "t": 1727.2831439989861,
+   "pack": [
+    "TAPE HOUND",
+    "STAND-IN",
+    "EMPTY COAT"
+   ],
+   "turns": {
+    "SENNA": 8,
+    "VEX": 8,
+    "BIT": 7,
+    "ORRA": 6
+   },
+   "damage": 576,
+   "healed": 351,
+   "duration": 57.55
+  },
+  {
+   "chapter": 6,
+   "steps": 3381,
+   "back": 589,
+   "zone": 38,
+   "credits": 11052,
+   "xp": 4053,
+   "kit": 9,
+   "t": 1791.9131439989274,
+   "pack": [
+    "LEFT LUGGAGE",
+    "TAPE HOUND",
+    "STILL LIFE"
+   ],
+   "turns": {
+    "SENNA": 3,
+    "VEX": 3,
+    "BIT": 3,
+    "ORRA": 3
+   },
+   "damage": 97,
+   "healed": 75,
+   "duration": 22.45
+  },
+  {
+   "chapter": 6,
+   "steps": 3597,
+   "back": 685,
+   "zone": 39,
+   "credits": 11315,
+   "xp": 4152,
+   "kit": 9,
+   "t": 1856.9631439988682,
+   "pack": [
+    "LAST USHER",
+    "THE PROMISE",
+    "HOUR SPIDER"
+   ],
+   "turns": {
+    "SENNA": 13,
+    "VEX": 12,
+    "BIT": 12,
+    "ORRA": 10
+   },
+   "damage": 1608,
+   "healed": 847,
+   "duration": 99.55
+  }
+ ],
+ "trail": [
+  [
+   1,
+   0,
+   "walk",
+   200,
+   0,
+   6.1831440000000235
+  ],
+  [
+   "senn",
+   1,
+   "walk",
+   200,
+   0,
+   8.22314400000002
+  ],
+  [
+   "weapons",
+   1,
+   "walk",
+   200,
+   0,
+   11.463143999999952
+  ],
+  [
+   "exit",
+   1,
+   "walk",
+   125,
+   0,
+   14.703143999999883
+  ],
+  [
+   "taxi",
+   0,
+   "walk",
+   125,
+   0,
+   16.943143999999837
+  ],
+  [
+   3,
+   0,
+   "walk",
+   203,
+   40,
+   31.83314399999997
+  ],
+  [
+   "orra",
+   3,
+   "walk",
+   203,
+   40,
+   35.87314399999988
+  ],
+  [
+   "exit",
+   3,
+   "walk",
+   296,
+   84,
+   64.61314399999866
+  ],
+  [
+   2,
+   0,
+   "walk",
+   408,
+   135,
+   93.60314399999885
+  ],
+  [
+   "relay",
+   2,
+   "walk",
+   456,
+   164,
+   106.14314399999985
+  ],
+  [
+   "exit",
+   2,
+   "walk",
+   559,
+   213,
+   128.78314400000033
+  ],
+  [
+   "ark",
+   0,
+   "walk",
+   559,
+   213,
+   137.62314399999858
+  ],
+  [
+   "atlas",
+   8,
+   "walk",
+   626,
+   249,
+   152.8631439999999
+  ],
+  [
+   "jack",
+   8,
+   "walk",
+   626,
+   249,
+   155.9031439999993
+  ],
+  [
+   "garden",
+   8,
+   "walk",
+   747,
+   303,
+   177.9431440000024
+  ],
+  [
+   "kesh",
+   9,
+   "walk",
+   747,
+   303,
+   182.78314400000144
+  ],
+  [
+   "root",
+   9,
+   "walk",
+   747,
+   303,
+   184.62314400000108
+  ],
+  [
+   "back",
+   9,
+   "walk",
+   864,
+   356,
+   208.51314400000342
+  ],
+  [
+   "bridge",
+   8,
+   "walk",
+   864,
+   356,
+   217.75314400000158
+  ],
+  [
+   "helm",
+   10,
+   "walk",
+   864,
+   356,
+   221.99314400000074
+  ],
+  [
+   "lounge",
+   10,
+   "walk",
+   993,
+   413,
+   242.83314400000333
+  ],
+  [
+   "tea",
+   11,
+   "walk",
+   993,
+   413,
+   243.87314400000312
+  ],
+  [
+   "prayer9",
+   11,
+   "walk",
+   993,
+   413,
+   245.5131440000028
+  ],
+  [
+   "star9",
+   11,
+   "walk",
+   993,
+   413,
+   246.15314400000267
+  ],
+  [
+   "bloom9",
+   11,
+   "walk",
+   993,
+   413,
+   247.79314400000234
+  ],
+  [
+   "brace9",
+   11,
+   "walk",
+   993,
+   413,
+   248.43314400000222
+  ],
+  [
+   "out9",
+   11,
+   "walk",
+   993,
+   413,
+   248.67314400000217
+  ],
+  [
+   "depart",
+   8,
+   "walk",
+   993,
+   413,
+   250.31314400000184
+  ],
+  [
+   5,
+   0,
+   "walk",
+   993,
+   413,
+   251.75314400000156
+  ],
+  [
+   "record",
+   5,
+   "walk",
+   993,
+   413,
+   255.19314400000087
+  ],
+  [
+   "boss",
+   5,
+   "walk",
+   1114,
+   467,
+   277.033144000007
+  ],
+  [
+   "radio9",
+   11,
+   "walk",
+   1185,
+   503,
+   322.82314400001997
+  ],
+  [
+   "radio9",
+   11,
+   "walk",
+   1444,
+   600,
+   354.36314400002755
+  ],
+  [
+   "hatch10",
+   12,
+   "walk",
+   1444,
+   600,
+   354.60314400002767
+  ],
+  [
+   "relay10",
+   12,
+   "walk",
+   1444,
+   600,
+   355.8431440000283
+  ],
+  [
+   "locker10",
+   12,
+   "walk",
+   1444,
+   600,
+   356.0831440000284
+  ],
+  [
+   "trace10",
+   12,
+   "walk",
+   1529,
+   600,
+   359.5231440000302
+  ],
+  [
+   "lock10",
+   12,
+   "walk",
+   1529,
+   600,
+   364.16314400003256
+  ],
+  [
+   "cradle10",
+   12,
+   "walk",
+   1529,
+   600,
+   369.80314400003545
+  ],
+  [
+   "core4",
+   17,
+   "walk",
+   1828,
+   710,
+   416.49314400004687
+  ],
+  [
+   "core5",
+   18,
+   "walk",
+   1828,
+   710,
+   422.53314400004996
+  ],
+  [
+   "core3",
+   16,
+   "walk",
+   1828,
+   710,
+   429.77314400005366
+  ],
+  [
+   "core2",
+   15,
+   "walk",
+   1828,
+   710,
+   436.61314400005716
+  ],
+  [
+   "job0",
+   13,
+   "walk",
+   1967,
+   770,
+   454.6031440000626
+  ],
+  [
+   "task0",
+   16,
+   "walk",
+   1967,
+   770,
+   459.4431440000651
+  ],
+  [
+   "job0",
+   13,
+   "walk",
+   1967,
+   770,
+   466.2831440000686
+  ],
+  [
+   "job2",
+   15,
+   "walk",
+   2177,
+   825,
+   471.1231440000711
+  ],
+  [
+   "task2",
+   18,
+   "walk",
+   2177,
+   825,
+   475.96314400007356
+  ],
+  [
+   "job2",
+   15,
+   "walk",
+   2177,
+   825,
+   482.80314400007705
+  ],
+  [
+   "job4",
+   17,
+   "walk",
+   2387,
+   880,
+   487.64314400007953
+  ],
+  [
+   "task4",
+   21,
+   "walk",
+   2387,
+   880,
+   492.483144000082
+  ],
+  [
+   "job4",
+   17,
+   "walk",
+   2387,
+   880,
+   499.3231440000855
+  ],
+  [
+   "core1",
+   14,
+   "walk",
+   2597,
+   935,
+   504.163144000088
+  ],
+  [
+   "core0",
+   13,
+   "walk",
+   3049,
+   1093,
+   561.3531440000465
+  ],
+  [
+   "o_west",
+   22,
+   "walk",
+   3049,
+   1093,
+   570.5931440000381
+  ],
+  [
+   "o_petal1",
+   23,
+   "walk",
+   3049,
+   1093,
+   576.0331440000332
+  ],
+  [
+   "o_toll",
+   23,
+   "walk",
+   3197,
+   1154,
+   598.0231440000132
+  ],
+  [
+   "o_bell",
+   23,
+   "walk",
+   3197,
+   1154,
+   609.6631440000026
+  ],
+  [
+   "o_exit",
+   23,
+   "walk",
+   3542,
+   1295,
+   655.353143999961
+  ],
+  [
+   "o_north",
+   22,
+   "walk",
+   3644,
+   1341,
+   670.4931439999473
+  ],
+  [
+   "o_baton",
+   25,
+   "walk",
+   3644,
+   1341,
+   674.9331439999432
+  ],
+  [
+   "o_petal3",
+   25,
+   "walk",
+   3644,
+   1341,
+   680.3731439999383
+  ],
+  [
+   "o_organ",
+   25,
+   "walk",
+   3816,
+   1410,
+   706.9631439999141
+  ],
+  [
+   "o_exit",
+   25,
+   "walk",
+   4153,
+   1546,
+   744.4031439998801
+  ],
+  [
+   "o_east",
+   22,
+   "walk",
+   4153,
+   1546,
+   751.043143999874
+  ],
+  [
+   "o_eggs",
+   24,
+   "walk",
+   4153,
+   1546,
+   756.4831439998691
+  ],
+  [
+   "o_petal2",
+   24,
+   "walk",
+   4153,
+   1546,
+   762.3231439998638
+  ],
+  [
+   "o_bone",
+   24,
+   "walk",
+   4343,
+   1622,
+   791.3631439998373
+  ],
+  [
+   "o_exit",
+   24,
+   "walk",
+   4536,
+   1699,
+   813.4031439998173
+  ],
+  [
+   "o_cradle",
+   22,
+   "walk",
+   4732,
+   1777,
+   837.8431439997951
+  ],
+  [
+   "o_bed",
+   26,
+   "walk",
+   4732,
+   1777,
+   848.2831439997856
+  ],
+  [
+   "o_exit",
+   26,
+   "walk",
+   4732,
+   1777,
+   853.9231439997805
+  ],
+  [
+   "o_stump",
+   22,
+   "walk",
+   4732,
+   1777,
+   859.963143999775
+  ],
+  [
+   "o_heart",
+   27,
+   "walk",
+   4732,
+   1777,
+   861.8031439997733
+  ],
+  [
+   "c0_wing1",
+   28,
+   "walk",
+   5310,
+   1974,
+   941.9931439997004
+  ],
+  [
+   "c1_wick1",
+   29,
+   "walk",
+   5310,
+   1974,
+   948.0331439996949
+  ],
+  [
+   "c1_cot",
+   29,
+   "walk",
+   5310,
+   1974,
+   957.8731439996859
+  ],
+  [
+   "c1_god",
+   29,
+   "walk",
+   5513,
+   2054,
+   982.9631439996631
+  ],
+  [
+   "c1_back",
+   29,
+   "walk",
+   5974,
+   2215,
+   1045.3031439996064
+  ],
+  [
+   "c0_wing3",
+   28,
+   "walk",
+   6090,
+   2265,
+   1060.6431439995924
+  ],
+  [
+   "c3_score",
+   31,
+   "walk",
+   6090,
+   2265,
+   1066.0831439995875
+  ],
+  [
+   "c3_bell",
+   31,
+   "walk",
+   6090,
+   2265,
+   1071.9231439995822
+  ],
+  [
+   "c3_wick3",
+   31,
+   "walk",
+   6274,
+   2338,
+   1093.113143999563
+  ],
+  [
+   "c3_god",
+   31,
+   "walk",
+   6274,
+   2338,
+   1105.153143999552
+  ],
+  [
+   "c3_back",
+   31,
+   "walk",
+   6966,
+   2588,
+   1177.8431439994858
+  ],
+  [
+   "c0_wing2",
+   28,
+   "walk",
+   6966,
+   2588,
+   1184.6831439994796
+  ],
+  [
+   "c2_sin",
+   30,
+   "walk",
+   6966,
+   2588,
+   1190.7231439994741
+  ],
+  [
+   "c2_wick2",
+   30,
+   "walk",
+   6966,
+   2588,
+   1196.5631439994688
+  ],
+  [
+   "c2_god",
+   30,
+   "walk",
+   7185,
+   2673,
+   1228.7531439994395
+  ],
+  [
+   "c2_back",
+   30,
+   "walk",
+   7665,
+   2840,
+   1284.1931439993891
+  ],
+  [
+   "c0_ward",
+   28,
+   "walk",
+   7883,
+   2925,
+   1311.4831439993643
+  ],
+  [
+   "c4_birth",
+   32,
+   "walk",
+   7883,
+   2925,
+   1321.5231439993552
+  ],
+  [
+   "c4_secret",
+   32,
+   "walk",
+   7883,
+   2925,
+   1327.7631439993495
+  ],
+  [
+   "c5_saint",
+   33,
+   "walk",
+   7883,
+   2925,
+   1330.403143999347
+  ],
+  [
+   "c5_lower",
+   33,
+   "walk",
+   7883,
+   2925,
+   1336.6431439993414
+  ],
+  [
+   "c4_back",
+   32,
+   "walk",
+   7883,
+   2925,
+   1343.2831439993354
+  ],
+  [
+   "c0_throne",
+   28,
+   "walk",
+   7883,
+   2925,
+   1343.723143999335
+  ],
+  [
+   "c6_vicar",
+   34,
+   "walk",
+   7883,
+   2925,
+   1353.7631439993258
+  ],
+  [
+   "m0_d1",
+   35,
+   "walk",
+   8631,
+   3175,
+   1435.003143999252
+  ],
+  [
+   "m1_rain",
+   36,
+   "walk",
+   8631,
+   3175,
+   1440.8431439992466
+  ],
+  [
+   "m1_dry",
+   36,
+   "walk",
+   8631,
+   3175,
+   1447.083143999241
+  ],
+  [
+   "m1_phone",
+   36,
+   "walk",
+   8631,
+   3175,
+   1455.5231439992333
+  ],
+  [
+   "m1_trial",
+   36,
+   "walk",
+   8830,
+   3252,
+   1481.8131439992094
+  ],
+  [
+   "m1_back",
+   36,
+   "walk",
+   9459,
+   3479,
+   1552.4531439991451
+  ],
+  [
+   "m0_d2",
+   35,
+   "walk",
+   9459,
+   3479,
+   1563.8931439991347
+  ],
+  [
+   "m2_dry",
+   37,
+   "walk",
+   9459,
+   3479,
+   1569.13314399913
+  ],
+  [
+   "m2_rain",
+   37,
+   "walk",
+   9459,
+   3479,
+   1575.3731439991243
+  ],
+  [
+   "m2_phone",
+   37,
+   "walk",
+   9459,
+   3479,
+   1583.8131439991166
+  ],
+  [
+   "m2_trial",
+   37,
+   "walk",
+   9678,
+   3563,
+   1604.5531439990978
+  ],
+  [
+   "m2_back",
+   37,
+   "walk",
+   10189,
+   3739,
+   1660.293143999047
+  ],
+  [
+   "m0_d3",
+   35,
+   "walk",
+   10361,
+   3807,
+   1686.3331439990234
+  ],
+  [
+   "m3_dry",
+   38,
+   "walk",
+   10361,
+   3807,
+   1692.173143999018
+  ],
+  [
+   "m3_rain",
+   38,
+   "walk",
+   10361,
+   3807,
+   1698.4131439990124
+  ],
+  [
+   "m3_phone",
+   38,
+   "walk",
+   10361,
+   3807,
+   1706.8531439990047
+  ],
+  [
+   "m3_trial",
+   38,
+   "walk",
+   10506,
+   3866,
+   1723.04314399899
+  ],
+  [
+   "m3_back",
+   38,
+   "walk",
+   11052,
+   4053,
+   1784.8331439989338
+  ],
+  [
+   "m0_d5",
+   35,
+   "walk",
+   11315,
+   4152,
+   1818.723143998903
+  ],
+  [
+   "m5_tea",
+   40,
+   "walk",
+   11315,
+   4152,
+   1828.563143998894
+  ],
+  [
+   "m5_back",
+   40,
+   "walk",
+   11315,
+   4152,
+   1834.4031439988887
+  ],
+  [
+   "m0_d4",
+   35,
+   "walk",
+   11315,
+   4152,
+   1840.643143998883
+  ],
+  [
+   "m4_call",
+   39,
+   "walk",
+   11315,
+   4152,
+   1850.483143998874
+  ],
+  [
+   "m4_last",
+   39,
+   "walk",
+   11315,
+   4152,
+   1852.723143998872
+  ],
+  [
+   "m4_last",
+   39,
+   "walk",
+   12130,
+   4423,
+   1956.5131439987777
+  ],
+  [
+   "m4_last",
+   39,
+   "walk",
+   12130,
+   4423,
+   1956.7531439987774
+  ]
+ ],
+ "steps": 3599,
+ "back": 686
+}

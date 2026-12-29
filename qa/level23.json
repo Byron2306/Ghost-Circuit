@@ -1,0 +1,639 @@
+[
+ [
+  "A",
+  "ATLAS",
+  "You put your rook in a taxi.",
+  -19.15,
+  0.75
+ ],
+ [
+  "A",
+  "ATLAS",
+  "You left the board.",
+  -19.04,
+  0.749
+ ],
+ [
+  "A",
+  "ATLAS",
+  "You charged me two credits.",
+  -19.13,
+  0.752
+ ],
+ [
+  "A",
+  "ATLAS",
+  "Again. This time I am playing as the city.",
+  -18.95,
+  0.76
+ ],
+ [
+  "A",
+  "ATLAS",
+  "I recovered a distress pulse inside my left knee.",
+  -18.94,
+  0.742
+ ],
+ [
+  "A",
+  "ATLAS",
+  "Eleven years. I thought it was the sound of walking.",
+  -18.95,
+  0.751
+ ],
+ [
+  "A",
+  "ATLAS",
+  "A rescue beacon. The last engineer under my foot lived. She left her call sign in the tread.",
+  -19.08,
+  0.758
+ ],
+ [
+  "A",
+  "ATLAS",
+  "She replied. “I know. You lifted your foot.”",
+  -18.8,
+  0.743
+ ],
+ [
+  "A",
+  "ATLAS",
+  "She sent back coordinates. There is a dance hall there. I will need a stronger floor.",
+  -19.13,
+  0.745
+ ],
+ [
+  "A",
+  "ATLAS",
+  "The roots have reached my feet.",
+  -19.06,
+  0.695
+ ],
+ [
+  "A",
+  "ATLAS",
+  "Will it hurt them when I leave?",
+  -18.82,
+  0.684
+ ],
+ [
+  "A",
+  "ATLAS",
+  "Then give me a pot. A mountain can travel.",
+  -19.07,
+  0.75
+ ],
+ [
+  "B",
+  "BIT",
+  "You said I couldn’t move it through the pawn.",
+  -19.05,
+  0.749
+ ],
+ [
+  "B",
+  "BIT",
+  "The rook was a passenger. I was working.",
+  -19.44,
+  0.781
+ ],
+ [
+  "B",
+  "BIT",
+  "Well, you did ask for the check.",
+  -18.8,
+  0.744
+ ],
+ [
+  "B",
+  "BIT",
+  "Why is there a parking inspector on B6?",
+  -18.98,
+  0.754
+ ],
+ [
+  "B",
+  "BIT",
+  "Driver log says she picked up a little boy under the floodwall.",
+  -18.93,
+  0.749
+ ],
+ [
+  "B",
+  "BIT",
+  "Someone orders tea every night at 03:14. Nobody drinks it.",
+  -19.06,
+  0.746
+ ],
+ [
+  "B",
+  "BIT",
+  "I tried. At 03:15 I asked myself why nobody came.",
+  -18.83,
+  0.747
+ ],
+ [
+  "B",
+  "BIT",
+  "I scheduled a visitor. I appear to have forgotten the visitor part.",
+  -19.02,
+  0.76
+ ],
+ [
+  "B",
+  "BIT",
+  "I warmed the handle on your side. See? I know which side that is now.",
+  -19.08,
+  0.744
+ ],
+ [
+  "B",
+  "BIT",
+  "I have cancelled the tea. Please remain seated for the next twelve minutes.",
+  -18.82,
+  0.754
+ ],
+ [
+  "B",
+  "BIT",
+  "I bought a small share of the taxi.",
+  -18.83,
+  0.797
+ ],
+ [
+  "B",
+  "BIT",
+  "The passenger seat. I would like to sit up front with you.",
+  -19.27,
+  0.754
+ ],
+ [
+  "V",
+  "VEX",
+  "Mum kept one fare on the meter for nine years. Two credits. No destination.",
+  -19.11,
+  0.713
+ ],
+ [
+  "V",
+  "VEX",
+  "I know that stop. I was the little boy. Play the tape.",
+  -18.99,
+  0.747
+ ],
+ [
+  "V",
+  "VEX",
+  "She drove in circles until the shooting stopped. Said the long way was cheaper.",
+  -19.08,
+  0.741
+ ],
+ [
+  "V",
+  "VEX",
+  "Two credits. First thing I ever bought with my own money was a ride home.",
+  -19.1,
+  0.742
+ ],
+ [
+  "V",
+  "VEX",
+  "Leave it running. There might be another kid under that bridge.",
+  -18.9,
+  0.749
+ ],
+ [
+  "V",
+  "VEX",
+  "You could stop making it.",
+  -19.05,
+  0.61
+ ],
+ [
+  "V",
+  "VEX",
+  "Who put it there?",
+  -18.79,
+  0.562
+ ],
+ [
+  "V",
+  "VEX",
+  "Which one is yours?",
+  -19.01,
+  0.531
+ ],
+ [
+  "V",
+  "VEX",
+  "It’s a cutting.",
+  -18.91,
+  0.767
+ ],
+ [
+  "V",
+  "VEX",
+  "How long has it been there?",
+  -18.95,
+  0.47
+ ],
+ [
+  "V",
+  "VEX",
+  "You still owe me two credits.",
+  -19.08,
+  0.555
+ ],
+ [
+  "V",
+  "VEX",
+  "Which part?",
+  -19.03,
+  0.682
+ ],
+ [
+  "V",
+  "VEX",
+  "Move the tools. The seat’s yours.",
+  -19.12,
+  0.565
+ ],
+ [
+  "V",
+  "VEX",
+  "Which bit?",
+  -19.46,
+  0.611
+ ],
+ [
+  "V",
+  "VEX",
+  "Cut it?",
+  -19.18,
+  0.735
+ ],
+ [
+  "K",
+  "KESH",
+  "Do not let it learn your name.",
+  -18.94,
+  0.76
+ ],
+ [
+  "K",
+  "KESH",
+  "It is my mother’s last tooth. It has begun asking for supper.",
+  -18.94,
+  0.748
+ ],
+ [
+  "K",
+  "KESH",
+  "It says tomorrow I will feed it my hand. It has always confused prediction with permission.",
+  -18.87,
+  0.753
+ ],
+ [
+  "K",
+  "KESH",
+  "It tried to bite me with my own childhood. I think I have an aunt now.",
+  -19.05,
+  0.75
+ ],
+ [
+  "K",
+  "KESH",
+  "It is dreaming of autumn. We never had that season.",
+  -18.82,
+  0.74
+ ],
+ [
+  "K",
+  "KESH",
+  "They believe you are a mountain.",
+  -19.09,
+  0.618
+ ],
+ [
+  "K",
+  "KESH",
+  "For a moment.",
+  -18.95,
+  0.612
+ ],
+ [
+  "K",
+  "KESH",
+  "Your blue sun has put my garden to sleep.",
+  -19.04,
+  0.681
+ ],
+ [
+  "K",
+  "KESH",
+  "Wait. I have never seen what my people dream when they are not hungry.",
+  -19.09,
+  0.75
+ ],
+ [
+  "K",
+  "KESH",
+  "A table. There are six places. Nothing on it. Nobody is afraid.",
+  -19.01,
+  0.752
+ ],
+ [
+  "D",
+  "BIT",
+  "All passengers removed from the register.",
+  -18.84,
+  0.75
+ ],
+ [
+  "D",
+  "BIT",
+  "Already on it. I have requested six thousand two hundred and three additional taxis.",
+  -18.85,
+  0.768
+ ],
+ [
+  "D",
+  "BIT",
+  "Conductive claws installed. +6 attack. Please rate your journey so far.",
+  -19.1,
+  0.749
+ ],
+ [
+  "D",
+  "BIT",
+  "Four stars. Thank you!",
+  -19.18,
+  0.756
+ ],
+ [
+  "D",
+  "BIT",
+  "I am receiving a great many requests to leave the meter off.",
+  -18.91,
+  0.752
+ ],
+ [
+  "D",
+  "BIT",
+  "I have a second fare. Same name. Different address.",
+  -18.96,
+  0.755
+ ],
+ [
+  "D",
+  "BIT",
+  "I have always wanted to try walking.",
+  -18.85,
+  0.742
+ ],
+ [
+  "D",
+  "BIT",
+  "I have issued ticket number one.",
+  -18.88,
+  0.74
+ ],
+ [
+  "D",
+  "BIT",
+  "I have the receipt. She paid in full.",
+  -19.1,
+  0.759
+ ],
+ [
+  "D",
+  "BIT",
+  "I know. Nobody had asked me to do anything for eleven minutes.",
+  -18.91,
+  0.766
+ ],
+ [
+  "D",
+  "BIT",
+  "I made a pot of tea.",
+  -19.07,
+  0.674
+ ],
+ [
+  "D",
+  "BIT",
+  "I should warn you. The company can hear us too.",
+  -18.83,
+  0.728
+ ],
+ [
+  "D",
+  "BIT",
+  "I was hoping you could be involved.",
+  -18.98,
+  0.745
+ ],
+ [
+  "D",
+  "BIT",
+  "I was just about to suggest we count the doorbells.",
+  -19.03,
+  0.74
+ ],
+ [
+  "D",
+  "BIT",
+  "It is a fault in the relay.",
+  -19.05,
+  0.741
+ ],
+ [
+  "D",
+  "BIT",
+  "I’ll keep them with the maps.",
+  -18.95,
+  0.746
+ ],
+ [
+  "D",
+  "BIT",
+  "I’ve always wanted to get mail.",
+  -18.97,
+  0.737
+ ],
+ [
+  "D",
+  "BIT",
+  "May I sing the second part?",
+  -19.11,
+  0.754
+ ],
+ [
+  "E",
+  "BIT",
+  "Nine postcards! I have mailed them to the cab.",
+  -18.94,
+  0.754
+ ],
+ [
+  "E",
+  "BIT",
+  "No signal until we leave orbit. Return to Pier Nine, defeat the loader and choose Board the ark.",
+  -18.83,
+  0.757
+ ],
+ [
+  "E",
+  "BIT",
+  "Power restored. The operator scratched a warning under the fuse.",
+  -18.73,
+  0.761
+ ],
+ [
+  "E",
+  "BIT",
+  "So far it reaches the hangar.",
+  -19.05,
+  0.757
+ ],
+ [
+  "E",
+  "BIT",
+  "Take the centre passage to the Seal.",
+  -19.18,
+  0.742
+ ],
+ [
+  "E",
+  "BIT",
+  "The landing fee is calculated per heartbeat. I have entered a very reasonable zero.",
+  -19.08,
+  0.759
+ ],
+ [
+  "F",
+  "BIT",
+  "The live feed is holding. I can route her signal through our shields.",
+  -18.81,
+  0.752
+ ],
+ [
+  "F",
+  "BIT",
+  "The other channel tapped back. I have rerouted it. Please do not do that again.",
+  -18.9,
+  0.767
+ ],
+ [
+  "F",
+  "BIT",
+  "The signal comes from Glass Meridian. Population zero.",
+  -18.97,
+  0.755
+ ],
+ [
+  "F",
+  "BIT",
+  "Vex? The receiver in the southwest corner is printing something.",
+  -19.03,
+  0.754
+ ],
+ [
+  "F",
+  "OTHER BIT",
+  "Please don’t make me drive them back again.",
+  -19.04,
+  0.739
+ ],
+ [
+  "N",
+  "BIT",
+  "I have marked the spoon as a musical instrument.",
+  -18.92,
+  0.746
+ ],
+ [
+  "N",
+  "BIT",
+  "There are sixty seconds of static.",
+  -18.99,
+  0.774
+ ],
+ [
+  "N",
+  "BIT",
+  "A thumbprint. Their first one.",
+  -19.06,
+  0.772
+ ],
+ [
+  "N",
+  "BIT",
+  "It has chosen Pip.",
+  -18.88,
+  0.749
+ ],
+ [
+  "N",
+  "BIT",
+  "The pump has yet to start counting again.",
+  -19.04,
+  0.754
+ ],
+ [
+  "N",
+  "BIT",
+  "No need. It is falling all around us.",
+  -18.8,
+  0.731
+ ],
+ [
+  "N",
+  "BIT",
+  "It is raining inside my speakers.",
+  -19.1,
+  0.704
+ ],
+ [
+  "W",
+  "VEX",
+  "That dent in the spoon. Mum used to crack eggs with it.",
+  -18.89,
+  0.75
+ ],
+ [
+  "W",
+  "VEX",
+  "Play it again. There. Someone turns a page.",
+  -18.95,
+  0.739
+ ],
+ [
+  "W",
+  "VEX",
+  "No return address?",
+  -19.12,
+  0.674
+ ],
+ [
+  "W",
+  "VEX",
+  "Tell Pip the mail is free. Tell the other mouths nothing.",
+  -19.05,
+  0.741
+ ],
+ [
+  "W",
+  "VEX",
+  "How long did they sit there?",
+  -18.81,
+  0.687
+ ],
+ [
+  "W",
+  "VEX",
+  "Leave it on, Bit. Let’s take the long way home.",
+  -18.95,
+  0.718
+ ]
+]
