@@ -1,6 +1,7 @@
 // R20B. Encounter-local gauges only. Nothing here is serialized into a save.
 const fareButton=$('#fare'),farePanel=$('#pair20')
 let firstB=false,chargeB=[0,0],offerB=null,packB=false
+const earlyType24=id=>[1,3,10,14,16,17,19].includes(id)?'PSI':[0,2,6,7,8,9,20,21,22,23].includes(id)?'BIO':'MECH'
 function beginB(){
  firstB=drill20||(!mission&&!postal&&zone<=5&&(!wild||foes.every(u=>u.kind.id<24)))
  chargeB=Array(6).fill(drill20?2:1);offerB=null;planC=null;interceptC=null
@@ -8,7 +9,7 @@ function beginB(){
  fareButton.hidden=!firstB
  for(let f of foes){
   f.brk=0;f.recoverB=false;f.cut20=false
-  f.typeB=!f.kind?(f.i===4?'BIO':'MECH'):[1,3,10,14,16,17,19].includes(f.kind.id)?'PSI':[0,2,6,7,8,9,20,21,22,23].includes(f.kind.id)?'BIO':'MECH'
+  f.typeB=!f.kind?(f.i===4?'BIO':'MECH'):earlyType24(f.kind.id)
  }
 }
 function gainB(p,q,name){

@@ -7,12 +7,13 @@ distance=(pier15()?63:cathedral()?51:orchard()?46:metro()?49:32)+Math.random()*2
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
 function reward(){
+const priorB24=collectionB24()
 let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(mass*.32)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2
 for(let f of foes){let key='kill'+f.kind.id;flags[key]=(flags[key]||0)+1}
 credits+=pay;xp+=gain;if(drop)kit++;wild=null;mode='win';if(mission&&team.some(p=>!p.i&&p.hp))vexLine(31);else if(foes.length>1)callout(5);else say(flags.orra?'ORRA':'BIT',7)
 let key8=mission;mission="";let post=postal;postal=false;if(post)flags.sent=true
 let learned=spells.filter(s=>s[3]>l&&s[3]<=level()&&s[3]<99).map(s=>s[0]).join(', ')
-ui('VICTORY • '+credits+' CR','+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
+ui('VICTORY • '+credits+' CR'+(collectionB24()>priorB24?' ◆ New gear • G':''),'+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
 function leaveFight(){mission="";postal=false;pending=[];wild=null;active=anim=null;walk()}
 function bigTile(a,b,z){
 if(a<1||b<1||a>71||b>53)return 9

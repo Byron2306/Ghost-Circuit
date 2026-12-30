@@ -1,6 +1,6 @@
-# Ghost Circuit R24A • Specialisations
+# Ghost Circuit R24B • Legendary Equipment
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/index.html)
 
 Choose **New shift** to begin. Use WASD or the arrow keys to move, Enter to interact and F for fullscreen. To continue a downloaded game, export your save from the old copy and import it through **Saves** on the website.
 
@@ -8,11 +8,30 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R24A.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R24B.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24A. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24B. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
+
+## Legendary equipment
+
+Press **G** on the title screen to try any build. Pick a portrait and one of the two paths, choose **Fit matching**, then **Test build**. For custom skill allocation, start with K, edit the tree and choose Legends. The trial uses the selected hero’s gear and a standard supporting squad.
+
+Press **G** while exploring or choose **Menu → Gear → Legends**. The armoury is also available at weapon and armour shops. Fit one weapon, one headpiece and one body piece per recruit. Equipment is free to swap. **Apply all** saves everyone's gear to a checkpoint. Apply skill changes separately in K. Save manually to update a manual slot.
+
+Each weapon modifies a regular move. Helmets grant 9 starting turn gauge and suits grant 14 starting shield. Wear both for a set bonus. Match the weapon with the active specialisation and both armour pieces for a diamond beside the linked technique. The combat log records the weapon by name. Shop damage and defence upgrades remain in force.
+
+| Crew | First path weapon | Second path weapon | Armour set |
+|---|---|---|---|
+| Vex | Red Shift | Dead Letter | Afterimage |
+| Bit | Meter Maid | Tow Away | City Permit |
+| Orra | Bell of Ash | Schism | First Liturgy |
+| Senna | Stillwater | Pale Moon | Lucid Sea |
+| Kesh | Milk Teeth | Root Thread | Old Hunger |
+| Atlas | Rook | Long Division | Iron Parish |
+
+Every piece has a named stash location. The same pieces unlock from weapon or armour tiers, enemy type kill counts, or levels 3, 5, 7 and 12. Any one condition is enough. Complete a personal quest in the Peregrine to unlock that character’s entire collection. Existing saves get credit automatically.
 
 ## Specialisations
 

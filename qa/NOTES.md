@@ -1,4 +1,6 @@
-# R24A • Specialisations
+# R24B • Legendary Equipment
+
+Press G at the title or in the field. The Legendary suite in qa/legendary.js checks the 24 stash mappings, unlock paths, all 12 linked effects, unmatched loadouts, saves and practice isolation. The atlas is assets/relics.webp. Run the verifier in a disposable working copy because it rewrites generated baselines.
 
 ## Specialisations
 
@@ -12,7 +14,7 @@ Run CHROME=/path/to/chromium python3 qa/verify.py after building. Use an isolate
 
 ## R23 • Resonance
 
-Open Ghost-Circuit-R24A.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
+Open Ghost-Circuit-R24B.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
 
 ## Listen
 

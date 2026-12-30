@@ -46,7 +46,7 @@ function record20(a){
   if(diff)changes.push(u.n+' '+(diff>0?'+':'')+diff)
   before20.set(u,u.hp)
  }
- events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name,charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
+ events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
  if(events20.length>200)events20.shift()
 }
 function open20(){

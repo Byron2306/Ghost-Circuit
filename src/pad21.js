@@ -6,7 +6,7 @@ function poll21(pad){
  const down=pad.buttons.map(b=>b.pressed),edge=i=>down[i]&&!held21[i]
  const stick=v=>Math.abs(v)>.35?Math.sign(v):0
  const dx=(+!!down[15]-+!!down[14])||stick(pad.axes[0]),dy=(+!!down[13]-+!!down[12])||stick(pad.axes[1])
- const modal=document.querySelector('dialog[open]')
+ const modal=forge24.open?forge24:document.querySelector('dialog[open]')
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx

@@ -10,7 +10,7 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':1366,'height':768})
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  start=time.monotonic()
- p.goto(Path('Ghost-Circuit-R24A.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
+ p.goto(Path('Ghost-Circuit-R24B.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
  p.wait_for_selector('nav button',timeout=80000)
  perf={'chromium':b.version,'OS':platform.system(),'title_seconds':round(time.monotonic()-start,2)}
  print(perf)
@@ -19,6 +19,7 @@ with sync_playwright() as w:
  resonance=p.evaluate(Path('qa/resonance.js').read_text())
  print(len(resonance),'Resonance checks')
  print(len(p.evaluate(Path('qa/skills.js').read_text())), 'specialisation checks')
+ print(len(p.evaluate(Path('qa/legendary.js').read_text())), 'legendary checks')
  p.evaluate('title()')
  p.set_viewport_size({'width':375,'height':720})
  p.click('#practice20')

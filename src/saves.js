@@ -18,6 +18,7 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
  if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
  if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
  else if(/^mod14[0-5]$/.test(k)){if(!num(v,3))fail()}

@@ -28,7 +28,7 @@ const ward24=(u,h)=>u.shieldD=Math.min(90,(u.shieldD||0)+h)
 const advance24=(u,h)=>u.g=Math.min(100,Math.max(0,u.g+h))
 function begin24(){
  for(let p of team){
-  p.spec24=real22()?mask24(p.i):0
+  p.spec24=real22()?mask24(p.i):0;startB24(p)
   if(has24(p,0,2))p.g=100
   if(has24(p,4,4))pulse=Math.min(4,pulse+1)
   const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:0
@@ -74,15 +74,17 @@ function after24(p,q,n){
 }
 function options24(p){
  const row=paths24[path24(p)]
- return row?[[row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
+ return row?[[(bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
 }
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10].includes(id)
  active=null;p.mp-=2;p.g=0
- function hit(u,d,pierce=false){
-  d=shield9(u,Math.ceil((d+power(p.i))*(u.guard&&!pierce?.5:1)))
+ const link=primeB24(p,e)
+ function hit(u,d,pierce=false,echo=false){
+  if(u===e||id===3)d+=link.bonus
+  d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
   u.guard=false;u.hp=Math.max(0,u.hp-d);hits.push([u,d])
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
@@ -101,10 +103,12 @@ function cast24(p){
  case 10:for(const u of living24()){ward24(u,30);if(on(16))heal24(u,18)}if(on(32))veil(2);break
  case 11:hit(e,68+(on(8)&&e.mark?24:0),true);if(on(32))for(const u of alive())if(u!==e)hit(u,32,true);break
  }
- anim={p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
+ resonateB24(link,p,e,hit)
+ const relicName=link.id==null?null:itemB24(p.i,id%2)
+ anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
- ui(p.n+'  /  '+name,row[2].split('|')[1]+(anim.broken?.length?'  ◆ BREAK':''))
+ ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
  const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()
@@ -134,7 +138,7 @@ function open24(i=0,again=false){
  available24=preview24?[0,1,2,3,4,5]:members().map(u=>u.i)
  hero24=available24.includes(i)?i:0
  if(!again){
-  draft24=names24.map((_,j)=>preview24?0:mask24(j))
+  trialGear=[];draft24=names24.map((_,j)=>preview24?0:mask24(j))
   side24=draft24.map(m=>m>>6)
   if(preview24)draft24[i]=47
  }
@@ -154,8 +158,8 @@ function paint24(){
   const reason=taken?'✓':ok?'+':!j?'':!(m&1)?'Root':j===5&&!(m&24)?'Tier II':j===3&&!(m&2)||j===4&&!(m&4)?'Tier I':'0 SP'
   return button('n'+j,'<small>'+reason+'</small><strong>'+['◆','I','I','II','II','★'][j]+' '+label+(j?'':' · 2 EN')+'</strong><span>'+detail+'</span>',taken,!ok)
  }).join('')+'</div></div>'+
- '<div class="bar24">'+button('reset','Refund')+button('auto','Auto-fill',false,!free)+button('go',preview24?'Test build ▶':'Apply all ✓',false,preview24&&!m)+'</div>'+
- '<div id="hint24">'+(preview24?'Test the selected hero with a stock squad. Saves stay untouched.':'Switching paths refunds that hero. Apply saves all drafts to checkpoint. Close discards edits.')+' Finish either branch for ★.</div>'
+ '<div class="bar24">'+button('reset','Refund')+button('auto','Auto-fill',false,!free)+button('forge','Legends'+((preview24?trialGear[i]:gearB24(i))?' ◆':' · G'))+button('go',preview24?'Test build ▶':'Apply all ✓',false,preview24&&!m)+'</div>'+
+ '<div id="hint24">'+(preview24?'Legends opens the armoury. Test the selected hero with a stock squad. Saves stay untouched.':'Switching paths refunds that hero. Apply saves all drafts to checkpoint. Close discards edits.')+' Finish either branch for ★.</div>'
  const old=c
  try{tree24.querySelectorAll('canvas').forEach((el,j)=>{c=el.getContext('2d');c.imageSmoothingEnabled=false;bustC(j,48,0,96)})}finally{c=old}
 }
@@ -164,6 +168,7 @@ tree24.onclick=e=>{
  const k=b.dataset.key,i=hero24,j=Number(k[1])
  beep(720,.06,1020)
  if(k==='close')return tree24.close()
+ if(k==='forge')return armory24(hero24)
  if(k==='go'){
   if(preview24)return trial24()
   for(const h of available24)flags[key24(h)]=draft24[h]
@@ -191,7 +196,7 @@ tree24.onclick=e=>{
 function trial24(){
  if(!preview24||!draft24[hero24])return
  tree24.close();reset();lab24=true;party=makeParty14();xp=1100;kit=3;route='';boost=0
- flags={orra:true,senn:true,kesh:true,atlas:true,order:[hero24],[key24(hero24)]:draft24[hero24]}
+ flags={orra:true,senn:true,kesh:true,atlas:true,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
  pending=[15,5,2].map(i=>({...roster[i],hp:480}));wild=pending[0];battle(5);team[0].g=100;score()
 }
 function exit24(){

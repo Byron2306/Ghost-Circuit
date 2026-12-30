@@ -36,7 +36,7 @@ else if(i>=0)sprite(i,240,223,179)
 else if(speaker==='MOTHER'){for(let j=0;j<52;j++){let h=5+Math.abs(Math.cos(j*.3+t*4)*Math.sin(j*1.4+t*6))*47;rect(85+j*6,128-h,3,h*2,aqua)}}
 else if(speaker==='IRA')icon(13,240,216,155);else if(speaker==='SOL')icon(11,240,216,144);else icon(11,240,207,126)
 rect(143,231,194,23,dark);txt(speaker,240,247,13,clr[i]||aqua)}
-function veil(){speak14(8);
+function veil(){speak14(8);procB24(active,'VEIL');
 let p=active;p.mp--;pulse=Math.min(4,pulse+(flags.end15==="stay"?3:2));active=null;p.g=0;anim={p,q:p,d:0,name:'VEIL',time:t,len:.95}
 ui('SENNA  /  VEIL','Veil active. Up to four charges. Direct hits deal half damage.')}
 function psiFX(a,r){

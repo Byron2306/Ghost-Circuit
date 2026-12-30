@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24A • Specialisations</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24B • Legendary Equipment</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -199,8 +199,47 @@ body[data-screen=title] #open24{display:block;position:absolute;left:2%;top:calc
  #tree24 .nodes24 button:before{height:9px;top:-10px}
  #tree24 .nodes24 button:after{height:9px}
 }
-</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
-<dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
+#forge24{width:min(930px,98vw);max-width:100%;max-height:96dvh;padding:16px;color:#e9f2ff;border:1px solid var(--metal);background:linear-gradient(130deg,#14213d,#070c1c 70%);font:14px/1.35 monospace;scrollbar-color:var(--metal) #0d162e}
+#forge24::backdrop{background:#030612e8}
+#forge24 button{min-width:0;flex:0 1 auto;white-space:normal;font:inherit;border-radius:4px;border:1px solid #445376;background:#101a32;color:#dbe8ff;padding:7px 12px;cursor:pointer}
+#forge24 button[aria-pressed=true],#forge24 button[data-forge=apply],#forge24 .litB24{background:color-mix(in srgb,var(--metal) 13%,#081127);border-color:var(--metal)}
+#forge24 button:disabled{opacity:.78;cursor:default}
+#forge24 button:enabled:is(:hover,:focus-visible){outline:2px solid white}
+#forge24 strong,#forge24 small{display:block;color:var(--metal)}
+#forge24 small{letter-spacing:1px;font:bold 12px/1.5 monospace;text-transform:uppercase}
+#forge24 strong{font-size:18px;letter-spacing:1px}
+#forge24 em{display:block;color:#ffda82;font:12px monospace;margin-top:4px}
+.heroesB24,.itemsB24,.effectsB24{display:grid;gap:8px;margin:10px 0;grid-template-columns:repeat(6,1fr)}
+.headB24{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#03091d,#213153);padding:6px 12px;border-left:4px solid var(--metal)}
+#forge24 canvas{width:86px;height:auto;border:0;background:none;flex:none}
+.itemsB24{grid-template-columns:1fr 1fr}
+#forge24 .itemsB24 button{display:flex;text-align:left;align-items:center;gap:12px;padding:8px}
+.iconB24{background-size:600% 400%;width:clamp(72px,8vw,102px);aspect-ratio:1;flex:none;image-rendering:pixelated;border-radius:4px}
+#forge24 .effectsB24{grid-template-columns:.8fr 1fr 1fr}
+#forge24 .effectsB24>*{border:1px solid #384a6e;text-align:left;padding:10px;border-radius:4px}
+#forge24 .effectsB24 .litB24,#forge24 .effectsB24 [aria-pressed=true]{border-color:var(--metal);opacity:1}
+.infoB24{color:#bbcce9;margin:8px 0;font-size:13px}
+#forge24 button[data-forge=apply]{margin-left:auto;color:var(--metal);font-weight:bold}
+@media(max-width:660px){
+ #forge24{padding:9px;font-size:12px}
+ #forge24 button,#forge24 .effectsB24>*{padding:6px 4px}
+ #forge24 strong{font-size:14px}
+ #forge24 small,#forge24 em{font-size:10px;letter-spacing:0}
+ .heroesB24,.itemsB24,.effectsB24{gap:4px;margin:6px 0}
+ #forge24 .heroesB24 button{padding:6px 0;font-size:11px}
+ #forge24 .itemsB24 button{display:block;padding:6px}
+ .iconB24{width:60px;margin:0 auto 4px}
+ #forge24 .effectsB24{grid-template-columns:1fr 1fr}
+ .effectsB24>div{grid-column:1/-1}
+ .headB24{gap:6px;padding:4px}
+ #forge24 canvas{width:60px}
+ .infoB24{font-size:11px}
+}
+#forge24 .bar24:last-of-type{position:sticky;bottom:0}
+#forge24 .bar24:has([data-forge=apply]){position:sticky;bottom:-10px;background:#0a1227;padding:6px 0}
+@media(max-width:460px){#tree24 .bar24 button{font-size:11px;padding:5px 3px}}
+</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
+<dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
 <div id=sliders23></div>
 <div id=example23>BIT  ›  Please fasten your organs.</div>
@@ -225,11 +264,17 @@ function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new 
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
 function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;$('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(forge24.open){
+  if(!e.repeat&&e.key.toLowerCase()==='g')forge24.close()
+  return
+ }
  if(tree24.open){
+  if(!e.repeat&&e.key.toLowerCase()==='g')return armory24(hero24)
   if(e.key.toLowerCase()==='k'&&!e.repeat)tree24.close()
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.key.toLowerCase()==='g'&&['title','walk'].includes(mode))return armory24()
   if(e.key.toLowerCase()==='k'&&['title','walk','crew'].includes(mode))return open24(mode==='crew'&&tab==='Crew'?members()[sel].i:0)
   if(lab24&&e.key==='Escape'&&!casting)return exit24()
  }
@@ -283,7 +328,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24A  •  SPECIALISATIONS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24B  •  LEGENDARY EQUIPMENT','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -329,7 +374,7 @@ let line=m=>talk([m],walk)
 if(['weapons','armour','items'].includes(id))return shop(['weapons','armour','items'].indexOf(id))
 if(id==='lift'){X=36;Y=50;effect(4);return walk()}
 if(id==='courier')return line('RIN|Six stashes in every district. Bring me the six from Sable for a bonus.' )
-if(id.startsWith('vault')){flags[id]=true;let pay=30+zone*5;credits+=pay;if(city()&&points[1].filter(p=>String(p[3]).startsWith('vault')).every(p=>flags[p[3]])){credits+=200;return line('RIN|All six recovered. Here’s your 200 credit bonus.')}return line('BIT|Recovered '+pay+' credits.')}
+if(id.startsWith('vault')){flags[id]=true;const report=lostB24(id);let pay=30+zone*5;credits+=pay;if(city()&&points[1].filter(p=>String(p[3]).startsWith('vault')).every(p=>flags[p[3]])){credits+=200;return line('RIN|All six recovered. Here’s your 200 credit bonus.'+report)}return line('BIT|Recovered '+pay+' credits.'+report)}
 if(id==='relay'){vexLine(2);mode='choice';return ui('VEX  /  NETWORK BREACH','Spoof your ID to disable the pier mech’s shields, or fight the sentry for +7 attack.', ['Forge ID',()=>{route='hack';flags.relay=true;line('BIT|Congratulations! You are now a municipal toilet. All security exemptions apply.')}],['Fight drone',()=>battle(5)],['Leave',walk])}
 if(id==='senn')return invite();if(flags.senn&&['taxi','record'].includes(id))return memory(id);if(id==='orra'){flags.orra=true;return talk(['ORRA|You have her pulse. I can hear it through the steel.','VEX|You knew my mother?','ORRA|She taught my people how to pray to broken machines. Now she lives in one.','BIT|New passenger detected. Please keep all six hands inside the vehicle.','ORRA|I have four.','BIT|Then we have a problem.','CREW +1|Orra joined. Use Breach before Storm for double damage.'],walk)}
 if(id==='beast'||id==='boss'){mode='choice';return ui(id==='boss'?'PIER NINE  /  FINAL ENCOUNTER':'MARROW HOUND',id==='boss'?'Free the passengers now? '+(teamMissing()?'Recruit Senna in Sable or Orra at the temple first. ':!flags.orra?'Orra can join you at the temple. ':'')+(!route?'The relay station can weaken this mech.':'The crew is ready.'):'Hunt the creature to salvage its conductive claws for +6 attack.', ['Engage',()=>id==='beast'?battle(4):talk([mum(0),mum(1),'VEX|Mum? I kept the porch light on. Even when they knocked the house down.',mum(4),'BIT|I was never angry. Your fare was paid in advance.','LOADER IX|Unlicensed retrieval. Disengage from the recorder.'],()=>battle(3))],['Leave',walk])}
@@ -408,13 +453,13 @@ function act(q,d,name,fare=null){let p=active;
 let amount=firstB&&foes.includes(q)?gainB(p,q,name):0;active=null;p.g=0;
 if(d>0)d=p===enemy?Math.max(2,Math.round(d*(p.force14||1))-equip[q.i][1]*(wild?.trait==="shot"&&name===wild.skill?2:4)):d+power(p.i)-boost
 if(!firstB&&team.includes(p)&&foes.includes(q)&&d>0&&({MECH:'BREACH',BIO:'STRIKE',PSI:'MIND SPIKE'})[traitD(q)]===name)d+=10
-d=modify24(p,q,d,name)
+d=baseB24(p,q,name,modify24(p,q,d,name))
 if(p===enemy){let wall=domeD&&d>0;d=protectD(q,d);if(wall)name+=' / LAST LINE'}
 if(p===enemy&&d>0&&interceptC?.hp){q=interceptC;interceptC=null;d=Math.ceil(d*.2);name+=' / INTERCEPT'}
 else if(p===enemy&&d>0&&q.wardC){q.wardC=false;d=0;name+=' / TIME SHIELD'}
 if(p===enemy&&d>0&&pulse>0){pulse--;d=Math.ceil(d/2)}if(q===enemy&&q.guard){if(name!=='BREACH')d=Math.ceil(d/2);q.guard=false}
 if(name==='BREACH')hack16();if(name==='STORM')say('ORRA',4);if(name==='PATCH'){if(p.mp===0)callout(4);else say('BIT',5)};
-d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);anim={p,q,d,name,fare,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.')}
+d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);procB24(p,name,q);anim={p,q,d,name,fare,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.')}
 function ending(){silence();if(flags.spell8&&!flags.finale){flags.finale=true;return talk(flags.market?['IRA|The market is open. Every shop has put a kettle on.','SOL|Six thousand cups. You were right to keep the big kettle.','VEX|Do you think they’ll recognise the city?','IRA|We left the old street names up for them.']:['SOL|I patched the recorder into the city radio. Listen.','RADIO|Mum? I’m at the tram stop. I’m wearing your red coat.','RADIO|We never sold the piano. It’s still out of tune.','BIT|I am receiving a great many requests to leave the meter off.'],ending)}mode='choice';ui('FLIGHT RECORDER  /  6,204 VOICES','The cab can hold one mind. Erase Bit’s navigation core to carry everyone, and he’ll never fly again.', ['Erase core',()=>epilogue(true)],['Take Mum',()=>epilogue(false)],...(flags.rescued?[['Board the ark',arkEnd]]:[]),...(flags.ledger&&flags.meter?[['Wake all • Keep Bit',home]]:[]))}
 function epilogue(all){talk(all?['BIT|I have always wanted to try walking.','VEX|You don’t have legs.','BIT|I was hoping you could be involved.',(flags.orra?'ORRA':'VEX')+'|Six thousand voices are singing through the radio. One is asking you to put on a coat.']:['MOTHER|You came for me. Where are the others?','VEX|Still down there. Bit, turn us around.','BIT|Already on it. I have requested six thousand two hundred and three additional taxis.'],()=>{mode='end';ui('END OF CHAPTER 01  /  '+(all?'A LONG WALK HOME':'THE CONVOY'),all?'Bit rides home in Vex’s backpack. The meter is still running.':'Across the city, every available cab turns toward the dead moon.',['Play again',title])})}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
@@ -560,8 +605,8 @@ function openMenu(page,index=0){
 mode='crew';tab=page
 let count=page==='Spells'?spells.length:page==='Bestiary'?roster.length:page==='Log'?5:page==='Items'?3:members().length
 sel=(index+count)%count
-let hint=page==='Spells'?spellInfo(sel):page==='Crew'?['Breach marks a target and delays its next action.','Patch heals every standing ally for 34 HP.','Storm consumes a mark to double its base damage.',flags.enter15?'Anchor cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges. Mind Spike adds 18 against marked targets.':'Mind Spike adds 18 damage to marked targets. Veil halves the next two direct hits.',flags.reveal12?'Grafted Rend heals the line by 22 and severs Recall.':'Rend shatters guard and heals Kesh for up to 22 HP.','Salvo strikes all enemies for one energy.'][members()[sel].i]:page==='Gear'?'Choose Module (G) to tune speed, health or resistance. Purchases equip automatically.':page==='Items'?items[sel][2]:page==='Bestiary'?traits[roster[sel].trait]:lead()+' '+postHint()
-ui(page.toUpperCase()+'  /  '+(sel+1)+' OF '+count,hint,...tabs.map(n=>[n,()=>openMenu(n,n===page?sel:['Crew','Gear'].includes(n)&&['Crew','Gear'].includes(page)?sel:0)]),['◀',()=>openMenu(page,sel-1)],['▶',()=>openMenu(page,sel+1)],...(page==='Items'&&sel===1?[['Use mist',smoke?()=>{smoke--;ward+=100;openMenu('Items',1)}:null]]:[]),['Save',saveGame],['Close',walk],...(page==='Gear'?[['Module',tune14]]:[]),['Saves',()=>vault14()],...(page==='Crew'&&!tour21?[[mask24(members()[sel].i)?paths24[members()[sel].i*2+(mask24(members()[sel].i)>>6)][0]+' · K':'Skills · K',()=>open24(members()[sel].i)]]:[]))
+let hint=page==='Spells'?spellInfo(sel):page==='Crew'?['Breach marks a target and delays its next action.','Patch heals every standing ally for 34 HP.','Storm consumes a mark to double its base damage.',flags.enter15?'Anchor cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges. Mind Spike adds 18 against marked targets.':'Mind Spike adds 18 damage to marked targets. Veil halves the next two direct hits.',flags.reveal12?'Grafted Rend heals the line by 22 and severs Recall.':'Rend shatters guard and heals Kesh for up to 22 HP.','Salvo strikes all enemies for one energy.'][members()[sel].i]:page==='Gear'?'Legends opens relics. Shop upgrades stack with them. Module (G) tunes stats.':page==='Items'?items[sel][2]:page==='Bestiary'?traits[roster[sel].trait]:lead()+' '+postHint()
+ui(page.toUpperCase()+'  /  '+(sel+1)+' OF '+count,hint,...tabs.map(n=>[n,()=>openMenu(n,n===page?sel:['Crew','Gear'].includes(n)&&['Crew','Gear'].includes(page)?sel:0)]),['◀',()=>openMenu(page,sel-1)],['▶',()=>openMenu(page,sel+1)],...(page==='Items'&&sel===1?[['Use mist',smoke?()=>{smoke--;ward+=100;openMenu('Items',1)}:null]]:[]),['Save',saveGame],['Close',walk],...(page==='Gear'?[['Module',tune14],...(!tour21?[[ 'Legends',()=>armory24(members()[sel].i)]]:[])]:[]),['Saves',()=>vault14()],...(page==='Crew'&&!tour21?[[mask24(members()[sel].i)?paths24[members()[sel].i*2+(mask24(members()[sel].i)>>6)][0]+' · K':'Skills · K',()=>open24(members()[sel].i)]]:[]))
 }
 function row(a,b,y,col='white'){txt(a,205,y,10,'#9eb2d7','left');txt(b,454,y,11,col,'right')}
 function menuDraw(){
@@ -575,7 +620,7 @@ i=members()[sel].i;if(i>=4)draw8(i,99,206,132);else if(i===3)psi(0,99,202,143);e
 if(tab==='Crew'){
 row('MAX HP',maxLife(i),66,aqua);row('ENERGY','3',87);row('SPEED',speed14(i),108)
 row('STRIKE',[29,21,23,20,32,36][i]+power(i)+(i===3&&flags.end15==='rain'?12:0),129,gold);row('ARMOUR',equip[i][1]*4+' blocked',150)
-row('SKILL',['Breach '+(19+power(i)),'Patch +34','Storm '+(47+power(i)),'Veil ×'+(flags.end15==='stay'?3:2),'Rend '+(43+power(i)),'Salvo '+(31+power(i))][i],171,clr[i]);row('WEAPON',gearName(i,0),199);row('SUIT',gearName(i,1),221)
+row('SKILL',['Breach '+(19+power(i)),'Patch +34','Storm '+(47+power(i)),'Veil ×'+(flags.end15==='stay'?3:2),'Rend '+(43+power(i)),'Salvo '+(31+power(i))][i],171,clr[i]);const m=gearB24(i);row('WEAPON',m&3?itemB24(i,(m&3)-1):gearName(i,0),199);row('SUIT',(m&12)===12?relics[i].set:m&8?itemB24(i,3):m&4?itemB24(i,2):gearName(i,1),221)
 }else for(let k=0;k<2;k++){
 let tier=equip[i][k],y=67+k*94;row(k?'ARMOUR':'WEAPON',gearName(i,k),y,clr[i]);row('TIER '+tier+'/3','+'+tier*(k?4:8)+(k?' DEF':' ATK'),y+21)
 row('NEXT',wares[k][i][tier]||'MAX',y+43,aqua)
@@ -682,7 +727,7 @@ function shop(k,i=0,msg=''){if(mode!=='shop')clip7(market7,3.9,7.92);mode='shop'
 let heading=['EDGE / WEAPONS','BASTION / ARMOUR','DRIFT / ITEMS'][k]+'   •   '+credits+' CR'
 if(k===2)return ui(heading,msg||'Medkits heal or revive. Mist prevents encounters for 100 tiles. Overdrive +1 attack • '+(flags.drive14||0)+'/8 installed.',...items.map(([n,c,d],j)=>[n+' '+c,credits>=c&&(j!==2||(flags.drive14||0)<8)?()=>{credits-=c;if(!j)kit++;else if(j===1)smoke++;else{boost++;flags.drive14=(flags.drive14||0)+1}effect(3);shop(k,0,n+' purchased. '+d)}:null]),['Leave',walk])
 let tier=equip[i][k],price=[75,175,340][tier],obj=wares[k][i]
-ui(heading,party[i].n+' • '+(tier?obj[tier-1]:'Standard issue')+' equipped. '+(tier===3?'Fully upgraded.':obj[tier]+' adds '+(k?'4 defence':'8 damage')+'. Auto-equips on purchase.'),...members().map(p=>[p.n,()=>shop(k,p.i)]),[tier===3?'Max':'Buy '+price+' CR',credits>=price?()=>{equip[i][k]++;credits-=price;effect(3);shop(k,i)}:null],['Leave',walk])}
+ui(heading,party[i].n+' • '+(tier?obj[tier-1]:'Standard issue')+' equipped. '+(tier===3?'Fully upgraded.':obj[tier]+' adds '+(k?'4 defence':'8 damage')+'. Auto-equips on purchase.'),...members().map(p=>[p.n,()=>shop(k,p.i)]),[tier===3?'Max':'Buy '+price+' CR',credits>=price?()=>{equip[i][k]++;credits-=price;effect(3);shop(k,i)}:null],['Legends',()=>armory24(i)],['Leave',walk])}
 let slot='gc-selene-3'
 const makeParty14=()=>['VEX','BIT','ORRA','SENNA','KESH','ATLAS'].map((n,i)=>({n,i,max:[118,92,108,96,128,162][i]}))
 const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V • Cathedral','VI • Pier Nine'],suffix14=['','-preview','-glass','-orchard','-cathedral','-pier9']
@@ -703,6 +748,7 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
  if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
  if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
  else if(/^mod14[0-5]$/.test(k)){if(!num(v,3))fail()}
@@ -781,12 +827,13 @@ distance=(pier15()?63:cathedral()?51:orchard()?46:metro()?49:32)+Math.random()*2
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
 function reward(){
+const priorB24=collectionB24()
 let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(mass*.32)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2
 for(let f of foes){let key='kill'+f.kind.id;flags[key]=(flags[key]||0)+1}
 credits+=pay;xp+=gain;if(drop)kit++;wild=null;mode='win';if(mission&&team.some(p=>!p.i&&p.hp))vexLine(31);else if(foes.length>1)callout(5);else say(flags.orra?'ORRA':'BIT',7)
 let key8=mission;mission="";let post=postal;postal=false;if(post)flags.sent=true
 let learned=spells.filter(s=>s[3]>l&&s[3]<=level()&&s[3]<99).map(s=>s[0]).join(', ')
-ui('VICTORY • '+credits+' CR','+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
+ui('VICTORY • '+credits+' CR'+(collectionB24()>priorB24?' ◆ New gear • G':''),'+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
 function leaveFight(){mission="";postal=false;pending=[];wild=null;active=anim=null;walk()}
 function bigTile(a,b,z){
 if(a<1||b<1||a>71||b>53)return 9
@@ -876,7 +923,7 @@ else if(i>=0)sprite(i,240,223,179)
 else if(speaker==='MOTHER'){for(let j=0;j<52;j++){let h=5+Math.abs(Math.cos(j*.3+t*4)*Math.sin(j*1.4+t*6))*47;rect(85+j*6,128-h,3,h*2,aqua)}}
 else if(speaker==='IRA')icon(13,240,216,155);else if(speaker==='SOL')icon(11,240,216,144);else icon(11,240,207,126)
 rect(143,231,194,23,dark);txt(speaker,240,247,13,clr[i]||aqua)}
-function veil(){speak14(8);
+function veil(){speak14(8);procB24(active,'VEIL');
 let p=active;p.mp--;pulse=Math.min(4,pulse+(flags.end15==="stay"?3:2));active=null;p.g=0;anim={p,q:p,d:0,name:'VEIL',time:t,len:.95}
 ui('SENNA  /  VEIL','Veil active. Up to four charges. Direct hits deal half damage.')}
 function psiFX(a,r){
@@ -1248,7 +1295,7 @@ if(key==='kesh'){flags.kesh=true;return talk(['VEX|I’m hearing my mother sing.
 flags.rescued=true;return talk(['ATLAS|All decks secure. I can feel the engines turning beneath my feet.',quote(0,5),'BIT|Would you like me to tell the people at Pier Nine their ride is here?','VEX|Let’s tell them in person.','COURSE LOCKED|Visit the lounge to unlock duets, then take the cab to Selene. Defeat the loader at Pier Nine and choose Board the ark.'],walk)}
 function arkEnd(){talk(['VEX|Mum, bring everyone up. We found the ship.','MOTHER|You were six when I put you in that yellow taxi.','VEX|You promised you’d take the next one.','ATLAS|One passenger is asking whether the roof is safe.','KESH|Tell her who is standing beneath it.',flags.senn?'SENNA|For the first time, they’re dreaming different dreams.':'BIT|All 6,204 passengers accounted for.','BIT|I have a small bookkeeping question. Who pays for thirty years of parking?'],()=>{mode='end';silence();ui('THE PEREGRINE  /  ALL ABOARD','On the first morning out, the garden blooms in six thousand different colours.',['Chapter II',begin9],['Title',title])})}
 function salvo(p){p.mp--;p.g=0;active=null;voice8(1,4)
-let hits=alive().map(q=>{if(has24(p,11,16))advance24(q,-10);let d=Math.round((31+power(5)+(has24(p,11,4)?8:0))*(q.guard?.5:1));q.guard=false;d=shield9(q,d);q.hp=Math.max(0,q.hp-d);return [q,d]})
+let hits=alive().map(q=>{if(armB24(p)===1)q.guard=false;if(has24(p,11,16))advance24(q,-10);let d=Math.round((31+power(5)+(has24(p,11,4)?8:0))*(q.guard?.5:1));q.guard=false;d=shield9(q,d);q.hp=Math.max(0,q.hp-d);return [q,d]})
 anim={p,q:enemy,d:31,name:'SALVO',hits,j:3,time:t,len:1.02};ui('ATLAS  /  SALVO','Twin cannons hit every target.')}
 
 const lounge=new Image
@@ -3395,7 +3442,7 @@ function record20(a){
   if(diff)changes.push(u.n+' '+(diff>0?'+':'')+diff)
   before20.set(u,u.hp)
  }
- events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name,charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
+ events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
  if(events20.length>200)events20.shift()
 }
 function open20(){
@@ -3432,6 +3479,7 @@ function result20(){
 // R20B. Encounter-local gauges only. Nothing here is serialized into a save.
 const fareButton=$('#fare'),farePanel=$('#pair20')
 let firstB=false,chargeB=[0,0],offerB=null,packB=false
+const earlyType24=id=>[1,3,10,14,16,17,19].includes(id)?'PSI':[0,2,6,7,8,9,20,21,22,23].includes(id)?'BIO':'MECH'
 function beginB(){
  firstB=drill20||(!mission&&!postal&&zone<=5&&(!wild||foes.every(u=>u.kind.id<24)))
  chargeB=Array(6).fill(drill20?2:1);offerB=null;planC=null;interceptC=null
@@ -3439,7 +3487,7 @@ function beginB(){
  fareButton.hidden=!firstB
  for(let f of foes){
   f.brk=0;f.recoverB=false;f.cut20=false
-  f.typeB=!f.kind?(f.i===4?'BIO':'MECH'):[1,3,10,14,16,17,19].includes(f.kind.id)?'PSI':[0,2,6,7,8,9,20,21,22,23].includes(f.kind.id)?'BIO':'MECH'
+  f.typeB=!f.kind?(f.i===4?'BIO':'MECH'):earlyType24(f.kind.id)
  }
 }
 function gainB(p,q,name){
@@ -4969,7 +5017,7 @@ function poll21(pad){
  const down=pad.buttons.map(b=>b.pressed),edge=i=>down[i]&&!held21[i]
  const stick=v=>Math.abs(v)>.35?Math.sign(v):0
  const dx=(+!!down[15]-+!!down[14])||stick(pad.axes[0]),dy=(+!!down[13]-+!!down[12])||stick(pad.axes[1])
- const modal=document.querySelector('dialog[open]')
+ const modal=forge24.open?forge24:document.querySelector('dialog[open]')
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
@@ -5976,7 +6024,7 @@ const ward24=(u,h)=>u.shieldD=Math.min(90,(u.shieldD||0)+h)
 const advance24=(u,h)=>u.g=Math.min(100,Math.max(0,u.g+h))
 function begin24(){
  for(let p of team){
-  p.spec24=real22()?mask24(p.i):0
+  p.spec24=real22()?mask24(p.i):0;startB24(p)
   if(has24(p,0,2))p.g=100
   if(has24(p,4,4))pulse=Math.min(4,pulse+1)
   const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:0
@@ -6022,15 +6070,17 @@ function after24(p,q,n){
 }
 function options24(p){
  const row=paths24[path24(p)]
- return row?[[row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
+ return row?[[(bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
 }
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10].includes(id)
  active=null;p.mp-=2;p.g=0
- function hit(u,d,pierce=false){
-  d=shield9(u,Math.ceil((d+power(p.i))*(u.guard&&!pierce?.5:1)))
+ const link=primeB24(p,e)
+ function hit(u,d,pierce=false,echo=false){
+  if(u===e||id===3)d+=link.bonus
+  d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
   u.guard=false;u.hp=Math.max(0,u.hp-d);hits.push([u,d])
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
@@ -6049,10 +6099,12 @@ function cast24(p){
  case 10:for(const u of living24()){ward24(u,30);if(on(16))heal24(u,18)}if(on(32))veil(2);break
  case 11:hit(e,68+(on(8)&&e.mark?24:0),true);if(on(32))for(const u of alive())if(u!==e)hit(u,32,true);break
  }
- anim={p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
+ resonateB24(link,p,e,hit)
+ const relicName=link.id==null?null:itemB24(p.i,id%2)
+ anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
- ui(p.n+'  /  '+name,row[2].split('|')[1]+(anim.broken?.length?'  ◆ BREAK':''))
+ ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
  const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()
@@ -6082,7 +6134,7 @@ function open24(i=0,again=false){
  available24=preview24?[0,1,2,3,4,5]:members().map(u=>u.i)
  hero24=available24.includes(i)?i:0
  if(!again){
-  draft24=names24.map((_,j)=>preview24?0:mask24(j))
+  trialGear=[];draft24=names24.map((_,j)=>preview24?0:mask24(j))
   side24=draft24.map(m=>m>>6)
   if(preview24)draft24[i]=47
  }
@@ -6102,8 +6154,8 @@ function paint24(){
   const reason=taken?'✓':ok?'+':!j?'':!(m&1)?'Root':j===5&&!(m&24)?'Tier II':j===3&&!(m&2)||j===4&&!(m&4)?'Tier I':'0 SP'
   return button('n'+j,'<small>'+reason+'</small><strong>'+['◆','I','I','II','II','★'][j]+' '+label+(j?'':' · 2 EN')+'</strong><span>'+detail+'</span>',taken,!ok)
  }).join('')+'</div></div>'+
- '<div class="bar24">'+button('reset','Refund')+button('auto','Auto-fill',false,!free)+button('go',preview24?'Test build ▶':'Apply all ✓',false,preview24&&!m)+'</div>'+
- '<div id="hint24">'+(preview24?'Test the selected hero with a stock squad. Saves stay untouched.':'Switching paths refunds that hero. Apply saves all drafts to checkpoint. Close discards edits.')+' Finish either branch for ★.</div>'
+ '<div class="bar24">'+button('reset','Refund')+button('auto','Auto-fill',false,!free)+button('forge','Legends'+((preview24?trialGear[i]:gearB24(i))?' ◆':' · G'))+button('go',preview24?'Test build ▶':'Apply all ✓',false,preview24&&!m)+'</div>'+
+ '<div id="hint24">'+(preview24?'Legends opens the armoury. Test the selected hero with a stock squad. Saves stay untouched.':'Switching paths refunds that hero. Apply saves all drafts to checkpoint. Close discards edits.')+' Finish either branch for ★.</div>'
  const old=c
  try{tree24.querySelectorAll('canvas').forEach((el,j)=>{c=el.getContext('2d');c.imageSmoothingEnabled=false;bustC(j,48,0,96)})}finally{c=old}
 }
@@ -6112,6 +6164,7 @@ tree24.onclick=e=>{
  const k=b.dataset.key,i=hero24,j=Number(k[1])
  beep(720,.06,1020)
  if(k==='close')return tree24.close()
+ if(k==='forge')return armory24(hero24)
  if(k==='go'){
   if(preview24)return trial24()
   for(const h of available24)flags[key24(h)]=draft24[h]
@@ -6139,19 +6192,214 @@ tree24.onclick=e=>{
 function trial24(){
  if(!preview24||!draft24[hero24])return
  tree24.close();reset();lab24=true;party=makeParty14();xp=1100;kit=3;route='';boost=0
- flags={orra:true,senn:true,kesh:true,atlas:true,order:[hero24],[key24(hero24)]:draft24[hero24]}
+ flags={orra:true,senn:true,kesh:true,atlas:true,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
  pending=[15,5,2].map(i=>({...roster[i],hp:480}));wild=pending[0];battle(5);team[0].g=100;score()
 }
 function exit24(){
  lab24=false;reset();title();open24(hero24,true)
 }
+// R24B. These are overlays on ordinary gear, so a shop upgrade never destroys a relic.
+const relicArt=new Image()
+relicArt.src='assets/relics.webp'
+const relics=[
+ {set:'Afterimage',helm:'Blindspot',body:'Night Courier',tag:'A cab camera caught Vex in two districts in the same second.',
+  pair:'Start with a Time Shield against one direct hit.',
+  arms:[['Red Shift','Strike gains 10 turn.','Ghost Cut hits twice. The echo deals 23 damage.'],
+        ['Dead Letter','Breach drains 15 extra turn.','Null Route strips guard and suppresses the target’s next heavy skill.']]},
+ {set:'City Permit',helm:'Roof Light',body:'Crash Cage',tag:'Bit forged the licence. The city stamped it anyway.',
+  pair:'Patch gives each survivor 10 shield.',
+  arms:[['Meter Maid','Strike heals the lowest HP survivor by 14.','Hot Swap gives the lowest HP survivor a Time Shield.'],
+        ['Tow Away','Strike strips guard before damage.','Road Rage gains 14 power against every target and marks survivors.']]},
+ {set:'First Liturgy',helm:'Votive Halo',body:'Chapel Plate',tag:'The first prayer was a repair order. It is still open.',
+  pair:'Storm adds one shared Veil charge.',
+  arms:[['Bell of Ash','Strike gives the lowest HP survivor 12 shield.','Sanctum heals all survivors by 24 and cleanses poison.'],
+        ['Schism','Storm ignores guard.','Arc Flash adds a 32-damage echo to a marked target.']]},
+ {set:'Lucid Sea',helm:'Dreamglass',body:'Rain Mantle',tag:'The lining is stitched with names Senna refused to forget.',
+  pair:'Veil heals every survivor by 15.',
+  arms:[['Stillwater','Mind Spike cleanses the lowest HP survivor and heals 10.','Recall gives every survivor 16 turn and 12 shield.'],
+        ['Pale Moon','Mind Spike deals +10 to marks.','Night Terror drains 22 turn from every other foe and suppresses the target’s next heavy skill.']]},
+ {set:'Old Hunger',helm:'Brood Mask',body:'Last Moult',tag:'Inside the shell, six heartbeats. None of them hungry.',
+  pair:'Rend shares 12 HP of healing with other survivors.',
+  arms:[['Milk Teeth','Strike deals +12 below half enemy HP.','Pounce tears off guard and gains 24 power against wounded targets.'],
+        ['Root Thread','Rend cleanses all allies.','Life Tap revives the first fallen ally at 32 HP.']]},
+ {set:'Iron Parish',helm:'Gatehouse',body:'Citadel Hull',tag:'Someone painted a chessboard on the inside of the hatch.',
+  pair:'Begin with 22 shield on Atlas.',
+  arms:[['Rook','Strike gives Atlas 12 shield.','Bulwark sets Atlas to intercept the next direct hit at 20% damage.'],
+        ['Long Division','Salvo ignores guard.','Railgun gains 15 power per other living foe, or 24 against a lone foe.']]}
+]
+const slotB24=i=>'relic24_'+i
+const validB24=m=>Number.isInteger(m)&&m>=0&&m<=14&&(m&3)!==3
+const gearB24=i=>flags[slotB24(i)]||0
+const armB24=p=>(p.relic24&3)-1
+const pairB24=p=>(p.relic24&12)===12
+const bondB24=p=>pairB24(p)&&armB24(p)>=0&&path24(p)===2*p.i+armB24(p)
+const weakB24=()=>living24().sort((a,b)=>a.hp-b.hp)[0]
+function collectionB24(){
+ return members().reduce((total,u)=>total+[0,1,2,3].filter(j=>unlockB24(u.i,j).ready).length,0)
+}
+const itemB24=(i,j)=>j<2?relics[i].arms[j][0]:j===2?relics[i].helm:relics[i].body
+const fittedB24=(m,j)=>j<2?(m&3)===j+1:!!(m&(1<<j))
+const stashB24=(i,j)=>'vault'+[1,3,2,4][j]+'_'+i
+function lostB24(id){
+ const i=Number(id.split('_')[1]),j=[0,1,2,3].find(n=>stashB24(i,n)===id)
+ return j==null?'':' ◆ '+names24[i]+' / '+itemB24(i,j)+' • Legends'
+}
+function unlockB24(i,j){
+ const type=['MECH','MECH','PSI','PSI','BIO','MECH'][i]
+ const kills=roster.reduce((n,u)=>n+(traitD({kind:u,typeB:earlyType24(u.id)})===type?Number(flags['kill'+u.id])||0:0),0)
+ const lv=[3,7,5,12][j],tier=[1,3,2,3][j],rank=equip[i][j<2?0:1],need=[3,6,4,10][j]
+ const z=[1,3,2,4][j],cache=points[z].find(v=>v[3]===stashB24(i,j))
+ const ready=flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
+ return {ready,hint:'Lv '+lv+' or '+(j<2?'weapon':'armour')+' T'+tier+' or '+type+' kills '+Math.min(kills,need)+'/'+need+' • Stash in '+names[z]+' ('+cache[0]+', '+cache[1]+')'}
+}
+function startB24(p){
+ p.relic24=real22()?gearB24(p.i):0
+ if(p.relic24&4)advance24(p,9)
+ if(p.relic24&8)ward24(p,14)
+ if(pairB24(p)){
+  if(p.i===0)p.wardC=true
+  if(p.i===5)ward24(p,22)
+ }
+}
+function baseB24(p,q,n,d){
+ if(!p.relic24||!foes.includes(q))return d
+ const w=armB24(p)
+ if(n==='STRIKE'){
+  if(w===1&&p.i===1)q.guard=false
+  if(w===0&&p.i===4&&q.hp<q.max/2)d+=12
+ }
+ if(n==='STORM'&&p.i===2&&w===1)q.guard=false
+ if(n==='MIND SPIKE'&&p.i===3&&w===1&&q.mark)d+=10
+ return d
+}
+function procB24(p,n,q){
+ if(!p.relic24)return
+ const w=armB24(p)
+ if(w===0&&(n==='STRIKE'||n==='MIND SPIKE')){
+  const u=weakB24()
+  if(p.i===0)advance24(p,10)
+  if(p.i===1)heal24(u,14)
+  if(p.i===2)ward24(u,12)
+  if(p.i===3){u.poison=0;heal24(u,10)}
+  if(p.i===5)ward24(p,12)
+ }
+ if(w===1&&p.i===0&&n==='BREACH')advance24(q,-15)
+ if(w===1&&p.i===4&&n==='REND')for(const u of living24())u.poison=0
+ if(!pairB24(p))return
+ if(n==='STORM')pulse=Math.min(4,pulse+1)
+ for(const u of living24()){
+  if(n==='PATCH')ward24(u,10)
+  if(n==='REND'&&u!==p)heal24(u,12)
+  if(n==='VEIL')heal24(u,15)
+ }
+}
+// Snapshot before the technique consumes marks or applies its first hit.
+function primeB24(p,e){
+ if(!bondB24(p))return {bonus:0}
+ const id=path24(p)
+ if(id===1||id===8)e.guard=false
+ const bonus=id===3?14:id===8&&e.hp<e.max?24:id===11?(alive().length-1)*15||24:0
+ return {bonus,id,marked:e.mark}
+}
+function resonateB24(link,p,e,hit){
+ switch(link.id){
+ case 0:if(e.hp)hit(e,23,false,true);break
+ case 1:e.muteD=true;break
+ case 2:weakB24().wardC=true;break
+ case 3:for(const u of alive())u.mark=true;break
+ case 4:for(const u of living24()){heal24(u,24);u.poison=0}break
+ case 5:if(e.hp&&link.marked)hit(e,32,false,true);break
+ case 6:for(const u of living24()){advance24(u,16);ward24(u,12)}break
+ case 7:e.muteD=true;for(const u of alive())if(u!==e)advance24(u,-22);break
+ case 9:{const u=team.find(u=>!u.hp);if(u)u.hp=32;break}
+ case 10:interceptC=p;break
+ }
+}
+const forge24=$('#forge24'),coloursB24=['#ff81ad','#ffd65d','#d2a8ff','#75ebff','#9df580','#ff995c']
+let forgeHero=0,forgeDemo=false,forgeDraft=[],forgeSide=[],forgeFromTree=false,trialGear=[]
+function iconB24(i,j){
+ return '<div class="iconB24" style="background-image:url(&quot;'+relicArt.src+'&quot;);background-position:'+i*20+'% '+[0,33,65,98][j]+'%"></div>'
+}
+function armory24(i=0){
+ if(tour21||!['title','crew','walk','shop'].includes(mode)||forge24.open)return
+ keys={};forgeFromTree=tree24.open;forgeDemo=mode==='title';forgeHero=i
+ if(forgeDemo&&!forgeFromTree){open24(i);tree24.close()}
+ forgeSide=names24.map((_,h)=>forgeFromTree||forgeDemo?side24[h]:mask24(h)>>6)
+ forgeDraft=names24.map((_,h)=>forgeDemo?trialGear[h]||0:gearB24(h))
+ drawForge24();forge24.showModal();forge24.scrollTop=0
+}
+function drawForge24(){
+ const i=forgeHero,r=relics[i],m=forgeDraft[i],s=forgeSide[i],paired=(m&12)===12
+ const skill=forgeDemo||forgeFromTree?draft24[i]:mask24(i)
+ const owned=j=>forgeDemo||unlockB24(i,j).ready
+ const items=[0,1,2,3]
+ const btn=(k,txt,on=false,disabled=false)=>'<button data-forge="'+k+'" aria-pressed="'+!!on+'" '+(disabled?'disabled':'')+'>'+txt+'</button>'
+ const linked=paired&&(m&3)===s+1&&(skill||forgeDemo)
+ const heroButtons=names24.map((n,h)=>btn('h'+h,n,i===h,!forgeDemo&&!present22(h))).join('')
+ const gear=items.map(j=>{
+  const ready=owned(j),w=j<2,held=fittedB24(m,j)
+  const effect=w?r.arms[j][1]:j===2?'Start each battle with +9 turn.':'Start each battle with 14 shield.'
+  return btn('i'+j,iconB24(i,j)+'<div><small>'+['WEAPON I','WEAPON II','HEAD','BODY'][j]+'  /  '+(held?'◆ FITTED':ready?'EQUIP':'LOCKED')+'</small><strong>'+itemB24(i,j)+'</strong>'+effect+(!ready?'<em>'+unlockB24(i,j).hint+'</em>':'')+'</div>',held,!ready)
+ }).join('')
+ const how=forgeDemo?'Test a full set or mix parts. Campaign saves stay untouched.':done22(i)?'Personal quest complete. All four pieces are yours.':'Finish “'+arcs22[i][1]+'” in Quarters to unlock all four, or meet any listed condition per piece.'
+ forge24.style.setProperty('--metal',coloursB24[i])
+ forge24.innerHTML='<div class="bar24"><strong>◆ LEGENDARY EQUIPMENT</strong>'+btn('close','Close ×')+'</div>'+
+ '<div class="heroesB24">'+heroButtons+'</div><div class="headB24"><canvas width="108" height="94"></canvas><div><small>'+names24[i]+' / '+(forgeDemo?'SIMULATOR':'LV '+level()+'  •  '+items.filter(owned).length+'/4 FOUND')+'</small><strong>'+r.set+'</strong>'+r.tag+'</div></div>'+
+ '<div class="itemsB24">'+gear+'</div><div class="effectsB24"><div class="'+(paired?'litB24':'')+'"><small>ARMOUR  /  '+Number(!!(m&4)+!!(m&8))+'/2</small>'+r.pair+'</div>'+
+ [0,1].map(j=>btn('p'+j,'<small>'+(s===j&&(skill||forgeDemo)?linked?'◆ LINKED':'SELECTED':'')+' '+paths24[2*i+j][0]+'</small>'+r.arms[j][0]+' + full set • '+r.arms[j][2],s===j&&(skill||forgeDemo),!forgeDemo)).join('')+'</div>'+
+ '<div class="infoB24">'+how+'</div><div class="bar24">'+btn('clear','Strip')+btn('fit','Fit matching',false,!owned(s)&&!owned(2)&&!owned(3))+btn('apply',forgeDemo?'Test build ▶':'Apply all ✓')+'</div>'+
+ '<div class="infoB24">'+(forgeDemo?'Select a path above to change the test specialisation.':'K changes paths. Gear stacks with shop upgrades. Apply saves gear only. Close discards gear edits.')+'</div>'
+ const old=c
+ try{c=forge24.querySelector('canvas').getContext('2d');c.imageSmoothingEnabled=false;bustC(i,54,0,108)}finally{c=old}
+}
+forge24.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const k=b.dataset.forge,i=forgeHero,j=Number(k[1]),m=forgeDraft[i]
+ if(k==='close')return forge24.close()
+ if(k==='clear')forgeDraft[i]=0
+ if(k==='fit'){
+  let v=m
+  for(const a of [forgeSide[i],2,3])if(forgeDemo||unlockB24(i,a).ready)v=a<2?(v&12)|(a+1):v|(1<<a)
+  forgeDraft[i]=v
+ }
+ if(k[0]==='h')forgeHero=j
+ if(k[0]==='p'&&forgeDemo)forgeSide[i]=j
+ if(k[0]==='i')forgeDraft[i]=j<2?(m&12)|(fittedB24(m,j)?0:j+1):m^(1<<j)
+ if(k==='apply'){
+  forge24.close()
+  if(forgeDemo){
+   trialGear=forgeDraft.slice();hero24=i
+   if(!draft24[i]||side24[i]!==forgeSide[i])draft24[i]=47|(forgeSide[i]<<6)
+   side24[i]=forgeSide[i];trial24();return
+  }
+  for(const u of members())flags[slotB24(u.i)]=forgeDraft[u.i]
+  checkpoint14(true);effect(3)
+  if(forgeFromTree)paint24()
+  else if(mode==='shop')beep(800,.1,1000)
+  else if(mode==='crew')openMenu('Gear',members().findIndex(u=>u.i===i))
+  return
+ }
+ beep(340,.12,720);drawForge24();forge24.querySelector('[data-forge="'+k+'"]')?.focus({preventScroll:true})
+}
+function glintB24(a){
+ if(!a?.relicName)return
+ const r=(t-a.time)/a.len,col=coloursB24[a.p.i]
+ c.save();c.globalAlpha=Math.min(1,Math.max(0,Math.sin(r*Math.PI)*2))
+ rect(160,69,160,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,col)
+ if(!reduce)for(let j=0;j<6;j++){
+  const f=r*3+j*Math.PI/3,x=a.p.x+Math.cos(f)*34,y=a.p.y-30+Math.sin(f)*28
+  beam(x-4,y,x+4,y,1,col);beam(x,y-5,x,y+5,2,'white')
+ }
+ c.restore()
+}
 let last=0
-function frame(ms){gamepad21();if(tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
+function frame(ms){gamepad21();if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
-else{fight();impact16();if(anim?.specFX!=null)fx24(anim);if(pier15())battleHud15();hudE()}}
+else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE()}}
 else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
