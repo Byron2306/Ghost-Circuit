@@ -10,13 +10,23 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
- if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
+ if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
+ else if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
  else if(!modal&&mode==='lairH'&&nav&&!held21[20])stepH(mazeH.x+dx,mazeH.y+(dx?0:dy))
  else if(!modal&&mode==='walk')axis21=[dx,dy]
  else if(nav&&!held21[20]&&opts.length){cursor21=(cursor21+Math.sign(nav)+opts.length)%opts.length;opts[cursor21].focus()}
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5)
  held21=down;held21[20]=!!nav
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
+ if(!modal&&mode==='psy25'){
+  if(back)return keyP25('escape')
+  if(psy25.page==='walk'){
+   if(fire)holdP25()
+   else if(log)undoP25()
+   else if(map)hintP25()
+   return
+  }
+ }
  if(!modal&&back&&mode==='wire25')return keyW25('escape')
  if(!modal&&mode==='wire25'&&w25.page==='map'&&fire)return document.querySelector("nav").children[4]?.click()
  if(!modal&&back&&mode==="introD")return endD(false)

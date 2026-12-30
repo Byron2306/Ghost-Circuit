@@ -18,6 +18,8 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k==='orderP'&&(![1,2,3].includes(v)||!f.heardP||!f.senn))fail()
+ if(['heardP','hushP'].includes(k)&&(!num(v,63)||k!=='heardP'&&(v&~f.heardP)))fail()
  if(['clearW','archiveW','ownedW','deckW'].includes(k)&&!num(v,k==='deckW'?3:k==='ownedW'?15:63))fail()
  if(k==='lead25'&&!num(v,5)||k==='ready25'&&![1,3,4,6].includes(v))fail()
  if(k.startsWith('case25_')&&(!/^case25_[0-5]$/.test(k)||![1,2].includes(v)))fail()

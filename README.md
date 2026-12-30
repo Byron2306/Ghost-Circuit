@@ -1,4 +1,13 @@
-# Ghost Circuit R25B • Ghost in the Wire
+# Ghost Circuit R25C • The Third Voice
+
+Press **Z** at the title to rehearse all six mindwalks without touching your saves. In the campaign, recruit Senna at **Sable City (36, 33)**, then press **Z** while walking. On touchscreens, choose **Field files → Mindwalk**. Senna takes the lead and keeps the battle formation intact.
+
+* Use WASD or the arrows. Senna collects 1 and returns to A. His echo collects 2 and returns to B. Both must finish on their doors together. The upper row of arrows shows your move and the lower row predicts the echo. Walls can stop just one mind.
+* Press **H** to hold the echo for one step, twice per walk. **U** rewinds a move, including any hold spent. Hint computes a route from the current board. A controller uses directions, A to hold, X to undo and Y for hints.
+* Reconstruct the event from both memories. Choosing truth gives allies 12 extra starting action points in that chapter’s random fights. Planting comfort grants one Veil charge instead. The choice saves immediately. Replay to change it. Leaving an unfinished walk discards that attempt.
+* After one campaign walk, use **Suggestion** to make one enemy in the next roaming patrol lose its first action. Complete six walks for The Seventh Chair. The witnesses remember your decisions.
+
+## Ghost in the Wire
 
 Press **B** at the title for an isolated six-network simulator with 600 practice credits. Press **B** while walking to put Vex in front and reach the current and earlier networks. On touchscreens use **Field files → Netrun**. The crew stays in formation.
 
@@ -34,9 +43,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R25B.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25C.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25B. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25C. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 

@@ -1,3 +1,7 @@
+# R25C • The Third Voice
+
+The browser suite plays qa/psy25.js with independent move sequences for six layouts, verifies the hint distances, tests wrong answers, all three secondary puzzles, the final scene, rehearsal isolation, save recovery, Senna recruitment and both ambush rewards alongside a cleared network.
+
 # R25B • Ghost in the Wire
 
 The browser suite runs qa/wire25.js. It finds routes through each grid, solves the locks and clears all six roots with the starter deck. It checks simulator isolation, rig switching, trace failure, archive extraction, replay payouts, auto recovery and a subsequent campaign battle.

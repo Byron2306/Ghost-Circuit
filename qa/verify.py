@@ -10,7 +10,7 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':1366,'height':768})
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  start=time.monotonic()
- p.goto(Path('Ghost-Circuit-R25B.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
+ p.goto(Path('Ghost-Circuit-R25C.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
  p.wait_for_selector('nav button',timeout=80000)
  perf={'chromium':b.version,'OS':platform.system(),'title_seconds':round(time.monotonic()-start,2)}
  print(perf)
@@ -23,6 +23,7 @@ with sync_playwright() as w:
  print(len(p.evaluate(Path('qa/hunts.js').read_text())), 'hunt checks')
  print(len(p.evaluate(Path('qa/field25.js').read_text())), 'field checks')
  print(len(p.evaluate(Path('qa/wire25.js').read_text())), 'cyberspace checks')
+ print(len(p.evaluate(Path('qa/psy25.js').read_text())), 'mindwalk checks')
  p.evaluate('title()')
  p.set_viewport_size({'width':375,'height':720})
  p.click('#practice20')
