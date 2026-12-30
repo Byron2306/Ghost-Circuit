@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24D • Legendary Hunts</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R25A • Field Operations</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -240,7 +240,12 @@ body[data-screen=title] #open24{display:block;position:absolute;left:2%;top:calc
 @media(max-width:460px){#tree24 .bar24 button{font-size:11px;padding:5px 3px}}
 body[data-screen=title] nav button:last-child{color:#ffda7b;border-color:#bd8249}
 body[data-screen=hunts] canvas,body[data-screen=lairH] canvas{cursor:pointer}
-</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
+#open25{display:none;position:absolute;bottom:3%;left:2%;font:bold clamp(10px,1.1vw,16px) monospace;z-index:2;background:#061829ed;border:1px solid #55e4cf;color:#83ffdf;padding:.47em .77em}
+body[data-screen=title] #open25{left:auto;right:2%}
+body[data-screen=title] #open25,body[data-screen=walk] #open25{display:block}
+body[data-screen=field25] nav button{overflow-wrap:anywhere}
+body[data-screen=walk] #open25{bottom:1.6%;left:1%}
+</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
 <div id=sliders23></div>
@@ -264,7 +269,12 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
-function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;$('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;
+ if(mode==='title'||mode==='walk'){
+  $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
+  $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
+ }
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(forge24.open){
   if(!e.repeat&&e.key.toLowerCase()==='g')forge24.close()
@@ -276,6 +286,9 @@ onkeydown=e=>{
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.key.toLowerCase()==='v'&&['title','walk'].includes(mode)&&!tour21)return open25()
+  if(e.key.toLowerCase()==='q'&&mode==='walk'&&!tour21)return cycle25()
+  if(mode==='field25'&&['Escape','v'].includes(e.key))return lab25.home?title():walk()
   if(e.key.toLowerCase()==='y'&&['title','walk','crew'].includes(mode))return huntsH()
   if(e.key==='Escape'&&mode==='introD')return endD(false)
   if(e.key==='Escape'&&['hunts','lairH','briefH','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
@@ -333,7 +346,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24D  •  LEGENDARY HUNTS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25A  •  FIELD OPERATIONS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -364,7 +377,8 @@ function reset(){aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rai
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
-spot21=near?null:nearest21()
+let site=near25()
+spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site][2]}:nearest21()
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
@@ -395,6 +409,11 @@ if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
 cv.onpointerdown=e=>{if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
+if(!tour21&&zone===file25().z){
+ let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
+ if(j>=0){if(near25()===j)return inspect25(j)
+ let [u,v]=file25().sites[j];return navigate(u,v,[u,v,-2,'case25',j])}
+}
 if(tap21(a,b))return
 let p=tour21?null:visible().find(q=>Math.abs(q[0]-a)<.95&&b>=q[1]-1.95&&b<q[1]+.58)
 if(p&&dist(p,here())<1.65){near=p;return interact()}
@@ -404,6 +423,7 @@ dx=dx||axis21[0];dy=dy||axis21[1]
 if(dx||dy){path=[];focusTarget=null}
 else if(path.length){dx=path[0][0]-X;dy=path[0][1]-Y;if(Math.hypot(dx,dy)<.16){[X,Y]=path.shift();dx=dy=0}}
 else if(focusTarget){let pick=focusTarget;focusTarget=null
+ if(pick[3]==='case25'&&near25()===pick[4])return inspect25(pick[4])
  if(pick[3]==='post21'&&dist(here(),pick)<1.65)return take21(pick[4]||{kind:'box',i:index21()})
  interact();return}
 let n=Math.hypot(dx,dy),v=Math.min(n,dt*5.7)/(n||1),old=here()
@@ -509,8 +529,8 @@ if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b
 }
 let a=ox+X*T,b=oy+Y*T
 rect(a-9,b+5,18,4,'#071523aa')
-if(pier15())lead15(a,b);else icon(face*4+(mode==='walk'&&walking?Math.floor(stride)%4:1),a,b+11,zone?43:36,person)
-sprite(1,a+17,b-6,22)
+if(mode==='walk')marks25()
+fieldLead25(a,b+11,zone?43:36)
 if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
 if(mode==='map'&&!large()){rect(0,0,480,270,'#070c21fa');mini(50,13,6,true)}
 }
@@ -754,6 +774,13 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k==='lead25'&&!num(v,5)||k==='ready25'&&![1,3,4,6].includes(v))fail()
+ if(k.startsWith('case25_')&&(!/^case25_[0-5]$/.test(k)||![1,2].includes(v)))fail()
+ if(k.startsWith('study25_')){
+  if(!/^study25_[0-5]$/.test(k)||!num(v,511))fail()
+  for(let j=0;j<3;j++)if(!!(v>>j&1)!==!!(v>>(3+j*2)&3))fail()
+ }
+ if(k.startsWith('tap25_')&&(!/^tap25_([0-9]|[1-3][0-9]|40)$/.test(k)||!num(v,6)||!v))fail()
  if(k.startsWith('awaken24_')&&(!/^awaken24_([0-9]|1[01])$/.test(k)||v!==true))fail()
  if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
  if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
@@ -831,6 +858,7 @@ if(ward>0){ward=Math.max(0,ward-delta);return}
 distance-=delta
 if(distance>0||visible().some(p=>dist(p,here())<2))return
 distance=(pier15()?63:cathedral()?51:orchard()?46:metro()?49:32)+Math.random()*24
+if(flags.ready25===4){delete flags.ready25;flash14('SENNA  /  PATROL DIVERTED');return}
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
 function reward(){
@@ -1352,7 +1380,7 @@ function room9(){
  if(k===51||k===53)draw8(k===51?5:4,x,y,54);else if(k===29)psi(0,x,y,52);else if(k>19)sprite(k-20,x,y,46);else if(k===11)icon(11,x,y,34)
  let s=label(p)+(flags[id+'Done']?' ✓':id==='radio9'&&flags.chapter2&&!flags.finish10?' !':'')
  let h=k===12?y+7:y-51;rect(x-s.length*3-4,h-10,s.length*6+8,13,dark);txt(s,x,h,10,near===p?gold:aqua)}
- icon(face*4+(walking?Math.floor(stride)%4:1),X*T,Y*T+10,42,person)
+ fieldLead25(X*T,Y*T+10,42)
 }
 let reserves=[],used9=new Set
 function squad(){return [...members()].sort((a,b)=>(flags.order?.indexOf(a.i)??-1)<0?((flags.order?.indexOf(b.i)??-1)<0?a.i-b.i:1):(flags.order?.indexOf(b.i)??-1)<0?-1:flags.order.indexOf(a.i)-flags.order.indexOf(b.i))}
@@ -3421,7 +3449,7 @@ function forecast20(f){
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
- domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
+ domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
  foes.forEach((f,i)=>{
   let b=document.createElement('button');b.onclick=()=>{if(mode==='battle'&&active&&!anim){switchTo(f);show20()}}
@@ -4768,6 +4796,7 @@ function found21(i){
 function take21(s){
  if(mode!=='walk'||!s)return
  path=[];focusTarget=null;keys={}
+ if(s.kind==='case25')return inspect25(s.j)
  if(s.kind==='box')return boxRead21(s.i)
  if(s.kind==='drop')return found21(s.i)
  const i=index21(),p=phase21(),a=s.actor
@@ -5048,7 +5077,9 @@ function poll21(pad){
   if(back)modal.close()
   else if(fire)(opts.includes(document.activeElement)?document.activeElement:opts[cursor21])?.click()
  }else if(mode==='walk'){
-  if(fire)interact()
+  if(left&&!tour21)cycle25()
+  else if(right&&!tour21)open25()
+  else if(fire)interact()
   else if(log||tour21&&map)log21()
   else if(map)showMap()
   else if(back&&!tour21)crew()
@@ -6626,7 +6657,7 @@ function drawLairH(){
  })
  for(const [x,y] of a.path)rect(x*24+23,y*24+14,3,3,gold)
  titanH(id,240,81,65);txt('◆ BOSS',240,13,11,h)
- icon(1,a.x*24+24,a.y*24+26,38,person)
+ fieldLead25(a.x*24+24,a.y*24+26,38)
  txt(a.n===3?'SEAL OPEN  •  −20% HP':'SEALS  '+a.n+'/3  •  OPTIONAL',240,261,11,h)
  if(t<a.next)return
  const dx=+!!(keys.d||keys.arrowright)-+!!(keys.a||keys.arrowleft),dy=+!!(keys.s||keys.arrowdown)-+!!(keys.w||keys.arrowup)
@@ -7051,6 +7082,392 @@ function drawIntroD(){
  }
  if(!document.hidden&&!playing&&age>s.read*opts23.pace&&t-s.last>.38)takeD(s.index+1,s.preview)
 }
+// Field leadership is independent of the four combat slots.
+// Each site offers two independent readings. The two permanent crew can cover all sites.
+const briggs25=new Image()
+briggs25.src='assets/briggs25.webp'
+const skills25=[
+ ['NETRUN','Tap dispatch','Mark the first hostile in the next random encounter.'],
+ ['TRIAGE','Salvage kit','Build one medkit from local supplies.'],
+ ['COMMUNION','Ask the grid','The local AI grants one Veil charge next ambush.'],
+ ['SUGGESTION','Plant a decoy','Send the next roaming patrol to a false memory.'],
+ ['BIOSENSE','Seed a trail','Grow a pheromone trail that hides you for 85 tiles.'],
+ ['HEAVY LIFT','Stack cover','Salvage plating for 24 shield per ally next ambush.']
+]
+const files25=[
+ {z:0,title:'Air on credit',brief:'Crown Meridian owns the air. A collection order just sealed the night clinic. Restore flow before the tanks run dry.',
+ sites:[
+ [23,19,'Meter',0,2,'The intake draws vacuum until the leak is sealed.','The pump refuses to breathe through an open wound. Seal the leak before intake.'],
+ [28,16,'Ward',1,4,'A pressure spike will rupture the ward. Open beds only after intake.','The lung moss dies if beds open before the intake.'],
+ [29,25,'Writ',0,5,'The seal needs power from the manual cell. Cell first, then seal.','I can crank the cell. The seal has no other power.']],
+ parts:['Intake','Beds','Cell','Seal'],order:[2,3,0,1],hint:'Find the only control that needs nothing else. Follow the pressure from the cell to the patients.',
+ end:'A woman takes off her mask to whistle. The meter bills her for the tune. Writ signed by D. Briggs.'},
+ {z:12,title:'The fourth voice',brief:'Crown Meridian licenses speech on the Choir. Three callers are on a loop. Put the four transmissions in the order they were recorded.',
+ sites:[
+ [33,41,'Spool',0,3,'The cough ends exactly where the bell starts. No gap.','The caller tastes copper as she coughs. The very next sound is the bell.'],
+ [39,36,'Throat',1,2,'The real breath comes before the cough. The rest is playback.','The relay says the cough was answering a breath.'],
+ [34,30,'Carrier',1,4,'The dial tone cuts off the ringing bell. It came later.','Bell fungus had already flowered when the dial tone began.']],
+ parts:['Bell','Dial tone','Breath','Cough'],order:[2,3,0,1],hint:'Treat cough and bell as one block. What must go on each side?',
+ end:'The fourth caller is the switch itself. It has been paying royalties on its own voice for thirty years.'},
+ {z:17,title:'One heart, twelve debts',brief:'Twelve citizens owe instalments on one pump. Sort the recovery slips by actual visit time. The company altered the printed dates.',
+ sites:[
+ [32,35,'Ledger',0,2,'Green immediately follows Red in the unedited audit trail.','The scanner remembers Red, then Green. Nobody came between them.'],
+ [42,30,'Clinic',1,3,'Blue was scanned after Red.','The witness saw Red arrive before Blue.'],
+ [36,21,'Lift',0,5,'Gold was the last slip through the lift.','Gold left the last mark on the lift brake.']],
+ parts:['Blue','Gold','Green','Red'],order:[3,2,0,1],hint:'Fix the last slip. Can Blue go before the pair?',
+ end:'Briggs signed all twelve. The last receipt has a second signature in pencil. “I still have a pulse.”'},
+ {z:22,title:'Patent pending',brief:'Crown Meridian has patented a species. Reconstruct the nursery cycle to release its spores beyond the patent fence.',
+ sites:[
+ [38,37,'Gill',1,4,'Heat comes two steps after mist. One step between.','The seed tastes mist. One silent beat, then heat.'],
+ [31,30,'Husk',0,3,'The final step cannot be heat. It burns the exit filter.','The keeper always did something after the heat. Her gloves remember.'],
+ [46,30,'Vein',1,2,'The cut comes before the song.','The gate will only sing once its umbilical is cut.']],
+ parts:['Heat','Song','Mist','Cut'],order:[2,3,0,1],hint:'If heat cannot be last, which slot is left for mist? Fit cut and song into the gaps.',
+ end:'Four hundred unlicensed organisms take flight. One settles on the lens of the company camera.'},
+ {z:28,title:'A god on lease',brief:'The Cathedral rents its gods by the minute. Arrange four fuses from left to right to disconnect billing without stopping the surgical pumps.',
+ sites:[
+ [38,39,'Fusebox',0,5,'Mercy and Rent occupy opposite ends of the rail.','The thick end clamps fit only Mercy and Rent.'],
+ [24,32,'Pulse',1,2,'Pulse sits immediately left of Mercy.','Mercy asks to keep Pulse against her left hand.'],
+ [51,32,'Choir',0,3,'Light must lie between Rent and Pulse.','I see Light between Rent and Pulse when the surgeon shuts her eyes.']],
+ parts:['Pulse','Mercy','Rent','Light'],order:[2,3,0,1],hint:'Mercy needs a neighbour on the left. Pick her end first.',
+ end:'The machine finishes a transplant for free. For the first time since consecration, it asks for a chair.'},
+ {z:35,title:'Shelter designation',brief:'Crown Meridian calls the siege an evacuation. Reassemble four events from the day Atlas met the hive. Put the earliest first.',
+ sites:[
+ [38,36,'Tread',1,5,'A distress pulse started before the foot lifted. The fire order arrived before the lift.','Both FIRE and the distress pulse came before I lifted my foot.'],
+ [26,32,'Pollen',1,4,'The fire order can be heard at the start of the distress pulse.','The hive heard the order before it called for help.'],
+ [47,32,'Order',0,3,'The order was issued after the scorch. Someone backdated it.','Smoke from the city filled the booth before the officer said FIRE.']],
+ parts:['Lift','Pulse','Scorch','Fire order'],order:[2,3,1,0],hint:'Was the city already burning when the order arrived? Compare the tread to the officer’s account.',
+ end:'Atlas lifts his foot. The engineer crawls out. On the public record, the company claims the rescue as a successful weapons test.'}
+]
+// Rotate the physical controls independently of the solution.
+const chapter25=()=>zone>=35?5:zone>=28?4:zone>=22?3:zone>=13?2:zone===12||zone===11&&flags.chapter2?1:0
+const lead25=()=>members().find(p=>p.i===flags.lead25)?.i??(pier15()&&flags.senn?3:0)
+const study25=()=>flags['study25_'+chapter25()]||0
+const closed25=i=>flags['case25_'+i]
+const lab25={home:false,page:'',site:0,seq:[],tries:0,clue:0,load:100,offset:0}
+const roman25=['I','II','III','IV','V','VI']
+const file25=()=>files25[chapter25()]
+function near25(){
+ if(zone!==file25().z||tour21)return -1
+ return file25().sites.findIndex(s=>dist(s,here())<=1.65)
+}
+function fieldLead25(x,y,w){
+ let i=lead25(),step=mode==='walk'&&walking&&!reduce
+ if(!i)icon(face*4+(step?Math.floor(stride)%4:1),x,y,w,person)
+ else if(i===3&&pier15())lead15(x,y-11)
+ else{
+  let bounce=step?Math.abs(Math.sin(stride*1.57)):0
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(face===2?-1:1,1)
+  ring(0,-3,i===5?15:10,swatches[i]+'99',1,.28)
+  if(step&&i!==1)for(let s of [-1,1])rect(s*(4+Math.sin(stride*1.57)*3)-3,-5+2*s*Math.cos(stride*1.57),7,4,swatches[i])
+  body16({i,x:0},0,-bounce*3,Math.round(w*[1,.76,1,1,1.15,1.28][i]))
+  c.restore()
+ }
+ if(i!==1&&zone!==11&&mode!=='lairH')sprite(1,x+18,y-17,22)
+}
+function changeLead25(i){
+ if(!members().some(p=>p.i===i))return
+ flags.lead25=i;keys={};path=[];focusTarget=null;walking=false
+ beep(240+i*60,.18,720);checkpoint14()
+ if(mode==='walk'){flash14(names24[i]+'  /  '+skills25[i][0]);notice='';refresh()}
+}
+function cycle25(){
+ const list=members().map(p=>p.i)
+ changeLead25(list[(list.indexOf(lead25())+1)%list.length])
+}
+function support25(){
+ let i=lead25(),key='tap25_'+zone
+ if(flags[key]||flags.ready25&&![1,4].includes(i))return
+ flags[key]=i+1
+ if(i===1)kit++
+ else if(i===4)ward=Math.max(ward,85)
+ else flags.ready25=i+1
+ checkpoint14(true);walk();flash14(skills25[i][1].toUpperCase()+'  ◆')
+}
+function ambush25(){
+ if(!wild||mission||!real22()||tour21||practiceH||lab24)return
+ const id=flags.ready25
+ if(id===1)foes[0].mark=true
+ else if(id===3)pulse++
+ else if(id===6)team.forEach(u=>ward24(u,24))
+ else return
+ delete flags.ready25
+}
+function open25(){
+ if(!['walk','title'].includes(mode)||tour21)return
+ silence();keys={};path=[];focusTarget=null
+ lab25.home=mode==='title';mode='field25'
+ if(lab25.home)return desk25()
+ roster25()
+}
+function desk25(){
+ lab25.page='desk'
+ ui('CROWN MERIDIAN   /   FIELD FILES','Six investigations. Practice with the full crew without touching campaign saves, or inspect the former recovery officer’s file.',
+ ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title])
+}
+function back25(){return lab25.home?desk25():roster25()}
+function roster25(){
+ lab25.page='crew'
+ let i=lead25(),pending=flags.ready25,used=flags['tap25_'+zone]
+ let note=used?'Site spent by '+names24[used-1]+'.': 'One use shared per area.'
+ if(pending)note+=' Ready • '+skills25[pending-1][1]+'.'
+ ui(names24[i]+'  /  '+skills25[i][0],skills25[i][2]+' '+note,
+ ...members().map(p=>[(i===p.i?'◆ ':'')+p.n,()=>{changeLead25(p.i);roster25()}]),
+ [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk])
+}
+const current25=()=>lab25.home?lab25.clue:chapter25()
+const evidence25=()=>lab25.home?lab25.sample:study25()
+function case25(){
+ lab25.page='case'
+ let i=current25(),f=files25[i],bits=evidence25(),done=!lab25.home&&closed25(i)
+ const count=f.sites.filter((s,j)=>bits>>j&1).length
+ ui(roman25[i]+'   /   '+f.title.toUpperCase(),done?f.end+' '+outcome25(done):f.brief,
+ ...f.sites.map((s,j)=>[(bits>>j&1?'✓ ':'')+s[2],()=>site25(j)]),
+ [done?'Record':'Solve',count!==3?null:done?()=>verdict25(done):()=>solve25(true)],['Back',back25],['Return',lab25.home?title:walk])
+}
+function site25(j){
+ lab25.page='site';lab25.site=j
+ let f=files25[current25()],s=f.sites[j]
+ let close=lab25.home||near25()===j
+ let opts=s.slice(3,5).map((i,k)=>{
+  const known=evidence25() & (1<<(3+2*j+k))
+  const can=lab25.home||members().some(p=>p.i===i)
+  return [(known?'✓ ':'')+skills25[i][0],can&&(close||known)?()=>scan25(j,k):null]
+ })
+ if(!lab25.home&&!close&&zone===f.z)opts.push(['Track',()=>{walk();navigate(s[0],s[1]);flash14('TRACKING  /  '+s[2])}])
+ ui(s[2].toUpperCase()+'   /   '+names[f.z],close?'Choose a field lead to examine the evidence. A second opinion is optional.':zone===f.z?'Track this site or review an existing reading.':'Travel to '+names[f.z]+' to collect this evidence.',
+ ...opts,['Case',case25],['Return',lab25.home?title:walk])
+}
+function scan25(j,k){
+ const s=files25[current25()].sites[j],i=s[3+k]
+ let bit=1<<j|1<<(3+2*j+k)
+ if(lab25.home)lab25.sample|=bit
+ else{
+  if(!members().some(p=>p.i===i))return
+  if(near25()===j){changeLead25(i);flags['study25_'+chapter25()]=study25()|bit;checkpoint14()}
+  else if(!(study25()>>3+2*j+k&1))return
+ }
+ lab25.page='read';lab25.actor=i;lab25.site=j;lab25.start=t
+ beep(220+i*44,.27,1000)
+ ui(names24[i]+'   /   '+skills25[i][0],s[5+k],['Case',case25],['Other lens',()=>site25(j)],['Return',lab25.home?title:walk])
+}
+function solve25(reset=false,note=''){
+ const i=current25(),f=files25[i]
+ if((evidence25()&7)!==7||!lab25.home&&closed25(i))return case25()
+ if(reset){lab25.seq=[];lab25.tries=0;lab25.offset=[1,3,0,2,0,1][i]}
+ lab25.page='solve'
+ const q=lab25.seq
+ const buttons=f.parts.map((_,j)=>{
+  const n=(j+lab25.offset)%4
+  return [f.parts[n],q.includes(n)?null:()=>{q.push(n);solve25()}]
+ })
+ ui(f.title.toUpperCase()+'  /  '+q.length+' OF 4',note||f.brief,
+ ...buttons,['Undo',q.length?()=>{q.pop();solve25()}:null],['Commit',q.length===4?check25:null],['Hint',()=>solve25(false,f.hint)],['Case',case25])
+}
+function check25(){
+ let f=files25[current25()]
+ if(lab25.seq.join()!==f.order.join()){
+  lab25.tries++
+  lab25.seq=[]
+  beep(155,.38,45)
+  return solve25(false,['Vacuum detected. The clinic locks the line.','The voice folds back on itself.','Two patients have the same visit time.','The exit filter fills with ash.','The surgical pump skips a beat.','The tread log contradicts the order.'][current25()]+' '+(lab25.tries>=2?f.hint:'Recheck all three readings.'))
+ }
+ verdict25()
+}
+function outcome25(v){return v===1?'Public record • +160 CR.':'Witness protected • +2 kits.'}
+function verdict25(v=0){
+ const i=current25(),f=files25[i]
+ lab25.page='result';lab25.choice=v
+ const finish=n=>{
+  if(!lab25.home&&!closed25(i)){
+   flags['case25_'+i]=n
+   if(n===1)credits+=160
+   else kit+=2
+   checkpoint14(true)
+  }
+  verdict25(n)
+ }
+ ui(v?'DISPOSITION   /   '+(lab25.home?'SIMULATION':roman25[i]):'CHAIN VERIFIED',v?f.end+' '+(lab25.home?'Practice only.':outcome25(v)):
+ 'Publish with signatures for a union bounty of 160 CR, or hide the witnesses and take two clinic kits. This decision stays in the file.',
+ ...(v?[['Case',case25],['Briggs',()=>briggsFile25(2)],['Return',lab25.home?desk25:walk]]:[['Publish',()=>finish(1)],['Redact',()=>finish(2)]]))
+}
+const testimony25=[
+ 'I took the tram to work. Staff rode free. The people whose legs I collected still had to pay.',
+ 'Cable, piston, bronze bush. Every time I cross the red line I halve the safe load. I can still thread a needle. Ask me to lift the tram again and we both get to walk.',
+ 'That pink band? A patient wrote twelve names inside it. Same pump. Twelve debts. See the neat little ticks beside each signature? Those are mine.',
+ 'My last order was a mill turner’s thumb. I put it back. Took me nine minutes. I keep thinking about how fast I got at taking them off.'
+]
+function briggsFile25(n){
+ lab25.page='briggs';lab25.sheet=n
+ if(n===1)lab25.load=100
+ briggsUI25()
+}
+function briggsUI25(){
+ const n=lab25.sheet
+ ui('DARIUS BRIGGS   /   '+['RECOVERY','BENCH TEST','WITNESS','REFUSAL'][n],testimony25[n],
+ ...['Badge','Rig','Band','Statement'].map((l,j)=>[l,n===j?null:()=>briggsFile25(j)]),
+ ...(n===1?[['Overdrive',lab25.load>12.5?()=>{lab25.load/=2;beep(160,.22,60);briggsUI25()}:null],['Rebuild',()=>briggsFile25(1)]]:[]),['Back',back25],['Rescue drill',()=>rescue25(100,0)])
+}
+// Every emergency lift fatigues the yoke, even when a counterweight assists.
+function rescue25(load,mask,used=false,msg=''){
+ const jobs=[['Cab',48],['Gate',80],['Brake',38]]
+ Object.assign(lab25,{page:'rescue',load,mask,used})
+ const lift=(j,assist)=>{
+  const [part,weight]=jobs[j],cost=weight-(assist?20:0)
+  if(cost>load)return rescue25(load,mask,used,part+' needs '+cost+' tons. The relief valve opens. Try a different order or reset the drill.')
+  const next=mask|1<<j
+  beep(95,.22,35)
+  rescue25(load/2,next,used||assist,part+' secured. The fatigue gauge drops by half.')
+ }
+ const reset=()=>rescue25(100,0)
+ ui('BRIGGS   /   TRAM 31   •   '+load+' T',mask===7?'Everyone walks out. Briggs stays to file an injury claim for the man who used to collect his rent.':
+ msg||'Lift all three. Each lift halves capacity. One counterweight cuts one load by 20 tons. Choose when to use it.',
+ ...jobs.map(([n],j)=>[n,mask>>j&1?null:()=>lift(j,false)]),
+ ...jobs.map(([n],j)=>['−20 '+n,used||mask>>j&1?null:()=>lift(j,true)]),
+ ['Reset',reset],['Back',()=>briggsFile25(0)])
+}
+function words25(msg,x,y,len,col='white',size=11){
+ let line=''
+ for(let word of msg.split(' ')){
+  if((line+word).length>len){txt(line,x,y,size,col,'left');y+=size+3;line=''}
+  line+=word+' '
+ }
+ txt(line,x,y,size,col,'left')
+}
+function drawField25(){
+ let l=lab25,i=current25(),f=files25[i],u=reduce?0:t
+ rect(0,0,480,270,'#070e1c')
+ if(l.page==='rescue'){
+  if(briggs25.naturalWidth)c.drawImage(briggs25,0,0,480,320);rect(0,0,480,270,'#03091acf')
+  txt('CROWN TRANSIT   /   COLLAPSED GANTRY',240,25,14,gold)
+  txt('LOAD LIMIT   '+l.load+' T',240,60,21,l.mask===7?aqua:'white')
+  rect(40,72,400,5,'#343452');rect(40,72,l.load*4,5,gold)
+  ;['CAB','GATE','BRAKE'].forEach((name,j)=>{
+   let x=91+j*149,up=l.mask>>j&1,y=up?104:143,col=up?aqua:gold
+   for(let k of [-1,1])rect(x+k*39,87,3,y-87,'#8498ad')
+   rect(x-57,y,114,54,'#122138');rect(x-57,y,114,4,col)
+   txt(name,x,y+22,12,col);txt(up?'SECURED':[48,80,38][j]+' T',x,y+43,15)
+   if(up)body16({i:j,x:0},x,205,40)
+  })
+  txt(l.mask===7?'LINE CLEAR   /   THREE SURVIVORS':l.used?'COUNTERWEIGHT SPENT':'ONE COUNTERWEIGHT   /   −20 T',240,230,13,aqua)
+  txt('Each lift halves the remaining capacity.',240,252,11)
+  return
+ }
+ if(l.page==='briggs'){
+  if(briggs25.naturalWidth)c.drawImage(briggs25,0,0,480,320)
+  let g=c.createLinearGradient(0,0,255,0);g.addColorStop(0,'#05091aff');g.addColorStop(.65,'#05091aeb');g.addColorStop(1,'#05091a00')
+  rect(0,0,260,270,g)
+  txt('CM   /   RECOVERY  07',14,23,11,gold,'left')
+  txt('BRIGGS',13,57,30,'white','left')
+  txt('ENFORCER   •   FILE ONLY',14,74,10,aqua,'left')
+  words25(['Former seizure agent. Certificate revoked. Still carries the receipt book.','MK II / PRESSURE RIG   Safe load under fatigue. Bench simulation only.','Evidence band 31B. One serial number traced to twelve separate leases.','Field concept    Precision grip, joint locks and hydraulic overload.'][l.sheet],14,102,23,'#e6eafe')
+  if(l.sheet===1){
+   txt('SAFE LOAD   '+l.load+'%',14,187,12,l.load<30?pink:gold,'left')
+   rect(14,196,144,8,'#39445c');rect(14,196,1.44*l.load,8,l.load<30?pink:gold)
+   txt(l.load<=12.5?'LOCKOUT / REBUILD':'MECHANICAL ONLY',14,219,10,aqua,'left')
+  }
+  rect(0,241,480,29,'#090c18eb')
+  let exposed=files25.filter((_,k)=>closed25(k)===1).length
+  txt(l.home?'CROWN MERIDIAN   /   ASSET RECOVERY DIVISION':exposed+' PUBLIC FILES   /   '+(files25.filter((_,k)=>closed25(k)===2).length)+' REDACTED',240,260,11,gold)
+  return
+ }
+ const col=swatches[l.page==='read'?l.actor:l.page==='crew'?lead25():i]
+ for(let j=0;j<24;j++){
+  rect(j*22,0,1,270,'#132339');rect(0,j*22,480,1,'#132339')
+  rect((j*67+u*24)%480,j*11,12,1,col+'42')
+ }
+ rect(0,0,480,31,'#0e1931');rect(0,29,480,2,col)
+ txt('CM   /   '+(l.home?'TRAINING COPY':'FIELD LINK'),12,20,12,col,'left')
+ txt(l.page==='desk'?'06   CASES':l.page==='crew'?names[zone].toUpperCase():roman25[i]+'   '+f.title.toUpperCase(),467,20,11,'white','right')
+ if(l.page==='crew'||l.page==='desk'){
+  for(let j=0;j<6;j++){
+   const x=10+j%3*155,y=41+Math.floor(j/3)*99,active=!l.home&&lead25()===j,unlocked=l.home||members().some(p=>p.i===j)
+   rect(x,y,149,92,active?'#243654':'#0a1328');rect(x,y,149,2,unlocked?swatches[j]:'#465471')
+   if(l.home){
+    const im=[bg,choir10,cityBG,black12,rose13,station15][j]
+    c.drawImage(im,x+2,y+3,145,62);rect(x+2,y+3,145,62,'#080b2244')
+    txt(roman25[j],x+74,y+43,23,gold)
+    txt(files25[j].title,x+74,y+81,10)
+   }else{
+    if(unlocked)bustC(j,x+38,y+11,68,!reduce&&(t+j)%3<.13?2:0)
+    txt(unlocked?names24[j]:'—',x+110,y+35,13,swatches[j])
+    txt(unlocked?active?'LEAD':'READY':'LOCKED',x+110,y+53,10,active?gold:aqua)
+    txt(skills25[j][0],x+74,y+85,10)
+   }
+  }
+  txt(l.home?'PRACTICE   /   NO SAVE CHANGES':'Q   CYCLE LEAD    •    COMBAT ORDER UNCHANGED',240,255,11,gold)
+  return
+ }
+ if(l.page==='read'){
+  const a=l.actor
+  for(let j=0;j<4;j++)ring(112,151,65+(u*18+j*14)%56,col+'80',1)
+  for(let j=0;j<36;j++){
+   const v=j/36,q=v*6.283+u*.6,x=110+97*Math.cos(q),y=150+97*Math.sin(q)
+   if(a===0)rect(18+5*j,49+(j*37+u*70)%193,2,10,col)
+   if(a===1)beam(18+5*j,64,18+5*j,64+27*Math.sin(j+u*7)**13,2,col)
+   if(a===2&&j%3===0)beam(x,y,110+113*Math.cos(q),150+113*Math.sin(q),3,gold)
+   if(a===3)ring(112,151,89+10*Math.sin(q*4),col+'36',1,.42+v*.6)
+   if(a===4)rect(106+95*Math.cos(10*v+u),52+j*5,5,4,col)
+   if(a===5)rect(x-4,y-4,8,8,col)
+  }
+  bustC(a,112,68+Math.sin(u*3)*2,180,!reduce&&(t-l.start)%3<.16?2:0)
+  rect(221,58,249,181,'#101b30');rect(221,58,3,181,col)
+  txt(names24[a]+'  /  '+skills25[a][0],235,86,13,col,'left')
+  words25($('p').textContent,235,119,30,'white',12)
+  return
+ }
+ if(l.page==='site'){
+  let s=f.sites[l.site]
+  txt(s[2].toUpperCase(),240,66,19,gold)
+  for(let j=0;j<2;j++){
+   const a=s[3+j],x=126+j*228
+   bustC(a,x,78,128)
+   txt(names24[a]+'   /   '+skills25[a][0],x,215,12,swatches[a])
+  }
+  txt(names[f.z]+'   •   '+s[0]+', '+s[1],240,251,12,aqua)
+  return
+ }
+ if(l.page==='result'){
+  txt('CROWN MERIDIAN',240,70,24,gold)
+  txt(l.choice===1?'PUBLIC COPY':l.choice===2?'NAMES WITHHELD':'AUTHORISED RECOVERY',240,94,12,pink)
+  words25(f.end,34,131,50,'white',13)
+  txt('SIGNATORY   /   D. BRIGGS',240,240,12,aqua)
+  return
+ }
+ const bits=evidence25()
+ f.sites.forEach((s,j)=>{
+  let y=38+j*57,got=bits>>j&1
+  rect(10,y,460,53,'#0d1b30');rect(10,y,3,53,got?aqua:'#506080')
+  txt(s[2],21,y+21,12,got?aqua:gold,'left');txt(s[0]+' / '+s[1],21,y+38,10,'#b2c1de','left')
+  if(got)words25(s[bits>>(3+j*2)&1?5:6],120,y+16,50,'white',11)
+  else txt(names24[s[3]]+'  /  '+names24[s[4]],120,y+30,12,'#b2c1de','left')
+ })
+ if(l.page==='solve'){
+  for(let j=0;j<4;j++){
+   let x=11+j*116
+   rect(x,216,109,40,j===l.seq.length?'#354058':'#15233e')
+   txt(f.parts[l.seq[j]]||String(j+1),x+55,241,13,j===l.seq.length?gold:aqua)
+  }
+ }else txt(names[f.z].toUpperCase()+'   /   '+(l.home?'CHOOSE A SITE':zone===f.z?'YOU   '+round().join(', '):'TRAVEL REQUIRED'),240,240,12,gold)
+}
+function marks25(){
+ if(tour21||zone!==file25().z)return
+ let [ox,oy]=camera()
+ file25().sites.forEach(([a,b,n],j)=>{
+  let x=ox+a*T,y=oy+b*T,h=(study25()>>j&1)?aqua:gold
+  if(x<0||x>480||y<16||y>265)return
+  ring(x,y+5,12,h,1,.32)
+  if(dist([a,b],here())>1){
+   let u=y-14+(reduce?0:Math.sin(t*3)*2)
+   polygonC([[x,u-10],[x+7,u],[x,u+10],[x-7,u]],h)
+   rect(x-2,u-5,4,7,dark);rect(x-2,u+4,4,2,dark)
+   rect(x-28,u-25,56,13,dark);txt(n,x,u-15,10,h)
+  }
+ })
+}
+function inspect25(j){
+ if(mode!=='walk'||near25()!==j)return
+ open25();site25(j)
+}
 let last=0
 function frame(ms){gamepad21();if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
@@ -7058,7 +7475,7 @@ c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
-else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
+else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
