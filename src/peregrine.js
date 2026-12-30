@@ -42,7 +42,7 @@ rect(u,v,24,24,zone===9?'#14584955':zone===10?'#602f7055':'#12183844')
 if(i===34||i===38)rect(u,v,2,24,col)
 if(i===36&&j%2===0)txt('⌃',a,b+6,13,col)}
 function dock(z,x,y){zone=z;X=x;Y=y;face=3;effect(4);walk()}
-function guide8(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(zone===12)return guide10();if(zone===11&&flags.verdict)return flags.finish10?'Receiver • fly to Glass Meridian.':'Use the southwest receiver to open Deck 12.';if(zone===11)return flags.chapter2?'Southwest receiver • Chapter II. Talk to your crew to unlock duets.':'Talk to the crew to unlock duets. Return to Pier Nine via the hangar.'
+function guide8(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(zone===12)return guide10();if(zone===11&&flags.verdict)return flags.finish10?'Receiver • fly to Glass Meridian.':'Use the southwest receiver to open Deck 12.';if(zone===11)return flags.chapter2&&!flags.briggs&&!flags.cleared9?'SOS • Bay 13. Answer the southwest receiver.':flags.chapter2?'Southwest receiver • Chapter II. Talk to your crew to unlock duets.':'Talk to the crew to unlock duets. Return to Pier Nine via the hangar.'
 if(flags.rescued&&zone!==9)return zone===8?'Lounge straight north of the cab. South for Selene.':'Lounge south of the helm. South lift for the hangar.'
 if(zone===8)return !flags.atlas?'West • Atlas. East • lift jack. North • Seed Vault.':!flags.kesh?'Head north to the Seed Vault.':'Take the northeast lift to Command Spire.'
 if(zone===9)return flags.kesh?'Return to the hangar via the south lift.':'Meet Kesh, then find the Root Bell northwest.'

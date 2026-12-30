@@ -96,6 +96,7 @@ a313d3cf11595c33,BIT,III,B9,Find Census in Central Exchange.,voice18B9.mp3,0.34,
 86d75868737eed51,BIT,I,selene.interact,Found a medkit! I checked the expiry date and chose optimism.,bit17.mp3,88.27,94.25,routed / listen pending,subtitle
 88bb87133066887a,BIT,I,combat.tick,Four stars. Thank you!,take23D.mp3,15.995,18.47,new take reviewed / levels checked,subtitle
 5315239b56442d97,BIT,I,selene.start,"Good evening, passenger! Please fasten your organs.",14-cast.mp3,0,4.835,routed / listen pending,subtitle
+52f923fa9169493e,BIT,I–II,lounge.receiver,His left knee just sent a second opinion. I’m turning us around.,,,,subtitle,subtitle
 7396b1bad1a68a8f,BIT,I,combat.ending,I am receiving a great many requests to leave the meter off.,take23D.mp3,18.845,24.12,new take reviewed / levels checked,subtitle
 9bbe23777ae9bdb0,BIT,shared,quarters,I bought a small share of the taxi.,take23B.mp3,53.295,57,new take reviewed / levels checked,subtitle
 f534b3e2605d3e32,BIT,VI,memories.approach15,I can hear the rain on the left. The right microphone is in somebody’s mouth.,voice18B2.mp3,60.19,67.35,routed / listen pending,subtitle
@@ -229,6 +230,7 @@ fbac2e6914208779,BIT,shared,nightpost,There are sixty seconds of static.,take23N
 d8b03085f95d957f,BIT,I / shared,B8,VI • Pier Nine saved. The previous manual save is kept in Saves.,voice18B8.mp3,85.65,91.34,routed / listen pending,subtitle
 7cebb0d0f9a52e64,BIT,I–II,lounge.begin9,Vex? The receiver in the southwest corner is printing something.,take23F.mp3,17.395,21.94,new take reviewed / levels checked,subtitle
 1ad229e1d9c3ec09,BIT,shared,"chess.reveal22, entrances","WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!",entrance12.mp3,0,6.05,routed / listen pending,subtitle
+ecff0f4d82b1c5e0,BIT,I–II,lounge.begin9,"Wait. Someone’s tapping on the line. Three short, three long. Bay 13.",,,,subtitle,subtitle
 4f4a8a1dc66a8a9f,BIT,II,choir.deck10,We could try an experiment. I still have the meter.,voice18B0.mp3,134.99,140.15,routed / listen pending,subtitle
 53fb7e61bf5a631c,BIT,V,machine-cathedral.conclude13,"We have two recordings of the same night. In the second one, the doors never open.",voice18B2.mp3,43.49,51.05,routed / listen pending,subtitle
 4e5775839ce84a92,BIT,shared,chess.reveal22,"Well, you did ask for the check.",take23B.mp3,9.555,13.47,chess mix reviewed,subtitle
@@ -240,12 +242,16 @@ b58872c4c354ffed,BIT,VI,memories.won15,You only rode once. Someone stayed behind
 c3534d10697da3ce,BIT,shared,chess.reveal22,You said I couldn’t move it through the pawn.,take23B.mp3,0.285,5.11,chess mix reviewed,subtitle
 0ed651a8e3153d9c,BLACK CANDLE,V,machine-cathedral.visit13,The flame casts a shadow. You snuff it out. Somewhere a mouth closes.,,,,subtitle,subtitle
 594bc2b987d21b0d,BRIGGS,shared,metal26.rigMenu26,Best one I ever got.,,,,subtitle,subtitle
+010e175ea728cd32,BRIGGS,I–II,lounge.receiver,Darius Briggs. I used to sign those. I need a cab at Bay 13.,,,,subtitle,subtitle
+1ccd2617375666de,BRIGGS,shared,briggs26.leave26,Fair. How long have I got on this arm?,,,,subtitle,subtitle
 d8875abbbb3ed799,BRIGGS,shared,metal26.rigMenu26,Get behind me.,voice26.mp3,67,69.96,routed / listen pending,subtitle
+057cc40d4bb278db,BRIGGS,I–II,lounge.receiver,Hear the little click before it says your name? That’s when it decides what you’re worth.,,,,subtitle,subtitle
 8d48c29fd6ffe0d4,BRIGGS,shared,metal26.rigMenu26,I’ll wait by the door. He gets to decide if I come in.,,,,subtitle,subtitle
 5c894c0859c573f5,BRIGGS,shared,metal26.rigMenu26,Kit sent the knee back. There’s a note. “He likes to dance.”,,,,subtitle,subtitle
 c79bad2d83df2bd2,BRIGGS,shared,metal26.rigMenu26,Nine minutes. Now the rest of my life waiting for him to say if it fits.,,,,subtitle,subtitle
 55a368395c0eddbf,BRIGGS,shared,metal26.rigMenu26,Stand clear.,voice26.mp3,64,66.96,routed / listen pending,subtitle
 cba41188d2aab33b,BRIGGS,shared,metal26.rigMenu26,Take him somewhere with a wooden floor. He likes the noise.,,,,subtitle,subtitle
+e139b6bd9fbedf91,BRIGGS,I–II,lounge.receiver,Take the three of them. I can walk.,,,,subtitle,subtitle
 ba33fd0feb61b752,BURIAL REGISTER,IV,black-orchard.win12,Kesh. Seven rains. Interred under the first tree.,,,,subtitle,subtitle
 a8abf4085deb9a3d,CAB TERMINAL,III,glass-meridian.arrival11,Take the tram to Central Exchange. Find Census. Use Map to walk to a landmark.,,,,subtitle,subtitle
 410b39e3af668c96,CACHE,III,glass-meridian.do11,70 credits and one medkit recovered.,,,,subtitle,subtitle
@@ -296,7 +302,9 @@ ebba864509ba0201,CROWN OF LARVAE,shared,entrances,"One egg remains, Kesh. Kneel,
 73990784d246c1c9,DIARY,VI,memories.use15,"Day 10,957. Today I washed his cup as well as mine.",,,,subtitle,subtitle
 b4e06cafefd15599,DIARY,VI,memories.use15,Day 2. Eleven minutes.,,,,subtitle,subtitle
 94cfa9c6772d1f9a,DISPATCH,I,selene.start,"Cab Seven, your next fare is waiting. Pickup at Pier Nine.",23-media.mp3,1.19,6.04,routed / listen pending,subtitle
+8d5a7d60d1f1312a,DISPATCH,I–II,lounge.receiver,Crown Recovery. Three employees trapped in the press hall. Value of salvage exceeds value of rescue.,,,,subtitle,subtitle
 fae88adb089b5f1a,DISPATCH,I–II,lounge.receiver,"One unpaid fare. Debtor aged six. Identifier, yellow star.",,,,subtitle,subtitle
+c1882158d9ef7177,DISPATCH,I–II,lounge.receiver,Public disclosure detected. All recovery warrants transferred to the Collector.,,,,subtitle,subtitle
 e00d5047f8e4e942,DISPATCH,shared,nightpost.collect21,"Six letters. One address. Cab Seven, you may play the attachment.",,,,subtitle,subtitle
 05ed52a141162d55,DISPATCH,I,selene.start,"Six thousand, two hundred and four passengers.",23-media.mp3,8,11.75,routed / listen pending,subtitle
 419bad001d2cf24c,DISPATCH,I,selene.start,"Special request. Bring my daughter, Vex.",23-media.mp3,11.89,13.4,routed / listen pending,subtitle
@@ -572,6 +580,7 @@ d615519875a22be3,PLAYBACK,II,choir.deck10,No current. Find the Anchor south of h
 730d821b886da4dd,RADIO,I–II,lounge.resolve9,"If anyone knows Mara Vale, her father is still at the old tram stop.",,,,subtitle,subtitle
 0e8c7e3c5c39386b,RADIO,II,choir.deck10,Mara here. Dad and I took turns calling this number. We thought it was a hospital.,,,,subtitle,subtitle
 5eacf59dbc7cade6,RADIO,I,combat.ending,Mum? I’m at the tram stop. I’m wearing your red coat.,,,,subtitle,subtitle
+90195cbb764db595,RADIO,I–II,lounge.receiver,Union hall here. We have the names. Patching you into the collections line.,,,,subtitle,subtitle
 faf158495e39c085,RADIO,II,choir.enter10,We heard your broadcast. We can light the old family entrance for you. Look west.,,,,subtitle,subtitle
 930fb4da0dd46db8,RADIO,I,combat.ending,We never sold the piano. It’s still out of tune.,,,,subtitle,subtitle
 d965df7ceb1d7a80,RECEIVER,VI,memories.use15,You can hear a kettle coming to the boil.,,,,subtitle,subtitle
@@ -753,6 +762,7 @@ a31d89e66eec9cee,VEX,II,choir.deck10,A lunch tin. Two medkits and 85 credits und
 ba7bce0c995ca791,VEX,V,machine-cathedral.visit13,All those eyes. Where do they look when nobody is here?,voice18V1.mp3,18.99,23.75,routed / listen pending,subtitle
 a15b2037c7274efb,VEX,V,machine-cathedral.birth13,An operating theatre?,voice18V1.mp3,39.54,41.6,routed / listen pending,subtitle
 bd0c3f90848436d2,VEX,VI,memories.won15,And he saw her stay outside. Both recordings are real.,voice18V1.mp3,70.29,74.75,routed / listen pending,subtitle
+89f7b4f085d61b98,VEX,I–II,lounge.receiver,And if I say no?,,,,subtitle,subtitle
 141f5b1ad1209bd6,VEX,IV,black-orchard.truth12,And the rescue boats?,voice18V0.mp3,40.94,43.3,routed / listen pending,subtitle
 10e9c7ae4947b188,VEX,IV,black-orchard.end12,"Bit, have you still got that spoon?",voice18V0.mp3,43.69,47.05,routed / listen pending,subtitle
 3949ffcbfdf9c779,VEX,I,dialogue.memory,"Bit, how long did you wait outside my house?",vex17.mp3,4.57,7.85,routed / listen pending,subtitle
@@ -811,6 +821,7 @@ c4a69d8baf79093e,VEX,IV,black-orchard.visit12,Our footprints lead back to the ca
 024be456deec0562,VEX,VI,memories.use15,Pick one.,voice18V1.mp3,65.09,66.75,routed / listen pending,subtitle
 f32667317553d9a9,VEX,I,dialogue.home,"Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button.",vex17.mp3,21.57,28.25,routed / listen pending,subtitle
 a0a6f407dbe99656,VEX,shared,nightpost,Play it again. There. Someone turns a page.,take23W.mp3,6.325,10.67,new take reviewed / levels checked,subtitle
+dcd03596ea8d9c5d,VEX,shared,briggs26.leave26,Right. Back to the receiver. Somebody still wants us to pay that bill.,,,,subtitle,subtitle
 0357558e75f16e0a,VEX,II,choir.traceWin10,Same breath. Same little catch on the last word.,voice18V0.mp3,67.49,71.55,routed / listen pending,subtitle
 0c5688eaa449687d,VEX,I,dialogue.home,"Senna, open the link. Bit, open the doors.",vex17.mp3,28.97,32.55,routed / listen pending,subtitle
 34bfaa3cbe0f937c,VEX,VI,memories.approach15,Senna? Whose other hand am I holding?,vex16.mp3,89.73,92.79,routed / listen pending,subtitle
@@ -823,6 +834,7 @@ d6c5f1505fb94e36,VEX,I,spells.postStory,Sol? You can speak now.,voice18V2.mp3,9.
 6ba3325b012ae91f,VEX,IV,black-orchard.visit12,Somebody already tried to cut this root.,voice18V0.mp3,23.24,26.6,routed / listen pending,subtitle
 a287fac439872f8d,VEX,I,combat.epilogue,"Still down there. Bit, turn us around.",vex17.mp3,64.37,66.95,routed / listen pending,subtitle
 128e7ef27effadd1,VEX,shared,nightpost,Tell Pip the mail is free. Tell the other mouths nothing.,take23W.mp3,13.845,19.68,new take reviewed / levels checked,subtitle
+e2af9438b93edcef,VEX,I–II,lounge.receiver,That bill is a work order. It says to scrap the whole bay.,,,,subtitle,subtitle
 abc65dccbe186c56,VEX,V,machine-cathedral.visit13,That chair is empty.,voice18V1.mp3,36.79,39.15,routed / listen pending,subtitle
 dbc648cfd3f24005,VEX,shared,nightpost,That dent in the spoon. Mum used to crack eggs with it.,take23W.mp3,0.285,5.95,new take reviewed / levels checked,subtitle
 416c066ddfbd0a17,VEX,I,selene.start,That includes the taxi.,vex16.mp3,4.43,6.29,routed / listen pending,subtitle
@@ -875,6 +887,7 @@ e9f54a2332fa3c70,VEX,I–II,lounge,Worried the floor won’t hold?,voice18V0.mp3
 bd0e656dfcf2c0b1,VEX,IV,black-orchard.end12,You could carry them. But I can’t ask you to.,voice18V0.mp3,47.44,51.9,routed / listen pending,subtitle
 2564dd3c3622e653,VEX,shared,quarters,You could stop making it.,take23V.mp3,31.155,33.84,new take reviewed / levels checked,subtitle
 6d2c1b9469660876,VEX,I,combat.epilogue,You don’t have legs.,voice18V0.mp3,82.19,84.55,routed / listen pending,subtitle
+da204ec28c669e7b,VEX,shared,briggs26.leave26,"You get a bunk, Darius. Kit gets the key to the evidence locker.",,,,subtitle,subtitle
 99bc2f281e51e101,VEX,I,selene.interact,You knew my mother?,vex16.mp3,26.58,28.34,routed / listen pending,subtitle
 e4694d3d363b6957,VEX,III,glass-meridian.do11,You live in the cab.,voice18V0.mp3,84.94,87.7,routed / listen pending,subtitle
 8534187cf0cb7eb0,VEX,I–II,peregrine.arkEnd,You promised you’d take the next one.,voice18V1.mp3,94.44,97.8,routed / listen pending,subtitle

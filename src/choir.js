@@ -39,7 +39,11 @@ function floor10(x,y,i,j,k,r){
  if(j===41&&(i-36)*side10()>0)rect(a,b+10,24,2,h)
 }
 function preview10(){
- mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. All six aboard, level 4. Choose the ledger outcome to start at the sealed deck.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title])}
+ mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. Level 4. Choose a ledger outcome to skip to Deck 12, or start at the distress call.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
+ start();xp=315;kit=5;credits=760
+ Object.assign(flags,{preview10:true,rescued:true,boarded:true,atlas:true,kesh:true,senn:true,orra:true})
+ begin9()
+ }])}
 function saved10(){return !!newest14(1)}
 function seed10(pub){
  start();xp=315;kit=5;credits=760;boost=pub?3:0

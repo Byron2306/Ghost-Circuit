@@ -1,3 +1,7 @@
+# R26C • Service Life
+
+qa/service26.js exercises the SOS preview, return to the receiver, old rescue checkpoints, saved Clinic rewards, service panels and all seven wear levels in both combat positions. tests/campaign.js takes the physical receiver route with no Clinic clears and signs at the union hall. qa/briggs26.js covers broadcast and resume.
+
 # R26B • Full Metal
 
 qa/metal26.js covers six-slot migration, field leadership, ambush setup, Nine Minutes, saves, both builds, armour bonuses and front-line attacks. The signature, hunt, legendary, teamwork and quarters suites include the new crew member. The two new boss opening lines use subtitles. Their Briggs replies have audio cues.

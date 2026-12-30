@@ -1,4 +1,48 @@
-// Bay 13 • a seventh crew post outside the four front-line slots.
+// One permanent part per distinct Clinic call. Reuse the saved rescue mask, including R26B.
+const parts26=['Bronze bush','Oil wick','Ratchet pawl','Piston seal','Thrust race','Split collar']
+const keep26=f=>50+5*starsA25(f.savedG&63)
+const wear26=(tons,f=flags)=>Math.floor(tons*keep26(f)/50)/2
+function cycles26(f){
+ let n=0
+ for(let tons=100;tons>=25;tons=wear26(tons,f))n++
+ return n
+}
+const rating26=f=>keep26(f)+'% retained • '+cycles26(f)+' pulls per rebuild'
+function servicePanel26(f){
+ rect(0,0,480,270,'#091222')
+ for(let j=0;j<24;j++)rect(j*21,0,1,270,'#112036')
+ txt('MK II    /    SERVICE LIFE',16,24,14,amber26,'left')
+ txt(cycles26(f)+' PULLS',460,24,13,aqua,'right')
+ const run=reduce?0:(t%3)/3
+ const reach=Math.round(28*(1-Math.cos(run*6.283)))
+ rect(29,62,207+reach,17,'#647791');rect(29,64,207+reach,3,'#c3edff')
+ rect(220+reach,52,13,37,amber26)
+ rect(230+reach,52,23,7,amber26);rect(230+reach,82,23,7,amber26)
+ for(let j=0;j<6;j++){
+  const x=30+j*27,y=123+j*22,col=f.savedG>>j&1?amber26:'#516987'
+  rect(x,45,22,51,col);rect(x+3,48,16,5,'#fff6');rect(x+3,84,16,9,'#0006')
+  txt(j+1,x+11,74,12,dark)
+  rect(15,y-11,8,8,col);txt(parts26[j],32,y,12,col,'left')
+ }
+ rig26(378,209,166,run>.25&&run<.75?1:0)
+ txt('LOAD RETAINED    '+keep26(f)+'%',345,237,12,aqua)
+ rect(251,246,190,6,'#34425a');rect(251,246,1.9*keep26(f),6,aqua)
+}
+function bench26(f,back){
+ if(mode==='med25')medG25.page='parts'
+ else bay26.page='parts'
+ ui('BIT   /   SERVICE RECORD   •   '+starsA25(f.savedG)+'/6',rating26(f)+' at 100 T. '+(f.briggs?'Parts fitted.':'Parts stored until Briggs joins.')+' Select a part for details.',
+ ...parts26.map((part,j)=>[(f.savedG>>j&1?'✓ ':'')+part,()=>{
+  ui(part.toUpperCase()+'   /   '+callsG25[j][0],[
+   'The new sleeve takes the wear before the elbow shaft does.',
+   'A cotton wick feeds oil to the teeth even when he lifts overhead.',
+   'The pawl catches the rack between strokes. His hand stays closed under load.',
+   'Kit cut this seal from a tram brake. The left arm finally holds pressure overnight.',
+   'The outer race carries the side load when he turns his wrist.',
+   'The collar opens with two screws. Next time we can change the bush without taking off his arm.'
+  ][j]+' '+(f.savedG>>j&1?'Earned':'Clear this call')+' • +5 percentage points retained per pull.', ['Parts',()=>bench26(f,back)],['Back',back])
+ }]),['Back',back])
+}
 const bayArt26=new Image(),rigArt26=new Image()
 bayArt26.src='{{assets/bay26.webp}}'
 rigArt26.src='{{assets/rig26.webp}}'
@@ -8,7 +52,7 @@ const story26=[
  ['VEX','The plant’s still running. You said they closed it.'],
  ['BRIGGS','They closed payroll. Look up. Every one of those hands is still clocking in.'],
  ['KIT','Dee and Bo went in for the ledger. Security dropped a press on them. My leg’s under the third one.'],
- ['BIT','Oh good. My first three repeat customers. A tremendous day for patient retention.'],
+ ['BIT','Three patients, one press. I’d like to speak to whoever designed this waiting room.'],
  ['BRIGGS','Kit. I know you. You used to turn the brass bushes for these arms.'],
  ['KIT','I made the left one. You used it to take my brother’s knee.'],
  ['BRIGGS','I remember. He put his trousers over the back of a chair. Asked if I could leave him the screws.'],
@@ -43,9 +87,15 @@ function enter26(){
  hub26()
 }
 function leave26(){
- let {home,sel}=bay26
+ let w=bay26,{home,sel}=w
  bay26=null;keys={}
- if(home==='title')title()
+ if(w.receiver&&w.f.briggs)return talk([
+  'VEX|You get a bunk, Darius. Kit gets the key to the evidence locker.',
+  'BRIGGS|Fair. How long have I got on this arm?',
+  'BIT|'+cycles26(w.f)+' heavy pulls before a rebuild. Clinic calls pay for spare parts. I’m billing Crown for both elbows.',
+  'VEX|Right. Back to the receiver. Somebody still wants us to pay that bill.'
+ ],walk)
+ if(w.home==='title')title()
  else if(home==='field25')backField26()
  else if(home==='med25'){mode='med25';deskG25()}
  else if(home==='deck22')deck22()
@@ -55,17 +105,17 @@ function leave26(){
 function backField26(){mode='field25';back25()}
 function hub26(){
  let w=bay26,{f,phase,sim}=w;w.page='hub'
- let ready=sim||f.savedG===63
+ let ready=sim||!!f.chapter2||!!phase
  ui('BAY 13   /   '+(sim?'REHEARSAL':phase===3?'CREW • SUPPORT':'CROWN RECOVERY'),
- phase===3?'Use Formation to fight up front, or call Briggs from reserve. One ally action between reserve calls.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Finish Bit’s six rescue calls to reach the plant. '+starsA25(f.savedG)+' / 6 complete.',
+ phase===3?rating26(f)+'. Formation for front line. Shift+M for repairs.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Board the ark at Pier Nine. Answer the southwest lounge receiver in Chapter II. Clinic repairs are optional.',
  ...(phase===3?[['Bunk',()=>scene26(quarters26,hub26)],['Rig manual',manual26],['Drill',()=>duel26(true)]]:
  [[['Enter plant','Face Crown','Testify'][phase],ready?()=>[()=>scene26(story26,rescue26),()=>scene26(warrant26,()=>duel26(false)),testify26][phase]():null],
  [ready?'Dossier':'Clinic',ready?()=>scene26([['BRIGGS',testimony25[1]],['BRIGGS',testimony25[2]]],hub26):()=>{if(w.home==='med25')return leave26();let sim=w.sim;aboard22=false;bay26=null;mode='med25';medG25={sim,f,i:0};deskG25()}]]),['Back',leave26])
 }
 function manual26(){
  bay26.page='manual'
- ui('BRIGGS   /   MK II INDUSTRIAL YOKE','Each intervention replaces the current ally’s move and preserves their energy. Safe load resets each fight.',
- ['Back',hub26])
+ ui('BRIGGS   /   MK II INDUSTRIAL YOKE',rating26(bay26.f)+'. Each Clinic call adds a permanent part. No parts are consumed.',
+ ['Back',hub26],['Service record',()=>bench26(bay26.f,manual26)])
 }
 function scene26(lines,end,n=0){
  let w=bay26;w.page='scene';w.line=lines[n];silence();if(w.line[0]==="BRIGGS")playRole18("BRIGGS",w.line[1])
@@ -89,7 +139,7 @@ function sign26(k){
  w.page='joined'
  ui('DARIUS BRIGGS   /   CREW SIGNED ON'+(w.sim?' • REHEARSAL':''),
  k===1?'The union opens a parts bank. Brace gives 6 extra shield per survivor.':'Crown’s debtor list airs on every shift radio. Ram strips guard and hits 12 harder.',
- ['Rig manual',manual26],['Bunk',()=>scene26(quarters26,hub26)],['Return',hub26])
+ ['Rig manual',manual26],['Bunk',()=>scene26(quarters26,hub26)],[w.receiver?'Return to ark':'Return',w.receiver?leave26:hub26])
 }
 // Every move or lift advances the gantry. Workers are lifted from adjacent squares.
 const floor26=['..#...K','B...#..','.#..#..','...D..S']
@@ -209,6 +259,7 @@ function plant26(){
 }
 function draw26(){
  let w=bay26,p=w.page,s=w.hist?.at(-1),u=reduce?0:t
+ if(p==='parts')return servicePanel26(w.f)
  plant26()
  if(p==='hub'||p==='manual'||p==='scene'||p==='joined'||p==='oath'){
  c.drawImage(briggs25,0,0,480,320)
@@ -225,7 +276,16 @@ function draw26(){
  if(who==='KIT')faceG25(5,15,171,88)
  if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,reduce?0:Math.floor(u*6)%3)
  }else if(p==='manual'){
- words25('RAM • damage scales with safe load. BRACE • shields every standing ally. Both halve capacity. Below 25 T the rig locks. REBUILD restores 100 T.',14,84,28,'white',11)
+ txt('BIT   /   MK II   •   '+keep26(w.f)+'%',14,84,12,amber26,'left')
+ let tons=100
+ for(let j=0;j<7;j++){
+  let y=96+15*j
+  rect(14,y,125,9,'#20273d')
+  rect(14,y,tons*1.25,9,tons>=25?aqua:'#783944')
+  txt(tons+' T',147,y+9,10,tons>=25?'white':pink,'left')
+  tons=wear26(tons,w.f)
+ }
+ txt('LOCK BELOW 25 T  /  REBUILD 100 T',14,218,10,'white','left')
  txt(w.f.writ26===1?'UNION  /  +6 SHIELD':'BROADCAST  /  +12 RAM',14,242,12,aqua,'left')
  }else{
  txt(['RECOVERY AGENT','THREE LIVES CLEAR','LEDGER RECOVERED','CREW   /   HEAVY SUPPORT'][w.phase],14,86,11,aqua,'left')
@@ -275,15 +335,15 @@ function options26(){
 function order26(){
  if(!active||!post26||post26.wait||anim)return
  let load=post26.load,ready=load>=25
- let ram=load+gain14()*2+(flags.writ26===2?12:0),brace=10+load*.16+(flags.writ26===1?6:0)
- ui('BRIGGS   /   '+load+' T   •   '+enemy.n,'Spend '+active.n+'’s turn. Ram or Brace halves capacity. Another crew action must pass before the next call.',
+ let ram=Math.round(load)+gain14()*2+(flags.writ26===2?12:0),brace=10+Math.round(load*.16)+(flags.writ26===1?6:0)
+ ui('BRIGGS   /   '+load+' T   •   '+enemy.n,'Spend '+active.n+'’s turn. '+rating26(flags)+'. Another crew action between calls.',
  ['Ram '+ram,ready?()=>support26(0,ram):null],['Brace '+brace,ready?()=>support26(1,brace):null],
  ['Rebuild',load<100?()=>support26(2,0):null],['Back',()=>commands(active)])
 }
 function support26(k,value){
  let caller=active,q=k===0?enemy:caller
  if(!caller||anim||!post26||post26.wait)return
- post26.load=k===2?100:post26.load/2;post26.wait=true
+ post26.load=k===2?100:wear26(post26.load);post26.wait=true
  let d=0
  if(!k){
  if(q.guard){if(flags.writ26!==2)value=Math.ceil(value/2);q.guard=false}

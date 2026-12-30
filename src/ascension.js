@@ -94,7 +94,7 @@ function cast24(p){
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
  switch(id){
- case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=Math.floor(p.load26/2);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
+ case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=wear26(p.load26);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
  case 13:p.load26=100;for(let u of living24())ward24(u,26);if(on(8))veil(1);if(on(32))interceptC=p;break
  case 0:hit(e,58+(e.mark?22:0),on(8));if(!e.hp&&on(32)){p.mp=3;p.g=65}break
  case 1:hit(e,36);for(const u of alive())if(u===e||on(32)){u.mark=true;advance24(u,u===e?-38:-25)}break

@@ -63,7 +63,7 @@ txt(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'][i],240,106,42,'white','
 rect(242,119,199,2,h)
 txt(jobs[i],242,143,14,h,'left')
 txt(['Katana   /   Breach','Cannon   /   Patch','Rune rod   /   Storm','Mind Spike   /   Veil','Claws   /   Rend','Cannons   /   Salvo','Pistons   /   Ram'][i],242,175,12,'white','left')
-txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Clinic • Bay 13'][i],242,202,11,gold,'left')
+txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Chapter II • Bay 13'][i],242,202,11,gold,'left')
 if(i===3)txt(introVoice?'Local voice loaded':'Telepathic signal',242,221,10,h,'left')
 }
 function titleArt(){

@@ -10,20 +10,20 @@ function callMetal(j){playRole18('BRIGGS',scriptMetal[j])}
 wares[0].push(['Brass knuckle','Pile hammer','Twin jack'])
 wares[1].push(['Shop apron','Flak harness','Drop cage'])
 paths24.push(
- ['Breaker','#ffb254','Pile Driver|Piercing strike. 54 plus half current load. Halve load.','Ratchet|Strike recovers 25 T.','Burr|Ram strips guard.','Backlash|Pile Driver delays 30 turn.','Fault line|Strike marks the target.','Demolition|Pile Driver splinters for 40 on other foes.'],
+ ['Breaker','#ffb254','Pile Driver|Piercing strike. 54 plus half current load. Uses rig capacity.','Ratchet|Strike recovers 25 T.','Burr|Ram strips guard.','Backlash|Pile Driver delays 30 turn.','Fault line|Strike marks the target.','Demolition|Pile Driver splinters for 40 on other foes.'],
  ['Bulwark','#69caff','Jack Stand|Rebuild to 100 T and shield the party for 26.','Baffles|Reduce direct damage by 6.','Outriggers|Open with 18 shield each.','Counterweight|Jack Stand grants one Veil.','Grease|Brace restores 16 HP each.','Load bearing|Intercept the next direct hit at 20% damage.'])
 relics.push({set:'Union Made',helm:'Third Shift',body:'Deadweight',tag:'Each rivet carries the initials of a worker who went home.',
  pair:'Rebuild adds 22 shield to Briggs.',arms:[['Overtime','Strike adds 12 damage.','Pile Driver echoes for 27.'],['Shop Steward','Brace adds 10 shield per ally.','Jack Stand gives each ally 15 turn.']]})
 coloursB24.push(amber26)
 function setName26(i,m){return i===6&&(m&3)===2?'Picket Line':relics[i].set}
 function rigMenu26(p){
- const load=p.load26,ram=load+gain14()*2+(flags.writ26===2?12:0),shield=10+load*.16+(flags.writ26===1?6:0)+(armB24(p)===1?10:0),ok=load>=25&&p.mp
- ui('BRIGGS   /   '+load+' T','Ram and Brace halve safe load and cost one energy. Rebuild restores load and one energy.',
+ const load=p.load26,ram=Math.round(load)+gain14()*2+(flags.writ26===2?12:0),shield=10+Math.round(load*.16)+(flags.writ26===1?6:0)+(armB24(p)===1?10:0),ok=load>=25&&p.mp
+ ui('BRIGGS   /   '+load+' T','Ram or Brace → '+wear26(load)+' T. '+keep26(flags)+'% retained. Rebuild restores 100 T and one energy.',
  ['Ram '+ram,ok?()=>{
- p.mp--;p.load26/=2;if(flags.writ26===2||has24(p,12,4))enemy.guard=false
+ p.mp--;p.load26=wear26(p.load26);if(flags.writ26===2||has24(p,12,4))enemy.guard=false
  callMetal(12);act(enemy,ram+boost,'PISTON RAM')
  }:null],['Brace '+shield,ok?()=>{
- p.mp--;p.load26/=2
+ p.mp--;p.load26=wear26(p.load26)
  for(let u of living24()){ward24(u,shield);if(has24(p,13,16))heal24(u,16)}
  callMetal(13);act(p,0,'SHORING');ui('BRIGGS   /   SHORING','Crew shield +'+shield)
  }:null],['Rebuild',()=>{

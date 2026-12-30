@@ -1,4 +1,24 @@
-# Ghost Circuit R26B • Full Metal
+# Ghost Circuit R26C • Service Life
+
+Board the ark at Pier Nine and answer the southwest receiver in the Peregrine lounge. Crown’s bill contains a distress call. Rescue the three workers, beat the press and sign either testimony to recruit Briggs before the Collector fight. Return to the receiver to continue. No Clinic clears are required.
+
+* For a quick start choose **Chapter II → Bay 13 SOS** at the title. It uses the Chapter II preview slot. Broadcast and Go dark still skip ahead to Deck 12.
+* Already past the Collector? Press **Shift+B** while exploring to catch up. Previously signed crew and unfinished Bay 13 checkpoints carry over.
+* Open **Shift+M → Rig parts** to inspect Bit’s work. Each distinct Clinic rescue earns a permanent mechanical part. Earlier rescues count, even before Briggs joins. Replays and gold ratings never duplicate parts.
+
+| Clinic call | Part | Load retained per use |
+|---|---|---|
+| Factory rig | Original | 50% |
+| Last fare | Bronze bush | 55% |
+| Hull breach | Oil wick | 60% |
+| Ghost limb | Ratchet pawl | 65% |
+| Open season | Piston seal | 70% |
+| Bad faith | Thrust race | 75% |
+| The twelfth | Split collar | 80% |
+
+The combat rig lasts three Ram or Brace uses at stock settings and seven with every repair, assuming enough energy. Load rounds down to the nearest half tonne. Front-line Pile Driver uses the same wear rate. Rebuild restores 100 T. The original rescue and press duel use pre-repair hardware. The rig never permanently expires.
+
+## Full Metal
 
 **Press J at the title and select 14 • Health and Safety Violation.** Leave combat speed at normal for the full launch and punchline. In a fight, put Briggs and Atlas in the first four using Formation. With two Resonance each, open Teamwork on either partner’s turn. Atlas throws Briggs through the entire enemy line, breaks every guard and resets the selected enemy’s initiative.
 
@@ -10,7 +30,7 @@
 
 ## Recruiting Briggs
 
-Press **Shift+B** at the title for an unsaved rehearsal. In the campaign finish the six Clinic calls, then open **Shift+B** while walking or **Field Files → Bay 13**. Bit’s final radio exchange also offers a direct ride. Rescue three workers before lockdown, fight the recovery press and decide where Briggs will testify. Each stage autosaves.
+Press **Shift+B** at the title for an unsaved rehearsal. In Chapter II use the lounge receiver or **Field Files → Bay 13**. Rescue three workers before lockdown, fight the recovery press and decide where Briggs will testify. Each stage autosaves.
 
 * Walk with arrows, WASD or taps. Stand next to a worker to lift. Every lift halves the safe load. Use **U** to undo and Hint for a route. In the duel, watch the next move and save your strongest Ram for the vents.
 * Move Briggs into the first four to use the rig on his own turns. In reserve, choose **Briggs** on an ally’s turn to trade that action for Ram, Brace or Rebuild. Take a regular crew action between calls. Every fight starts with 100 T. At less than 25 T rebuild before using force.

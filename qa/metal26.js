@@ -6,7 +6,7 @@
  title();start();read();walk()
  const old=structuredClone(snapshot14());old.equip.length=6
  ok(check14(old).equip.length===7,'migration')
- Object.assign(flags,{briggs:true,bayStage:3,savedG:63,writ26:1,orra:true,senn:true,kesh:true,atlas:true,order:[6,5,0,1]})
+ Object.assign(flags,{briggs:true,bayStage:3,chapter2:true,writ26:1,orra:true,senn:true,kesh:true,atlas:true,order:[6,5,0,1]})
  changeLead25(6);open25();drawField25();support25()
  ok(flags.ready25===7,'dismantle')
  open22();drawDeck22();click(9);drawDeck22();click();read();click(1);read();click(1);read()

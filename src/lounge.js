@@ -30,14 +30,29 @@ function loungeTalk(id){
 }
 function receiver(){
  if(!flags.chapter2)return talk(['BIT|No signal until we leave orbit. Return to Pier Nine, defeat the loader and choose Board the ark.'],walk)
+ if(!flags.briggs&&!flags.cleared9&&!flags.verdict){
+  const board=()=>{mode='walk';enter26();bay26.receiver=true}
+  if(flags.bayStage)return board()
+  return talk([
+   'DISPATCH|Crown Recovery. Three employees trapped in the press hall. Value of salvage exceeds value of rescue.',
+   'VEX|That bill is a work order. It says to scrap the whole bay.',
+   'BRIGGS|Darius Briggs. I used to sign those. I need a cab at Bay 13.',
+   'VEX|And if I say no?',
+   'BRIGGS|Take the three of them. I can walk.',
+   'BIT|His left knee just sent a second opinion. I’m turning us around.'
+  ],board)
+ }
  if(flags.verdict){channel10=-1;return flags.finish10?enter10():board10()}
  if(flags.cleared9)return verdict9()
- talk(['DISPATCH|One unpaid fare. Debtor aged six. Identifier, yellow star.','VEX|That’s me.','CUSTODIAN|Your mother purchased thirty years of safekeeping. The first payment is due.','BIT|I have the receipt. She paid in full.','CUSTODIAN|For transport. Storage is billed separately.','KESH|The flowers are closing. It is taking their names.'],()=>{mode='choice';ui('CHAPTER II  /  COLLECTIONS','Two escorts protect the Collector. Destroy its escorts to drop its shield.',['Sever uplink',()=>conflict('audit',[21,23,22])],['Prepare',walk])})
+ talk([...(flags.briggs?[
+  flags.writ26===1?'RADIO|Union hall here. We have the names. Patching you into the collections line.':'DISPATCH|Public disclosure detected. All recovery warrants transferred to the Collector.',
+  'BRIGGS|Hear the little click before it says your name? That’s when it decides what you’re worth.'
+ ]:[]),'DISPATCH|One unpaid fare. Debtor aged six. Identifier, yellow star.','VEX|That’s me.','CUSTODIAN|Your mother purchased thirty years of safekeeping. The first payment is due.','BIT|I have the receipt. She paid in full.','CUSTODIAN|For transport. Storage is billed separately.','KESH|The flowers are closing. It is taking their names.'],()=>{mode='choice';ui('CHAPTER II  /  COLLECTIONS','Two escorts protect the Collector. Destroy its escorts to drop its shield.',['Sever uplink',()=>conflict('audit',[21,23,22])],['Prepare',walk])})
 }
 function verdict9(){mode='choice';ui('WHO OWNS A MEMORY?','Broadcast the ledger so families can find each other, or hide the passengers from the company?',['Broadcast • +3 attack',()=>resolve9(true)],['Go dark • +16 HP',()=>resolve9(false)])}
 function resolve9(pub){flags.verdict=pub?'names':'silence';if(pub)boost+=3
 talk(pub?['RADIO|If anyone knows Mara Vale, her father is still at the old tram stop.','RADIO|Dad? You promised you’d wait inside.','BIT|I should warn you. The company can hear us too.']:['BIT|All passengers removed from the register.','KESH|How will their families find them?','VEX|One door at a time. We have a cab.'],()=>talk(['CUSTODIAN|Correction recorded. One passenger remains in storage.','MOTHER|Vex, someone is using my voice.','BIT|The signal comes from Glass Meridian. Population zero.','CHAPTER II  /  THE SLEEPING ARK|Return to the lounge receiver. Your decision has opened a route into Deck 12.'],walk))}
-function begin9(){flags.chapter2=true;dock(11,10,8);talk(['CHAPTER II  /  THE SLEEPING ARK|Forty minutes after departure, the Peregrine receives its first bill.','BIT|Vex? The receiver in the southwest corner is printing something.','VEX|How long is it?','BIT|So far it reaches the hangar.'],walk)}
+function begin9(){flags.chapter2=true;dock(11,10,8);talk(['CHAPTER II  /  THE SLEEPING ARK|Forty minutes after departure, the Peregrine receives its first bill.','BIT|Vex? The receiver in the southwest corner is printing something.','VEX|How long is it?','BIT|So far it reaches the hangar.',...(flags.briggs?[]:['BIT|Wait. Someone’s tapping on the line. Three short, three long. Bay 13.'])],walk)}
 function room9(){
  c.drawImage(lounge,0,0,480,270)
  for(let j=0;j<23;j++)rect(60+(j*97)%350,14+(j*41)%73,1,1,'rgba(210,255,255,'+(.55+.43*Math.sin(t*2+j))+')')

@@ -110,9 +110,9 @@ function deskG25(){
  silence()
  let w=medG25,f=w.f;w.page='desk'
  ui('BIT  /  NO CHARGE   •   '+(w.sim?'REHEARSAL':'FIELD CLINIC'),
- 'Save all three, then repair the lead patient’s implant. Each first rescue earns a kit and +1 HP to Patch. Gold for a clean operation without hints or undo.',
+ 'Save three and repair the implant. Each call adds one rig part. '+rating26(f)+'.',
  ...callsG25.map(([title],j)=>[title,w.sim||!j||f.savedG>>(j-1)&1?()=>briefG25(j):null]),
- ['Briggs',f.savedG===63?()=>briggsG25(0):null],[w.sim?'Title':'Return',leaveG25])
+ ['Briggs',f.savedG===63?()=>briggsG25(0):null],[w.sim?'Title':'Return',leaveG25],['Rig parts',()=>bench26(f,deskG25)])
 }
 function briefG25(i){
  let w=medG25,d=callsG25[i];w.i=i;w.page='brief'
@@ -121,7 +121,7 @@ function briefG25(i){
  let [a,rows]=reels17.BIT,row=rows.find(r=>r[2]===d[4])
  if(row)clip7(a,row[0]-.23,row[1]+.25)
  }
- ui('DISTRESS CALL   /   '+roman25[i]+'   •   '+d[0].toUpperCase(),d[5],
+ ui('DISTRESS CALL   /   '+roman25[i]+'   •   '+d[0].toUpperCase(),d[5]+' • '+parts26[i]+(w.f.savedG>>i&1?' ✓':' +5% retention'),
  ['Triage',()=>startG25(true)],['Replay',()=>briefG25(i)],['Back',deskG25])
 }
 function startG25(clean){
@@ -219,14 +219,14 @@ function winG25(){
  if(!w.sim){if(first)kit++;checkpoint14(true)}
  w.page='win';beep(310,.55,920)
  ui('ALL THREE HOME   /   '+(w.clean?'GOLD':'STABLE')+(first&&!w.sim?'   +1 KIT   +1 PATCH':''),
- callsG25[i][9],[f.savedG===63?'Briggs':'Return',f.savedG===63?()=>briggsG25(0):deskG25],['Back',deskG25])
+ (first&&!w.sim?parts26[i]+(f.briggs?' fitted':' stored')+' • '+rating26(f)+'. ':'')+callsG25[i][9],[f.savedG===63?'Briggs':'Return',f.savedG===63?()=>briggsG25(0):deskG25],['Back',deskG25])
 }
 const radioG25=[
  ['BRIGGS','That band was my route. Twelve addresses. I used to get a bonus if I brought the parts back clean.'],
  ['BIT','You’re number thirteen. Kit says you need a doctor. I have checked the vicinity. Regrettably, it’s me.'],
  ['BRIGGS','Every time I push this rig past the red, it halves what I can lift. My old shop still has the dies. Crown owns the street.'],
- ['BIT','I can get you there. The cab has a strict no weapons policy. You’ll need to check both elbows.'],
- ['BRIGGS','Keep the engine running. There’s a ledger in that shop. I want you to see who paid me.']
+ ['BIT','Call the ark on the emergency band. Please declare both elbows as checked luggage.'],
+ ['BRIGGS','Listen for three short taps and three long ones. I want you to see who paid me.']
 ]
 function briggsG25(n){
  let w=medG25;w.page='radio';w.line=n
@@ -271,6 +271,7 @@ function drawG25(){
  let w=medG25,{i,page,f}=w,d=callsG25[i],u=reduce?0:t
  rect(0,0,480,270,'#050f1d')
  for(let k=0;k<480;k+=15){rect(k,0,1,270,'#0d2130');rect(0,k,480,1,'#0d2130')}
+ if(page==='parts')return servicePanel26(f)
  if(page==='desk'){
  txt('✚  BIT   /   NO CHARGE',10,23,15,aqua,'left')
  txt(3*starsA25(f.savedG)+' / 18 SAFE    PATCH +'+(34+starsA25(f.savedG)),470,22,11,gold,'right')
@@ -285,7 +286,7 @@ function drawG25(){
  if(!ok)rect(x,y,151,99,'#050a1bc0')
  txt(!ok?'×':f.goldG>>j&1?'★':f.savedG>>j&1?'✓':'',x+137,y+92,15,gold)
  })
- txt('✓ RESCUED     ★ CLEAN     /     '+(w.sim?'REHEARSAL':'CROWN EMERGENCY BAND'),240,260,10,aqua);return
+ txt('✓ RESCUED     ★ CLEAN     /     '+(w.sim?'REHEARSAL':'RIG  '+starsA25(f.savedG)+'/6   •   '+cycles26(f)+' PULLS'),240,260,10,aqua);return
  }
  if(page==='bay'){
  let s=w.hist.at(-1),surge=shiftsG25[i][2]
@@ -333,7 +334,13 @@ function drawG25(){
  if(page==='radio'){
  c.drawImage(briggs25,0,0,480,320)
  rect(0,0,235,270,'#030920e6')
- let [who,msg]=radioG25[w.line]
+ let [who,msg]=(f.briggs?[
+ ['BIT','Hold your hand out. Slowly.'],
+ ['BRIGGS','That’s Kit’s stamp on the collar.'],
+ ['BIT','She sent the dies. You can replace the bearing yourself now.'],
+ ['BRIGGS','Last time I saw this hand open without a wrench, I was twenty-nine.'],
+ ['BIT','Seven pulls. No lease. Now please release my head.']
+ ]:radioG25)[w.line]
  txt(who,17,35,15,gold,'left');words25(msg,17,66,27,'white',12)
  if(who==='BIT')bustC(1,175,180,93,reduce?0:Math.floor(t*7)%3)
  traceG25(18,236,97,aqua,u);return
