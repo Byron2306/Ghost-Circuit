@@ -4,6 +4,7 @@ d039248c8c5bbc73,A RECORDING,IV,black-orchard.win12,"If you can hear this, the f
 983b23def0747c32,ANCHOR,II,choir.deck10,Family channel live. Find Playback to the north.,,,,subtitle,subtitle
 72c4672bd306b419,ANCHOR,II,choir.anchorWin10,Playback ready to the north.,,,,subtitle,subtitle
 83c724965d27a93c,ANCHOR,II,choir.deck10,Playback ready. Follow the outer corridor north.,,,,subtitle,subtitle
+4ce1b8a39ea91c41,APHELION,shared,entrances,"Target acquired. Listen, Atlas. That’s your voice giving the order.",entrance11.mp3,0,6.65,routed / listen pending,subtitle
 c8cfc87f9b594046,ASH SHORE,IV,black-orchard.arrive12,Take the three paths. Bring the memories back to the stump.,,,,subtitle,subtitle
 d034f24d17f36697,ATLAS JOINED,I–II,peregrine.shipWin,Salvo fires at every enemy. A direct hit from Atlas also charges the next volley when he uses Strike.,,,,subtitle,subtitle
 917744834ccf87f5,ATLAS,shared,quarters,A rescue beacon. The last engineer under my foot lived. She left her call sign in the tread.,take23A.mp3,24.135,31.73,new take reviewed / levels checked,subtitle
@@ -21,7 +22,7 @@ b5c7e5315a8dffcc,ATLAS,II,choir.finish10,I have made room in the hangar. There i
 17de990ad784928c,ATLAS,I–II,shipLines,I love this job.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,22.75,26.305,routed / listen pending,subtitle
 78b99a1b059d847d,ATLAS,shared,quarters,I recovered a distress pulse inside my left knee.,take23A.mp3,14.575,18.78,new take reviewed / levels checked,subtitle
 e0b875e46c87fbc0,ATLAS,IV,black-orchard.win12,I signed for that crate. It asked me if I had eaten.,voice18A0.mp3,18.84,24.8,routed / listen pending,subtitle
-e17a60195aeab371,ATLAS,IV,black-orchard.visit12,I will stop it.,voice18A0.mp3,12.74,15.4,routed / listen pending,subtitle
+e17a60195aeab371,ATLAS,"IV,shared","black-orchard.visit12, entrances",I will stop it.,voice18A0.mp3,12.74,15.4,routed / listen pending,subtitle
 394b686ef0057871,ATLAS,I–II,peregrine.shipWin,I would like to carry something that is going somewhere.,voice18A0.mp3,66.94,72.1,routed / listen pending,subtitle
 efb7edb5653c1ab0,ATLAS,I–II,shipLines,"Oh, that feels better.",29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,15.28,19.305,routed / listen pending,subtitle
 5efc4d6dd5c82819,ATLAS,I–II,peregrine.arkEnd,One passenger is asking whether the roof is safe.,voice18A0.mp3,78.84,83.5,routed / listen pending,subtitle
@@ -41,7 +42,7 @@ eaeb6e48adda7ef9,ATLAS,I–II,lounge,Will it work on steel?,voice18A0.mp3,45.59,
 cd9f20f9463ea48f,ATLAS,I–II,shipLines,Would you mind pressing the button?,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,10.83,15.265,routed / listen pending,subtitle
 a2cad4d15aba8426,ATLAS,shared,chess.reveal22,You charged me two credits.,take23A.mp3,6.855,9.6,chess mix reviewed,subtitle
 63fedb8d2f06b993,ATLAS,shared,chess.reveal22,You left the board.,take23A.mp3,4.105,6.48,chess mix reviewed,subtitle
-e850223e7fdb4607,ATLAS,shared,chess.reveal22,You put your rook in a taxi.,take23A.mp3,0.285,3.73,chess mix reviewed,subtitle
+e850223e7fdb4607,ATLAS,shared,"chess.reveal22, entrances",You put your rook in a taxi.,take23A.mp3,0.285,3.73,chess mix reviewed,subtitle
 c75235eba7bc4e6b,BELL,I,spells.postStory,A chord rises from the floor. Each note has a different return address.,,,,subtitle,subtitle
 c0377d75eab08dd4,BELL,I–II,peregrine.arkStory,A garden full of voices hums in harmony.,,,,subtitle,subtitle
 7ed1bf8fdd774e54,BELL,IV,black-orchard.visit12,Something beneath the mud is quietly applauding.,,,,subtitle,subtitle
@@ -91,7 +92,7 @@ c2a45daa4448d8f0,BIT,I,spells.postStory,I have a surprising amount of profession
 f7f01c8e37a20a94,BIT,IV,black-orchard.visit12,I have a teaspoon in the glove box.,voice18B0.mp3,46.09,50.35,routed / listen pending,subtitle
 1b46d21ffb0c9d68,BIT,I,combat.epilogue,I have always wanted to try walking.,take23D.mp3,28.985,32.7,new take reviewed / levels checked,subtitle
 b90f6d9a6a370410,BIT,shared,quarters,I have cancelled the tea. Please remain seated for the next twelve minutes.,take23B.mp3,47.215,52.92,new take reviewed / levels checked,subtitle
-328b69a3bd922044,BIT,III,glass-meridian.end11,I have issued ticket number one.,take23D.mp3,33.075,36.12,new take reviewed / levels checked,subtitle
+328b69a3bd922044,BIT,"III,shared","entrances, glass-meridian.end11",I have issued ticket number one.,take23D.mp3,33.075,36.12,new take reviewed / levels checked,subtitle
 5650adecfb165a3c,BIT,II,choir.deck10,I have labelled the remaining items “possibly somebody’s”.,voice18B0.mp3,98.99,103.25,routed / listen pending,subtitle
 15591c4bf18b6f96,BIT,shared,nightpost,I have marked the spoon as a musical instrument.,take23N.mp3,0.285,4.65,new take reviewed / levels checked,subtitle
 62aac22e75da20cc,BIT,I,dialogue.invite,I have reconsidered.,bit17.mp3,6.77,9.15,routed / listen pending,subtitle
@@ -127,7 +128,7 @@ d850b3edaf260d01,BIT,I / shared,B8,Last Post complete • Chorus learned.,voice1
 aa153995c3360374,BIT,IV,black-orchard.visit12,Mara Vale. We left her on Glass Meridian.,voice18B0.mp3,23.54,27.8,routed / listen pending,subtitle
 01d9a73f6f94e032,BIT,I–II,lounge,May I sing the second part?,take23D.mp3,75.405,79.1,new take reviewed / levels checked,subtitle
 d7c74e146a343d7d,BIT,I / shared,B8,Meet Ira east of the item shop in Sable City.,voice18B8.mp3,4.01,9.29,routed / listen pending,subtitle
-e52be4ff8fa0acd4,BIT,I,selene.interact,My insurance only covers emotional damage.,bit17.mp3,83.47,87.55,routed / listen pending,subtitle
+e52be4ff8fa0acd4,BIT,"I,shared","entrances, selene.interact",My insurance only covers emotional damage.,bit17.mp3,83.47,87.55,routed / listen pending,subtitle
 887fc588b887812f,BIT,IV,black-orchard.visit12,My service manual has the missing note. It’s the factory reset tone.,voice18B0.mp3,36.69,42.65,routed / listen pending,subtitle
 3cdf115316e917aa,BIT,I,dialogue.memory,My shift is still in progress.,bit17.mp3,22.77,25.95,routed / listen pending,subtitle
 5449a711988a1e55,BIT,I,selene.interact,New passenger detected. Please keep all six hands inside the vehicle.,14-cast.mp3,11.82,17.835,routed / listen pending,subtitle
@@ -209,6 +210,7 @@ fbac2e6914208779,BIT,shared,nightpost,There are sixty seconds of static.,take23N
 7a4acb90a1113b28,BIT,I / shared,B8,V • Cathedral saved. The previous manual save is kept in Saves.,voice18B8.mp3,79.93,85.21,routed / listen pending,subtitle
 d8b03085f95d957f,BIT,I / shared,B8,VI • Pier Nine saved. The previous manual save is kept in Saves.,voice18B8.mp3,85.65,91.34,routed / listen pending,subtitle
 7cebb0d0f9a52e64,BIT,I–II,lounge.begin9,Vex? The receiver in the southwest corner is printing something.,take23F.mp3,17.395,21.94,new take reviewed / levels checked,subtitle
+1ad229e1d9c3ec09,BIT,shared,"chess.reveal22, entrances","WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!",entrance12.mp3,0,6.05,routed / listen pending,subtitle
 4f4a8a1dc66a8a9f,BIT,II,choir.deck10,We could try an experiment. I still have the meter.,voice18B0.mp3,134.99,140.15,routed / listen pending,subtitle
 53fb7e61bf5a631c,BIT,V,machine-cathedral.conclude13,"We have two recordings of the same night. In the second one, the doors never open.",voice18B2.mp3,43.49,51.05,routed / listen pending,subtitle
 4e5775839ce84a92,BIT,shared,chess.reveal22,"Well, you did ask for the check.",take23B.mp3,9.555,13.47,chess mix reviewed,subtitle
@@ -245,6 +247,7 @@ bf24de3bd58251b0,CHILD,IV,black-orchard.visit12,"When you come to get me, bring 
 f5ebadcc06bb1331,CLOCK,V,machine-cathedral.visit13,Correct.,,,,subtitle,subtitle
 3c06056c2d69681e,CLOCK,V,machine-cathedral.visit13,Time remaining until absolution.,,,,subtitle,subtitle
 4b6dc9424527f101,CLOCK,VI,memories.use15,Your watch is running backwards. Your pulse has politely agreed to keep up.,,,,subtitle,subtitle
+b3c9f33d0507295f,COLLECTOR 07,shared,entrances,Nine million dead passengers!,entrance2.mp3,0,3.05,routed / listen pending,subtitle
 47d195e8e2b8569b,CONDUCTOR,IV,black-orchard.visit12,"When the choir takes a breath, will you give it back?",,,,subtitle,subtitle
 00532785e0a52983,CONFESSIONAL,V,machine-cathedral.visit13,State the worst thing you have ever done.,,,,subtitle,subtitle
 7aa98426480504cc,COPY,III,glass-meridian.main11,And I would like my Sundays back.,,,,subtitle,subtitle
@@ -259,6 +262,7 @@ c8a94dcf106e30ce,COPY,III,glass-meridian.arrival11,You brought eight million. As
 86948be6aa6933ab,COURIER,III,glass-meridian.arrival11,We kept your passengers off the books. Our own census is tonight. Anyone without a body gets erased.,,,,subtitle,subtitle
 224df93bdffcdec8,COURSE LOCKED,I–II,peregrine.shipWin,"Visit the lounge to unlock duets, then take the cab to Selene. Defeat the loader at Pier Nine and choose Board the ark.",,,,subtitle,subtitle
 ba8ce3cdf84b384c,CRADLE,IV,black-orchard.visit12,Three verses open the nursery. ,,,,subtitle,subtitle
+ebba864509ba0201,CROWN OF LARVAE,shared,entrances,"One egg remains, Kesh. Kneel, and I shall let it hatch.",entrance8.mp3,0,6.35,routed / listen pending,subtitle
 32fe35754325fb5e,CUSTODIAN,I–II,lounge.resolve9,Correction recorded. One passenger remains in storage.,,,,subtitle,subtitle
 4cd260f7a4c7b212,CUSTODIAN,I–II,lounge.receiver,For transport. Storage is billed separately.,,,,subtitle,subtitle
 66637f7e4a197d28,CUSTODIAN,II,choir.bind10,Thank you for confirming the archive copy. Deletion scheduled.,,,,subtitle,subtitle
@@ -282,6 +286,7 @@ cc4cac539405a8b1,FERRYMAN,III,glass-meridian.flood11,The old platform is dry. I 
 9a519e4769bb111b,FIRST MOUTH,IV,black-orchard.heart12,We remember your hand growing around it.,,,,subtitle,subtitle
 87def63352615ae1,FIRST VOICE,IV,black-orchard.visit12,"Close your eyes, my little coal.",,,,subtitle,subtitle
 60e542a75906db33,HELM,I–II,peregrine.arkStory,Two signatures required. Recruit Atlas in the hangar and Kesh in the Seed Vault.,,,,subtitle,subtitle
+9b5d6fafa999e2f6,INSPECTOR,shared,"chess.reveal22, entrances","White rook, illegally parked on B6. I’m impounding the taxi.",entrance13.mp3,0,6,routed / listen pending,subtitle
 2387f6a93b4fccd0,IRA,shared,Last Post,Follow the bells into the Hollow.,voice18I9.mp3,18.39,22.24,routed / listen pending,subtitle
 552d865e1cad8936,IRA,I,spells.postStory,He always did that so I could read the stars through it.,voice18I9.mp3,41.62,48.14,routed / listen pending,subtitle
 a60e5f63f2658df5,IRA,shared,Last Post,He sent me a postcard this morning.,voice18I9.mp3,9.37,13.66,routed / listen pending,subtitle
@@ -315,7 +320,7 @@ c70f6d6263cca4c2,KESH,V,machine-cathedral.birth13,And the gods?,voice18K1.mp3,14
 de5b2288648b1193,KESH,IV,black-orchard.truth12,His mother put him under my roots. She came back every evening to tell him about her day.,voice18K0.mp3,93.476,103.811,routed / listen pending,subtitle
 9ce5b4b40fcb5e58,KESH,III,glass-meridian.end11,Home. The Black Orchard.,voice18K1.mp3,100.44,103.2,routed / listen pending,subtitle
 c4fecaaa83dce3d1,KESH,I–II,lounge.resolve9,How will their families find them?,voice18K1.mp3,118.84,122.6,routed / listen pending,subtitle
-9edcc70d450dae76,KESH,I–II,shipLines,"I am Kesh, keeper of the garden.",voice18K0.mp3,5.022,9.673,routed / listen pending,subtitle
+9edcc70d450dae76,KESH,shared,entrances,"I am Kesh, keeper of the garden.",voice18K0.mp3,5.022,9.673,routed / listen pending,subtitle
 339477d706149d4b,KESH,IV,black-orchard.truth12,I called them. The fire hurt. I knew what would happen to them.,voice18K0.mp3,123.97,131.721,routed / listen pending,subtitle
 8dfbd88eec484b09,KESH,IV,black-orchard.win12,I could feel every pilot trying to turn.,voice18K0.mp3,84.464,89.631,routed / listen pending,subtitle
 c17cc21247091622,KESH,VI,memories.second15,I cut the roots. I can still hear every pilot when I close my eyes.,voice18K2.mp3,14.261,21.612,routed / listen pending,subtitle
@@ -339,7 +344,7 @@ bc3944b7634d231a,KESH,IV,black-orchard.visit12,It keeps growing.,voice18K0.mp3,4
 50f5748d7a5f5ba0,KESH,IV,black-orchard.end12,Kesh. I would like to be eight.,voice18K1.mp3,60.74,64.9,routed / listen pending,subtitle
 558326e6f9190343,KESH,IV,black-orchard.win12,Listen to the second bell.,voice18K0.mp3,72.521,76.114,routed / listen pending,subtitle
 ad4f0adca7925272,KESH,IV,black-orchard.visit12,Look in the Egg field first. West of the path.,voice18K0.mp3,43.588,49.766,routed / listen pending,subtitle
-aaf5ecc68f065403,KESH,I–II,shipLines,My claws are yours.,voice18K0.mp3,15.824,18.52,routed / listen pending,subtitle
+aaf5ecc68f065403,KESH,shared,entrances,My claws are yours.,voice18K0.mp3,15.824,18.52,routed / listen pending,subtitle
 38139ae18cbfb878,KESH,IV,black-orchard.visit12,Neither one would speak to me after that.,voice18K0.mp3,64.071,69.238,routed / listen pending,subtitle
 9df7e581dcd8424c,KESH,IV,black-orchard.end12,No. You can come and go. All of you can.,voice18K1.mp3,23.84,29.4,routed / listen pending,subtitle
 a80971301128c525,KESH,IV,black-orchard.truth12,One evening I answered. She dropped her basket.,voice18K0.mp3,103.936,109.103,routed / listen pending,subtitle
@@ -372,7 +377,7 @@ e6fb4fe11d894283,KESH,IV,black-orchard.visit12,Those are my teeth.,voice18K0.mp3
 34b23cfbe8cc3287,KESH,IV,black-orchard.win12,Yes.,voice18K0.mp3,82.543,84.339,routed / listen pending,subtitle
 8663067ce20d8106,KESH,I–II,lounge,Yes. Your hand is the second half of the song.,voice18K1.mp3,107.34,112.9,routed / listen pending,subtitle
 949d00a1cd525168,KESH,IV,black-orchard.win12,You said you had no mouth. I was so relieved.,voice18K0.mp3,76.24,82.418,routed / listen pending,subtitle
-7cbf75d56baefc90,KESH,I–II,shipLines,You speak the language of my hive.,voice18K0.mp3,0.081,4.877,routed / listen pending,subtitle
+7cbf75d56baefc90,KESH,shared,entrances,You speak the language of my hive.,voice18K0.mp3,0.081,4.877,routed / listen pending,subtitle
 1d49307e80c59664,KESH,shared,quarters,Your blue sun has put my garden to sleep.,take23K.mp3,35.925,40.71,new take reviewed / levels checked,subtitle
 74857d89213398ce,KESH,IV,black-orchard.truth12,You’re standing on my tongue.,voice18K0.mp3,89.757,93.35,routed / listen pending,subtitle
 be5f792494516fff,KIO,I,selene.interact,The spell shop is just across the road.,24-media.mp3,9.38,11.82,routed / listen pending,subtitle
@@ -402,6 +407,7 @@ d33dde5531d28f68,MAKER,III,glass-meridian.main11,I’ve got my best hands on for
 fc0446f908df9795,MARA,II,choir.finish10,We can put her up. Dad’s making the spare bed.,,,,subtitle,subtitle
 e4e57b93089019c1,MARA,III,glass-meridian.arrival11,Your list reached us. They’re calling the roll tonight. Anyone without a body gets erased.,,,,subtitle,subtitle
 05e9d9326b55378a,MEDIC,I,selene.interact,One free medkit. Don’t tell my supervisor.,,,,subtitle,subtitle
+7274d02fbd06060b,MOTHER BRINE,shared,entrances,"Hush, Senna. You’ll wake the names sleeping under the water.",entrance6.mp3,0,6.4,routed / listen pending,subtitle
 d7bc64c611eb9e34,MOTHER,I,mother,I promised I would take the next one.,16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3,15.78,20.765,routed / listen pending,subtitle
 2c980493f9992aa9,MOTHER,I,mother,I saved everyone I could in the flight recorder.,16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3,4.8,9.835,routed / listen pending,subtitle
 64aed39b0debfa91,MOTHER,I,mother,I’m coming home.,16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3,27.2,29.885,routed / listen pending,subtitle
@@ -438,7 +444,7 @@ dec00e302c7f818e,ORRA,V,machine-cathedral.ritual13,Bell. Your clapper is broken.
 e0806c596c3608c8,ORRA,V,machine-cathedral.birth13,Every machine in the building could spare one second. So I asked them. The lifts stopped. The clocks skipped. Even the little kettle in the nurses’ room went cold.,voice18O1.mp3,61.34,74.2,routed / listen pending,subtitle
 24a12bda6fbb645a,ORRA,V,machine-cathedral.approach13,Four of them are mine.,voice18O0.mp3,59.288,62.537,routed / listen pending,subtitle
 5446f88ad700a563,ORRA,V,machine-cathedral.visit13,Four taps on the maintenance plate. Your mother showed us how. Even a child could ask a lift to come down.,voice18O0.mp3,98.278,108.623,routed / listen pending,subtitle
-fd181d79d5259c6c,ORRA,V,machine-cathedral.ritual13,Good. You remember how.,voice18O1.mp3,7.84,10.5,routed / listen pending,subtitle
+fd181d79d5259c6c,ORRA,"V,shared","entrances, machine-cathedral.ritual13",Good. You remember how.,voice18O1.mp3,7.84,10.5,routed / listen pending,subtitle
 977b8af921b84f5b,ORRA,V,machine-cathedral.approach13,I came from the temple as soon as the bells began. My name is Orra. I knew your mother.,voice18O0.mp3,49.815,59.193,routed / listen pending,subtitle
 4226cb9b7e0fbe5e,ORRA,shared,quarters,I can hear the prayer even with the pipes out.,,,,subtitle,subtitle
 7ad813088aab9aaa,ORRA,V,machine-cathedral.birth13,I did. I was the relay in the wall.,voice18O1.mp3,33.64,38.3,routed / listen pending,subtitle
@@ -488,7 +494,7 @@ f18b3172550ee84d,ORRA,IV,black-orchard.visit12,This is the prayer we sing to wak
 fb288661f0d0ffb3,ORRA,V,machine-cathedral.approach13,Turn the radio off. It knows my baptismal name.,voice18O0.mp3,44.751,49.719,routed / listen pending,subtitle
 bd46d7d61688fde9,ORRA,VI,memories.approach15,We cut power to the Cathedral. Why can I still hear a clock?,voice18O2.mp3,28.234,35.168,routed / listen pending,subtitle
 b3a5277b8a123213,ORRA,V,machine-cathedral.visit13,We used to call it sunrise.,voice18O0.mp3,130.708,134.386,routed / listen pending,subtitle
-40973786ff5c5c4e,ORRA,V,machine-cathedral.birth13,"When I dream, I still see the room from the ceiling.",voice18O1.mp3,10.89,16.45,routed / listen pending,subtitle
+40973786ff5c5c4e,ORRA,"V,shared","entrances, machine-cathedral.birth13","When I dream, I still see the room from the ceiling.",voice18O1.mp3,10.89,16.45,routed / listen pending,subtitle
 3b09d6682ada5cb6,ORRA,V,machine-cathedral.visit13,Why?,voice18O0.mp3,139.117,140.859,routed / listen pending,subtitle
 7e09bd785e3d1256,ORRA,V,machine-cathedral.conclude13,Yes.,voice18O1.mp3,132.04,133.7,routed / listen pending,subtitle
 abad684c7bdc80d0,ORRA,V,machine-cathedral.won13,You can. I’ve pulled the order out of your chest.,voice18O1.mp3,113.79,118.95,routed / listen pending,subtitle
@@ -537,7 +543,9 @@ dae940d20fbf510e,REGISTRAR,III,glass-meridian.main11,The city is empty. The city
 dd41b25b36ac77ea,RIGHT EAR,VI,memories.approach15,This is Senna at Pier Nine. Please don’t send him back.,voice18S2.mp3,18.414,24.029,routed / listen pending,subtitle
 8efcee7702784367,RIN,I,selene.interact,All six recovered. Here’s your 200 credit bonus.,,,,subtitle,subtitle
 0e5f162cc506f5b2,RIN,I,selene.interact,Six stashes in every district. Bring me the six from Sable for a bonus.,,,,subtitle,subtitle
+2e0a3d9d52e213b9,ROADKILL REX,shared,entrances,Get off my road! I’ve nearly got the sun on the hook!,entrance3.mp3,0,6.35,routed / listen pending,subtitle
 1ff5605a41382536,ROSTER,VI,memories.use15,On duty • Senna. Relief • Senna. Next of kin • Please leave this line blank.,,,,subtitle,subtitle
+ee2f79215846ef10,SAINT NOBODY,shared,entrances,"Give me your wrist, Orra. We kept your little bracelet.",entrance4.mp3,0,5,routed / listen pending,subtitle
 954f2c534499b676,SAINT ZERO,V,machine-cathedral.visit13,I’m the part of her that learned how to keep still. She left me here to hold the doors open.,,,,subtitle,subtitle
 5998727d8114edd3,SAINT ZERO,V,machine-cathedral.visit13,My hands hurt.,,,,subtitle,subtitle
 183180ae41573b8c,SAINT ZERO,V,machine-cathedral.conclude13,On three.,,,,subtitle,subtitle
@@ -630,7 +638,7 @@ acd8d430b662b0b5,SENNA,V,machine-cathedral.conclude13,"Vex, I remember sitting o
 20e6697ae1f53e7c,SENNA,VI,memories.finish15,We could keep both memories. You get to say no.,voice18S1.mp3,40.105,44.704,routed / listen pending,subtitle
 933164bd2fba54ea,SENNA,VI,memories,We used to leave each other notes inside the clock.,voice18S2.mp3,44.843,50.018,routed / listen pending,subtitle
 ad05588495db0989,SENNA,shared,quarters,What do you see?,,,,subtitle,subtitle
-a9a3f902b8818e5d,SENNA,shared,S1,Will I still know which ones were mine?,voice18S1.mp3,104.683,108.512,routed / listen pending,subtitle
+a9a3f902b8818e5d,SENNA,shared,entrances,Will I still know which ones were mine?,voice18S1.mp3,104.683,108.512,routed / listen pending,subtitle
 901b0e1eb4feaa44,SENNA,VI,memories.approach15,Will you come in with me? You can leave whenever you like.,voice18S3.mp3,27.14,32.7,routed / listen pending,subtitle
 c1cf3e1a5829aa16,SENNA,shared,S1,Yes. I could see you. You read the little sign I made.,voice18S1.mp3,93.019,98.387,routed / listen pending,subtitle
 229d466892302eb4,SENNA,shared,S1,You came yesterday. And the day before. I can’t keep making you a house to walk into.,voice18S1.mp3,75.577,82.771,routed / listen pending,subtitle
@@ -638,7 +646,7 @@ bc1c884e9c38c2b9,SENNA,shared,S1,You can come in. Just don’t let him see me lo
 4526f9261d12cc6a,SENNA,shared,S1,You can stop the clock. Don’t stop me.,voice18S1.mp3,100.827,104.656,routed / listen pending,subtitle
 838dca7691a543f3,SENNA,VI,memories.approach15,You have my ticket. I think I have yours.,voice18S3.mp3,22.34,26.7,routed / listen pending,subtitle
 664a124d51bfdc57,SENNA,shared,S1,You know you don’t have to.,voice18S1.mp3,114.519,117.675,routed / listen pending,subtitle
-86647042cde8f0e1,SENNA,shared,S1,You remembered.,voice18S1.mp3,63.817,65.531,routed / listen pending,subtitle
+86647042cde8f0e1,SENNA,shared,entrances,You remembered.,voice18S1.mp3,63.817,65.531,routed / listen pending,subtitle
 d7869f08db7ff098,SENTENCE,V,machine-cathedral.visit13,Correct.,,,,subtitle,subtitle
 dcd55a3813932521,SENTENCE,V,machine-cathedral.visit13,You will dream the same twenty seconds until the victim forgives you.,,,,subtitle,subtitle
 ceeff3bd383edc93,SERVICE TAG,V,machine-cathedral.visit13,ORRA • Operating Room Relay Array. Four manual contacts. Two remote contacts.,,,,subtitle,subtitle
@@ -669,6 +677,7 @@ b34ed1630dc9c8ef,SYSTOLE,V,machine-cathedral.visit13,I have never missed a breat
 01bae23a0a5a5195,SYSTOLE,V,machine-cathedral.conclude13,Is there a garden near here?,,,,subtitle,subtitle
 8f50207ed2eff6f0,TERMINAL,I,spells.postStory,Registered mail only. Bring the card from Ira in Sable City.,,,,subtitle,subtitle
 467109f79f571e94,THE CLOCK,VI,memories.finish15,Six hundred and sixty.,,,,subtitle,subtitle
+7194d3d00806a2c0,THE FIRST MOUTH,shared,entrances,"Six graves. Six little seeds. I know your real name, Kesh.",entrance9.mp3,0,6.75,routed / listen pending,subtitle
 1192926306909de2,THE LINE,VI,memories.use15,Bit hums until the shaking stops.,,,,subtitle,subtitle
 136f77cb4fe89b74,THE NAVE,V,machine-cathedral.approach13,Visit the three machine gods. Put Orra in Formation to invoke their powers.,,,,subtitle,subtitle
 ac6affd7b1bdb7d7,THE ORCHARD,IV,black-orchard.end12,A single branch breaks. Every fruit falls at once.,,,,subtitle,subtitle
@@ -680,18 +689,23 @@ b59203e11b0c3a86,THE PROMISE,VI,memories.last15,Someone. Will. Stay.,,,,subtitle
 8d4d3308d168fd95,THE PROMISE,VI,memories.last15,You promised those people someone would stay. Shall I play it back?,,,,subtitle,subtitle
 eedbc600639263d4,THE QUORUM,III,glass-meridian.main11,Do any of you occupy a body?,,,,subtitle,subtitle
 2a7adbcbf9cc570f,THE ROLL,III,glass-meridian.main11,"Find the Furnace, Stage and Lighthouse in any order. Jobs tracks your progress.",,,,subtitle,subtitle
+8d4a794a8efe21d7,THE SLEEPLESS,shared,entrances,I counted every night you slept. Who do you think kept watch?,entrance7.mp3,0,6.55,routed / listen pending,subtitle
+df51f315b22fa21f,THE SWITCHBOARD,shared,entrances,"Please hold, Vex. Your mother has been waiting eighteen years.",entrance1.mp3,0,6.1,routed / listen pending,subtitle
+8d650f239eb72369,THE UNMAKER,shared,entrances,I forged the first god.,entrance5.mp3,0,3.05,routed / listen pending,subtitle
 37114620c937e5d5,THE VICAR,V,machine-cathedral.visit13,Because I have been asking to die since the first minute.,,,,subtitle,subtitle
 00cd16400f646011,THE VICAR,V,machine-cathedral.conclude13,I had forgotten how short a second was.,,,,subtitle,subtitle
 ec23ed2c652331a6,THE VICAR,V,machine-cathedral.visit13,My daughter. I have spent nine centuries looking for someone who knows how to say no.,,,,subtitle,subtitle
 f13f38b11383de50,THE VICAR,V,machine-cathedral.visit13,Then why can I still feel someone sitting in it?,,,,subtitle,subtitle
 3dac615f46ae3402,THE VICAR,V,machine-cathedral.approach13,"Welcome home, little circuit.",,,,subtitle,subtitle
 6c8014655bcae8f4,THE VICAR,V,machine-cathedral.conclude13,Will you break me?,,,,subtitle,subtitle
+a33c5f1f97f793e7,THE WHITE ROOK,shared,entrances,"Checkmate, Atlas. And Bit? Your taxi is impounded.",entrance10.mp3,0,6.1,routed / listen pending,subtitle
 587e70a817794c18,THIRD VOICE,IV,black-orchard.visit12,So the sun can find its way back.,,,,subtitle,subtitle
 12f35056e2b6bdcb,TIME CARD,VI,memories.won15,Relief overdue. Operator may leave once relieved.,,,,subtitle,subtitle
 75d3f5102e7f6c14,TIMEKEEPER,VI,memories.trial15,Eleven minutes. You have accrued a little overtime.,,,,subtitle,subtitle
 53f2133b46f14cdf,TOLL STONE,IV,black-orchard.visit12,"At birth, ring low. At naming, ring high. At burial, ring low.",,,,subtitle,subtitle
 144dfe89f7b6577f,TWO CUPS,VI,memories.use15,A third answer is available at the last departure.,,,,subtitle,subtitle
 4aab552f857abe0d,UNDER THE GROUND,IV,black-orchard.arrive12,"I am Kesh, keeper of the garden.",,,,subtitle,subtitle
+dc1ecc5e83b58976,VESPER,shared,entrances,"Nice coat, Vex. Check the inside pocket.",entrance0.mp3,0,4,routed / listen pending,subtitle
 a31d89e66eec9cee,VEX,II,choir.deck10,A lunch tin. Two medkits and 85 credits under the sandwiches.,voice18V0.mp3,54.74,59.5,routed / listen pending,subtitle
 ba7bce0c995ca791,VEX,V,machine-cathedral.visit13,All those eyes. Where do they look when nobody is here?,voice18V1.mp3,18.99,23.75,routed / listen pending,subtitle
 a15b2037c7274efb,VEX,V,machine-cathedral.birth13,An operating theatre?,voice18V1.mp3,39.54,41.6,routed / listen pending,subtitle
@@ -716,7 +730,7 @@ dd5795b1e7d57af7,VEX,IV,black-orchard.visit12,How long has that swing been movin
 32b75d78f9dbcde1,VEX,shared,cuts16,I found a way through.,vex16.mp3,10.03,11.74,routed / listen pending,subtitle
 831ad2c31b94821c,VEX,I,combat.tick,I had to pull teeth out of my leg.,voice18V0.mp3,73.99,78.05,routed / listen pending,subtitle
 f5de265db4004b92,VEX,shared,quarters,I know that stop. I was the little boy. Play the tape.,take23V.mp3,6.875,12.3,new take reviewed / levels checked,subtitle
-eb0fc8d14cf8b198,VEX,I–II,peregrine.arkStory,I never told anyone about that.,vex17.mp3,47.27,49.85,routed / listen pending,subtitle
+eb0fc8d14cf8b198,VEX,"I–II,shared","entrances, peregrine.arkStory",I never told anyone about that.,vex17.mp3,47.27,49.85,routed / listen pending,subtitle
 56d485f9381f9f62,VEX,VI,memories.won15,I remember the star. I don’t remember sitting in the cab twice.,vex16.mp3,97.23,101.34,routed / listen pending,subtitle
 856d8926761ba05e,VEX,VI,memories.use15,I remember trying to rub it off.,voice18V1.mp3,61.34,64.7,routed / listen pending,subtitle
 e87c5563aca3514b,VEX,VI,memories.use15,I think he still is.,voice18V1.mp3,48.59,51.35,routed / listen pending,subtitle
@@ -730,7 +744,7 @@ f1ce309039d53ac0,VEX,shared,quarters,It’s a cutting.,take23V.mp3,39.545,42.12,
 ca24c6f9d6a28fed,VEX,shared,nightpost.collect21,"Leave it on, Bit. Let’s take the long way home.",take23W.mp3,24.315,29.4,new take reviewed / levels checked,subtitle
 0102807e9f8a6b62,VEX,shared,quarters,Leave it running. There might be another kid under that bridge.,take23V.mp3,25.915,30.78,new take reviewed / levels checked,subtitle
 5ed13c73fc3c342a,VEX,IV,black-orchard.visit12,Leave it.,voice18V0.mp3,11.24,12.9,routed / listen pending,subtitle
-5af29bfef6ec6e25,VEX,IV,black-orchard.end12,Let them go.,voice18V0.mp3,52.29,54.35,routed / listen pending,subtitle
+5af29bfef6ec6e25,VEX,"IV,shared","black-orchard.end12, entrances",Let them go.,voice18V0.mp3,52.29,54.35,routed / listen pending,subtitle
 5ea35f3d096bb1a2,VEX,shared,cuts16,Let's get you home.,vex16.mp3,108.93,110.79,routed / listen pending,subtitle
 bbf24f97afc4b1bd,VEX,I,dialogue.memory,Let’s check the yellow cab where we landed.,vex17.mp3,17.77,20.85,routed / listen pending,subtitle
 43c826faa8b5a591,VEX,shared,cuts16,Let’s make a little trouble.,vex16.mp3,14.83,16.84,routed / listen pending,subtitle
@@ -741,13 +755,13 @@ bb6b0e0a2d50979e,VEX,I,dialogue.memory,Mum hid their minds in the recorder. Wher
 a908a47e9bdac37c,VEX,I–II,peregrine.arkEnd,"Mum, bring everyone up. We found the ship.",vex16.mp3,43.83,46.94,routed / listen pending,subtitle
 5f57ef060a1d9d75,VEX,VI,memories.use15,"Mum, you’re on the wrong end of the call.",vex16.mp3,93.53,96.44,routed / listen pending,subtitle
 f993a0328da364e4,VEX,V,machine-cathedral.visit13,Mum?,voice18V1.mp3,34.74,36.4,routed / listen pending,subtitle
-b26cb76641e951c4,VEX,II,choir.deck10,Mum? How long have you been waiting?,vex16.mp3,47.73,50.59,routed / listen pending,subtitle
+b26cb76641e951c4,VEX,"II,shared","choir.deck10, entrances",Mum? How long have you been waiting?,vex16.mp3,47.73,50.59,routed / listen pending,subtitle
 4d209d908776a37f,VEX,I,selene.interact,Mum? I kept the porch light on. Even when they knocked the house down.,vex16.mp3,29.18,34.24,routed / listen pending,subtitle
 dee899160e5614d2,VEX,IV,black-orchard.visit12,My reflection’s trying to tell me something.,voice18V0.mp3,13.29,16.65,routed / listen pending,subtitle
 6ef1a476e91ed050,VEX,I,selene.start,Name’s Vex. I fix things that don’t want to be fixed.,vex16.mp3,0.23,3.69,routed / listen pending,subtitle
 0211ee611a09211c,VEX,shared,nightpost,No return address?,take23W.mp3,11.045,13.47,new take reviewed / levels checked,subtitle
 4304f97c2e2d0dac,VEX,I–II,lounge.resolve9,One door at a time. We have a cab.,voice18V1.mp3,5.49,9.55,routed / listen pending,subtitle
-cc00c4ba48203541,VEX,V,machine-cathedral.approach13,"Orra, your hands.",vex16.mp3,76.13,78.04,routed / listen pending,subtitle
+cc00c4ba48203541,VEX,"V,shared","entrances, machine-cathedral.approach13","Orra, your hands.",vex16.mp3,76.13,78.04,routed / listen pending,subtitle
 c4a69d8baf79093e,VEX,IV,black-orchard.visit12,Our footprints lead back to the cab.,voice18V0.mp3,0.29,3.65,routed / listen pending,subtitle
 576d7df906b52126,VEX,shared,cuts16,Pick a door. Any door.,vex16.mp3,7.03,9.34,routed / listen pending,subtitle
 024be456deec0562,VEX,VI,memories.use15,Pick one.,voice18V1.mp3,65.09,66.75,routed / listen pending,subtitle
@@ -773,7 +787,7 @@ dbc648cfd3f24005,VEX,shared,nightpost,That dent in the spoon. Mum used to crack 
 1dbb0394cada4eff,VEX,I–II,lounge,That seed is humming the tune Mum sang when she fixed the cab.,voice18V0.mp3,98.04,103.5,routed / listen pending,subtitle
 7ed22b780027b793,VEX,I,dialogue.invite,That was me. I was waiting for the next one.,vex17.mp3,0.27,3.85,routed / listen pending,subtitle
 f0cc301fffe8a0a1,VEX,I–II,lounge.receiver,That’s me.,voice18V1.mp3,3.44,5.1,routed / listen pending,subtitle
-47a23d19754bc888,VEX,IV,black-orchard.win12,That’s your voice.,voice18V0.mp3,32.59,34.65,routed / listen pending,subtitle
+47a23d19754bc888,VEX,"IV,shared","black-orchard.win12, entrances",That’s your voice.,voice18V0.mp3,32.59,34.65,routed / listen pending,subtitle
 1b862c44282ef905,VEX,V,machine-cathedral.visit13,The counter is still running.,voice18V1.mp3,12.69,15.45,routed / listen pending,subtitle
 2af4e64d9a208675,VEX,VI,memories.finish15,The man who gets into the cab looks exactly like Senna. He asks where we keep the sugar.,voice18V1.mp3,83.74,90.9,routed / listen pending,subtitle
 c8b00b81d95739bc,VEX,II,choir.bind10,The middle key. I got jam in it when I was six.,vex16.mp3,51.33,54.84,routed / listen pending,subtitle

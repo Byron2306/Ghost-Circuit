@@ -21,7 +21,7 @@ function accuse22(){
  ui('ATLAS   /   PRESENT YOUR EVIDENCE','How did the rook get past A2?',['Clock hack',wrong],['Took a cab',reveal22],['Pawn swap',wrong],['Board',()=>chess22(false)])
 }
 function reveal22(listen=false){
- talk(['ATLAS|You put your rook in a taxi.','BIT|You said I couldn’t move it through the pawn.','ATLAS|You left the board.','BIT|The rook was a passenger. I was working.','ATLAS|You charged me two credits.','BIT|Well, you did ask for the check.','ATLAS|Again. This time I am playing as the city.','BIT|Why is there a parking inspector on B6?'],()=>{
+ talk(['ATLAS|You put your rook in a taxi.','BIT|You said I couldn’t move it through the pawn.','ATLAS|You left the board.','BIT|The rook was a passenger. I was working.','ATLAS|You charged me two credits.','BIT|Well, you did ask for the check.','ATLAS|Again. This time I am playing as the city.','BIT|Why is there a parking inspector on B6?',"INSPECTOR|White rook, illegally parked on B6. I’m impounding the taxi.","BIT|WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!","ATLAS|You charged me two credits."],()=>{
   if(listen===true)return chess22(false)
   if(!flags.bond22_4)set22('bond22_4',true)
   pairMenu22(4)

@@ -1,4 +1,6 @@
-# R24C • Legendary Hunts
+# R24D • Legendary Hunts
+
+R24D adds 12 boss speeches, 16 short cuts from the crew recordings, a new vocoded Bit outburst and a parking inspector. The latter two appear in the eleven-line argument on the Peregrine. Press P then Hear argument at the title. Dialogue volume and ducking apply to introductions.
 
 Run qa/hunts.js through qa/verify.py. It traverses each seal route and plays all 12 weakened practice fights through the turn system. Campaign tests shorten encounters to verify defeat, retreat, first-clear checkpoints and all 12 weapon effects in regular combat. The title simulator and campaign have separate reward rules.
 
@@ -16,7 +18,7 @@ Run CHROME=/path/to/chromium python3 qa/verify.py after building. Use an isolate
 
 ## R23 • Resonance
 
-Open Ghost-Circuit-R24C.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
+Open Ghost-Circuit-R24D.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
 
 ## Listen
 

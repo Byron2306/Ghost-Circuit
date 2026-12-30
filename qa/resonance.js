@@ -13,9 +13,9 @@ async ()=>{
  title();open22();$('nav').children[6].click()
  ok(auto17,'automatic argument preview')
  auto17=false
- for(let i=0;i<8;i++){
+ for(let i=0;i<11;i++){
   await ready()
-  const n=i%2?'BIT':'ATLAS',a=audio23[n[0]]
+  const n=i===8?'INSPECTOR':i%2?'BIT':'ATLAS',a=i===8?partsD[13][1]:i===9?partsD[12][1]:audio23[n[0]]
   ok(playing===a&&speaker===n&&shot17.index===i+1,'cast '+i)
   ok(playing.currentTime<playing.stopAt&&playing.stopAt===cueIndex18.get(key18(n,shot17.msg))[2],'stop '+i)
   if(i===0){

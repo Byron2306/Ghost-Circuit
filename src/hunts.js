@@ -116,7 +116,7 @@ function briefH(id){
  entryH=id;bookH=id>>2;mode='briefH'
  const r=dossiers24[id],owner=id>>1,allowed=practiceH||squad().slice(0,4).some(p=>p.i===owner)
  ui(r[1].toUpperCase()+'  /  '+names24[owner]+' • '+weaponH(id),allowed?r[6]:'Recruit '+names24[owner]+' and put them in the front four using Formation.',
- ['Enter lair',allowed?()=>enterH(id):null],['Intel',()=>ui(r[2]+'  /  '+r[3],r[7]+' ★ '+r[9],['Back',()=>briefH(id)])],['Hunts',()=>boardH()])
+ ['Enter lair',allowed?()=>enterH(id):null],['Intel',()=>ui(r[2]+'  /  '+r[3],r[7]+' ★ '+r[9],['Back',()=>briefH(id)])],['Hunts',()=>boardH()],...(practiceH?[['Watch intro',()=>introD(true)]]:[]))
 }
 function paintBoardH(){
  if(mode==='hunts'){
@@ -167,7 +167,7 @@ function enterH(id){
 function lairUI(note=''){
  const a=mazeH,r=dossiers24[entryH]
  ui(r[1].toUpperCase()+'  /  '+a.n+' OF 3',note||(a.n===3?'Seal broken. The boss starts at 80% HP.':'Touch 1 → 2 → 3 for a weaker boss, or go straight to the skull. Tap a tile or use WASD.'),
- ['Challenge',()=>startH()],['Intel',()=>lairUI(r[7])],['Hunts',()=>boardH()])
+ ['Challenge',()=>introD()],['Intel',()=>lairUI(r[7])],['Hunts',()=>boardH()])
 }
 const openTileH=(x,y)=>x>=1&&x<=17&&y>=1&&y<=9&&!mazeH.walls.has(y*19+x)
 function travelH(event){
@@ -185,7 +185,7 @@ function stepH(x,y){
  const a=mazeH
  if(!openTileH(x,y))return
  a.x=x;a.y=y
- if(x===9&&y===2)return startH()
+ if(x===9&&y===2)return introD()
  const s=a.order.findIndex(k=>a.seals[k][0]===x&&a.seals[k][1]===y)
  if(s===a.n){a.n++;beep(420+a.n*100,.25,1100);lairUI(echoesH[entryH][s]+(a.n===3?' ◆ Boss HP −20%.':''))}
  else if(s>a.n)lairUI('Seal dormant. Find '+(a.n+1)+' first.')

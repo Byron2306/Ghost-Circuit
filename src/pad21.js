@@ -16,6 +16,7 @@ function poll21(pad){
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5)
  held21=down;held21[20]=!!nav
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
+ if(!modal&&back&&mode==="introD")return endD(false)
  if(!modal&&back&&['lairH','briefH','hunts','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
  if(!modal&&back&&['deck22','chess22'].includes(mode))return mode==='deck22'&&room22===-1?leave22():deck22()
  if(modal){

@@ -16,6 +16,14 @@
   }
   ok(a.n===3,'seals '+i)
   click(0)
+  ok(mode==='introD'&&shotD.index===0,'intro '+i)
+  reduce=false
+  for(let step=0;step<duetsD[i].length;step++){
+   t+=1.3;drawIntroD()
+   ok(shotD.index===step&&shotD.cue?.[0] instanceof Audio,'voice '+i+'/'+step)
+   click(0)
+  }
+  reduce=true
   const f=enemy
   ok(f.max===Math.round((1820+230*(i>>1)+110*(i%2))*.8),'discount '+i)
   let phase=false,heavy=false,end=false
@@ -51,7 +59,7 @@
   const i=id>>1
   flags.order=[i];flags[key24(i)]=1|((id%2)<<6);flags[slotB24(i)]=1+id%2
   const location=[zone,X,Y,kit,credits,xp].join()
-  huntsH();briefH(id);enterH(id);startH()
+  huntsH();briefH(id);enterH(id);stepH(9,2);click(2)
   if(!id){
    team.forEach(u=>u.hp=0);kit=0;anim={p:enemy,q:team[0],time:t-3,d:1,len:1,wind:true,sounded:true}
    tick(.01);ok(mode==='lostH'&&!awakeH(id)&&kit===savedKit,'loss');click(0)

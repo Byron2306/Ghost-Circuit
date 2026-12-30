@@ -115,7 +115,8 @@ function scene(){
   c.save();c.translate(240,0);c.scale(cv.width/480,1);c.translate(-240,0)
   c.drawImage(bg,0,0,480,270);c.restore()
   rect(-margin16,0,cv.width,270,'#070d29bf')
-  tableau17()
+  if(speaker==='INSPECTOR'&&aboard22){board22();rect(108,98,264,53,dark);txt('PARKING VIOLATION',240,119,17,pink);txt('B6   /   CAB 07   /   IMPOUNDED',240,139,11,gold)}
+  else tableau17()
  }else{
   let pan=pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
   let w=cv.width+18,h=Math.round(w*9/16)
@@ -129,7 +130,9 @@ function scene(){
   if(k===2||k===1)for(let j=0;j<3;j++)ring(focus,144,82+((time*8+23*j)%69),col+'55',1)
   let otherX=s.partner?face17(s.partner,1-s.side,false,s,0):0
   let x=face17(speaker,s.side,true,s,level)
+  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
   rect(-margin16,240,cv.width,30,'#070b20')
+  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
   rect(-margin16,240,cv.width,1,'#394364')
   rect(x-58,239,116,2,col)
   txt(speaker,x,260,13,col)

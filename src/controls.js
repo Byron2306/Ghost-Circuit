@@ -16,6 +16,7 @@ onkeydown=e=>{
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
   if(e.key.toLowerCase()==='y'&&['title','walk','crew'].includes(mode))return huntsH()
+  if(e.key==='Escape'&&mode==='introD')return endD(false)
   if(e.key==='Escape'&&['hunts','lairH','briefH','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
   if(e.key.toLowerCase()==='g'&&['title','walk'].includes(mode))return armory24()
   if(e.key.toLowerCase()==='k'&&['title','walk','crew'].includes(mode))return open24(mode==='crew'&&tab==='Crew'?members()[sel].i:0)
@@ -71,4 +72,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24C  •  LEGENDARY HUNTS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24D  •  LEGENDARY HUNTS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}

@@ -24,7 +24,7 @@ function clip7(a,s,e){
  const ticket=ticket18
  playing=a;a.volume=volume23();a.playbackRate=1;a.preservesPitch=true
  a.stopAt=e;a.currentTime=Math.max(0,s)
- let shot=mode==='talk'?shot17:null
+ let shot=mode==='talk'?shot17:mode==='introD'?shotD:null
  if(shot){shot.hadAudio=true;setStatus23(shot,'LOADING')}
  balance23(1)
  const fail=()=>{if(ticket===ticket18){if(shot){shot.hadAudio=false;setStatus23(shot,'TEXT • RETRY')}silence()}}
