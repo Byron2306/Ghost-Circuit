@@ -1,4 +1,12 @@
-# Ghost Circuit R25F • The Last Amen
+# Ghost Circuit R25G • No Charge
+
+Use **Shift+M** or **Field Files → Clinic**. Rehearse all six calls from the title without affecting saves. Open the clinic while walking to put Bit in charge and start the campaign chain. Each successful call autosaves, adds a medkit once and raises Patch by 1 HP for every standing ally, up to 40. Save all 18 to open Briggs’s private channel.
+
+* Select a bed and clear its sockets from left to right. Each tool costs a turn. A surge takes two ticks instead of one. Complete a bed on its last tick to save it. Attach the free bypass once to protect one bed during the next two turns.
+* Operate with arrows, WASD, buttons or adjacent taps. Stitch contacts 1–3 in order and exit at X before charge runs out. A switch (!) swaps which valves you can cross. Thread cannot cross itself.
+* Undo with **U**. Hints, rewinds, rewiring and wrong tools cost the gold star for this attempt. Restart triage for a fresh attempt. **Esc** leaves an unfinished call.
+
+## The Last Amen
 
 Press **Shift+R** or choose **Field Files → Rites**. The title screen offers a disposable rehearsal of all six rites. During a campaign recruit Orra at the Temple of Static first. Entering the nave makes her field leader. Each completed seal opens the next relic and autosaves. Leaving a puzzle resets its current moves.
 
@@ -68,9 +76,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R25F.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25G.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25F. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25G. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 

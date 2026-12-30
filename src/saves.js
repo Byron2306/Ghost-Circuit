@@ -20,6 +20,7 @@ function check14(d){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
  if(k==='fateK'&&(![1,2,3].includes(v)||f.bloomK!==63||v===3&&f.huskK!==63))fail()
+ if(['savedG','goldG'].includes(k)&&(!num(v,63)||k==='goldG'&&(v&~f.savedG)))fail()
  if(['sealF','mercyF','spentF'].includes(k)&&(!num(v,63)||k!=='sealF'&&(v&~f.sealF)))fail()
  if(k==='fateF'&&(![1,2,3].includes(v)||f.sealF!==63||v===3&&f.mercyF!==63))fail()
  if(['warA','medalA'].includes(k)&&(!num(v,63)||k==='medalA'&&(v&~f.warA)))fail()

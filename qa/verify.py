@@ -6,11 +6,11 @@ from run_campaign import run
 from dialogue import inventory
 from routes import routes
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=os.getenv('CHROME'),args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
+ b=w.chromium.launch(executable_path=os.getenv('CHROME'),args=['--js-flags=--max-old-space-size=280','--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
  p=b.new_page(viewport={'width':1366,'height':768})
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  start=time.monotonic()
- p.goto(Path('Ghost-Circuit-R25F.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
+ p.goto(Path('Ghost-Circuit-R25G.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
  p.wait_for_selector('nav button',timeout=80000)
  perf={'chromium':b.version,'OS':platform.system(),'title_seconds':round(time.monotonic()-start,2)}
  print(perf)
@@ -27,6 +27,7 @@ with sync_playwright() as w:
  print(len(p.evaluate(Path('qa/atlas25.js').read_text())), 'siege checks')
  print(len(p.evaluate(Path('qa/kesh25.js').read_text())), 'biosense checks')
  print(len(p.evaluate(Path('qa/orra25.js').read_text())), 'technomancy checks')
+ print(len(p.evaluate(Path('qa/bit25.js').read_text())), 'clinic checks')
  p.evaluate('title()')
  p.set_viewport_size({'width':375,'height':720})
  p.click('#practice20')

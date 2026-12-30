@@ -20,6 +20,8 @@ onkeydown=e=>{
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.shiftKey&&e.key.toLowerCase()==='m'&&['title','walk','field25'].includes(mode)&&!tour21){e.preventDefault();return openG25()}
+  if(mode==='med25'&&keyG25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.shiftKey&&e.key.toLowerCase()==='r'&&['title','walk','field25'].includes(mode)&&!tour21){e.preventDefault();return openF25()}
   if(mode==='rite25'&&keyF25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.key.toLowerCase()==='o'&&['title','walk','field25'].includes(mode)&&!tour21)return openK25()
@@ -90,4 +92,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25F  •  THE LAST AMEN','Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25G  •  NO CHARGE','Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}

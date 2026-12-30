@@ -1,3 +1,7 @@
+# R25G • No Charge
+
+qa/bit25.js covers rescue paths, failed calls, rewinds, bypass expiry, valve puzzles, campaign and rehearsal isolation, the Briggs conversation, gold and Patch progression.
+
 # R25F • The Last Amen
 
 qa/orra25.js solves all six seals with and without witnesses, checks voice cues, hints, undo, campaign rewards, autosave, the patrol bypass, Relay Station and the combined blessing.
