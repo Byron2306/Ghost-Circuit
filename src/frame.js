@@ -5,7 +5,7 @@ c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
-else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
+else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
@@ -48,7 +48,7 @@ async function init16(){
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
- await Promise.all([warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
+ await Promise.all([broodK25,warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
  prepareH();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})

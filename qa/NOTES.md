@@ -1,3 +1,7 @@
+# R25E • The Hollow Brood
+
+qa/kesh25.js traverses six hive maps in rehearsal and campaign, solves all organs, checks the hunter, undo and revival, replays the first reward, verifies all three endings and restores the campaign autosave before testing ambush bonuses.
+
 # R25D • Weight of Orders
 
 The browser suite runs qa/atlas25.js. It completes all six operations at or below par in the simulator and campaign. Coverage includes invalid commands, undo, heat, hull loss, the rescue interlocks, both verdicts, campaign gates, duplicate medals, save recovery and shield application.

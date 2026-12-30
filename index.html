@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R25D • Weight of Orders</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R25E • The Hollow Brood</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -286,6 +286,8 @@ onkeydown=e=>{
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.key.toLowerCase()==='o'&&['title','walk','field25'].includes(mode)&&!tour21)return openK25()
+  if(mode==='hive25'&&keyK25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.key.toLowerCase()==='x'&&['title','walk','field25'].includes(mode)&&!tour21)return openA25()
   if(mode==='siege25'&&keyA25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.key.toLowerCase()==='z'&&['title','walk','field25'].includes(mode)&&!tour21)return openP25()
@@ -352,7 +354,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25D  •  WEIGHT OF ORDERS','X • Siege   /   Z • Mindwalk   /   B • Netrun. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25E  •  THE HOLLOW BROOD','O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -413,7 +415,7 @@ function navigate(a,b,target){let queue=[[...round(),[]]],seen=new Set()
 for(let k=0;k<queue.length;k++){let [i,j,r]=queue[k],id=i+','+j;if(seen.has(id))continue;seen.add(id)
 if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
-cv.onpointerdown=e=>{if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
+cv.onpointerdown=e=>{if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
 if(!tour21&&zone===file25().z){
  let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
@@ -535,7 +537,7 @@ if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b
 }
 let a=ox+X*T,b=oy+Y*T
 rect(a-9,b+5,18,4,'#071523aa')
-if(mode==='walk')marks25()
+if(mode==='walk'){marks25();trailKesh25()}
 fieldLead25(a,b+11,zone?43:36)
 if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
 if(mode==='map'&&!large()){rect(0,0,480,270,'#070c21fa');mini(50,13,6,true)}
@@ -584,7 +586,7 @@ function themeBar(){
 const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64, 0.64, 0.6, 0.59, 0.64, 0.59, 0.62, 0.63, 0.54, 0.57, 0.55, 0.51, 0.55, 0.51, 0.51, 0.48, 0.48, 0.49, 0.55, 0.55, 0.62, 0.52, 0.53, 0.5, 0.49, 0.48, 0.47, 0.55, 0.62, 0.55, 0.66, 0.52, 0.6, 0.49, 0.54, 0.55, 0.49, 0.53, 0.52, 0.7, 0.98, 0.8, 0.82, 0.71, 0.74, 0.65, 0.61, 0.6, 0.56, 0.56, 0.59, 0.57, 0.53, 0.52, 0.5, 0.47, 0.46, 0.45, 0.43, 0.44, 0.44, 0.44, 0.43, 0.44, 0.42, 0.41, 0.39, 0.4, 0.39, 0.38, 0.39, 0.38, 0.37, 0.37, 0.38, 0.37, 0.36, 0.36, 0.36, 0.34, 0.35, 0.37, 0.36, 0.36, 0.37, 0.37, 0.37, 0.38, 0.38, 0.55, 0.88, 0.76, 0.71, 0.67, 0.66, 0.64, 0.59, 0.61, 0.59, 0.68, 0.6, 0.56, 0.54, 0.53, 0.54, 0.54, 0.6, 0.57, 0.5, 0.52, 0.56, 0.6, 0.49, 0.53, 0.46, 0.52, 0.47, 0.46, 0.48, 0.44, 0.41, 0.43, 0.47, 0.46, 0.43, 0.43, 0.44, 0.44, 0.42, 0.46, 0.44, 0.41, 0.52, 0.43, 0.47, 0.49, 0.45, 0.43, 0.47, 0.54, 0.82, 0.67, 0.62, 0.61, 0.61, 0.6, 0.59, 0.61, 0.57, 0.57, 0.55, 0.53, 0.52, 0.5, 0.51, 0.5, 0.49, 0.5, 0.5, 0.51, 0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.47, 0.47, 0.46, 0.46, 0.45, 0.46, 0.45, 0.46, 0.45, 0.43, 0.44, 0.44, 0.54, 0.58, 0.75, 0.67, 0.47, 0.56, 0.58, 0.52, 0.55, 0.59, 0.69, 0.77, 0.99, 0.79, 0.78, 0.83, 0.77, 0.74, 0.8, 0.74, 0.7, 0.75, 0.74, 0.66, 0.77, 0.63, 0.68, 0.65, 0.6, 0.62, 0.68, 0.64, 0.71, 0.67, 0.69, 0.72, 0.77, 0.69, 0.61, 0.64, 0.65, 0.63, 0.64, 0.66, 0.63, 0.66, 0.65, 0.71, 0.71, 0.78, 0.62, 0.71, 0.64, 0.63, 0.69, 0.63, 0.61, 0.73, 0.7, 0.61, 0.69, 0.8, 1.0, 0.97, 0.91, 0.86, 0.84, 0.86, 0.88, 0.89, 0.82, 0.77, 0.78, 0.83, 0.87, 0.78, 0.71, 0.77, 0.81, 0.84, 0.78, 0.76, 0.73, 0.74, 0.85, 0.8, 0.75, 0.88, 0.82, 0.76, 0.75, 0.82, 0.85, 0.77, 0.77, 0.69, 0.68, 0.68, 0.68, 0.82, 0.83, 0.75, 0.72, 0.75, 0.8, 0.76, 0.73, 0.76, 0.75, 0.81, 0.8, 0.79, 0.95, 0.99, 0.89, 0.92, 0.94, 0.89, 0.91, 0.87, 0.88, 0.79, 0.72, 0.72, 0.87, 0.72, 0.79, 0.68, 0.72, 0.79, 0.76, 0.66, 0.79, 0.75, 0.77, 0.71, 0.78, 0.76, 0.73, 0.73, 0.69, 0.73, 0.75, 0.76, 0.76, 0.74, 0.64, 0.73, 0.74, 0.89, 0.73, 0.78, 0.67, 0.7, 0.71, 0.72, 0.7, 0.79, 0.69, 0.73, 0.72, 0.81, 1.0, 0.88, 0.81, 0.87, 0.85, 0.84, 0.84, 0.84, 0.82, 0.78, 0.8, 0.76, 0.87, 0.77, 0.77, 0.68, 0.63, 0.61, 0.68, 0.7, 0.75, 0.72, 0.69, 0.74, 0.82, 0.75, 0.7, 0.7, 0.64, 0.61, 0.63, 0.69, 0.68, 0.7, 0.69, 0.7, 0.72, 0.8, 0.67, 0.67, 0.64, 0.68, 0.63, 0.65, 0.65, 0.7, 0.73, 0.66, 0.7, 0.84, 1.0, 0.91, 0.9, 0.95, 0.99, 0.96, 0.94, 1.0, 1.0, 1.0, 0.99, 0.97, 0.97, 0.83, 0.92, 0.92, 0.81, 0.69, 0.88, 1.0, 1.0, 0.96, 0.95, 0.89, 0.9, 0.81, 0.82, 0.81, 0.81, 0.74, 0.71, 0.75, 0.72, 0.74, 0.8, 0.89, 0.83, 0.93, 0.84, 0.79, 0.77, 0.82, 0.78, 0.73, 0.8, 0.86, 0.78, 0.75, 0.81, 0.86, 1.0, 1.0, 1.0, 0.99, 0.99, 0.97, 0.97, 0.97, 0.89, 0.84, 0.87, 0.87, 0.98, 0.96, 0.84, 0.83, 0.84, 0.81, 0.83, 0.92, 0.86, 0.76, 0.83, 0.89, 0.86, 1.0, 0.99, 0.84, 0.78, 0.96, 1.0, 0.97, 0.84, 0.74, 0.83, 0.95, 0.96, 1.0, 0.99, 0.86, 0.75, 0.79, 0.79, 0.79, 0.9, 0.92, 0.87, 0.83, 0.82, 0.92, 1.0, 1.0, 0.95, 0.91, 0.97, 0.89, 0.88, 0.89, 0.9, 0.92, 0.9, 0.87, 0.95, 0.8, 0.9, 0.8, 0.76, 0.83, 0.8, 0.75, 0.85, 0.82, 0.84, 0.81, 0.82, 0.83, 0.81, 0.78, 0.78, 0.82, 0.82, 0.84, 0.82, 0.83, 0.69, 0.76, 0.79, 0.93, 0.82, 0.9, 0.78, 0.81, 0.81, 0.77, 0.83, 0.82, 0.72, 0.79, 0.83, 0.86, 1.0, 0.95, 0.91, 0.91, 0.89, 0.91, 0.87, 0.86, 0.9, 0.88, 0.85, 0.81, 0.92, 0.87, 0.8, 0.75, 0.7, 0.69, 0.77, 0.72, 0.71, 0.73, 0.73, 0.79, 0.9, 0.77, 0.77, 0.76, 0.71, 0.76, 0.7, 0.74, 0.73, 0.75, 0.72, 0.74, 0.8, 0.89, 0.78, 0.75, 0.71, 0.75, 0.69, 0.72, 0.7, 0.74, 0.76, 0.71, 0.75, 0.88, 1.0, 1.0, 1.0, 0.96, 0.93, 0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 0.86, 0.82, 0.83, 0.97, 0.98, 1.0, 0.93, 0.87, 0.74, 0.84, 0.78, 0.87, 0.81, 0.76, 0.86, 0.76, 0.8, 0.72, 0.77, 0.87, 0.81, 0.89, 0.95, 0.87, 0.79, 0.74, 0.79, 0.85, 0.87, 0.88, 0.88, 0.76, 0.79, 0.78, 0.89, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 0.94, 0.88, 0.78, 0.86, 0.87, 0.99, 0.82, 0.8, 0.8, 0.76, 0.8, 0.95, 1.0, 0.86, 0.78, 0.68, 0.69, 0.84, 1.0, 0.97, 0.96, 0.91, 0.91, 0.85, 1.0, 0.85, 0.7, 0.69, 0.8, 0.82, 1.0, 0.96, 0.94, 0.77, 0.75, 0.7, 0.76, 0.84, 0.85, 0.84, 0.87, 0.81, 0.92, 1.0, 1.0, 0.96, 0.96, 0.91, 0.92, 0.95, 0.86, 0.9, 0.77, 0.79, 0.83, 1.0, 0.89, 0.96, 0.87, 0.88, 0.87, 0.86, 0.87, 0.87, 0.81, 0.84, 0.76, 0.87, 0.94, 0.93, 0.89, 0.77, 0.86, 0.82, 0.81, 0.83, 0.94, 0.8, 0.81, 0.8, 0.95, 0.81, 0.9, 0.78, 0.81, 0.8, 0.77, 0.82, 0.82, 0.73, 0.78, 0.75, 0.82, 1.0, 0.99, 0.87, 0.91, 1.0, 0.89, 0.97, 0.9, 0.87, 0.87, 0.85, 0.86, 0.94, 0.88, 0.82, 0.74, 0.77, 0.8, 0.77, 0.78, 0.79, 0.72, 0.76, 0.81, 0.88, 0.92, 0.79, 0.79, 0.74, 0.79, 0.7, 0.8, 0.78, 0.79, 0.75, 0.76, 0.83, 0.88, 0.81, 0.76, 0.76, 0.73, 0.85, 0.77, 0.86, 0.81, 0.85, 0.89, 0.86, 0.88]
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
-function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
+function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 if(!music||current===i)return;current=i;songs.forEach((s,j)=>{if(j!==i)s.pause()});balance23(1);songs[i].play().catch(()=>{if(current===i)current=-1})}
 $('#music').onclick=e=>{music=!music;theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
 function effect(k){if(!fx||!ac)return
@@ -780,6 +782,8 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
+ if(k==='fateK'&&(![1,2,3].includes(v)||f.bloomK!==63||v===3&&f.huskK!==63))fail()
  if(['warA','medalA'].includes(k)&&(!num(v,63)||k==='medalA'&&(v&~f.warA)))fail()
  if(k==='recordA'&&(![1,2].includes(v)||f.warA!==63))fail()
  if(k==='orderP'&&(![1,2,3].includes(v)||!f.heardP||!f.senn))fail()
@@ -5075,7 +5079,8 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
- if(!modal&&mode==='siege25'&&siege25.page==='field'&&nav&&!held21[20])driveA25(dx?dx>0?1:3:dy>0?2:0)
+ if(!modal&&mode==='hive25'&&hiveK25.page==='walk'&&nav&&!held21[20])stepK25(dx?dx>0?1:3:dy>0?2:0)
+ else if(!modal&&mode==='siege25'&&siege25.page==='field'&&nav&&!held21[20])driveA25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
  else if(!modal&&mode==='lairH'&&nav&&!held21[20])stepH(mazeH.x+dx,mazeH.y+(dx?0:dy))
@@ -5084,6 +5089,15 @@ function poll21(pad){
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5),stomp=edge(10)
  held21=down;held21[20]=!!nav
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
+ if(!modal&&mode==='hive25'){
+  if(back)return keyK25('escape')
+  if(hiveK25.page==='walk'){
+   if(fire)senseK25()
+   else if(log)shedK25()
+   else if(map)undoK25()
+   return
+  }
+ }
  if(!modal&&mode==='siege25'){
   if(back)return keyA25('escape')
   if(siege25.page==='field'){
@@ -7234,6 +7248,11 @@ function ambush25(){
  if(flags.atlas&&flags.kesh&&flags.warA){
   for(let u of team)if(u.i===4||u.i===5)ward24(u,3*starsA25(flags.warA))
  }
+ if(flags.kesh&&flags.bloomK&&team.some(u=>u.i===4)){
+  if(flags.fateK===2||flags.fateK===3)team.forEach(u=>advance24(u,6))
+  if(flags.fateK===1||flags.fateK===3)team.forEach(u=>ward24(u,8))
+  if(flags.huskK===63)foes[0].mark=true
+ }
  const id=flags.ready25
  if(id===1)foes[0].mark=true
  else if(id===3)pulse++
@@ -7251,7 +7270,7 @@ function open25(){
 function desk25(){
  lab25.page='desk'
  ui('CROWN MERIDIAN   /   FIELD FILES','Six investigations. Practice with the full crew without touching campaign saves, or inspect the former recovery officer’s file.',
- ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25])
+ ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25])
 }
 function back25(){return lab25.home?desk25():roster25()}
 function roster25(){
@@ -7261,7 +7280,7 @@ function roster25(){
  if(pending)note+=' Ready • '+skills25[pending-1][1]+'.'
  ui(names24[i]+'  /  '+skills25[i][0],skills25[i][2]+' '+note,
  ...members().map(p=>[(i===p.i?'◆ ':'')+p.n,()=>{changeLead25(p.i);roster25()}]),
- [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25])
+ [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25])
 }
 const current25=()=>lab25.home?lab25.clue:chapter25()
 const evidence25=()=>lab25.home?lab25.sample:study25()
@@ -8662,6 +8681,452 @@ function hydraulicA25(w,u){
  txt(w.lifted?'SIGNAL FREE':'DISTRESS • 11 YEARS',240,245,11,w.lifted?aqua:pink)
  if(!reduce)ring(ex,209,10+u*20%24,aqua,1,.44)
 }
+// The Hollow Brood. The Hive follows scent, never a real-time clock.
+const broodK25=new Image
+broodK25.src='assets/hiveK.webp'
+let hiveK25
+const chambersK25=[
+ {name:'The moult',ink:'#75ffac',beast:3,voice:'Do not let it learn your name.',
+  sign:'Something knocked on the hull from inside a sealed sample jar. I broke the seal. A whole coastline fell out.',
+  echo:'ATLAS counted the footprints on the beach. All eighty-four tonnes of him left no mark. Something his size had already walked the route, backwards.',
+  scar:'The beach is a cast of my skin. The ocean fills the lines in my palm. Down there, a ship is trying to signal us.',
+  rule:'The hive answers a scent backwards. Exchange sap and ash. Salt stays salt. Sing all five notes.',
+  help:'Start at the right edge of the parent trail. The first answer is SAP.',
+  patrol:[2,3,7,6],nodes:'S..H.P..!.BG',bridges:[[5,6],[2,6],[7,11]]},
+ {name:'Borrowed eggs',ink:'#ffcb61',beast:4,voice:'The Orchard grows a body for every voice it hears.',
+  sign:'The eggs in this room have windows. Behind each, a family is eating supper. They pass the same bowl from window to window.',
+  echo:'A shell opens. Inside is a tiny kitchen with six empty chairs. On the table, an egg with a window. Something taps the glass from our side.',
+  scar:'We leave the clutch warm. A hundred little voices say goodnight in perfect unison. One waits until we turn away to say it again.',
+  rule:'Share nine drops. The middle egg needs twice the left. The right needs one more than the left. Empty the sac.',
+  help:'Try two drops on the left. You can reset the whole clutch for free.',
+  patrol:[4,5,9,8],nodes:'S.!B...H.P.G',bridges:[[1,2],[6,7],[8,9]]},
+ {name:'The drowned choir',ink:'#74dfff',beast:2,voice:'Every voice I carry just held its breath.',
+  sign:'We are under a sea with no surface. Sound arrives before it is made. I hear Vex say goodbye. She is asleep on the ship.',
+  echo:'A glass animal drifts past. Its bell contains the Peregrine. Bit blinks the landing lights. Above us, two stars blink back.',
+  scar:'The water falls upwards. For one second I hear the thing outside the hive trying to whistle through the holes between galaxies.',
+  rule:'Mute every active beat. Each gill flips the beats marked below it. Combine gills until the choir falls silent.',
+  help:'Only the first gill touches beat 1. Work from the left, one beat at a time.',
+  patrol:[1,2,6,5],nodes:'S..P!B...H.G',bridges:[[1,5],[6,10],[2,3]]},
+ {name:'Marrow span',ink:'#ff8285',beast:11,voice:'Stay in the spaces where the lungs used to be.',
+  sign:'The arch above us bears the serial of a Crown gun. Bone has grown around the breech. The weapon is still warm.',
+  echo:'In the marrow a blind creature tends a garden of spent shells. It plants each one point down. It is waiting for the soldiers to grow back.',
+  scar:'The ribs turn towards us. The whole bridge is a feeler. Beyond it, a second bridge rises from another world to touch the first.',
+  rule:'Carry one pulse along every nerve exactly once. Start at A. Revisit joints freely. Spent nerves go dark.',
+  help:'Finish at D. Circle through B and C before taking the long way around the outside.',
+  patrol:[6,7,11,10],nodes:'S.H..!.B.P.G',bridges:[[0,4],[5,9],[2,6]]},
+ {name:'Choir of shells',ink:'#ffedba',beast:12,voice:'It is dreaming of autumn. We never had that season.',
+  sign:'The empty suits stand in rows. Each contains the last breath of a soldier. I can smell which ones believed they were going home.',
+  echo:'An empty shell offers me a cup. Another holds out a basket. I have never told this hive about the woman who came to my roots.',
+  scar:'I peel off the false face. Beneath it is the night sky as seen from the far side. Our sun has a little hook through it.',
+  rule:'One shell is occupied. Only that shell lies. Test the four claims, then isolate the impostor.',
+  help:'Assume each shell is occupied in turn. Its claim must be false and all three others true.',
+  patrol:[5,6,10,9],nodes:'S.P..B.!H..G',bridges:[[0,1],[5,6],[10,11]]},
+ {name:'The outer lid',ink:'#dc98ff',beast:15,voice:'If you hear me asking to come aboard, please count how many of me are already there.',
+  sign:'The stars close for a moment. Now I understand why none of our astronomers ever found the edge of the hive.',
+  echo:'Somewhere outside, a face bends over a microscope. A pin descends through the dark. Every compass on the Peregrine points up.',
+  scar:'It sees us. We are the coloured part of its eye. When it looks at another star, a million of my people call the movement spring.',
+  rule:'Seal three pupils together at 0. Each lid turns two pupils in opposite directions. The rings wrap after 5.',
+  help:'Turn the outer lid twice, then work on the middle. Watch the inner pupil move in reverse.',
+  patrol:[2,6,5,1],nodes:'S..H.PB!...G',bridges:[[4,5],[2,3],[9,10]]}
+]
+const sitesK25=[[36,77],[151,61],[287,83],[436,60],[66,146],[192,133],[314,153],[405,127],[38,212],[158,203],[274,214],[437,207]]
+const linksK25=[]
+for(let p=0;p<12;p++){
+ if(p%4!==3)linksK25.push([p,p+1])
+ if(p<8)linksK25.push([p,p+4])
+}
+const countK25=n=>starsA25(n)
+// Scar tissue blocks a different set of links in each chamber.
+const scarsK25=[
+ [[0,4],[4,8],[6,10]],
+ [[0,1],[4,5],[2,6],[9,10]],
+ [[0,4],[1,2],[5,9],[7,11]],
+ [[1,5],[4,5],[6,7],[9,10]],
+ [[1,2],[4,8],[6,10],[7,11]],
+ [[1,5],[3,7],[5,9],[6,10]]
+]
+const reachableK25=(w,p,q)=>!scarsK25[w.i].some(([a,b])=>a===Math.min(p,q)&&b===Math.max(p,q))
+const revealedK25=(w,p,q)=>reachableK25(w,p,q)&&(w.scanned||!w.d.bridges.some(([a,b])=>a===Math.min(p,q)&&b===Math.max(p,q)))
+const hunterK25=w=>w.d.patrol[w.s.tick%4]
+const nextHunterK25=w=>w.d.patrol[(w.s.tick+1)%4]
+function openK25(){
+ if(!['title','walk','field25'].includes(mode)||tour21)return
+ const sim=mode==='title'||mode==='field25'&&lab25.home
+ if(!sim&&!flags.kesh){
+ if(mode==='field25')walk()
+ return flash14('Find Kesh in the Seed Vault')
+ }
+ if(!sim)changeLead25(4)
+ silence();keys={};path=[];focusTarget=null;mode='hive25'
+ hiveK25={sim,f:sim?{}:flags,i:0}
+ denK25()
+}
+function exitK25(){
+ let sim=hiveK25.sim
+ silence();hiveK25=null;keys={}
+ if(sim)title();else walk()
+}
+function denK25(){
+ let w=hiveK25;w.page='den';silence()
+ ui('KESH   /   '+(w.sim?'DREAM • NO SAVES':'THE HOLLOW BROOD'),'Follow a cutting into the hive. Carry each husk through its gate for 60 credits. Recover all six for another ending.',
+ ...chambersK25.map((d,i)=>[(w.f.huskK>>i&1?'◆ ':w.f.bloomK>>i&1?'✓ ':roman25[i]+' ')+d.name,w.sim||!i||w.f.bloomK>>(i-1)&1?()=>enterK25(i):null]),
+ ['Biosense',manualK25],['Wake',exitK25],['The eye',w.f.bloomK===63?eyeK25:null])
+}
+function manualK25(){
+ hiveK25.page='guide'
+ ui('HIVE INSTINCT  /  BIOSENSE','Use Biosense to expose hidden paths, the organ and false shelters. The hunter advances once per step. Shedding skin freezes it for the next two steps.', ['Back',denK25])
+}
+function enterK25(i){
+ let w=hiveK25
+ Object.assign(w,{i,d:chambersK25[i],page:'story',s:{p:0,hp:3,tick:0,frozen:0,moult:2,solved:false,husk:false,ate:false},scanned:false,forecast:false,log:[],flash:-3,lock:null})
+ silence();playRole18('KESH',w.d.voice)
+ ui(roman25[i]+'  /  '+w.d.name,w.d.sign,['Descend',()=>{silence();walkK25()}],['Replay',()=>playRole18('KESH',w.d.voice)],['Leave',denK25])
+}
+function walkK25(msg){
+ let w=hiveK25,s=w.s;w.page='walk'
+ ui(w.d.name.toUpperCase()+'  /  '+(w.scanned?'BIOSENSE':'SURFACE'),msg||(!w.scanned?'Press B to read the living trails. Travel along one thread at a time.':'P organ • H husk • + heal • ! mimic • G gate. Avoid the hunter and its next red ring.'),
+ ...['↑','→','↓','←'].map((k,j)=>[k,()=>stepK25(j)]),
+ [w.scanned?w.forecast?'Trail · B':'Pulse · B':'Sense · B',senseK25],['Shed · Q',s.moult&&!s.frozen?shedK25:null],['Undo · U',w.log.length?undoK25:null],['Intel',()=>{w.page='guide';ui('KESH  /  HIVE INSTINCT','Sense before moving. A red ring warns of the next strike. The hunter can also bite if you step onto it.', ['Resume',()=>walkK25()])}],['Leave',denK25])
+}
+function senseK25(){
+ let w=hiveK25
+ if(w.scanned)w.forecast=!w.forecast
+ w.scanned=true;w.flash=t;beep(110,.45,690);heartK25()
+ walkK25(w.forecast?'Pulse shows the next three steps. The hunter bites on departure and arrival. B returns to scent.':null)
+}
+function shedK25(){
+ let w=hiveK25,s=w.s
+ if(!s.moult||s.frozen)return
+ w.log.push({...s});s.moult--;s.frozen=2;beep(560,.3,68)
+ walkK25('A shell in your shape keeps breathing. The hunter waits for two steps.')
+}
+function undoK25(){
+ let w=hiveK25
+ if(!w.log.length)return
+ w.s=w.log.pop();w.flash=-3;walkK25()
+}
+function stepK25(j){
+ let w=hiveK25,s=w.s,p=s.p,n=p+[-4,1,4,-1][j]
+ if(n<0||n>11||Math.abs(p%4-n%4)>1||!revealedK25(w,p,n))return walkK25('No visible thread. Press B for Biosense or try a different direction.')
+ let tile=w.d.nodes[n]
+ if(tile==='G'&&!s.solved)return walkK25('The lid will not open. Solve the organ P first.')
+ if((tile==='P'||tile==='H')&&!w.scanned)return walkK25('You smell something buried here. Use Biosense first.')
+ w.log.push({...s})
+ let bite=n===hunterK25(w)
+ if(s.frozen)s.frozen--
+ else s.tick++
+ s.p=n
+ let hurt=bite||n===hunterK25(w)||tile==='!'
+ if(hurt){s.hp--;beep(160,.38,38);heartK25(true);w.flash=t}
+ else beep(260+j*38,.12,96)
+ if(!s.hp){
+ w.page='lost'
+ return ui('THE HIVE WEARS YOU','The others see you walk back onto the ship. You are still down here, watching from inside its eye.',['Undo',undoK25],['Regrow',()=>enterK25(w.i)],['Leave',denK25])
+ }
+ if(tile==='P'&&!s.solved)return puzzleK25(!w.lock)
+ if(tile==='H'&&!s.husk){
+ s.husk=true;w.page='husk'
+ let echo=w.d.echo
+ if(w.i===3&&w.f.recordA)echo=w.f.recordA===1?'ATLAS is still on the open channel. Every shell in the marrow answers him with a different dead soldier’s voice.':'The shells recite the names ATLAS sealed away. The hive heard them through the soles of his feet.'
+ return ui('MEMORY HUSK   /   '+roman25[w.i],echo,['Carry',()=>walkK25()],['Undo',undoK25])
+ }
+ if(tile==='G')return harvestK25()
+ if(tile==='B'&&!s.ate){s.hp=3;s.ate=true;return walkK25('The nectar tastes like something you once hoped for. All three hearts restored.')}
+ walkK25(hurt?'One heart lost. It has learned the shape of your footsteps.':'')
+}
+function harvestK25(){
+ let w=hiveK25,b=1<<w.i,f=w.f
+ w.page='won'
+ let paid=w.s.husk&&!(f.huskK&b)
+ f.bloomK|=b
+ if(w.s.husk)f.huskK|=b
+ if(!w.sim){if(paid)credits+=60;checkpoint14(true)}
+ ui('CHAMBER OPEN  /  '+(paid&&!w.sim?'60 CR':w.s.husk?'HUSK SAFE':'NO HUSK'),w.d.scar,
+ ...(w.i<5?[['Deeper',()=>enterK25(w.i+1)]]:f.bloomK===63?[['The eye',eyeK25]]:[]),['Hive',denK25],['Wake',exitK25])
+}
+function eyeK25(){
+ let w=hiveK25
+ w.page='eye'
+ ui('THE EYE  /  WHAT DO WE SHOW IT?','With Kesh deployed, closing the lid grants 8 shield per ally. Looking back gives +6 initiative. Six husks mark the first enemy and unlock both effects together.',
+ ['Close lid',()=>fateK25(1)],['Look back',()=>fateK25(2)],['Blink twice',w.f.huskK===63?()=>fateK25(3):null],['Hive',denK25])
+}
+function fateK25(n){
+ let w=hiveK25;w.page='end';w.f.fateK=n
+ if(!w.sim)checkpoint14(true)
+ let answer=({cut:'The severed root is quiet.',keep:'The passengers hold their breath.',door:'Someone opens the little door.'})[w.f.ending12]||'The seed vault goes quiet.'
+ ui('KESH   /   '+['','DARK ADAPTATION','PARALLAX','ANSWERED'][n],answer+' '+['','I close the lid. For one night every species in the sky dreams of the same dark room.','I look up. A thing older than distance lifts its head from the lens. It is afraid of us.','I blink twice. For a thousand years nothing happens. Then every star blinks twice. The next blink comes from inside the ship.'][n],['Hive',denK25],['Wake',exitK25])
+}
+// In the campaign Kesh can track unread field clues by scent.
+function trailKesh25(){
+ if(tour21||!flags.kesh||lead25()!==4||zone!==file25().z)return
+ let target=file25().sites.filter((v,j)=>!(study25()>>j&1)).sort((a,b)=>dist(a,here())-dist(b,here()))[0]
+ if(!target||dist(target,here())<=1.65)return
+ let [ox,oy]=camera(),dx=target[0]-X,dy=target[1]-Y,len=Math.hypot(dx,dy)
+ for(let j=0;j<6;j++){
+ let r=22+j*8+(reduce?0:t*15%8)
+ if(r>=len*T)break
+ let x=ox+X*T+dx*r/len,y=oy+Y*T+dy*r/len
+ ring(x,y,1+j*.3,'#8dffb8',1)
+ }
+}
+const nervesK25=['AB','BC','CA','AD','DC','CE','ED']
+const scentsK25=['Sap','Ash','Salt'],trailK25=[0,2,1,0,1]
+const gillsK25=[3,6,12,8]
+function puzzleK25(reset=false,msg){
+ let w=hiveK25,i=w.i
+ if(reset){w.lock=[[],[0,0,0],[1,0,1,1],['A'],[],[4,5,3]][i];w.hint=false;w.past=[]}
+ w.page='organ'
+ let labels=[scentsK25,['Left','Middle','Right'],['Gill A','Gill B','Gill C','Gill D'],['A','B','C','D','E'],['A','B','C','D'],['Outer','Middle','Inner']][i]
+ ui('ORGAN  /  '+w.d.name,msg||(w.hint?w.d.help:w.d.rule),
+ ...labels.map((n,j)=>[n,()=>alterK25(j)]),['Undo',w.past.length?()=>{w.lock=w.past.pop();puzzleK25()}:null],['Reset',()=>puzzleK25(true)],[w.hint?'Rules':'Hint',()=>{w.hint=!w.hint;puzzleK25()}],['Retreat',undoK25])
+}
+function alterK25(j){
+ let w=hiveK25,a=w.lock.slice(),pass=false
+ let bad=msg=>{beep(116,.2,38);puzzleK25(false,msg)}
+ switch(w.i){
+ case 0:
+ a.push(j)
+ if(a.length===5){
+ pass=a.every((v,k)=>v===[1,0,2][trailK25[4-k]])
+ if(!pass)return bad('The hive rejects the trail. Check the first four notes or reset.')
+ }break
+ case 1:
+ a[j]++
+ if(a[0]+a[1]+a[2]===9){
+ pass=a[1]===2*a[0]&&a[2]===a[0]+1
+ if(!pass)return bad('One shell starves. Last drop returned. Undo or reset to redistribute.')
+ }break
+ case 2:
+ a.forEach((x,k)=>a[k]^=gillsK25[j]>>k&1);pass=!a.some(Boolean);break
+ case 3:{
+ let dest='ABCDE'[j],edge=a[a.length-1]+dest
+ if(!nervesK25.some(n=>sameK25(n,edge))||usedK25(a,edge))return bad('That nerve is absent or spent. Undo a junction.')
+ a.push(dest);pass=a.length===nervesK25.length+1;break}
+ case 4:
+ pass=[j===2,j!==0,j===3,j!==1].every((v,k)=>v===(j!==k))
+ if(!pass)return bad('The claims contradict that choice. The false face turns to follow you.')
+ break
+ case 5:
+ a[j]=(a[j]+1)%6;a[(j+1)%3]=(a[(j+1)%3]+5)%6;pass=!a.some(Boolean);break
+ }
+ w.past.push(w.lock);w.lock=a
+ beep(225+j*93,.25,pass?946:108)
+ if(!pass)return puzzleK25()
+ w.s.solved=true;w.lock=null;w.flash=t
+ walkK25('The gate G opens. Your old skin whispers the name you had before you were born.')
+}
+function sameK25(a,b){return a===b||a===b[1]+b[0]}
+function usedK25(path,e){return path.some((n,j)=>j&&sameK25(path[j-1]+n,e))}
+function keyK25(k){
+ let w=hiveK25
+ if(k==='escape'){
+ if(w.page==='den')exitK25()
+ else if(w.page==='organ')undoK25()
+ else denK25()
+ return true
+ }
+ if(w.page==='organ'&&k==='u'){$('nav').children[$('nav').children.length-4].click();return true}
+ if(w.page!=='walk')return false
+ let j=['arrowup','arrowright','arrowdown','arrowleft'].indexOf(k)
+ if(j<0&&k.length===1)j='wdsa'.indexOf(k)
+ if(j>=0)stepK25(j)
+ else if(k==='b')senseK25()
+ else if(k==='q')shedK25()
+ else if(k==='u')undoK25()
+ else return false
+ return true
+}
+function tapK25(e){
+ let w=hiveK25,b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*270/b.height
+ if(w.page==='den'&&x>=0&&x<480&&y>=35&&y<243){let i=Math.floor(x/160)+3*Math.floor((y-35)/104);$('nav').children[i]?.click();return}
+ if(w.page!=='walk')return
+ let n=sitesK25.findIndex(([a,b])=>Math.hypot(x-a,y-b)<26),p=w.s.p
+ if(n===p)return senseK25()
+ let j=[-4,1,4,-1].indexOf(n-p)
+ if(n>=0&&j>=0)stepK25(j)
+}
+function viewK25(i,x,y,width,height,u){
+ let b=broodK25.width/3,h=broodK25.height/2
+ c.drawImage(broodK25,i%3*b+5+Math.sin(u*.45)*3,Math.floor(i/3)*h+14+Math.sin(u*.8)*3,b-10,h-28,x,y,width,height)
+}
+function drawK25(){
+ let w=hiveK25,i=w.i,d=chambersK25[i],u=reduce?0:t,col=d.ink,f=w.f
+ if(w.page==='den'){
+ rect(0,0,480,270,'#06091b')
+ txt('KESH   /   THE HOLLOW BROOD',12,22,14,'#a3ffad','left')
+ txt(countK25(f.huskK)+' / 6 HUSKS',466,22,11,gold,'right')
+ chambersK25.forEach((a,j)=>{
+ let x=5+j%3*158,y=35+Math.floor(j/3)*104,ok=w.sim||!j||f.bloomK>>(j-1)&1
+ viewK25(j,x,y,153,99,u+j)
+ rect(x,y+70,153,29,'#060a18df')
+ if(!ok)rect(x,y,153,99,'#080b20b0')
+ txt((f.huskK>>j&1?'◆ ':f.bloomK>>j&1?'✓ ':roman25[j]+' ')+a.name,x+76,y+88,11,ok?a.ink:'#a4afbb')
+ })
+ txt(w.sim?'REHEARSAL   •   NO SAVES':f.fateK?['','DARK ADAPTATION','PARALLAX','ANSWERED'][f.fateK]:'THE CUTTING IS AWAKE',240,258,10,'#b0fac5')
+ return
+ }
+ if(['eye','end'].includes(w.page))i=5
+ viewK25(i,0,0,480,270,u)
+ if(i===w.i)driftK25(w,u)
+ if(!reduce)for(let j=0;j<38;j++){
+ let x=(j*79+Math.sin(j+u)*8+15)%480,y=270-(j*43+u*(9+j%12))%270
+ rect(x,y,1+j%2,2,col+'ba')
+ }
+ if(w.page==='walk')return mapK25(w,u,col)
+ if(w.page==='organ')return organK25(w,u,col)
+ if(w.page==='guide'){
+ paneW25(16,16,448,238,col)
+ txt('KESH   /   BIOSENSE',240,43,15,col)
+ ;['WASD or tap a connected sac to move.','B  Reveal trails. Press again to read the pulse.','P  Solve the organ to open the gate G.','H  Bring a memory husk to G for a reward.','+  Nectar heals once.  !  A mimic bites.','The hunter bites at its old AND new positions.','Q  Shed twice. Each freezes it for two steps.','U  Undo a step.  Pad A sense, X shed, Y undo.'].forEach((s,j)=>txt(s,34,71+j*23,12,j===5?pink:'white','left'))
+ return
+ }
+ if(w.page==='story'){
+ rect(0,0,480,270,'#05061944')
+ body16({i:4,x:0},109,210,182,playing&&!reduce?1:0)
+ paneW25(9,194,462,68,col)
+ txt('KESH   /   '+d.name.toUpperCase(),21,213,11,col,'left')
+ words25(d.voice,21,235,60,'white',12)
+ return
+ }
+ if(w.page==='husk'||w.page==='lost'){
+ rect(0,0,480,270,'#0506166b')
+ creature12(d.beast,240,188+Math.sin(u*2)*4,174)
+ }
+ if(i===5&&w.page!=='husk'){
+ let blink=reduce?0:Math.max(0,1-Math.abs(u%5-2.5)*4)
+ if(blink){rect(0,0,480,137*blink,dark);rect(0,270-137*blink,480,137*blink,dark)}
+ }
+ paneW25(10,176,460,87,col)
+ words25($('p').textContent,22,199,59,'white',12)
+}
+function mapK25(w,u,col){
+ let s=w.s,a=hunterK25(w),b=s.frozen?a:nextHunterK25(w)
+ rect(0,0,480,270,'#03061291')
+ paneW25(4,3,472,29,col)
+ txt('♥'.repeat(s.hp)+'·'.repeat(3-s.hp),15,23,16,pink,'left')
+ txt('SHEDS '+s.moult,108,22,11,gold)
+ txt(s.frozen?'HELD '+s.frozen:'HUNTER',205,22,11,s.frozen?aqua:pink)
+ txt(s.husk?'◆ HUSK':'◇ HUSK',305,22,11,gold)
+ txt(s.solved?'G OPEN':'G SEALED',416,22,11,s.solved?aqua:'white')
+ for(let [p,n] of linksK25){
+ if(!revealedK25(w,p,n))continue
+ let [x,y]=sitesK25[p],[ex,ey]=sitesK25[n],near=p===s.p||n===s.p
+ beam(x,y,ex,ey,6,'#070919')
+ beam(x,y,ex,ey,near?3:2,near?col:'#9ca1ad')
+ let k=(u*.52+p*.13)%1
+ rect(x+(ex-x)*k-2,y+(ey-y)*k-2,4,4,col)
+ }
+ sitesK25.forEach(([x,y],p)=>{
+ let v=w.d.nodes[p],mark=v==='G'?'G':v==='S'?'S':!w.scanned?'?':v==='B'?s.ate?'·':'+':v==='P'&&s.solved?'✓':v==='H'&&s.husk?'·':v==='.'?'·':v
+ let ink=mark==='!'?pink:mark==='H'?gold:mark==='G'&&!s.solved?'#ac9fb8':col
+ c.beginPath();c.arc(x,y,17,0,Math.PI*2);c.fillStyle='#0a1023';c.fill()
+ ring(x,y,16+Math.sin(u*2+p),ink,2)
+ if(p===b)ring(x,y,23+2*Math.sin(u*5),s.frozen?aqua:pink,2)
+ if(p===a&&p===s.p)creature12(w.d.beast,x-18,y+14,29)
+ else if(p===a)creature12(w.d.beast,x,y+18,38)
+ if(p===s.p)body16({i:4,x:0},x,y+20,43)
+ if(p===a||p===s.p){rect(x+11,y-23,16,16,dark);txt(mark,x+19,y-10,13,ink)}
+ else txt(mark,x,y+5,16,ink)
+ })
+ if(w.forecast){
+ for(let j=1;j<=3;j++){
+ let n=w.d.patrol[(s.tick+j)%4],[x,y]=sitesK25[n]
+ rect(x-28,y-19,16,15,'#530e2c')
+ txt(j+s.frozen,x-20,y-7,11,'white')
+ }
+ }
+ if(!reduce&&t-w.flash<.65)ring(...sitesK25[s.p],10+(t-w.flash)*520,col,2)
+ rect(0,242,480,28,'#060b1eee')
+ txt(w.forecast?'PULSE   /   NUMBERS = STEPS UNTIL ARRIVAL':w.scanned?'P ORGAN   H HUSK   + NECTAR   ! BITE   G EXIT':'B   /   FEEL THE THREADS UNDER THE SKIN',240,260,11,col)
+}
+function organK25(w,u,col){
+ let i=w.i,a=w.lock
+ paneW25(10,16,262,237,col);paneW25(283,16,187,237,col)
+ txt(['SCENT MIRROR','NURSE SAC','GILL SONG','ONE PULSE','HOLLOW SHELL','ECLIPSE'][i],376,44,14,col)
+ words25(w.d.rule,295,68,23,'white',11)
+ words25(w.hint?w.d.help:'Use Hint for a clue. Undo or reset freely.',295,172,23,gold,11)
+ if(i===0){
+ for(let row=0;row<2;row++){
+ txt(row?'ANSWER':'PARENT',142,65+row*96,12,col)
+ for(let j=0;j<5;j++){
+ let v=(row?a:trailK25)[j],x=46+j*48,y=101+row*96
+ ring(x,y,20,[aqua,pink,gold][v]||'#728596',2)
+ txt(scentsK25[v]||'·',x,y+4,11)
+ }
+ }
+ }else if(i===1){
+ txt((9-a.reduce((v,k)=>v+k,0))+' DROPS LEFT',141,53,13,gold)
+ a.forEach((v,j)=>{
+ let x=65+76*j
+ ring(x,139,32,col,2,1.44)
+ for(let k=0;k<v;k++)rect(x-11,176-k*9,22,6,gold)
+ txt(['L','M','R'][j]+'  '+v,x,220,12)
+ })
+ }else if(i===2){
+ for(let j=0;j<4;j++){
+ let x=52+j*59
+ ring(x,64,19,a[j]?gold:'#465968',2)
+ if(a[j])ring(x,64,9+Math.sin(u*4)*2,col,6)
+ txt(j+1,x,69,12)
+ txt('ABCD'[j]+'  →  '+[ '12','23','34','4'][j],141,116+j*31,14,col)
+ }
+ }else if(i===3){
+ let points=[[50,129],[104,54],[142,128],[156,215],[230,90]]
+ for(let e of nervesK25){
+ let [x,y]=points['ABCDE'.indexOf(e[0])],[ex,ey]=points['ABCDE'.indexOf(e[1])]
+ beam(x,y,ex,ey,3,usedK25(a,e)?'#393549':col)
+ }
+ points.forEach(([x,y],j)=>{
+ let n='ABCDE'[j]
+ ring(x,y,15,n===a[a.length-1]?gold:col,3)
+ txt(n,x,y+5,15)
+ })
+ }else if(i===4){
+ ;['A • C is occupied','B • A is empty','C • D is occupied','D • B is empty'].forEach((s,j)=>txt(s,27,71+j*42,13,'white','left'))
+ }else{
+ a.forEach((v,j)=>{
+ let r=96-29*j,h=[pink,gold,aqua][j]
+ ring(140,134,r,h,2)
+ for(let k=0;k<6;k++)txt(k,140+Math.sin(k*Math.PI/3)*r,139-Math.cos(k*Math.PI/3)*r,11,k===v?'white':h)
+ ring(140+Math.sin(v*Math.PI/3)*r,134-Math.cos(v*Math.PI/3)*r,10,h,3)
+ })
+ txt('SELECTED +1   NEXT −1',140,244,10)
+ }
+}
+// A short double pulse on each scan or bite. No repeating audio timers.
+function heartK25(danger=false){
+ if(!fx||!ac)return
+ for(let i=0;i<2;i++){
+ let at=ac.currentTime+i*.17,osc=ac.createOscillator(),gain=ac.createGain()
+ osc.type='sine'
+ osc.frequency.setValueAtTime((danger?172:112)-i*14,at)
+ osc.frequency.exponentialRampToValueAtTime(38,at+.23)
+ gain.gain.setValueAtTime(.001,at)
+ gain.gain.exponentialRampToValueAtTime(.135,at+.018)
+ gain.gain.exponentialRampToValueAtTime(.001,at+.25)
+ osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+.26)
+ }
+}
+function driftK25(w,u){
+ if(reduce)return
+ let col=w.d.ink
+ c.save()
+ c.globalAlpha=.48
+ for(let j=0;j<9;j++){
+ let q=u*.8+j*11,x=(j*97+15*Math.sin(q)+30)%480,y=270-(j*59+u*14)%270
+ switch(w.i){
+ case 0:
+ case 4:
+ c.beginPath();c.moveTo(x,270);c.quadraticCurveTo(x+18*Math.sin(q),253,x+7*Math.cos(q),235+10*Math.sin(q));c.strokeStyle=col;c.lineWidth=2;c.stroke()
+ break
+ case 1:ring(x,41+Math.sin(q)*7,3+Math.sin(q)*2,col,1,1.6);break
+ case 2:ring(x,y,2+j%4,col,1);break
+ case 3:rect(x,270-y,2,4+j%5,col);break
+ case 5:rect(240+Math.cos(q*.3)*(95+j*15),130+Math.sin(q*.3)*(35+j*9),3,3,col);break
+ }
+ }
+ c.restore()
+}
 let last=0
 function frame(ms){gamepad21();if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
@@ -8669,7 +9134,7 @@ c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
-else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
+else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
@@ -8712,7 +9177,7 @@ async function init16(){
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
- await Promise.all([warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
+ await Promise.all([broodK25,warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
  prepareH();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
