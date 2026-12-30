@@ -1,4 +1,12 @@
-# Ghost Circuit R25E • The Hollow Brood
+# Ghost Circuit R25F • The Last Amen
+
+Press **Shift+R** or choose **Field Files → Rites**. The title screen offers a disposable rehearsal of all six rites. During a campaign recruit Orra at the Temple of Static first. Entering the nave makes her field leader. Each completed seal opens the next relic and autosaves. Leaving a puzzle resets its current moves.
+
+* Hear the prayer, listen to the private memory and choose an answer. Restore a god’s voice before solving its seal to gain a witness. A muted seal can be revisited. Use numbered buttons, **U** to undo or **Hint** for one legal step toward a solution. **Esc** returns to the nave.
+* Each seal grants 75 credits once and lets Orra lead you past one random patrol in the corresponding chapter. The Portress also opens a peaceful route through Relay Station if the sentry is still there.
+* After six seals, choose a party shield or an opening turn gauge boost in random battles with Orra. Six witnesses let you take both. Change the blessing at Last Amen.
+
+## The Hollow Brood
 
 Press **O** at the title to explore all six chambers in rehearsal. In the campaign, recruit Kesh in the Peregrine’s Seed Vault. Press **O** while walking or select **Field files → Hive**. Kesh leads without changing the battle formation. His green scent trail points toward the nearest unread investigation site in the current area.
 
@@ -60,9 +68,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R25E.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25F.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25E. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25F. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 

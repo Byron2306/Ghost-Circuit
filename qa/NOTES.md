@@ -1,3 +1,7 @@
+# R25F • The Last Amen
+
+qa/orra25.js solves all six seals with and without witnesses, checks voice cues, hints, undo, campaign rewards, autosave, the patrol bypass, Relay Station and the combined blessing.
+
 # R25E • The Hollow Brood
 
 qa/kesh25.js traverses six hive maps in rehearsal and campaign, solves all organs, checks the hunter, undo and revival, replays the first reward, verifies all three endings and restores the campaign autosave before testing ambush bonuses.

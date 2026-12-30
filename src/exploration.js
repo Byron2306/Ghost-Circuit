@@ -4,6 +4,10 @@ if(ward>0){ward=Math.max(0,ward-delta);return}
 distance-=delta
 if(distance>0||visible().some(p=>dist(p,here())<2))return
 distance=(pier15()?63:cathedral()?51:orchard()?46:metro()?49:32)+Math.random()*24
+let seal=1<<chapter25()
+if(flags.orra&&lead25()===2&&(flags.sealF&seal)&&!(flags.spentF&seal)){
+ flags.spentF|=seal;checkpoint14(true);flash14('ORRA  /  SAFE PASSAGE');return
+}
 if(flags.ready25===4){delete flags.ready25;flash14('SENNA  /  PATROL DIVERTED');return}
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
