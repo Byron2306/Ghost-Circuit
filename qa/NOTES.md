@@ -1,3 +1,7 @@
+# R25D • Weight of Orders
+
+The browser suite runs qa/atlas25.js. It completes all six operations at or below par in the simulator and campaign. Coverage includes invalid commands, undo, heat, hull loss, the rescue interlocks, both verdicts, campaign gates, duplicate medals, save recovery and shield application.
+
 # R25C • The Third Voice
 
 The browser suite plays qa/psy25.js with independent move sequences for six layouts, verifies the hint distances, tests wrong answers, all three secondary puzzles, the final scene, rehearsal isolation, save recovery, Senna recruitment and both ambush rewards alongside a cleared network.

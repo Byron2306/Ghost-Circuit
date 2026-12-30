@@ -7,36 +7,52 @@ d039248c8c5bbc73,A RECORDING,IV,black-orchard.win12,"If you can hear this, the f
 4ce1b8a39ea91c41,APHELION,shared,entrances,"Target acquired. Listen, Atlas. That’s your voice giving the order.",entrance11.mp3,0,6.65,routed / listen pending,subtitle
 c8cfc87f9b594046,ASH SHORE,IV,black-orchard.arrive12,Take the three paths. Bring the memories back to the stump.,,,,subtitle,subtitle
 d034f24d17f36697,ATLAS JOINED,I–II,peregrine.shipWin,Salvo fires at every enemy. A direct hit from Atlas also charges the next volley when he uses Strike.,,,,subtitle,subtitle
-917744834ccf87f5,ATLAS,shared,quarters,A rescue beacon. The last engineer under my foot lived. She left her call sign in the tread.,take23A.mp3,24.135,31.73,new take reviewed / levels checked,subtitle
+cddcdaaa9a188883,ATLAS,shared,atlas25,A Crown gate. It required two officers to open.,,,,subtitle,subtitle
+917744834ccf87f5,ATLAS,shared,"atlas25, quarters",A rescue beacon. The last engineer under my foot lived. She left her call sign in the tread.,take23A.mp3,24.135,31.73,new take reviewed / levels checked,subtitle
 f8d9e63e04917b64,ATLAS,shared,chess.reveal22,Again. This time I am playing as the city.,take23A.mp3,9.975,14.2,chess mix reviewed,subtitle
 42188eb87d11b2ca,ATLAS,I–II,peregrine.shipWin,All decks secure. I can feel the engines turning beneath my feet.,voice18A0.mp3,72.49,78.45,routed / listen pending,subtitle
-5a7caa8d06d22c0f,ATLAS,I–II,shipLines,Cannons ready.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,19.32,22.735,routed / listen pending,subtitle
+5a7caa8d06d22c0f,ATLAS,shared,atlas25,Cannons ready.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,19.32,22.735,routed / listen pending,subtitle
 c72e09331bd812b5,ATLAS,I–II,shipLines,Cargo unit Atlas reporting for duty.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,0,4.765,routed / listen pending,subtitle
 e3264e9f9f6ba9fa,ATLAS,III,glass-meridian.main11,Did you build this hand?,voice18A0.mp3,42.14,45.2,routed / listen pending,subtitle
-32251587419e8fe3,ATLAS,shared,quarters,Eleven years. I thought it was the sound of walking.,take23A.mp3,19.155,23.76,new take reviewed / levels checked,subtitle
+32251587419e8fe3,ATLAS,shared,"atlas25, quarters",Eleven years. I thought it was the sound of walking.,take23A.mp3,19.155,23.76,new take reviewed / levels checked,subtitle
 200a34230757e83d,ATLAS,V,machine-cathedral.conclude13,I can take the third.,voice18A0.mp3,63.49,66.55,routed / listen pending,subtitle
+fce16081cba3e2c5,ATLAS,shared,atlas25,I did fire. Two salvos into the west gate. Do not take those off my record.,,,,subtitle,subtitle
 89d62ece53b2e9c4,ATLAS,I–II,shipLines,I have been holding this ceiling up for thirty years.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,4.78,10.815,routed / listen pending,subtitle
 6e1674bcf2ebcd70,ATLAS,I–II,lounge,I have been trying to sit down.,voice18A0.mp3,49.04,52.9,routed / listen pending,subtitle
 b5c7e5315a8dffcc,ATLAS,II,choir.finish10,I have made room in the hangar. There is a window.,voice18A0.mp3,36.19,41.75,routed / listen pending,subtitle
 05dc2b15714184ec,ATLAS,I–II,lounge,I keep getting up to check the ceiling.,voice18A0.mp3,53.29,57.55,routed / listen pending,subtitle
 17de990ad784928c,ATLAS,I–II,shipLines,I love this job.,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,22.75,26.305,routed / listen pending,subtitle
-78b99a1b059d847d,ATLAS,shared,quarters,I recovered a distress pulse inside my left knee.,take23A.mp3,14.575,18.78,new take reviewed / levels checked,subtitle
+78b99a1b059d847d,ATLAS,shared,"atlas25, quarters",I recovered a distress pulse inside my left knee.,take23A.mp3,14.575,18.78,new take reviewed / levels checked,subtitle
 e0b875e46c87fbc0,ATLAS,IV,black-orchard.win12,I signed for that crate. It asked me if I had eaten.,voice18A0.mp3,18.84,24.8,routed / listen pending,subtitle
+97c1044357c6062f,ATLAS,shared,atlas25,I used the stone around them to lay a road for my column.,,,,subtitle,subtitle
+dea8551dd58e0d34,ATLAS,shared,atlas25,I was built to hold roofs. That is what I remember.,,,,subtitle,subtitle
 e17a60195aeab371,ATLAS,"IV,shared","black-orchard.visit12, entrances",I will stop it.,voice18A0.mp3,12.74,15.4,routed / listen pending,subtitle
 394b686ef0057871,ATLAS,I–II,peregrine.shipWin,I would like to carry something that is going somewhere.,voice18A0.mp3,66.94,72.1,routed / listen pending,subtitle
+aa350267db60405e,ATLAS,shared,atlas25,In my log the next line is blank.,,,,subtitle,subtitle
+674300c3afd1e469,ATLAS,shared,atlas25,My ground radar counted twelve thousand soldiers.,,,,subtitle,subtitle
+4dbdd4b336544439,ATLAS,shared,atlas25,My platoon never came back.,,,,subtitle,subtitle
+13a5412835697605,ATLAS,shared,atlas25,My targeting log is full of names. Someone translated the pulses.,,,,subtitle,subtitle
+807c6d60d8fb6aa6,ATLAS,shared,atlas25,My training manual called them ammunition stores.,,,,subtitle,subtitle
 efb7edb5653c1ab0,ATLAS,I–II,shipLines,"Oh, that feels better.",29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,15.28,19.305,routed / listen pending,subtitle
 5efc4d6dd5c82819,ATLAS,I–II,peregrine.arkEnd,One passenger is asking whether the roof is safe.,voice18A0.mp3,78.84,83.5,routed / listen pending,subtitle
 341b67fdffd86eb7,ATLAS,II,choir.enter10,Our names are gone. The east maintenance line is still drawing power. We can follow it.,voice18A0.mp3,25.19,32.75,routed / listen pending,subtitle
 3418c92d69c3dbaf,ATLAS,shared,quarters,She replied. “I know. You lifted your foot.”,take23A.mp3,32.105,35.98,new take reviewed / levels checked,subtitle
 28be3881cf759a2b,ATLAS,shared,quarters,She sent back coordinates. There is a dance hall there. I will need a stronger floor.,take23A.mp3,36.355,43.18,new take reviewed / levels checked,subtitle
 ae3b26998d8caaf7,ATLAS,IV,black-orchard.visit12,Something is sitting there.,voice18A0.mp3,15.79,18.45,routed / listen pending,subtitle
+5552f9e58dfb42c2,ATLAS,shared,atlas25,The command was to hold the intersection.,,,,subtitle,subtitle
+3168adf68979d61b,ATLAS,shared,atlas25,The company deducted the dents from their wages.,,,,subtitle,subtitle
 514b2b8b7f6a5c6d,ATLAS,II,choir.deck10,The door is opening.,voice18A0.mp3,33.14,35.8,routed / listen pending,subtitle
-c644885c667d4f8b,ATLAS,shared,quarters,The roots have reached my feet.,take23A.mp3,43.555,46.61,new take reviewed / levels checked,subtitle
+c644885c667d4f8b,ATLAS,shared,"atlas25, quarters",The roots have reached my feet.,take23A.mp3,43.555,46.61,new take reviewed / levels checked,subtitle
+3319e650413e29f5,ATLAS,shared,atlas25,The smoke was already above the towers. Then the fire order arrived.,,,,subtitle,subtitle
+871b357c940bbf5a,ATLAS,shared,atlas25,The telemetry marks every hive shelter as a battery. The actual guns carry our hospital code.,,,,subtitle,subtitle
 d68ef2ace77016d2,ATLAS,shared,quarters,Then give me a pot. A mountain can travel.,take23A.mp3,50.785,54.95,new take reviewed / levels checked,subtitle
 771add7b37e5b8f7,ATLAS,V,machine-cathedral.approach13,There are six handprints on the inside of the windscreen.,voice18A0.mp3,57.94,63.1,routed / listen pending,subtitle
 a5a65a12f2014534,ATLAS,IV,black-orchard.visit12,These ribs are moving.,voice18A0.mp3,9.69,12.35,routed / listen pending,subtitle
+893b16b0a2c2b56c,ATLAS,shared,atlas25,They clocked every hour of combat as warehouse duty.,,,,subtitle,subtitle
 859c90ffc6c9ea34,ATLAS,IV,black-orchard.visit12,This stag has thirty-two radio aerials.,voice18A0.mp3,5.84,9.3,routed / listen pending,subtitle
+fe718b49bdd98f2e,ATLAS,shared,atlas25,Under the bridge there are claw marks. All on the underside.,,,,subtitle,subtitle
 83e40df6cc6bce29,ATLAS,IV,black-orchard.arrive12,We have landed on a roof. Something below is knocking.,voice18A0.mp3,0.29,5.45,routed / listen pending,subtitle
+16eaab7aac66bece,ATLAS,shared,atlas25,Why did you never tell me?,,,,subtitle,subtitle
 854e0748f8d927ba,ATLAS,shared,quarters,Will it hurt them when I leave?,take23A.mp3,46.985,50.41,new take reviewed / levels checked,subtitle
 eaeb6e48adda7ef9,ATLAS,I–II,lounge,Will it work on steel?,voice18A0.mp3,45.59,48.65,routed / listen pending,subtitle
 cd9f20f9463ea48f,ATLAS,I–II,shipLines,Would you mind pressing the button?,29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3,10.83,15.265,routed / listen pending,subtitle
@@ -313,7 +329,10 @@ d4b634664c4af28a,KEEPER,III,glass-meridian.main11,You published the ledger. My d
 beca22abb31c3583,KESH JOINED,I–II,peregrine.shipWin,Rend tears through guard and restores Kesh’s health.,,,,subtitle,subtitle
 ae57a614f2abd2d8,KESH,shared,quarters,A table. There are six places. Nothing on it. Nobody is afraid.,take23K.mp3,47.605,52.97,new take reviewed / levels checked,subtitle
 b6c8740ae6acb828,KESH,IV,black-orchard.truth12,All of it. This body is a cutting. I grew it small enough to get through an airlock.,voice18K0.mp3,113.509,123.845,routed / listen pending,subtitle
+c9bd764a8b8f8415,KESH,shared,atlas25,And charged us storage for the bodies.,,,,subtitle,subtitle
+a6b05dc4ea52da25,KESH,shared,atlas25,And for eleven years she has told us about the mountain that moved.,,,,subtitle,subtitle
 c70f6d6263cca4c2,KESH,V,machine-cathedral.birth13,And the gods?,voice18K1.mp3,140.14,142.5,routed / listen pending,subtitle
+63f174279f847bdf,KESH,shared,atlas25,Because I needed you to remember the gate as well.,,,,subtitle,subtitle
 02affcfaf7ed1866,KESH,shared,quarters,Do not let it learn your name.,take23K.mp3,0.285,3.82,new take reviewed / levels checked,subtitle
 9c7018913919f5fe,KESH,V,machine-cathedral.approach13,Every voice I carry just held its breath.,voice18K1.mp3,129.54,134.2,routed / listen pending,subtitle
 8cc63219a0a91bd7,KESH,shared,quarters,For a moment.,take23K.mp3,33.055,35.55,new take reviewed / levels checked,subtitle
@@ -326,12 +345,18 @@ c4fecaaa83dce3d1,KESH,I–II,lounge.resolve9,How will their families find them?,
 c17cc21247091622,KESH,VI,memories.second15,I cut the roots. I can still hear every pilot when I close my eyes.,voice18K2.mp3,14.261,21.612,routed / listen pending,subtitle
 8470834290dff20b,KESH,IV,black-orchard.end12,"I dig a hole the size of a child’s fist. For the first time, I leave something on the other side of my skin.",voice18K1.mp3,11.44,23.4,routed / listen pending,subtitle
 2d08a5cef00606f5,KESH,IV,black-orchard.end12,I have held his mother’s last morning for ten thousand years. She was going to the market.,voice18K1.mp3,40.94,49.7,routed / listen pending,subtitle
+5e8bd2447d632c95,KESH,shared,atlas25,I know. I stayed until the knocking stopped.,,,,subtitle,subtitle
 ed158167f0feea68,KESH,VI,memories.second15,"I planted a door. If he wants it, we can give him somewhere to go.",voice18K2.mp3,0.01,7.361,routed / listen pending,subtitle
 7bc873a2c9488c61,KESH,IV,black-orchard.truth12,I planted a root beneath every berth on the ark. Tonight they open. Every passenger will wake up inside me.,voice18K0.mp3,138.712,150.058,routed / listen pending,subtitle
 45d3c865418b5ad1,KESH,IV,black-orchard.end12,I remember a basket. Was there something in it?,voice18K1.mp3,55.24,60.3,routed / listen pending,subtitle
+31fd66dcaaa3aa25,KESH,shared,atlas25,I remember the road. We called it the lid.,,,,subtitle,subtitle
+1e1af6bf9d999218,KESH,shared,atlas25,I remember what it sounded like when you came through ours.,,,,subtitle,subtitle
 78824aeaa3e465bd,KESH,IV,black-orchard.end12,I think I will let her get there.,voice18K1.mp3,50.14,54.8,routed / listen pending,subtitle
 e195fa8bdea5294a,KESH,IV,black-orchard.truth12,I used his voice because nobody comes when a forest screams.,voice18K0.mp3,131.847,138.586,routed / listen pending,subtitle
 e254af819a32f2a0,KESH,IV,black-orchard.truth12,I want to stop myself.,voice18K0.mp3,150.184,153.777,routed / listen pending,subtitle
+363b21650c12121c,KESH,shared,atlas25,I was across the street. She tapped our distress rhythm into your knee.,,,,subtitle,subtitle
+0ae9e1701523755a,KESH,shared,atlas25,I was the one who welded the gate shut behind your forward companies.,,,,subtitle,subtitle
+8d920b8f2575735d,KESH,shared,atlas25,I watched the first shells come down. From your side.,,,,subtitle,subtitle
 d591f103ad75873c,KESH,IV,black-orchard.arrive12,"If you hear me asking to come aboard, please count how many of me are already there.",voice18K0.mp3,20.959,30.732,routed / listen pending,subtitle
 aa5aea64d01896b5,KESH,shared,quarters,It is dreaming of autumn. We never had that season.,take23K.mp3,24.355,29.1,new take reviewed / levels checked,subtitle
 e43a4b6041393a82,KESH,shared,quarters,It is my mother’s last tooth. It has begun asking for supper.,take23K.mp3,4.195,9.5,new take reviewed / levels checked,subtitle
@@ -347,6 +372,7 @@ ad4f0adca7925272,KESH,IV,black-orchard.visit12,Look in the Egg field first. West
 aaf5ecc68f065403,KESH,shared,entrances,My claws are yours.,voice18K0.mp3,15.824,18.52,routed / listen pending,subtitle
 38139ae18cbfb878,KESH,IV,black-orchard.visit12,Neither one would speak to me after that.,voice18K0.mp3,64.071,69.238,routed / listen pending,subtitle
 9df7e581dcd8424c,KESH,IV,black-orchard.end12,No. You can come and go. All of you can.,voice18K1.mp3,23.84,29.4,routed / listen pending,subtitle
+17ab478106be3797,KESH,shared,atlas25,On the other side my people were pushing with all their hands.,,,,subtitle,subtitle
 a80971301128c525,KESH,IV,black-orchard.truth12,One evening I answered. She dropped her basket.,voice18K0.mp3,103.936,109.103,routed / listen pending,subtitle
 cf364f23a40edddb,KESH,II,choir.enter10,One of the voices is growing roots in my garden.,voice18K1.mp3,65.34,70.9,routed / listen pending,subtitle
 df05537fee687f3c,KESH,I–II,lounge,Put your hand here. Gently.,voice18K1.mp3,103.64,106.9,routed / listen pending,subtitle
@@ -357,6 +383,7 @@ c937fff631198020,KESH,IV,black-orchard.truth12,She came back with two cups.,voic
 407cd3e34b4de1b5,KESH,IV,black-orchard.visit12,Stay in the spaces where the lungs used to be.,voice18K0.mp3,49.891,56.069,routed / listen pending,subtitle
 e59467678f7beb09,KESH,I–II,shipLines,Take one with you.,voice18K0.mp3,13.071,15.788,routed / listen pending,subtitle
 0e8d66ab21e69601,KESH,I–II,peregrine.arkEnd,Tell her who is standing beneath it.,voice18K2.mp3,32.522,36.43,routed / listen pending,subtitle
+186ec3854caa2750,KESH,shared,atlas25,That is a hatching rhythm. Where did you hear it?,,,,subtitle,subtitle
 dd495e68816c62b4,KESH,III,glass-meridian.main11,The Black Orchard. I thought we burned it all.,voice18K1.mp3,87.54,92.6,routed / listen pending,subtitle
 9a7778093b06adfd,KESH,IV,black-orchard.visit12,The Orchard grows a body for every voice it hears.,voice18K0.mp3,34.577,40.755,routed / listen pending,subtitle
 b3edf37a023655f9,KESH,I–II,peregrine.arkStory,The Root Bell lies northwest. Something has nested in it.,voice18K2.mp3,27.303,32.514,routed / listen pending,subtitle
@@ -365,20 +392,26 @@ ec99d505c6ead54d,KESH,I–II,lounge.receiver,The flowers are closing. It is taki
 ddff7e6273bc9a73,KESH,IV,black-orchard.end12,Then I will ask them.,voice18K1.mp3,29.84,33.1,routed / listen pending,subtitle
 ded2247eaaf242d5,KESH,II,choir.finish10,There is a new flower in the garden. It opens once a week.,voice18K1.mp3,71.34,78.3,routed / listen pending,subtitle
 c972016ef5af03d8,KESH,VI,memories.second15,There is room in the garden. I know how to carry a second voice.,voice18K2.mp3,7.368,14.254,routed / listen pending,subtitle
-eaebcf980b9094ec,KESH,I–II,shipLines,These flowers carry our memories.,voice18K0.mp3,9.767,13.027,routed / listen pending,subtitle
+eaebcf980b9094ec,KESH,shared,atlas25,These flowers carry our memories.,voice18K0.mp3,9.767,13.027,routed / listen pending,subtitle
 a3bd1c206c93370e,KESH,III,glass-meridian.main11,These trees all grew from the same seed. The roots spell out a set of coordinates.,voice18K1.mp3,78.74,87.1,routed / listen pending,subtitle
-1ae51034705f6cff,KESH,shared,quarters,They believe you are a mountain.,take23K.mp3,29.475,32.68,new take reviewed / levels checked,subtitle
+1ae51034705f6cff,KESH,shared,"atlas25, quarters",They believe you are a mountain.,take23K.mp3,29.475,32.68,new take reviewed / levels checked,subtitle
 697c67d541a0eed9,KESH,I–II,peregrine.arkStory,They bloomed every time a passenger dreamed. Then the bells stopped.,voice18K2.mp3,21.619,27.295,routed / listen pending,subtitle
+e118b6483fa5aed5,KESH,shared,atlas25,Those amber shapes on your rangefinder were nurseries.,,,,subtitle,subtitle
 e6fb4fe11d894283,KESH,IV,black-orchard.visit12,Those are my teeth.,voice18K0.mp3,69.363,72.395,routed / listen pending,subtitle
+9f11f6915c8fa5a2,KESH,shared,atlas25,Twelve thousand heartbeats. We wore the dead against our chests so the river would remember them.,,,,subtitle,subtitle
 3a8be188e0dc76bd,KESH,III,glass-meridian.end11,Vex. The trees in Bell Gardens are calling me by my childhood name.,voice18K1.mp3,93.04,100,routed / listen pending,subtitle
 619ecdd9c510d83c,KESH,shared,quarters,Wait. I have never seen what my people dream when they are not hungry.,take23K.mp3,41.085,47.23,new take reviewed / levels checked,subtitle
 9b4895a76710dc17,KESH,I–II,shipLines,We grow together.,voice18K0.mp3,18.554,20.879,routed / listen pending,subtitle
+39d97acc53fcab30,KESH,shared,atlas25,We thought you knew. We put our ears to the stone and heard you walking.,,,,subtitle,subtitle
 556df136aa4ad3ad,KESH,VI,memories.won15,What happened when he reached the last number?,voice18K1.mp3,142.94,147.6,routed / listen pending,subtitle
 34b23cfbe8cc3287,KESH,IV,black-orchard.win12,Yes.,voice18K0.mp3,82.543,84.339,routed / listen pending,subtitle
 8663067ce20d8106,KESH,I–II,lounge,Yes. Your hand is the second half of the song.,voice18K1.mp3,107.34,112.9,routed / listen pending,subtitle
+cad527abb4473fa4,KESH,shared,atlas25,You have just carried two to safety. Now let us see what you did the first time.,,,,subtitle,subtitle
+03ba37d129600fb2,KESH,shared,atlas25,You lifted your foot. Then you put it down on the gun that was aiming at her.,,,,subtitle,subtitle
 949d00a1cd525168,KESH,IV,black-orchard.win12,You said you had no mouth. I was so relieved.,voice18K0.mp3,76.24,82.418,routed / listen pending,subtitle
 7cbf75d56baefc90,KESH,shared,entrances,You speak the language of my hive.,voice18K0.mp3,0.081,4.877,routed / listen pending,subtitle
 1d49307e80c59664,KESH,shared,quarters,Your blue sun has put my garden to sleep.,take23K.mp3,35.925,40.71,new take reviewed / levels checked,subtitle
+491f0e215864167f,KESH,shared,atlas25,Your officers spoke our language long before we spoke theirs.,,,,subtitle,subtitle
 74857d89213398ce,KESH,IV,black-orchard.truth12,You’re standing on my tongue.,voice18K0.mp3,89.757,93.35,routed / listen pending,subtitle
 be5f792494516fff,KIO,I,selene.interact,The spell shop is just across the road.,24-media.mp3,9.38,11.82,routed / listen pending,subtitle
 4dcdde4cda190750,KIO,I,selene.interact,There’s a power cell south of the inland sea. It still holds a charge.,,,,subtitle,subtitle
@@ -716,6 +749,7 @@ bd0c3f90848436d2,VEX,VI,memories.won15,And he saw her stay outside. Both recordi
 a96d3d4a010d64a7,VEX,I,selene.start,"Bit, why did you land us on a quarantined moon?",vex16.mp3,17.63,20.84,routed / listen pending,subtitle
 01d1e7bbd795f6fe,VEX,V,machine-cathedral.visit13,Blue work coat. Yellow lining. She sewed the pockets shut because I kept putting snails in them.,voice18V1.mp3,27.59,34.35,routed / listen pending,subtitle
 afc75e09326aa1ed,VEX,I,selene.interact,Charged cell fitted. +4 attack for everyone.,voice18V1.mp3,98.19,101.55,routed / listen pending,subtitle
+5fb2e9e7921082a0,VEX,shared,atlas25,Crown backdated the order. Their report says ATLAS started the bombardment.,,,,subtitle,subtitle
 e1b1fb5f7b58c71b,VEX,shared,quarters,Cut it?,take23V.mp3,56.805,58.63,new take reviewed / levels checked,subtitle
 c604287a6b9344d2,VEX,V,machine-cathedral.conclude13,Do you remember what Mum did when the lights came back?,vex16.mp3,82.03,85.94,routed / listen pending,subtitle
 e56bc14ac31d5d3b,VEX,I,combat.ending,Do you think they’ll recognise the city?,voice18V0.mp3,78.44,81.8,routed / listen pending,subtitle
@@ -793,6 +827,7 @@ f0cc301fffe8a0a1,VEX,I–II,lounge.receiver,That’s me.,voice18V1.mp3,3.44,5.1,
 c8b00b81d95739bc,VEX,II,choir.bind10,The middle key. I got jam in it when I was six.,vex16.mp3,51.33,54.84,routed / listen pending,subtitle
 4947afac46eafcc9,VEX,IV,black-orchard.visit12,The moss keeps leaning into my hand.,voice18V0.mp3,4.04,7.4,routed / listen pending,subtitle
 bbc5b806915f1fa8,VEX,IV,black-orchard.win12,The passenger count.,voice18V0.mp3,30.14,32.2,routed / listen pending,subtitle
+28f745124cc20eb6,VEX,shared,atlas25,The recorder lets you change the route. The black box keeps the original.,,,,subtitle,subtitle
 f851d4f7bd2b8fa3,VEX,II,choir.finish10,The recording?,voice18V0.mp3,71.94,73.6,routed / listen pending,subtitle
 e2e3c4b9f98cb4d9,VEX,I–II,peregrine.arkStory,The seats were here all along.,vex17.mp3,36.07,38.65,routed / listen pending,subtitle
 43231dae6482929f,VEX,I,spells.postStory,The stamp sings when I touch it. Let’s try the temple bell.,voice18V2.mp3,4.04,9.1,routed / listen pending,subtitle
@@ -836,6 +871,8 @@ e4694d3d363b6957,VEX,III,glass-meridian.do11,You live in the cab.,voice18V0.mp3,
 754bc47b893218b3,VEX,I,dialogue.invite,You stamped my hand once. I cried because the ink wouldn’t wash off.,vex16.mp3,35.03,39.04,routed / listen pending,subtitle
 5bffa503ef056cb0,VEX,shared,quarters,You still owe me two credits.,take23V.mp3,46.015,49.03,new take reviewed / levels checked,subtitle
 54dbe6c45d701458,VEX,shared,cuts16,You're clear.,vex16.mp3,102.13,103.59,routed / listen pending,subtitle
+ee93bc564c627d87,VEX,shared,atlas25,Your cargo serial is a sticker. Underneath it says Crown Meridian. Assault frame 09.,,,,subtitle,subtitle
+43d7243fd36ee465,VEX,shared,atlas25,Your clock says thirty years under a ceiling. This battle was eleven years ago.,,,,subtitle,subtitle
 77ac5638f66d0ed8,VEX,IV,black-orchard.win12,Your voice was so small.,voice18V0.mp3,26.99,29.75,routed / listen pending,subtitle
 931a62f6d69f0280,VEX,IV,black-orchard.truth12,You’re the tree.,voice18V0.mp3,38.49,40.55,routed / listen pending,subtitle
 f441d22833ed3dcd,VIGIL,V,machine-cathedral.visit13,At the last person who left.,,,,subtitle,subtitle

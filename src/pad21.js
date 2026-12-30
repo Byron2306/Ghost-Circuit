@@ -10,14 +10,27 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
- if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
+ if(!modal&&mode==='siege25'&&siege25.page==='field'&&nav&&!held21[20])driveA25(dx?dx>0?1:3:dy>0?2:0)
+ else if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
  else if(!modal&&mode==='lairH'&&nav&&!held21[20])stepH(mazeH.x+dx,mazeH.y+(dx?0:dy))
  else if(!modal&&mode==='walk')axis21=[dx,dy]
  else if(nav&&!held21[20]&&opts.length){cursor21=(cursor21+Math.sign(nav)+opts.length)%opts.length;opts[cursor21].focus()}
- let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5)
+ let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5),stomp=edge(10)
  held21=down;held21[20]=!!nav
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
+ if(!modal&&mode==='siege25'){
+  if(back)return keyA25('escape')
+  if(siege25.page==='field'){
+   if(fire)keyA25('r')
+   else if(log)keyA25('h')
+   else if(map)keyA25('u')
+   else if(stomp)keyA25('k')
+   else if(left)keyA25('l')
+   else if(right)keyA25('j')
+   return
+  }
+ }
  if(!modal&&mode==='psy25'){
   if(back)return keyP25('escape')
   if(psy25.page==='walk'){

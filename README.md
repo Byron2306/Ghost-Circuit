@@ -1,4 +1,13 @@
-# Ghost Circuit R25C • The Third Voice
+# Ghost Circuit R25D • Weight of Orders
+
+Press **X** at the title for all six siege simulations. To restore the war record in a campaign, recruit ATLAS and Kesh aboard the Peregrine, then press **X** while walking or use **Field files → Siege**. ATLAS takes the lead without changing the combat formation.
+
+* Each successful command advances one turn. Aim and inspect freely. Red lanes fire on this turn. A tower showing 1 is about to fire. Vent to block incoming damage and cool the reactor. The turn target affects medals only.
+* Move with WASD or arrows. **J** aims a rail shot, **L** aims the crane. Follow either with a direction. **K** stomps adjacent guns and barricades. **R** vents, **H** opens intel and **U** rewinds. Touch users can select an action and tap in that direction. The pilot guide includes controller bindings.
+* Rescue all amber pods, hold all plates down and reach E. In the last two missions destroy all guns too. Solve the final hydraulic rescue without tilting the frame.
+* Extraction autosaves the completed operation. Each one adds 3 shield to ATLAS and Kesh in random battles when deployed. Meeting par earns 75 credits once per operation. The last decision determines the public record. Exiting mid-operation discards that attempt.
+
+## The Third Voice
 
 Press **Z** at the title to rehearse all six mindwalks without touching your saves. In the campaign, recruit Senna at **Sable City (36, 33)**, then press **Z** while walking. On touchscreens, choose **Field files → Mindwalk**. Senna takes the lead and keeps the battle formation intact.
 
@@ -43,9 +52,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R25C.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25D.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25C. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25D. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 
