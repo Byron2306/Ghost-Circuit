@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R26B • Full Metal</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R26C • Service Life</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -360,7 +360,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R26B  •  FULL METAL','Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R26C  •  SERVICE LIFE','Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -645,7 +645,7 @@ function openMenu(page,index=0){
 mode='crew';tab=page
 let count=page==='Spells'?spells.length:page==='Bestiary'?roster.length:page==='Log'?5:page==='Items'?3:members().length
 sel=(index+count)%count
-let hint=page==='Spells'?spellInfo(sel):page==='Crew'?['Breach marks a target and delays its next action.','Patch heals every standing ally for '+patchG25()+' HP.','Storm consumes a mark to double its base damage.',flags.enter15?'Anchor cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges. Mind Spike adds 18 against marked targets.':'Mind Spike adds 18 damage to marked targets. Veil halves the next two direct hits.',flags.reveal12?'Grafted Rend heals the line by 22 and severs Recall.':'Rend shatters guard and heals Kesh for up to 22 HP.','Salvo strikes all enemies for one energy.','Ram and Brace halve load. Strike recovers energy. Rebuild restores 100 T.'][members()[sel].i]:page==='Gear'?'Legends opens relics. Shop upgrades stack with them. Module (G) tunes stats.':page==='Items'?items[sel][2]:page==='Bestiary'?traits[roster[sel].trait]:lead()+' '+postHint()
+let hint=page==='Spells'?spellInfo(sel):page==='Crew'?['Breach marks a target and delays its next action.','Patch heals every standing ally for '+patchG25()+' HP.','Storm consumes a mark to double its base damage.',flags.enter15?'Anchor cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges. Mind Spike adds 18 against marked targets.':'Mind Spike adds 18 damage to marked targets. Veil halves the next two direct hits.',flags.reveal12?'Grafted Rend heals the line by 22 and severs Recall.':'Rend shatters guard and heals Kesh for up to 22 HP.','Salvo strikes all enemies for one energy.',rating26(flags)+'. Shift+M for Clinic repairs. Rebuild restores 100 T.'][members()[sel].i]:page==='Gear'?'Legends opens relics. Shop upgrades stack with them. Module (G) tunes stats.':page==='Items'?items[sel][2]:page==='Bestiary'?traits[roster[sel].trait]:lead()+' '+postHint()
 ui(page.toUpperCase()+'  /  '+(sel+1)+' OF '+count,hint,...tabs.map(n=>[n,()=>openMenu(n,n===page?sel:['Crew','Gear'].includes(n)&&['Crew','Gear'].includes(page)?sel:0)]),['◀',()=>openMenu(page,sel-1)],['▶',()=>openMenu(page,sel+1)],...(page==='Items'&&sel===1?[['Use mist',smoke?()=>{smoke--;ward+=100;openMenu('Items',1)}:null]]:[]),['Save',saveGame],['Close',walk],...(page==='Gear'?[['Module',tune14],...(!tour21?[[ 'Legends',()=>armory24(members()[sel].i)]]:[])]:[]),['Saves',()=>vault14()],...(page==='Crew'&&!tour21?[['★ Hunts · Y',huntsH],...(flags.briggs?[['Bay 13',enter26]]:[])]:[]),...(page==='Crew'&&!tour21?[[mask24(members()[sel].i)?paths24[members()[sel].i*2+(mask24(members()[sel].i)>>6)][0]+' · K':'Skills · K',()=>open24(members()[sel].i)]]:[]))
 }
 function row(a,b,y,col='white'){txt(a,205,y,10,'#9eb2d7','left');txt(b,454,y,11,col,'right')}
@@ -790,7 +790,7 @@ function check14(d){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
  if(k==='fateK'&&(![1,2,3].includes(v)||f.bloomK!==63||v===3&&f.huskK!==63))fail()
- if(k==='bayStage'&&(![1,2,3].includes(v)||f.savedG!==63||(v===3)!==!!f.briggs))fail()
+ if(k==='bayStage'&&(![1,2,3].includes(v)||(!f.chapter2&&f.savedG!==63)||(v===3)!==!!f.briggs))fail()
  if(k==='briggs'&&(v!==true||f.bayStage!==3||![1,2].includes(f.writ26)))fail()
  if(k==='writ26'&&!f.briggs)fail()
  if(['savedG','goldG'].includes(k)&&(!num(v,63)||k==='goldG'&&(v&~f.savedG)))fail()
@@ -978,7 +978,7 @@ let lines=cab?['BIT|I found my first receipt. No driver signature. Just a little
 lines.push(flags.meter&&flags.ledger?'SENNA|I have both ends of the link. When the loader falls, I can wake them. Ask them first.':cab?'VEX|We need the log in the east wing of Pier Nine.':'VEX|Let’s check the yellow cab where we landed.')
 talk(lines,walk)}
 function home(){talk(['VEX|Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button.','BIT|One request received.','BIT|Two.','BIT|Oh.','SENNA|Six thousand two hundred and four little lights.','VEX|Senna, open the link. Bit, open the doors.',mum(5),mum(6),'BIT|Passenger number two has entered the vehicle. Would you like me to start a new shift?','VEX|Give us a minute.'],()=>{mode='end';silence();ui('END OF CHAPTER 01  /  THE SECOND CAB','The cold berths open. For the first time in thirty years, Bit turns off the meter.',['Play again',title])})}
-function teamMissing(){return !flags.orra&&!flags.senn}function lead(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(flags.finish10)return 'Lounge receiver • Glass Meridian.';if(zone===12)return guide10();if(flags.chapter2)return flags.verdict?'Use lounge receiver • Deck 12.':'Use the lounge receiver.';if(flags.rescued)return 'Board the ark at Pier Nine.';return !flags.senn?'Meet Senna north of the shops in Sable City.':!flags.meter?'Inspect the yellow cab at the landing site.':!flags.ledger?'Read the east terminal in Pier Nine.':'Wake the passengers after the boss.'}
+function teamMissing(){return !flags.orra&&!flags.senn}function lead(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(flags.finish10)return 'Lounge receiver • Glass Meridian.';if(zone===12)return guide10();if(flags.chapter2&&!flags.briggs&&!flags.cleared9&&!flags.verdict)return 'Bay 13 distress call • southwest lounge receiver.';if(flags.chapter2)return flags.verdict?'Use lounge receiver • Deck 12.':'Use the lounge receiver.';if(flags.rescued)return 'Board the ark at Pier Nine.';return !flags.senn?'Meet Senna north of the shops in Sable City.':!flags.meter?'Inspect the yellow cab at the landing site.':!flags.ledger?'Read the east terminal in Pier Nine.':'Wake the passengers after the boss.'}
 function tableau17(){if(pier15())return scene15();if(cathedral())naveArt13();if(orchard()&&echoArt12())return;if(orchard())vista12();else if(metro())c.drawImage(cityBG,0,0,480,270);else if(zone===12)art10();
 let i=['VEX','BIT','ORRA','SENNA','KESH','ATLAS'].indexOf(speaker)
 c.fillStyle='#05061ba9';c.fillRect(0,0,480,270)
@@ -1192,7 +1192,7 @@ txt(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'][i],240,106,42,'white','
 rect(242,119,199,2,h)
 txt(jobs[i],242,143,14,h,'left')
 txt(['Katana   /   Breach','Cannon   /   Patch','Rune rod   /   Storm','Mind Spike   /   Veil','Claws   /   Rend','Cannons   /   Salvo','Pistons   /   Ram'][i],242,175,12,'white','left')
-txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Clinic • Bay 13'][i],242,202,11,gold,'left')
+txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Chapter II • Bay 13'][i],242,202,11,gold,'left')
 if(i===3)txt(introVoice?'Local voice loaded':'Telepathic signal',242,221,10,h,'left')
 }
 function titleArt(){
@@ -1323,7 +1323,7 @@ rect(u,v,24,24,zone===9?'#14584955':zone===10?'#602f7055':'#12183844')
 if(i===34||i===38)rect(u,v,2,24,col)
 if(i===36&&j%2===0)txt('⌃',a,b+6,13,col)}
 function dock(z,x,y){zone=z;X=x;Y=y;face=3;effect(4);walk()}
-function guide8(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(zone===12)return guide10();if(zone===11&&flags.verdict)return flags.finish10?'Receiver • fly to Glass Meridian.':'Use the southwest receiver to open Deck 12.';if(zone===11)return flags.chapter2?'Southwest receiver • Chapter II. Talk to your crew to unlock duets.':'Talk to the crew to unlock duets. Return to Pier Nine via the hangar.'
+function guide8(){if(pier15())return hint15();if(cathedral())return hint13();if(orchard())return hint12();if(metro())return track11();if(zone===12)return guide10();if(zone===11&&flags.verdict)return flags.finish10?'Receiver • fly to Glass Meridian.':'Use the southwest receiver to open Deck 12.';if(zone===11)return flags.chapter2&&!flags.briggs&&!flags.cleared9?'SOS • Bay 13. Answer the southwest receiver.':flags.chapter2?'Southwest receiver • Chapter II. Talk to your crew to unlock duets.':'Talk to the crew to unlock duets. Return to Pier Nine via the hangar.'
 if(flags.rescued&&zone!==9)return zone===8?'Lounge straight north of the cab. South for Selene.':'Lounge south of the helm. South lift for the hangar.'
 if(zone===8)return !flags.atlas?'West • Atlas. East • lift jack. North • Seed Vault.':!flags.kesh?'Head north to the Seed Vault.':'Take the northeast lift to Command Spire.'
 if(zone===9)return flags.kesh?'Return to the hangar via the south lift.':'Meet Kesh, then find the Root Bell northwest.'
@@ -1397,14 +1397,29 @@ function loungeTalk(id){
 }
 function receiver(){
  if(!flags.chapter2)return talk(['BIT|No signal until we leave orbit. Return to Pier Nine, defeat the loader and choose Board the ark.'],walk)
+ if(!flags.briggs&&!flags.cleared9&&!flags.verdict){
+  const board=()=>{mode='walk';enter26();bay26.receiver=true}
+  if(flags.bayStage)return board()
+  return talk([
+   'DISPATCH|Crown Recovery. Three employees trapped in the press hall. Value of salvage exceeds value of rescue.',
+   'VEX|That bill is a work order. It says to scrap the whole bay.',
+   'BRIGGS|Darius Briggs. I used to sign those. I need a cab at Bay 13.',
+   'VEX|And if I say no?',
+   'BRIGGS|Take the three of them. I can walk.',
+   'BIT|His left knee just sent a second opinion. I’m turning us around.'
+  ],board)
+ }
  if(flags.verdict){channel10=-1;return flags.finish10?enter10():board10()}
  if(flags.cleared9)return verdict9()
- talk(['DISPATCH|One unpaid fare. Debtor aged six. Identifier, yellow star.','VEX|That’s me.','CUSTODIAN|Your mother purchased thirty years of safekeeping. The first payment is due.','BIT|I have the receipt. She paid in full.','CUSTODIAN|For transport. Storage is billed separately.','KESH|The flowers are closing. It is taking their names.'],()=>{mode='choice';ui('CHAPTER II  /  COLLECTIONS','Two escorts protect the Collector. Destroy its escorts to drop its shield.',['Sever uplink',()=>conflict('audit',[21,23,22])],['Prepare',walk])})
+ talk([...(flags.briggs?[
+  flags.writ26===1?'RADIO|Union hall here. We have the names. Patching you into the collections line.':'DISPATCH|Public disclosure detected. All recovery warrants transferred to the Collector.',
+  'BRIGGS|Hear the little click before it says your name? That’s when it decides what you’re worth.'
+ ]:[]),'DISPATCH|One unpaid fare. Debtor aged six. Identifier, yellow star.','VEX|That’s me.','CUSTODIAN|Your mother purchased thirty years of safekeeping. The first payment is due.','BIT|I have the receipt. She paid in full.','CUSTODIAN|For transport. Storage is billed separately.','KESH|The flowers are closing. It is taking their names.'],()=>{mode='choice';ui('CHAPTER II  /  COLLECTIONS','Two escorts protect the Collector. Destroy its escorts to drop its shield.',['Sever uplink',()=>conflict('audit',[21,23,22])],['Prepare',walk])})
 }
 function verdict9(){mode='choice';ui('WHO OWNS A MEMORY?','Broadcast the ledger so families can find each other, or hide the passengers from the company?',['Broadcast • +3 attack',()=>resolve9(true)],['Go dark • +16 HP',()=>resolve9(false)])}
 function resolve9(pub){flags.verdict=pub?'names':'silence';if(pub)boost+=3
 talk(pub?['RADIO|If anyone knows Mara Vale, her father is still at the old tram stop.','RADIO|Dad? You promised you’d wait inside.','BIT|I should warn you. The company can hear us too.']:['BIT|All passengers removed from the register.','KESH|How will their families find them?','VEX|One door at a time. We have a cab.'],()=>talk(['CUSTODIAN|Correction recorded. One passenger remains in storage.','MOTHER|Vex, someone is using my voice.','BIT|The signal comes from Glass Meridian. Population zero.','CHAPTER II  /  THE SLEEPING ARK|Return to the lounge receiver. Your decision has opened a route into Deck 12.'],walk))}
-function begin9(){flags.chapter2=true;dock(11,10,8);talk(['CHAPTER II  /  THE SLEEPING ARK|Forty minutes after departure, the Peregrine receives its first bill.','BIT|Vex? The receiver in the southwest corner is printing something.','VEX|How long is it?','BIT|So far it reaches the hangar.'],walk)}
+function begin9(){flags.chapter2=true;dock(11,10,8);talk(['CHAPTER II  /  THE SLEEPING ARK|Forty minutes after departure, the Peregrine receives its first bill.','BIT|Vex? The receiver in the southwest corner is printing something.','VEX|How long is it?','BIT|So far it reaches the hangar.',...(flags.briggs?[]:['BIT|Wait. Someone’s tapping on the line. Three short, three long. Bay 13.'])],walk)}
 function room9(){
  c.drawImage(lounge,0,0,480,270)
  for(let j=0;j<23;j++)rect(60+(j*97)%350,14+(j*41)%73,1,1,'rgba(210,255,255,'+(.55+.43*Math.sin(t*2+j))+')')
@@ -1511,7 +1526,11 @@ function floor10(x,y,i,j,k,r){
  if(j===41&&(i-36)*side10()>0)rect(a,b+10,24,2,h)
 }
 function preview10(){
- mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. All six aboard, level 4. Choose the ledger outcome to start at the sealed deck.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title])}
+ mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. Level 4. Choose a ledger outcome to skip to Deck 12, or start at the distress call.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
+ start();xp=315;kit=5;credits=760
+ Object.assign(flags,{preview10:true,rescued:true,boarded:true,atlas:true,kesh:true,senn:true,orra:true})
+ begin9()
+ }])}
 function saved10(){return !!newest14(1)}
 function seed10(pub){
  start();xp=315;kit=5;credits=760;boost=pub?3:0
@@ -6255,7 +6274,7 @@ function cast24(p){
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
  switch(id){
- case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=Math.floor(p.load26/2);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
+ case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=wear26(p.load26);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
  case 13:p.load26=100;for(let u of living24())ward24(u,26);if(on(8))veil(1);if(on(32))interceptC=p;break
  case 0:hit(e,58+(e.mark?22:0),on(8));if(!e.hp&&on(32)){p.mp=3;p.g=65}break
  case 1:hit(e,36);for(const u of alive())if(u===e||on(32)){u.mark=true;advance24(u,u===e?-38:-25)}break
@@ -9628,9 +9647,9 @@ function deskG25(){
  silence()
  let w=medG25,f=w.f;w.page='desk'
  ui('BIT  /  NO CHARGE   •   '+(w.sim?'REHEARSAL':'FIELD CLINIC'),
- 'Save all three, then repair the lead patient’s implant. Each first rescue earns a kit and +1 HP to Patch. Gold for a clean operation without hints or undo.',
+ 'Save three and repair the implant. Each call adds one rig part. '+rating26(f)+'.',
  ...callsG25.map(([title],j)=>[title,w.sim||!j||f.savedG>>(j-1)&1?()=>briefG25(j):null]),
- ['Briggs',f.savedG===63?()=>briggsG25(0):null],[w.sim?'Title':'Return',leaveG25])
+ ['Briggs',f.savedG===63?()=>briggsG25(0):null],[w.sim?'Title':'Return',leaveG25],['Rig parts',()=>bench26(f,deskG25)])
 }
 function briefG25(i){
  let w=medG25,d=callsG25[i];w.i=i;w.page='brief'
@@ -9639,7 +9658,7 @@ function briefG25(i){
  let [a,rows]=reels17.BIT,row=rows.find(r=>r[2]===d[4])
  if(row)clip7(a,row[0]-.23,row[1]+.25)
  }
- ui('DISTRESS CALL   /   '+roman25[i]+'   •   '+d[0].toUpperCase(),d[5],
+ ui('DISTRESS CALL   /   '+roman25[i]+'   •   '+d[0].toUpperCase(),d[5]+' • '+parts26[i]+(w.f.savedG>>i&1?' ✓':' +5% retention'),
  ['Triage',()=>startG25(true)],['Replay',()=>briefG25(i)],['Back',deskG25])
 }
 function startG25(clean){
@@ -9737,14 +9756,14 @@ function winG25(){
  if(!w.sim){if(first)kit++;checkpoint14(true)}
  w.page='win';beep(310,.55,920)
  ui('ALL THREE HOME   /   '+(w.clean?'GOLD':'STABLE')+(first&&!w.sim?'   +1 KIT   +1 PATCH':''),
- callsG25[i][9],[f.savedG===63?'Briggs':'Return',f.savedG===63?()=>briggsG25(0):deskG25],['Back',deskG25])
+ (first&&!w.sim?parts26[i]+(f.briggs?' fitted':' stored')+' • '+rating26(f)+'. ':'')+callsG25[i][9],[f.savedG===63?'Briggs':'Return',f.savedG===63?()=>briggsG25(0):deskG25],['Back',deskG25])
 }
 const radioG25=[
  ['BRIGGS','That band was my route. Twelve addresses. I used to get a bonus if I brought the parts back clean.'],
  ['BIT','You’re number thirteen. Kit says you need a doctor. I have checked the vicinity. Regrettably, it’s me.'],
  ['BRIGGS','Every time I push this rig past the red, it halves what I can lift. My old shop still has the dies. Crown owns the street.'],
- ['BIT','I can get you there. The cab has a strict no weapons policy. You’ll need to check both elbows.'],
- ['BRIGGS','Keep the engine running. There’s a ledger in that shop. I want you to see who paid me.']
+ ['BIT','Call the ark on the emergency band. Please declare both elbows as checked luggage.'],
+ ['BRIGGS','Listen for three short taps and three long ones. I want you to see who paid me.']
 ]
 function briggsG25(n){
  let w=medG25;w.page='radio';w.line=n
@@ -9789,6 +9808,7 @@ function drawG25(){
  let w=medG25,{i,page,f}=w,d=callsG25[i],u=reduce?0:t
  rect(0,0,480,270,'#050f1d')
  for(let k=0;k<480;k+=15){rect(k,0,1,270,'#0d2130');rect(0,k,480,1,'#0d2130')}
+ if(page==='parts')return servicePanel26(f)
  if(page==='desk'){
  txt('✚  BIT   /   NO CHARGE',10,23,15,aqua,'left')
  txt(3*starsA25(f.savedG)+' / 18 SAFE    PATCH +'+(34+starsA25(f.savedG)),470,22,11,gold,'right')
@@ -9803,7 +9823,7 @@ function drawG25(){
  if(!ok)rect(x,y,151,99,'#050a1bc0')
  txt(!ok?'×':f.goldG>>j&1?'★':f.savedG>>j&1?'✓':'',x+137,y+92,15,gold)
  })
- txt('✓ RESCUED     ★ CLEAN     /     '+(w.sim?'REHEARSAL':'CROWN EMERGENCY BAND'),240,260,10,aqua);return
+ txt('✓ RESCUED     ★ CLEAN     /     '+(w.sim?'REHEARSAL':'RIG  '+starsA25(f.savedG)+'/6   •   '+cycles26(f)+' PULLS'),240,260,10,aqua);return
  }
  if(page==='bay'){
  let s=w.hist.at(-1),surge=shiftsG25[i][2]
@@ -9851,7 +9871,13 @@ function drawG25(){
  if(page==='radio'){
  c.drawImage(briggs25,0,0,480,320)
  rect(0,0,235,270,'#030920e6')
- let [who,msg]=radioG25[w.line]
+ let [who,msg]=(f.briggs?[
+ ['BIT','Hold your hand out. Slowly.'],
+ ['BRIGGS','That’s Kit’s stamp on the collar.'],
+ ['BIT','She sent the dies. You can replace the bearing yourself now.'],
+ ['BRIGGS','Last time I saw this hand open without a wrench, I was twenty-nine.'],
+ ['BIT','Seven pulls. No lease. Now please release my head.']
+ ]:radioG25)[w.line]
  txt(who,17,35,15,gold,'left');words25(msg,17,66,27,'white',12)
  if(who==='BIT')bustC(1,175,180,93,reduce?0:Math.floor(t*7)%3)
  traceG25(18,236,97,aqua,u);return
@@ -9878,7 +9904,51 @@ function drawG25(){
  ][i],266,170,30,'white',11)
  }
 }
-// Bay 13 • a seventh crew post outside the four front-line slots.
+// One permanent part per distinct Clinic call. Reuse the saved rescue mask, including R26B.
+const parts26=['Bronze bush','Oil wick','Ratchet pawl','Piston seal','Thrust race','Split collar']
+const keep26=f=>50+5*starsA25(f.savedG&63)
+const wear26=(tons,f=flags)=>Math.floor(tons*keep26(f)/50)/2
+function cycles26(f){
+ let n=0
+ for(let tons=100;tons>=25;tons=wear26(tons,f))n++
+ return n
+}
+const rating26=f=>keep26(f)+'% retained • '+cycles26(f)+' pulls per rebuild'
+function servicePanel26(f){
+ rect(0,0,480,270,'#091222')
+ for(let j=0;j<24;j++)rect(j*21,0,1,270,'#112036')
+ txt('MK II    /    SERVICE LIFE',16,24,14,amber26,'left')
+ txt(cycles26(f)+' PULLS',460,24,13,aqua,'right')
+ const run=reduce?0:(t%3)/3
+ const reach=Math.round(28*(1-Math.cos(run*6.283)))
+ rect(29,62,207+reach,17,'#647791');rect(29,64,207+reach,3,'#c3edff')
+ rect(220+reach,52,13,37,amber26)
+ rect(230+reach,52,23,7,amber26);rect(230+reach,82,23,7,amber26)
+ for(let j=0;j<6;j++){
+  const x=30+j*27,y=123+j*22,col=f.savedG>>j&1?amber26:'#516987'
+  rect(x,45,22,51,col);rect(x+3,48,16,5,'#fff6');rect(x+3,84,16,9,'#0006')
+  txt(j+1,x+11,74,12,dark)
+  rect(15,y-11,8,8,col);txt(parts26[j],32,y,12,col,'left')
+ }
+ rig26(378,209,166,run>.25&&run<.75?1:0)
+ txt('LOAD RETAINED    '+keep26(f)+'%',345,237,12,aqua)
+ rect(251,246,190,6,'#34425a');rect(251,246,1.9*keep26(f),6,aqua)
+}
+function bench26(f,back){
+ if(mode==='med25')medG25.page='parts'
+ else bay26.page='parts'
+ ui('BIT   /   SERVICE RECORD   •   '+starsA25(f.savedG)+'/6',rating26(f)+' at 100 T. '+(f.briggs?'Parts fitted.':'Parts stored until Briggs joins.')+' Select a part for details.',
+ ...parts26.map((part,j)=>[(f.savedG>>j&1?'✓ ':'')+part,()=>{
+  ui(part.toUpperCase()+'   /   '+callsG25[j][0],[
+   'The new sleeve takes the wear before the elbow shaft does.',
+   'A cotton wick feeds oil to the teeth even when he lifts overhead.',
+   'The pawl catches the rack between strokes. His hand stays closed under load.',
+   'Kit cut this seal from a tram brake. The left arm finally holds pressure overnight.',
+   'The outer race carries the side load when he turns his wrist.',
+   'The collar opens with two screws. Next time we can change the bush without taking off his arm.'
+  ][j]+' '+(f.savedG>>j&1?'Earned':'Clear this call')+' • +5 percentage points retained per pull.', ['Parts',()=>bench26(f,back)],['Back',back])
+ }]),['Back',back])
+}
 const bayArt26=new Image(),rigArt26=new Image()
 bayArt26.src='assets/bay26.webp'
 rigArt26.src='assets/rig26.webp'
@@ -9888,7 +9958,7 @@ const story26=[
  ['VEX','The plant’s still running. You said they closed it.'],
  ['BRIGGS','They closed payroll. Look up. Every one of those hands is still clocking in.'],
  ['KIT','Dee and Bo went in for the ledger. Security dropped a press on them. My leg’s under the third one.'],
- ['BIT','Oh good. My first three repeat customers. A tremendous day for patient retention.'],
+ ['BIT','Three patients, one press. I’d like to speak to whoever designed this waiting room.'],
  ['BRIGGS','Kit. I know you. You used to turn the brass bushes for these arms.'],
  ['KIT','I made the left one. You used it to take my brother’s knee.'],
  ['BRIGGS','I remember. He put his trousers over the back of a chair. Asked if I could leave him the screws.'],
@@ -9923,9 +9993,15 @@ function enter26(){
  hub26()
 }
 function leave26(){
- let {home,sel}=bay26
+ let w=bay26,{home,sel}=w
  bay26=null;keys={}
- if(home==='title')title()
+ if(w.receiver&&w.f.briggs)return talk([
+  'VEX|You get a bunk, Darius. Kit gets the key to the evidence locker.',
+  'BRIGGS|Fair. How long have I got on this arm?',
+  'BIT|'+cycles26(w.f)+' heavy pulls before a rebuild. Clinic calls pay for spare parts. I’m billing Crown for both elbows.',
+  'VEX|Right. Back to the receiver. Somebody still wants us to pay that bill.'
+ ],walk)
+ if(w.home==='title')title()
  else if(home==='field25')backField26()
  else if(home==='med25'){mode='med25';deskG25()}
  else if(home==='deck22')deck22()
@@ -9935,17 +10011,17 @@ function leave26(){
 function backField26(){mode='field25';back25()}
 function hub26(){
  let w=bay26,{f,phase,sim}=w;w.page='hub'
- let ready=sim||f.savedG===63
+ let ready=sim||!!f.chapter2||!!phase
  ui('BAY 13   /   '+(sim?'REHEARSAL':phase===3?'CREW • SUPPORT':'CROWN RECOVERY'),
- phase===3?'Use Formation to fight up front, or call Briggs from reserve. One ally action between reserve calls.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Finish Bit’s six rescue calls to reach the plant. '+starsA25(f.savedG)+' / 6 complete.',
+ phase===3?rating26(f)+'. Formation for front line. Shift+M for repairs.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Board the ark at Pier Nine. Answer the southwest lounge receiver in Chapter II. Clinic repairs are optional.',
  ...(phase===3?[['Bunk',()=>scene26(quarters26,hub26)],['Rig manual',manual26],['Drill',()=>duel26(true)]]:
  [[['Enter plant','Face Crown','Testify'][phase],ready?()=>[()=>scene26(story26,rescue26),()=>scene26(warrant26,()=>duel26(false)),testify26][phase]():null],
  [ready?'Dossier':'Clinic',ready?()=>scene26([['BRIGGS',testimony25[1]],['BRIGGS',testimony25[2]]],hub26):()=>{if(w.home==='med25')return leave26();let sim=w.sim;aboard22=false;bay26=null;mode='med25';medG25={sim,f,i:0};deskG25()}]]),['Back',leave26])
 }
 function manual26(){
  bay26.page='manual'
- ui('BRIGGS   /   MK II INDUSTRIAL YOKE','Each intervention replaces the current ally’s move and preserves their energy. Safe load resets each fight.',
- ['Back',hub26])
+ ui('BRIGGS   /   MK II INDUSTRIAL YOKE',rating26(bay26.f)+'. Each Clinic call adds a permanent part. No parts are consumed.',
+ ['Back',hub26],['Service record',()=>bench26(bay26.f,manual26)])
 }
 function scene26(lines,end,n=0){
  let w=bay26;w.page='scene';w.line=lines[n];silence();if(w.line[0]==="BRIGGS")playRole18("BRIGGS",w.line[1])
@@ -9969,7 +10045,7 @@ function sign26(k){
  w.page='joined'
  ui('DARIUS BRIGGS   /   CREW SIGNED ON'+(w.sim?' • REHEARSAL':''),
  k===1?'The union opens a parts bank. Brace gives 6 extra shield per survivor.':'Crown’s debtor list airs on every shift radio. Ram strips guard and hits 12 harder.',
- ['Rig manual',manual26],['Bunk',()=>scene26(quarters26,hub26)],['Return',hub26])
+ ['Rig manual',manual26],['Bunk',()=>scene26(quarters26,hub26)],[w.receiver?'Return to ark':'Return',w.receiver?leave26:hub26])
 }
 // Every move or lift advances the gantry. Workers are lifted from adjacent squares.
 const floor26=['..#...K','B...#..','.#..#..','...D..S']
@@ -10089,6 +10165,7 @@ function plant26(){
 }
 function draw26(){
  let w=bay26,p=w.page,s=w.hist?.at(-1),u=reduce?0:t
+ if(p==='parts')return servicePanel26(w.f)
  plant26()
  if(p==='hub'||p==='manual'||p==='scene'||p==='joined'||p==='oath'){
  c.drawImage(briggs25,0,0,480,320)
@@ -10105,7 +10182,16 @@ function draw26(){
  if(who==='KIT')faceG25(5,15,171,88)
  if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,reduce?0:Math.floor(u*6)%3)
  }else if(p==='manual'){
- words25('RAM • damage scales with safe load. BRACE • shields every standing ally. Both halve capacity. Below 25 T the rig locks. REBUILD restores 100 T.',14,84,28,'white',11)
+ txt('BIT   /   MK II   •   '+keep26(w.f)+'%',14,84,12,amber26,'left')
+ let tons=100
+ for(let j=0;j<7;j++){
+  let y=96+15*j
+  rect(14,y,125,9,'#20273d')
+  rect(14,y,tons*1.25,9,tons>=25?aqua:'#783944')
+  txt(tons+' T',147,y+9,10,tons>=25?'white':pink,'left')
+  tons=wear26(tons,w.f)
+ }
+ txt('LOCK BELOW 25 T  /  REBUILD 100 T',14,218,10,'white','left')
  txt(w.f.writ26===1?'UNION  /  +6 SHIELD':'BROADCAST  /  +12 RAM',14,242,12,aqua,'left')
  }else{
  txt(['RECOVERY AGENT','THREE LIVES CLEAR','LEDGER RECOVERED','CREW   /   HEAVY SUPPORT'][w.phase],14,86,11,aqua,'left')
@@ -10155,15 +10241,15 @@ function options26(){
 function order26(){
  if(!active||!post26||post26.wait||anim)return
  let load=post26.load,ready=load>=25
- let ram=load+gain14()*2+(flags.writ26===2?12:0),brace=10+load*.16+(flags.writ26===1?6:0)
- ui('BRIGGS   /   '+load+' T   •   '+enemy.n,'Spend '+active.n+'’s turn. Ram or Brace halves capacity. Another crew action must pass before the next call.',
+ let ram=Math.round(load)+gain14()*2+(flags.writ26===2?12:0),brace=10+Math.round(load*.16)+(flags.writ26===1?6:0)
+ ui('BRIGGS   /   '+load+' T   •   '+enemy.n,'Spend '+active.n+'’s turn. '+rating26(flags)+'. Another crew action between calls.',
  ['Ram '+ram,ready?()=>support26(0,ram):null],['Brace '+brace,ready?()=>support26(1,brace):null],
  ['Rebuild',load<100?()=>support26(2,0):null],['Back',()=>commands(active)])
 }
 function support26(k,value){
  let caller=active,q=k===0?enemy:caller
  if(!caller||anim||!post26||post26.wait)return
- post26.load=k===2?100:post26.load/2;post26.wait=true
+ post26.load=k===2?100:wear26(post26.load);post26.wait=true
  let d=0
  if(!k){
  if(q.guard){if(flags.writ26!==2)value=Math.ceil(value/2);q.guard=false}
@@ -10196,20 +10282,20 @@ function callMetal(j){playRole18('BRIGGS',scriptMetal[j])}
 wares[0].push(['Brass knuckle','Pile hammer','Twin jack'])
 wares[1].push(['Shop apron','Flak harness','Drop cage'])
 paths24.push(
- ['Breaker','#ffb254','Pile Driver|Piercing strike. 54 plus half current load. Halve load.','Ratchet|Strike recovers 25 T.','Burr|Ram strips guard.','Backlash|Pile Driver delays 30 turn.','Fault line|Strike marks the target.','Demolition|Pile Driver splinters for 40 on other foes.'],
+ ['Breaker','#ffb254','Pile Driver|Piercing strike. 54 plus half current load. Uses rig capacity.','Ratchet|Strike recovers 25 T.','Burr|Ram strips guard.','Backlash|Pile Driver delays 30 turn.','Fault line|Strike marks the target.','Demolition|Pile Driver splinters for 40 on other foes.'],
  ['Bulwark','#69caff','Jack Stand|Rebuild to 100 T and shield the party for 26.','Baffles|Reduce direct damage by 6.','Outriggers|Open with 18 shield each.','Counterweight|Jack Stand grants one Veil.','Grease|Brace restores 16 HP each.','Load bearing|Intercept the next direct hit at 20% damage.'])
 relics.push({set:'Union Made',helm:'Third Shift',body:'Deadweight',tag:'Each rivet carries the initials of a worker who went home.',
  pair:'Rebuild adds 22 shield to Briggs.',arms:[['Overtime','Strike adds 12 damage.','Pile Driver echoes for 27.'],['Shop Steward','Brace adds 10 shield per ally.','Jack Stand gives each ally 15 turn.']]})
 coloursB24.push(amber26)
 function setName26(i,m){return i===6&&(m&3)===2?'Picket Line':relics[i].set}
 function rigMenu26(p){
- const load=p.load26,ram=load+gain14()*2+(flags.writ26===2?12:0),shield=10+load*.16+(flags.writ26===1?6:0)+(armB24(p)===1?10:0),ok=load>=25&&p.mp
- ui('BRIGGS   /   '+load+' T','Ram and Brace halve safe load and cost one energy. Rebuild restores load and one energy.',
+ const load=p.load26,ram=Math.round(load)+gain14()*2+(flags.writ26===2?12:0),shield=10+Math.round(load*.16)+(flags.writ26===1?6:0)+(armB24(p)===1?10:0),ok=load>=25&&p.mp
+ ui('BRIGGS   /   '+load+' T','Ram or Brace → '+wear26(load)+' T. '+keep26(flags)+'% retained. Rebuild restores 100 T and one energy.',
  ['Ram '+ram,ok?()=>{
- p.mp--;p.load26/=2;if(flags.writ26===2||has24(p,12,4))enemy.guard=false
+ p.mp--;p.load26=wear26(p.load26);if(flags.writ26===2||has24(p,12,4))enemy.guard=false
  callMetal(12);act(enemy,ram+boost,'PISTON RAM')
  }:null],['Brace '+shield,ok?()=>{
- p.mp--;p.load26/=2
+ p.mp--;p.load26=wear26(p.load26)
  for(let u of living24()){ward24(u,shield);if(has24(p,13,16))heal24(u,16)}
  callMetal(13);act(p,0,'SHORING');ui('BRIGGS   /   SHORING','Crew shield +'+shield)
  }:null],['Rebuild',()=>{
