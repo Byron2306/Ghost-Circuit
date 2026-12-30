@@ -1,3 +1,25 @@
+# Ghost Circuit R27A + R27B • Corporate Occupation
+
+Press **R** or choose **Crown** in Glass Meridian to use the resistance network. At the title, R runs a separate rehearsal with all seven operators. The campaign uses the crew you have recruited. No new game required.
+
+Crown watches the streets in six districts. Central Exchange, Night Market and Cab Terminal remain safe. Step on a red tile to risk a scan. Mist conceals your movement. Each liberated district stops reporting. Walk south from the tram to meet your contacts at (36, 36) in Bell Gardens, Halo Foundry, High Court or the Undertow safehouse.
+
+* Choose a lead and solve the checkpoint. A forged pass skips one test. A disguise absorbs one scan. Both are sold through Undertow, where you can also lie low for free.
+* Move one tile at a time with WASD, arrows, directional taps or a controller. Space waits. Red shows current sightlines. Amber predicts the next sweep. The W5 hunter adjusts its pursuit to your move.
+* Reach the gold diamond and return to OUT. Optional **R** relay squares let a second, different operator copy evidence and contribute their ability. Use Relay or R there. A copy earns 80 extra credits and opens a file under Intel.
+* Three unblocked scans force withdrawal. Retry or change lead. Heat, purchases, consumed cover, evidence and completed jobs persist. An unfinished floor restarts at the checkpoint.
+* A public extraction earns 200 credits and raises heat twice. A quiet one earns 100 credits, two kits and reduces heat twice. A clean run removes one additional level. Completed jobs cannot pay out again.
+
+| Lead | Entry test | Inside |
+|---|---|---|
+| Vex | Flip paired relays | Disable cameras |
+| Bit | Dispatch by countdown | Absorb two scans |
+| Orra | Reverse a machine prayer | Turn the drone beam into shelter |
+| Senna | Order a guard’s memories | Freeze and misdirect patrols |
+| Kesh | Find heat and a pulse | Cross vent grates |
+| Atlas | Sequence three loads | Break interior walls at the cost of one heat on deployment |
+| Briggs | Trace the signatories | Pass patrols and gain one block when wanted |
+
 # Ghost Circuit R26C • Service Life
 
 Board the ark at Pier Nine and answer the southwest receiver in the Peregrine lounge. Crown’s bill contains a distress call. Rescue the three workers, beat the press and sign either testimony to recruit Briggs before the Collector fight. Return to the receiver to continue. No Clinic clears are required.

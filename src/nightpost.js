@@ -91,6 +91,7 @@ function found21(i){
 function take21(s){
  if(mode!=='walk'||!s)return
  path=[];focusTarget=null;keys={}
+ if(s.kind==='gate27'){open27();return s.i<0?den27():contact27()}
  if(s.kind==='case25')return inspect25(s.j)
  if(s.kind==='box')return boxRead21(s.i)
  if(s.kind==='drop')return found21(s.i)
@@ -109,6 +110,7 @@ function take21(s){
 }
 function sites21(){
  let i=index21(),out=[]
+ const gate=local27();if(gate)out.push(gate)
  if(i>=0){
   out.push({kind:'box',i,pos:box21(i),name:read21(i)?'Mail log':'Night Post'})
   if(!read21(i)&&dist(here(),drop21(i))<=4.25)out.push({kind:'drop',i,pos:drop21(i),name:mail21[i][5]})

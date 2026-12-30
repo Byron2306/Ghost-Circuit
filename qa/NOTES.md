@@ -1,3 +1,7 @@
+# R27AB • Corporate Occupation
+
+qa/crown27.js exercises three facilities with each lead, a different relay operator, patrol-aware pathfinding, evidence, payouts, isolation, street detection, heat, capture and retry, checkpoint credentials, contacts, safehouse and save restoration.
+
 # R26C • Service Life
 
 qa/service26.js exercises the SOS preview, return to the receiver, old rescue checkpoints, saved Clinic rewards, service panels and all seven wear levels in both combat positions. tests/campaign.js takes the physical receiver route with no Clinic clears and signs at the union hall. qa/briggs26.js covers broadcast and resume.

@@ -10,7 +10,8 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
- if(!modal&&mode==='hive25'&&hiveK25.page==='walk'&&nav&&!held21[20])stepK25(dx?dx>0?1:3:dy>0?2:0)
+ if(!modal&&mode==='crown27'&&op27.page==='floor'&&nav&&!held21[20])step27(dx?dx>0?1:3:dy>0?2:0)
+ else if(!modal&&mode==='hive25'&&hiveK25.page==='walk'&&nav&&!held21[20])stepK25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='siege25'&&siege25.page==='field'&&nav&&!held21[20])driveA25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
@@ -19,6 +20,12 @@ function poll21(pad){
  else if(nav&&!held21[20]&&opts.length){cursor21=(cursor21+Math.sign(nav)+opts.length)%opts.length;opts[cursor21].focus()}
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5),stomp=edge(10)
  held21=down;held21[20]=!!nav
+ if(!modal&&mode==='crown27'&&op27.page==='floor'){
+  if(back)board27()
+  else if(fire)step27(4)
+  else if(log)$('nav').children[5].click()
+  return
+ }
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
  if(!modal&&mode==='hive25'){
   if(back)return keyK25('escape')
