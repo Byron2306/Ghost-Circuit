@@ -36,7 +36,7 @@ points[4]=[[36,9,24,'beast'],[13,39,10,'bone']]
 points[5]=[[36,6,23,'boss'],[52,35,11,'record']]
 Object.assign(labels,{weapons:'Weapons',armour:'Armour',items:'Items',courier:'Rin'})
 for(let z=1;z<=5;z++){
-for(let [j,[a,b]] of [[11,16],[63,9],[25,25],[50,19],[12,45],[60,42]].entries()){let id='vault'+z+'_'+j;points[z].push([a,b,10,id]);labels[id]='Stash'}
+for(let [j,[a,b]] of [[11,16],[63,9],[25,25],[50,19],[12,45],[60,42],[18,39]].entries()){let id='vault'+z+'_'+j;points[z].push([a,b,10,id]);labels[id]='Stash'}
 points[z].push([36,52,-1,'exit'],[36,12,11,'lift'])
 }
 labels.lift='South lift'

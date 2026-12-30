@@ -26,7 +26,7 @@
    ok(done22(i)&&flags['kept22_'+i]===j,'keeps decision '+i+' '+j)
    click(2)
   }
-  click(6);chess();click(3)
+  click(6);chess();click(3);Object.assign(flags,{briggs:true,savedG:63,bayStage:3,writ26:1,arc22_6:3,kept22_6:1});deck22()
   for(let k of order22){
    click(7);click(order22.indexOf(k))
    if(k!==4){click();read()}
@@ -43,7 +43,7 @@
    ok(a.g===83&&b.g===71,'initiative '+k)
    a.hp=b.hp=10;a.mp=b.mp=0;active=a;chargeB.fill(3);choose(enemy);enemy.g=49;team.forEach(u=>u.poison=1)
    ok(castD(l),'cast '+k)
-   ok([enemy.mark,enemy.g===29,a.shieldD===18&&b.shieldD===18,a.mp===1&&b.mp===1,team.every(u=>!u.poison&&u.shieldD===50),a.hp===Math.min(maxLife(a.i),30+Math.ceil(anim.d*.42))][k],'bonus '+k)
+   ok(k>=8?a.shieldD===20&&b.shieldD===20:[enemy.mark,enemy.g===29,a.shieldD===18&&b.shieldD===18,a.mp===1&&b.mp===1,team.every(u=>!u.poison&&u.shieldD===50),a.hp===Math.min(maxLife(a.i),30+Math.ceil(anim.d*.42))][k],'bonus '+k)
    anim=null;walk()
   }
  }

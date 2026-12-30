@@ -57,7 +57,7 @@ function hub26(){
  let w=bay26,{f,phase,sim}=w;w.page='hub'
  let ready=sim||f.savedG===63
  ui('BAY 13   /   '+(sim?'REHEARSAL':phase===3?'CREW • SUPPORT':'CROWN RECOVERY'),
- phase===3?'Briggs fights from the support post. Call him on an ally’s turn. One crew action between calls.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Finish Bit’s six rescue calls to reach the plant. '+starsA25(f.savedG)+' / 6 complete.',
+ phase===3?'Use Formation to fight up front, or call Briggs from reserve. One ally action between reserve calls.':ready?'Get the workers out. Find the original orders. Bring the man who signed them.':'Finish Bit’s six rescue calls to reach the plant. '+starsA25(f.savedG)+' / 6 complete.',
  ...(phase===3?[['Bunk',()=>scene26(quarters26,hub26)],['Rig manual',manual26],['Drill',()=>duel26(true)]]:
  [[['Enter plant','Face Crown','Testify'][phase],ready?()=>[()=>scene26(story26,rescue26),()=>scene26(warrant26,()=>duel26(false)),testify26][phase]():null],
  [ready?'Dossier':'Clinic',ready?()=>scene26([['BRIGGS',testimony25[1]],['BRIGGS',testimony25[2]]],hub26):()=>{if(w.home==='med25')return leave26();let sim=w.sim;aboard22=false;bay26=null;mode='med25';medG25={sim,f,i:0};deskG25()}]]),['Back',leave26])
@@ -68,7 +68,7 @@ function manual26(){
  ['Back',hub26])
 }
 function scene26(lines,end,n=0){
- let w=bay26;w.page='scene';w.line=lines[n]
+ let w=bay26;w.page='scene';w.line=lines[n];silence();if(w.line[0]==="BRIGGS")playRole18("BRIGGS",w.line[1])
  ui('BAY 13   /   '+w.line[0],w.line[1],
  [n+1===lines.length?'Continue':'Next',()=>n+1===lines.length?end():scene26(lines,end,n+1)],['Back',hub26])
 }
@@ -221,6 +221,7 @@ function draw26(){
  rect(14,61,184,2,amber26)
  if(p==='scene'){
  words25(w.line[1],14,86,26,'white',12)
+ if(who==='BRIGGS')bustC(6,65,168,90,playing&&!reduce?Math.floor(t*9)%3:0)
  if(who==='KIT')faceG25(5,15,171,88)
  if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,reduce?0:Math.floor(u*6)%3)
  }else if(p==='manual'){
@@ -266,7 +267,7 @@ function draw26(){
 }
 // Support occupies the caller's action, never a roster index or a signature slot.
 function begin26(){
- post26=flags.briggs&&real22()&&!tour21&&!lab24&&!practiceH?{load:100,wait:false}:null
+ post26=flags.briggs&&!team.some(u=>u.i===6)&&real22()&&!tour21&&!lab24&&!practiceH?{load:100,wait:false}:null
 }
 function options26(){
  return post26?[['Briggs '+post26.load+'t',post26.wait?null:order26]]:[]

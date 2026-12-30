@@ -7,7 +7,13 @@ const linksD=[
  [[1,5],'Guardian Express','Shield the crew from 50 damage each and repair the weakest standing ally.'],
  [[3,4],'Blood Reversal','Drain life for the crew. Convert the target’s next draining skill into party healing.'],
  [[0,1,5],'Last Line','Bombard every foe. Nullify the next hostile hit, including its splash damage.'],
- [[2,3,4],'Eclipse Choir','Consume all enemy marks. Each mark adds 42 damage to every enemy.']
+ [[2,3,4],'Eclipse Choir','Consume all enemy marks. Each mark adds 42 damage to every enemy.'],
+ [[6,0],'Severance Pay','Rip off guard, mark and delay the target.'],
+ [[6,1],'Roadside Repair','Rebuild the rig and revive one fallen ally.'],
+ [[6,2],'Last Rites','Shock the line and silence the chosen foe.'],
+ [[6,3],'Phantom Limb','Steal initiative and shield Senna.'],
+ [[6,4],'Bone Riveter','Pierce armour and heal both partners.'],
+ [[6,5],'Health and Safety Violation','Atlas launches Briggs. Crush every guard and pin the target.']
 ].map(([ids,name,desc],k)=>({ids,name,desc,k,cost:ids.length,crew:ids.map(i=>makeParty14()[i].n).join(' + ')}))
 let screenD=$('#linksD'),offerD=null,demoD=-1,domeD=false,preD=null
 function traitD(f){
@@ -85,10 +91,10 @@ function castD(l){
  const powerD=Math.round(ids.reduce((s,i)=>s+power(i),0)/cost)
  for(let i of ids)chargeB[i]-=cost
  active=null;casting=false;p.g=0;choose(f)
- let targets=[3,6,7].includes(k)?alive():[f]
+ let targets=[3,6,7,10,13].includes(k)?alive():[f]
  for(let u of targets){
-  let d=[next.big?108:76,91,112+(u.max>=300?42:0),55,56,88,119,128+42*marks][k]+(k?powerD:power(p.i))
-  if(u.guard&&k!==2)d=Math.ceil(d/2)
+  let d=[next.big?108:76,91,112+(u.max>=300?42:0),55,56,88,119,128+42*marks,122,74,77,105,149,112][k]+(k?powerD:power(p.i))
+  if(u.guard&&![2,8,12,13].includes(k))d=Math.ceil(d/2)
   u.guard=false
   let n=Math.min(u.hp,shield9(u,d));u.hp-=n;hits.push([u,n])
   if(k===7)u.mark=false
@@ -107,8 +113,18 @@ function castD(l){
  }
  if(k===5)team.filter(u=>u.hp).forEach(u=>mend(u,Math.ceil(hits[0][1]*.42)))
  if(k===6)domeD=true
+ if(k>=8){
+  const b=units[0]
+  if(k===8){f.mark=true;advance24(f,-48)}
+  if(k===9){b.load26=100;mend(team.find(u=>!u.hp)||weakB24(),65)}
+  if(k===10)f.muteD=true
+  if(k===11){f.g=0;units[1].wardC=true;advance24(b,55)}
+  if(k===12)units.forEach(u=>mend(u,42))
+  if(k===13){f.g=0;callMetal(10)}
+  else callMetal(k===9?13:14)
+ }
  if(bonus22(k))apply22(k,units,f,mend)
- anim={p,q:f,d:hits.find(([u])=>u===f)[1],hits,name:l.name.toUpperCase(),sig:true,link:l,units,marks,time:t,len:(reduce?1.2:cost===3?3.4:2.8)/(fastC?2:1),logged20:true,reflectD:k===0?next.move:null}
+ anim={p,q:f,d:hits.find(([u])=>u===f)[1],hits,name:l.name.toUpperCase(),sig:true,link:l,units,marks,time:t,len:(reduce?1.2:k===13?5.4:cost===3?3.4:2.8)/(fastC?2:1),logged20:true,reflectD:k===0?next.move:null}
  record20(anim)
  ui(l.crew+'  /  '+anim.name,l.desc+bonus22(k))
  return true
@@ -117,7 +133,7 @@ function playD(k){
  if(mode!=='title'&&demoD<0)return
  screenD.close();silence();reset();party=makeParty14()
  let l=linksD[k],order=[...l.ids,...[0,1,2,3,4,5].filter(i=>!l.ids.includes(i))]
- Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,order})
+ Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:k>=8,order})
  kit=2;boost=0;route='';drill20=true;packB=false;demoD=k
  conflict('',[4,9,11])
  for(let u of foes){u.hp=u.max=340;u.mark=k===7;u.guard=k===2;u.count=1}
@@ -128,7 +144,7 @@ function playD(k){
 }
 function finishD(){
  const k=demoD,l=linksD[k];mode='dead'
- ui(l.name.toUpperCase()+'  /  '+(k+1)+' OF 8',l.desc,['Next ›',()=>playD((k+1)%8)],['Replay',()=>playD(k)],['Teamwork',()=>{end20();menuD()}],['Title',end20])
+ ui(l.name.toUpperCase()+'  /  '+(k+1)+' OF 14',l.desc,['Next ›',()=>playD((k+1)%14)],['Replay',()=>playD(k)],['Teamwork',()=>{end20();menuD()}],['Title',end20])
 }
 function incomingD(p,q,big,move){
  preD=null

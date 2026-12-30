@@ -51,16 +51,16 @@ let reserves=[],used9=new Set
 function squad(){return [...members()].sort((a,b)=>(flags.order?.indexOf(a.i)??-1)<0?((flags.order?.indexOf(b.i)??-1)<0?a.i-b.i:1):(flags.order?.indexOf(b.i)??-1)<0?-1:flags.order.indexOf(a.i)-flags.order.indexOf(b.i))}
 function lineup(pick=-1){
  mode='formation';let list=squad()
- ui('FORMATION  /  '+(pick<0?'SELECT TWO TO SWAP':'SWAP '+party[pick].n+' WITH…'),'First four fight. Each reserve can intervene once per fight using Assist. Duets need both partners up front and 2 energy each.',...list.map((p,j)=>[(j<4?'◆ ':'◇ ')+p.n,()=>{if(pick<0)return lineup(p.i);let ids=list.map(q=>q.i),k=ids.indexOf(pick);[ids[k],ids[j]]=[ids[j],ids[k]];flags.order=ids;lineup()}]),['Done',walk])}
+ ui('FORMATION  /  '+(pick<0?'SELECT TWO TO SWAP':'SWAP '+party[pick].n+' WITH…'),'First four fight. Reserves assist once. Briggs can operate his rig repeatedly from reserve. Duets need both partners up front and 2 Resonance each.',...list.map((p,j)=>[(j<4?'◆ ':'◇ ')+p.n,()=>{if(pick<0)return lineup(p.i);let ids=list.map(q=>q.i),k=ids.indexOf(pick);[ids[k],ids[j]]=[ids[j],ids[k]];flags.order=ids;lineup()}]),['Done',walk])}
 function roster9(){
  rect(0,0,480,270,dark);txt('F I E L D   T E A M',240,24,13,aqua)
- squad().forEach((p,j)=>{let x=j<4?72+112*j:178+(j-4)*124,y=j<4?110:209
+ squad().forEach((p,j)=>{let x=j<4?72+112*j:116+(j-4)*124,y=j<4?110:209
  if(p.i>=4)draw8(p.i,x,y,78);else if(p.i===3)psi(0,x,y,78);else sprite(p.i,x,y,72)
  txt(p.n,x,y+13,11,j<4?aqua:gold)})
  txt('R E S E R V E',240,147,10,gold)
  txt(links9.map((l,j)=>bonded(j)?l[2]:'···').join('   /   '),240,253,11,aqua)}
 function tactics9(p){
- let opts=reserves.filter(q=>!used9.has(q.n)).map(q=>['Assist • '+q.n,()=>{
+ let opts=reserves.filter(q=>q.i!==6&&!used9.has(q.n)).map(q=>['Assist • '+q.n,()=>{
  used9.add(q.n)
  if(q.i===1||q.i===2){for(let a of team)if(a.hp)a.hp=Math.min(maxLife(a.i),a.hp+32)}
  if(q.i===3){pulse=Math.max(3,pulse);speak14(6)}

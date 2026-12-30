@@ -3,7 +3,7 @@
  const prior=JSON.stringify(localStorage)
  const click=i=>$('nav').children[i].click()
  title();huntsH()
- for(let i=0;i<12;i++){
+ for(let i=0;i<14;i++){
   boardH(i>>2);click(i%4)
   ok(mode==='briefH'&&entryH===i,'contract '+i)
   click(0)
@@ -20,7 +20,7 @@
   reduce=false
   for(let step=0;step<duetsD[i].length;step++){
    t+=1.3;drawIntroD()
-   ok(shotD.index===step&&shotD.cue?.[0] instanceof Audio,'voice '+i+'/'+step)
+   ok(shotD.index===step&&(i>=12&&step===0||shotD.cue?.[0] instanceof Audio),'voice '+i+'/'+step)
    click(0)
   }
   reduce=true
@@ -54,8 +54,8 @@
  closeH();ok(prior===JSON.stringify(localStorage),'practice isolation')
  start();walk();const old=structuredClone(snapshot14())
  huntsH();briefH(11);ok($('nav button').disabled,'recruitment')
- closeH();xp=1400;Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true})
- for(let id=0;id<12;id++){
+ closeH();xp=1400;Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:true,savedG:63,bayStage:3,writ26:1})
+ for(let id=0;id<14;id++){
   const i=id>>1
   flags.order=[i];flags[key24(i)]=1|((id%2)<<6);flags[slotB24(i)]=1+id%2
   const location=[zone,X,Y,kit,credits,xp].join()
@@ -74,9 +74,9 @@
   ok(mode==='walk'&&location===[zone,X,Y,kit,credits,xp].join(),'return '+id)
   pending=[roster[4],roster[2]];wild=pending[0];battle(5)
   const p=team[0],u=team[1],e=enemy,b=foes[1]
-  p.hp=40;u.hp=id===2?0:10;u.poison=1;u.g=0;u.mp=1;e.g=b.g=80;e.mark=true;e.hp=e.max=700;e.guard=true
+  p.hp=40;u.hp=id===2||id===13?0:10;u.poison=1;u.g=0;u.mp=1;e.g=b.g=80;e.mark=true;e.hp=e.max=700;e.guard=true
   active=p;cast24(p)
-  const effects=[p.mp===2,b.g===55,u.hp===30,p.g===36,u.mp===2,b.hp<b.max&&anim.d===89+power(i),u.hp===80&&u.shieldD===15,pulse>0&&e.g===25,p.hp===72&&p.g===20,u.hp===46&&!u.poison,u.g===18&&!u.poison,anim.hits.length===2&&anim.hits[1][1]===35]
+  const effects=[p.mp===2,b.g===55,u.hp===30,p.g===36,u.mp===2,b.hp<b.max&&anim.d===89+power(i),u.hp===80&&u.shieldD===15,pulse>0&&e.g===25,p.hp===72&&p.g===20,u.hp===46&&!u.poison,u.g===18&&!u.poison,anim.hits.length===2&&anim.hits[1][1]===35,p.load26===100,u.hp===45]
   ok(anim.relicName?.startsWith('★')&&effects[id],'awakened '+id)
   leaveFight()
  }

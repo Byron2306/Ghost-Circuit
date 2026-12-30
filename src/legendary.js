@@ -45,7 +45,7 @@ function lostB24(id){
  return j==null?'':' ◆ '+names24[i]+' / '+itemB24(i,j)+' • Legends'
 }
 function unlockB24(i,j){
- const type=['MECH','MECH','PSI','PSI','BIO','MECH'][i]
+ const type=['MECH','MECH','PSI','PSI','BIO','MECH','MECH'][i]
  const kills=roster.reduce((n,u)=>n+(traitD({kind:u,typeB:earlyType24(u.id)})===type?Number(flags['kill'+u.id])||0:0),0)
  const lv=[3,7,5,12][j],tier=[1,3,2,3][j],rank=equip[i][j<2?0:1],need=[3,6,4,10][j]
  const z=[1,3,2,4][j],cache=points[z].find(v=>v[3]===stashB24(i,j))
@@ -65,6 +65,7 @@ function baseB24(p,q,n,d){
  if(!p.relic24||!foes.includes(q))return d
  const w=armB24(p)
  if(n==='STRIKE'){
+  if(w===0&&p.i===6)d+=12
   if(w===1&&p.i===1)q.guard=false
   if(w===0&&p.i===4&&q.hp<q.max/2)d+=12
  }
@@ -103,6 +104,8 @@ function primeB24(p,e){
 }
 function resonateB24(link,p,e,hit){
  switch(link.id){
+ case 12:if(e.hp)hit(e,27,true,true);break
+ case 13:living24().forEach(u=>advance24(u,15));break
  case 0:if(e.hp)hit(e,23,false,true);break
  case 1:e.muteD=true;break
  case 2:weakB24().wardC=true;break
@@ -118,6 +121,7 @@ function resonateB24(link,p,e,hit){
 const forge24=$('#forge24'),coloursB24=['#ff81ad','#ffd65d','#d2a8ff','#75ebff','#9df580','#ff995c']
 let forgeHero=0,forgeDemo=false,forgeDraft=[],forgeSide=[],forgeFromTree=false,trialGear=[]
 function iconB24(i,j){
+ if(i===6)return '<div class="iconB24" style="background-image:url(&quot;'+gearArt26.src+'&quot;);background-size:200% 200%;background-position:'+j%2*100+'% '+(j>>1)*100+'%"></div>'
  return '<div class="iconB24" style="background-image:url(&quot;'+relicArt.src+'&quot;);background-position:'+i*20+'% '+[0,33,65,98][j]+'%"></div>'
 }
 function armory24(i=0){
@@ -144,8 +148,8 @@ function drawForge24(){
  const how=forgeDemo?'Test a full set or mix parts. Campaign saves stay untouched.':done22(i)?'Personal quest complete. All four pieces are yours.':'Finish “'+arcs22[i][1]+'” in Quarters to unlock all four, or meet any listed condition per piece.'
  forge24.style.setProperty('--metal',coloursB24[i])
  forge24.innerHTML='<div class="bar24"><strong>◆ LEGENDARY EQUIPMENT</strong>'+btn('close','Close ×')+'</div>'+
- '<div class="heroesB24">'+heroButtons+'</div><div class="headB24"><canvas width="108" height="94"></canvas><div><small>'+names24[i]+' / '+(forgeDemo?'SIMULATOR':'LV '+level()+'  •  '+items.filter(owned).length+'/4 FOUND')+'</small><strong>'+r.set+'</strong>'+r.tag+'</div></div>'+
- '<div class="itemsB24">'+gear+'</div><div class="effectsB24"><div class="'+(paired?'litB24':'')+'"><small>ARMOUR  /  '+Number(!!(m&4)+!!(m&8))+'/2</small>'+r.pair+'</div>'+
+ '<div class="heroesB24">'+heroButtons+'</div><div class="headB24"><canvas width="108" height="94"></canvas><div><small>'+names24[i]+' / '+(forgeDemo?'SIMULATOR':'LV '+level()+'  •  '+items.filter(owned).length+'/4 FOUND')+'</small><strong>'+setName26(i,m)+'</strong>'+r.tag+'</div></div>'+
+ '<div class="itemsB24">'+gear+'</div><div class="effectsB24"><div class="'+(paired?'litB24':'')+'"><small>ARMOUR  /  '+Number(!!(m&4)+!!(m&8))+'/2</small>'+(i===6&&(m&3)===2?'Rebuild adds 12 shield to each ally.':r.pair)+'</div>'+
  [0,1].map(j=>btn('p'+j,'<small>'+(s===j&&(skill||forgeDemo)?linked?'◆ LINKED':'SELECTED':'')+' '+paths24[2*i+j][0]+'</small>'+r.arms[j][0]+' + full set • '+r.arms[j][2],s===j&&(skill||forgeDemo),!forgeDemo)).join('')+'</div>'+
  '<div class="infoB24">'+how+'</div><div class="bar24">'+btn('clear','Strip')+btn('fit','Fit matching',false,!owned(s)&&!owned(2)&&!owned(3))+btn('apply',forgeDemo?'Test build ▶':'Apply all ✓')+'</div>'+
  '<div class="infoB24">'+(forgeDemo?'Select a path above to change the test specialisation.':'K changes paths. Gear stacks with shop upgrades. Apply saves gear only. Close discards gear edits.')+'</div>'

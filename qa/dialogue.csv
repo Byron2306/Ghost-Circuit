@@ -59,6 +59,7 @@ cd9f20f9463ea48f,ATLAS,I–II,shipLines,Would you mind pressing the button?,29-V
 a2cad4d15aba8426,ATLAS,shared,chess.reveal22,You charged me two credits.,take23A.mp3,6.855,9.6,chess mix reviewed,subtitle
 63fedb8d2f06b993,ATLAS,shared,chess.reveal22,You left the board.,take23A.mp3,4.105,6.48,chess mix reviewed,subtitle
 e850223e7fdb4607,ATLAS,shared,"chess.reveal22, entrances",You put your rook in a taxi.,take23A.mp3,0.285,3.73,chess mix reviewed,subtitle
+fac2f49d44626aee,BAILIFF ZERO,shared,metal26.rigMenu26,Everything behind you belongs to Crown.,,,,subtitle,subtitle
 c75235eba7bc4e6b,BELL,I,spells.postStory,A chord rises from the floor. Each note has a different return address.,,,,subtitle,subtitle
 c0377d75eab08dd4,BELL,I–II,peregrine.arkStory,A garden full of voices hums in harmony.,,,,subtitle,subtitle
 7ed1bf8fdd774e54,BELL,IV,black-orchard.visit12,Something beneath the mud is quietly applauding.,,,,subtitle,subtitle
@@ -135,6 +136,7 @@ a9e24087b6fb4c4f,BIT,IV,black-orchard.visit12,I would love to. It is following u
 298e5314e3277e2d,BIT,I / shared,B8,III • Meridian saved. The previous manual save is kept in Saves.,voice18B8.mp3,68.49,73.77,routed / listen pending,subtitle
 4d230e35a6fe3f02,BIT,I / shared,B8,IV • Orchard saved. The previous manual save is kept in Saves.,voice18B8.mp3,74.21,79.49,routed / listen pending,subtitle
 a542148730ae58e1,BIT,I,spells.postStory,Incoming call. Caller has been on hold for thirty years.,voice18B3.mp3,6.64,11.8,routed / listen pending,subtitle
+1c4b0a3f98f20704,BIT,shared,metal26.rigMenu26,Is that a specification?,,,,subtitle,subtitle
 67864199ccfcb6b2,BIT,shared,nightpost,It has chosen Pip.,take23N.mp3,11.965,14.53,new take reviewed / levels checked,subtitle
 a33db9170589e58f,BIT,I–II,lounge,It is a fault in the relay.,take23D.mp3,64.105,67.55,new take reviewed / levels checked,subtitle
 5ad370415b97c855,BIT,shared,nightpost.collect21,It is raining inside my speakers.,take23N.mp3,23.855,27.36,new take reviewed / levels checked,subtitle
@@ -237,6 +239,13 @@ f5e17a041aa3f21e,BIT,shared,chess.reveal22,Why is there a parking inspector on B
 b58872c4c354ffed,BIT,VI,memories.won15,You only rode once. Someone stayed behind and practised getting you out.,voice18B2.mp3,115.54,121.5,routed / listen pending,subtitle
 c3534d10697da3ce,BIT,shared,chess.reveal22,You said I couldn’t move it through the pawn.,take23B.mp3,0.285,5.11,chess mix reviewed,subtitle
 0ed651a8e3153d9c,BLACK CANDLE,V,machine-cathedral.visit13,The flame casts a shadow. You snuff it out. Somewhere a mouth closes.,,,,subtitle,subtitle
+594bc2b987d21b0d,BRIGGS,shared,metal26.rigMenu26,Best one I ever got.,,,,subtitle,subtitle
+d8875abbbb3ed799,BRIGGS,shared,metal26.rigMenu26,Get behind me.,voice26.mp3,67,69.96,routed / listen pending,subtitle
+8d48c29fd6ffe0d4,BRIGGS,shared,metal26.rigMenu26,I’ll wait by the door. He gets to decide if I come in.,,,,subtitle,subtitle
+5c894c0859c573f5,BRIGGS,shared,metal26.rigMenu26,Kit sent the knee back. There’s a note. “He likes to dance.”,,,,subtitle,subtitle
+c79bad2d83df2bd2,BRIGGS,shared,metal26.rigMenu26,Nine minutes. Now the rest of my life waiting for him to say if it fits.,,,,subtitle,subtitle
+55a368395c0eddbf,BRIGGS,shared,metal26.rigMenu26,Stand clear.,voice26.mp3,64,66.96,routed / listen pending,subtitle
+cba41188d2aab33b,BRIGGS,shared,metal26.rigMenu26,Take him somewhere with a wooden floor. He likes the noise.,,,,subtitle,subtitle
 ba33fd0feb61b752,BURIAL REGISTER,IV,black-orchard.win12,Kesh. Seven rains. Interred under the first tree.,,,,subtitle,subtitle
 a8abf4085deb9a3d,CAB TERMINAL,III,glass-meridian.arrival11,Take the tram to Central Exchange. Find Census. Use Map to walk to a landmark.,,,,subtitle,subtitle
 410b39e3af668c96,CACHE,III,glass-meridian.do11,70 credits and one medkit recovered.,,,,subtitle,subtitle
@@ -717,6 +726,7 @@ ac6affd7b1bdb7d7,THE ORCHARD,IV,black-orchard.end12,A single branch breaks. Ever
 f6304ff08de08642,THE ORCHARD,IV,black-orchard.end12,For nine minutes the stars disappear behind the departing lights.,,,,subtitle,subtitle
 8fc4aea8bc380406,THE ORCHARD,IV,black-orchard.end12,Forty ships turn on their running lights. One by one they go dark.,,,,subtitle,subtitle
 01e8e2578952e660,THE ORCHARD,IV,black-orchard.truth12,"The coast lifts. The sea drains between two rows of hills. For the first time in its life, the planet takes a breath.",,,,subtitle,subtitle
+a156da5ec4a912b7,THE PICKER,shared,metal26.rigMenu26,Agent Briggs. Your replacement hands are ready.,,,,subtitle,subtitle
 9175a8ca1b66948c,THE PROMISE,VI,memories.split15,Back in eleven minutes. Back in eleven minutes. Back in eleven minutes.,,,,subtitle,subtitle
 b59203e11b0c3a86,THE PROMISE,VI,memories.last15,Someone. Will. Stay.,,,,subtitle,subtitle
 8d4d3308d168fd95,THE PROMISE,VI,memories.last15,You promised those people someone would stay. Shall I play it back?,,,,subtitle,subtitle

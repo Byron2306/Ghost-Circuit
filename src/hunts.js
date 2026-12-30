@@ -76,6 +76,10 @@ function prepareH(){
   tile.getContext('2d').drawImage(im,256*(i%4),256*(i>>2),256,256,0,0,256,256)
   atlasH.push(tile)
  }
+ for(let i=0;i<2;i++){
+  let tile=document.createElement('canvas');tile.width=tile.height=256
+  tile.getContext('2d').drawImage(metal26,i*384,384,384,384,0,0,256,256);atlasH.push(tile)
+ }
  for(let i=0;i<36;i++){
   const s=document.createElement('canvas'),g=s.getContext('2d'),w=tilesC24.width/6
   s.width=s.height=24;g.imageSmoothingQuality='high'
@@ -84,6 +88,7 @@ function prepareH(){
  }
 }
 function skyH(id){
+ if(id>=12){plant26();if(id===13)rect(0,0,480,270,"#123fa878");return}
  const w=lairs24.width/4,h=lairs24.height/3
  c.drawImage(lairs24,w*(id%4)+3,h*Math.floor(id/4)+3,w-6,h-6,-margin16,0,cv.width,270)
  if(reduce)return
@@ -98,12 +103,12 @@ function titanH(id,x,y,w){
 function huntsH(){
  if(tour21||!['walk','title','crew'].includes(mode)||document.querySelector('dialog[open]'))return
  practiceH=mode==='title';keys={};path=[]
- if(practiceH){reset();party=makeParty14();flags={orra:true,senn:true,kesh:true,atlas:true};xp=1500;boost=12;kit=5;equip=party.map(()=>[2,2]);route=''}
+ if(practiceH){reset();party=makeParty14();flags={orra:true,senn:true,kesh:true,atlas:true,briggs:true};xp=1500;boost=12;kit=5;equip=party.map(()=>[2,2]);route=''}
  boardH(0)
 }
 function boardH(page=bookH){
- bookH=(page+3)%3;mode='hunts';hunt24=null;keys={};anim=active=null;wild=null;pending=[];mission='';casting=false
- ui('LEGENDARY HUNTS   /   '+(practiceH?'PRACTICE':dossiers24.filter((_,i)=>awakeH(i)).length+' OF 12')+'   /   '+(bookH+1)+' • 3',
+ bookH=(page+4)%4;mode='hunts';hunt24=null;keys={};anim=active=null;wild=null;pending=[];mission='';casting=false
+ ui('LEGENDARY HUNTS   /   '+(practiceH?'PRACTICE':dossiers24.filter((_,i)=>awakeH(i)).length+' OF 14')+'   /   '+(bookH+1)+' • 4',
  practiceH?'Simulated crew and equipment. No prizes or save changes.':'Bring the weapon’s owner in your fighting four. A first victory unlocks and awakens their weapon.',
  ...dossiers24.slice(bookH*4,bookH*4+4).map((r,j)=>[r[0]+(awakeH(bookH*4+j)?' ★':''),()=>briefH(bookH*4+j)]),
  ['◀ Previous',()=>boardH(bookH-1)],['Next ▶',()=>boardH(bookH+1)],[practiceH?'Title':'Return',closeH])
@@ -113,6 +118,7 @@ function closeH(){
  if(practiceH){practiceH=false;reset();title()}else walk()
 }
 function briefH(id){
+ if(!dossiers24[id])return
  entryH=id;bookH=id>>2;mode='briefH'
  const r=dossiers24[id],owner=id>>1,allowed=practiceH||squad().slice(0,4).some(p=>p.i===owner)
  ui(r[1].toUpperCase()+'  /  '+names24[owner]+' • '+weaponH(id),allowed?r[6]:'Recruit '+names24[owner]+' and put them in the front four using Formation.',
@@ -120,8 +126,9 @@ function briefH(id){
 }
 function paintBoardH(){
  if(mode==='hunts'){
-  for(let j=0;j<4;j++){
-   const id=bookH*4+j,r=dossiers24[id],x=j*119+3
+  if(bookH===3){plant26();rect(0,0,480,270,'#02081899')}
+  for(let j=0;j<(bookH===3?2:4);j++){
+   const id=bookH*4+j,r=dossiers24[id],x=j*119+3+(bookH===3?119:0)
    c.save();c.beginPath();c.rect(x,0,117,270);c.clip();c.translate(x-180,0);skyH(id);c.restore()
    rect(x,0,117,270,'#04071c56');rect(x,0,117,3,r[4])
    rect(x,8,117,41,'#070919df');txt(String(id+1).padStart(2,'0')+' / '+names24[id>>1],x+58,23,10,r[4])
@@ -139,7 +146,7 @@ function paintBoardH(){
  else{
   const z=reduce?0:Math.sin(t*3)*4
   ring(116,133,88+z,r[4]);ring(116,133,93-z,gold)
-  c.drawImage(relicArt,(i>>1)*relicArt.width/6,(i%2)*relicArt.height/4,relicArt.width/6,relicArt.height/4,53,70+z,126,126)
+  if(i>=12)c.drawImage(gearArt26,(i%2)*224,0,224,224,53,70+z,126,126);else c.drawImage(relicArt,(i>>1)*relicArt.width/6,(i%2)*relicArt.height/4,relicArt.width/6,relicArt.height/4,53,70+z,126,126)
  }
  rect(240,21,230,227,'#05091fed');rect(240,21,3,227,r[4])
  txt(won?'★ '+weaponH(i):r[0],355,53,16,r[4])
@@ -154,7 +161,7 @@ function paintBoardH(){
 }
 // A corridor connects the four corners, with cross passages and a different seal order per contract.
 function enterH(id){
- const seals=[[2,2],[16,2],[2,8],[16,8]],order=[id%4,(id%4+1+Math.floor(id/4))%4]
+ const seals=[[2,2],[16,2],[2,8],[16,8]],order=[id%4,(id%4+1+Math.floor(id/4)%3)%4]
  order.push([0,1,2,3].find(v=>!order.includes(v)))
  const walls=new Set()
  for(let y=1;y<10;y++)for(let x=1;x<18;x++){
@@ -219,7 +226,7 @@ function startH(){
  if(!practiceH&&!squad().slice(0,4).some(p=>p.i===i))return briefH(id)
  if(practiceH){
   flags.order=[...new Set([i,0,1,3,2,4,5])];kit=5
-  for(let j=0;j<6;j++){
+  for(let j=0;j<7;j++){
    const side=j===i?id%2:0
    flags[key24(j)]=47|(side<<6);flags[slotB24(j)]=13+side
   }
@@ -227,7 +234,7 @@ function startH(){
  const hp=Math.round((1820+i*230+(id%2)*110)*(mazeH.n===3?.8:1))
  hunt24={id,r,phase:1,brood:0,started:t}
  keys={};pending=[];mission='legend';postal=false
- wild={n:r[0].toUpperCase(),hp,s:63+2*i,d:55+3*i,trait:['rush','delay','leech','heavy','drain','heavy','venom','delay','rush','leech','heavy','shot'][id],skill:r[2].toUpperCase(),id:100+id}
+ wild={n:r[0].toUpperCase(),hp,s:63+2*i,d:55+3*i,trait:['rush','delay','leech','heavy','drain','heavy','venom','delay','rush','leech','heavy','shot','rush','heavy'][id],skill:r[2].toUpperCase(),id:100+id}
  battle(5);enemy.hp=enemy.max=hp;enemy.force14=1;enemy.g=33
  enemy.typeB=r[3];enemy.guard=id===5
  ui(wild.n+'  /  PHASE I',r[7])
@@ -261,6 +268,8 @@ function attackH(p,q,big,d){
   if(id===11||id===3)splash(11)
  }else{
   force+=24
+  if(id===12){if(mark)force=40;else a.brood+=a.phase*14}
+  if(id===13){if(q.shieldD||pulse||q.wardC)force=42;else{mend(145);if(a.phase===2)live.forEach(u=>advance24(u,-25))}}
   switch(id){
    case 0:force=mark?40:force*2;break
    case 1:if(!mark)live.forEach(u=>u.mp=0);else force=36;break
@@ -313,6 +322,8 @@ function awakenH(id,p,e,hit,targets){
  if(!awakeH(id)||armB24(p)!==id%2)return false
  const live=living24()
  switch(id){
+ case 12:p.load26=100;break
+ case 13:{let down=team.find(u=>!u.hp);if(down)down.hp=45;break}
  case 0:if(e.hp)p.mp=Math.min(3,p.mp+1);break
  case 1:alive().forEach(u=>advance24(u,-25));break
  case 2:{const u=team.find(v=>!v.hp);if(u)u.hp=30;break}

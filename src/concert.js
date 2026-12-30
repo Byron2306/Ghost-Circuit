@@ -1,5 +1,6 @@
 // Teamwork cut-ins. All geometry and particles are driven by playback phase.
 function bannerD(l,r){
+ if(l.k>=8)return metalBanner26(l)
  const fade=unitC(r/.055)*unitC((.34-r)/.075),n=l.cost,m=margin16
  c.save();c.globalAlpha=fade
  rect(-m,0,cv.width,270,'#020319e8')
@@ -137,6 +138,7 @@ function sceneD(a,s,x,y){
  }
 }
 function soundD(a){
+ if(a.link.k>=8)return metalSound26(a)
  const r=(t-a.time)/a.len,k=a.link.k,z=a.len/(a.link.cost===3?3.4:2.8)
  for(let [j,at] of [0,.12,.285,.44,.56,.68].entries()){
   if(r<at||a['cue'+j])continue

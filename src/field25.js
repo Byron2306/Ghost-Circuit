@@ -8,7 +8,8 @@ const skills25=[
  ['COMMUNION','Ask the grid','The local AI grants one Veil charge next ambush.'],
  ['SUGGESTION','Plant a decoy','Send the next roaming patrol to a false memory.'],
  ['BIOSENSE','Seed a trail','Grow a pheromone trail that hides you for 85 tiles.'],
- ['HEAVY LIFT','Stack cover','Salvage plating for 24 shield per ally next ambush.']
+ ['HEAVY LIFT','Stack cover','Salvage plating for 24 shield per ally next ambush.'],
+ ['DISMANTLE','Pull pins','Dismantle cover to strip guard and delay all enemies next ambush.']
 ]
 const files25=[
  {z:0,title:'Air on credit',brief:'Crown Meridian owns the air. A collection order just sealed the night clinic. Restore flow before the tanks run dry.',
@@ -75,7 +76,7 @@ function fieldLead25(x,y,w){
   c.save();c.translate(Math.round(x),Math.round(y));c.scale(face===2?-1:1,1)
   ring(0,-3,i===5?15:10,swatches[i]+'99',1,.28)
   if(step&&i!==1)for(let s of [-1,1])rect(s*(4+Math.sin(stride*1.57)*3)-3,-5+2*s*Math.cos(stride*1.57),7,4,swatches[i])
-  body16({i,x:0},0,-bounce*3,Math.round(w*[1,.76,1,1,1.15,1.28][i]))
+  body16({i,x:0},0,-bounce*3,Math.round(w*[1,.76,1,1,1.15,1.28,1.2][i]))
   c.restore()
  }
  if(i!==1&&zone!==11&&mode!=='lairH')sprite(1,x+18,y-17,22)
@@ -127,6 +128,7 @@ function ambush25(){
  const id=flags.ready25
  if(id===1)foes[0].mark=true
  else if(id===3)pulse++
+ else if(id===7)foes.forEach(u=>{u.guard=false;u.mark=true;advance24(u,-40)})
  else if(id===6)team.forEach(u=>ward24(u,24))
  else return
  delete flags.ready25
@@ -151,7 +153,7 @@ function roster25(){
  if(pending)note+=' Ready • '+skills25[pending-1][1]+'.'
  ui(names24[i]+'  /  '+skills25[i][0],skills25[i][2]+' '+note,
  ...members().map(p=>[(i===p.i?'◆ ':'')+p.n,()=>{changeLead25(p.i);roster25()}]),
- [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25],['Bay 13',enter26])
+ [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Dossier',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25],['Bay 13',enter26])
 }
 const current25=()=>lab25.home?lab25.clue:chapter25()
 const evidence25=()=>lab25.home?lab25.sample:study25()
@@ -174,10 +176,10 @@ function site25(j){
  })
  if(!lab25.home&&!close&&zone===f.z)opts.push(['Track',()=>{walk();navigate(s[0],s[1]);flash14('TRACKING  /  '+s[2])}])
  ui(s[2].toUpperCase()+'   /   '+names[f.z],close?'Choose a field lead to examine the evidence. A second opinion is optional.':zone===f.z?'Track this site or review an existing reading.':'Travel to '+names[f.z]+' to collect this evidence.',
- ...opts,['Case',case25],['Return',lab25.home?title:walk])
+ ...opts,...(!lab25.home&&flags.briggs&&close?[['Dismantle',()=>scan25(j,1,true)]]:[]),['Case',case25],['Return',lab25.home?title:walk])
 }
-function scan25(j,k){
- const s=files25[current25()].sites[j],i=s[3+k]
+function scan25(j,k,pry=false){
+ const s=files25[current25()].sites[j],i=pry?6:s[3+k]
  let bit=1<<j|1<<(3+2*j+k)
  if(lab25.home)lab25.sample|=bit
  else{
@@ -333,6 +335,7 @@ function drawField25(){
     txt(skills25[j][0],x+74,y+85,10)
    }
   }
+  if(!l.home&&flags.briggs){txt('BRIGGS  /  DISMANTLE   •   '+(lead25()===6?'LEAD':'READY'),240,255,12,amber26);return}
   txt(l.home?'PRACTICE   /   NO SAVE CHANGES':'Q   CYCLE LEAD    •    COMBAT ORDER UNCHANGED',240,255,11,gold)
   return
  }
@@ -346,7 +349,7 @@ function drawField25(){
    if(a===2&&j%3===0)beam(x,y,110+113*Math.cos(q),150+113*Math.sin(q),3,gold)
    if(a===3)ring(112,151,89+10*Math.sin(q*4),col+'36',1,.42+v*.6)
    if(a===4)rect(106+95*Math.cos(10*v+u),52+j*5,5,4,col)
-   if(a===5)rect(x-4,y-4,8,8,col)
+   if(a===5||a===6)rect(x-4,y-4,8,8,col)
   }
   bustC(a,112,68+Math.sin(u*3)*2,180,!reduce&&(t-l.start)%3<.16?2:0)
   rect(221,58,249,181,'#101b30');rect(221,58,3,181,col)

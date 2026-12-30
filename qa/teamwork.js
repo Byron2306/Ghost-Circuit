@@ -7,7 +7,7 @@
  for(let l of linksD)for(let quick of [false,true])for(let low of [false,true]){
   title();fastC=quick;reduce=low;menuD();$('#listD').children[l.k].click()
   let a=anim,h=foes.map(f=>f.hp).join(),label=l.name+' '+quick+' '+low
-  ok(a.link===l&&a.len===(low?1.2:l.cost===2?2.8:3.4)/(quick?2:1),label+' timing')
+  ok(a.link===l&&a.len===(low?1.2:l.k===13?5.4:l.cost===2?2.8:3.4)/(quick?2:1),label+' timing')
   ok(chargeB.every((n,i)=>n===(l.ids.includes(i)?3-l.cost:3)),label+' debit')
   fireD();castD(l);settle()
   ok(mode==='dead'&&events20.length===1&&h===foes.map(f=>f.hp).join(),label+' single resolution')
@@ -15,7 +15,7 @@
  }
  fastC=reduce=false
  function setupD(l,lead=l.ids[0],missionName='',list=[4,1,11]){
-  title();start();walk();Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,order:[lead,...l.ids.filter(i=>i!==lead)]})
+  title();start();walk();Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:l.k>=8,order:[lead,...l.ids.filter(i=>i!==lead)]})
   conflict(missionName,list)
   for(let u of foes){u.hp=u.max=600;u.g=63;u.count=1}
   active=team[0];chargeB.fill(3);choose(foes[1])
@@ -28,8 +28,9 @@
   menuD();inspectD(l);choose(foes[0]);fireD()
   ok(!anim&&chargeB.every(n=>n===3),label+' retarget')
   choose(foes[1]);menuD();inspectD(l);fireD();fireD()
-  ok(!active&&!p.g&&g===team.slice(1).map(u=>u.g).join()&&events20.length===1,label+' initiative')
-  ok([chosen.cut20,chosen.muteD,!chosen.g,foes.every(f=>f.mark),team.every(u=>u.shieldD===50),chosen.reverseD,domeD,foes.every(f=>f.hp<=472)][l.k],label+' effect')
+  if(l.k===11&&p.i===3)g=g.split(',').map((v,j)=>team[j+1].i===6?Math.min(100,+v+55):v).join()
+  ok(!active&&p.g===(l.k===11&&p.i===6?55:0)&&g===team.slice(1).map(u=>u.g).join()&&events20.length===1,label+' initiative')
+  ok([chosen.cut20,chosen.muteD,!chosen.g,foes.every(f=>f.mark),team.every(u=>u.shieldD===50),chosen.reverseD,domeD,foes.every(f=>f.hp<=472),chosen.mark,team.find(u=>u.i===6)?.load26===100,chosen.muteD,team.some(u=>u.wardC),chosen.hp<=451,!chosen.g][l.k],label+' effect')
  }
  function forceD(f){
   anim=active=null;for(let u of [...team,...foes])u.g=0

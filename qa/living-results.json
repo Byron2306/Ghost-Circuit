@@ -15,6 +15,7 @@
     "route 1 vault1_3",
     "route 1 vault1_4",
     "route 1 vault1_5",
+    "route 1 vault1_6",
     "route 1 exit",
     "route 1 lift",
     "route 1 school",
@@ -218,7 +219,7 @@
     {
       "z": 1,
       "residents": 41,
-      "exits": 18
+      "exits": 19
     },
     {
       "z": 13,
@@ -266,5 +267,5 @@
       "exits": 10
     }
   ],
-  "walked": 16905
+  "walked": 17050
 }

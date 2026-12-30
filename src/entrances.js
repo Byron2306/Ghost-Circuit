@@ -173,18 +173,18 @@ function drawIntroD(){
  c.save()
  if(!crew){
   c.translate(x,y)
-  c.rotate(q*[.24,0,-.65,.2,0,-.3,0,0,1,0,0,-.45][i])
+  c.rotate(q*[.24,0,-.65,.2,0,-.3,0,0,1,0,0,-.45,.25,-.16][i])
   c.translate(-x,-y)
   c.beginPath();c.rect(x-160*p,y-146*(i===7?p:1),320*p,292*(i===7?p:1));c.clip()
   if(i===1&&p<.84)c.translate(14*Math.sin(72*u),0)
  }
  const w=crew?186:211+Math.sin(u*2)*3+v*.74
- titanH(i,x+(crew?0:q*[130,0,-100,-210,0,0,0,0,0,0,0,105][i]),y+w/2+(crew?0:q*[0,0,0,0,-180,-200,170,0,0,145,-180,0][i]),w)
+ titanH(i,x+(crew?0:q*[130,0,-100,-210,0,0,0,0,0,0,0,105,90,-110][i]),y+w/2+(crew?0:q*[0,0,0,0,-180,-200,170,0,0,145,-180,0,-60,-30][i]),w)
  c.restore()
  if(crew){
   rect(240,0,240+margin16,270,'#060b20bd');beam(240,0,240,270,2,h)
   let z=360+q*115
-  bustC(['VEX','BIT','ORRA','SENNA','KESH','ATLAS'].indexOf(s.name),z,41+Math.sin(u*3)*2,216,!reduce&&age%3.1<.09?2:v>3?1:0)
+  bustC(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'].indexOf(s.name),z,41+Math.sin(u*3)*2,216,!reduce&&age%3.1<.09?2:v>3?1:0)
   if(i===10&&s.name==='BIT')panicD(z,v,u)
  }
  rect(-margin16,0,cv.width,23,dark);rect(-margin16,22,cv.width,1,h)

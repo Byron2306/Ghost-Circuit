@@ -28,16 +28,18 @@ const ward24=(u,h)=>u.shieldD=Math.min(90,(u.shieldD||0)+h)
 const advance24=(u,h)=>u.g=Math.min(100,Math.max(0,u.g+h))
 function begin24(){
  for(let p of team){
+  if(p.i===6)p.load26=100
   p.spec24=real22()?mask24(p.i):0;startB24(p)
   if(has24(p,0,2))p.g=100
   if(has24(p,4,4))pulse=Math.min(4,pulse+1)
-  const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:0
+  const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:has24(p,13,4)?18:0
   if(h)team.forEach(u=>ward24(u,h))
  }
 }
 function modify24(p,q,d,n){
  if(d<=0)return d
  if(foes.includes(p)){
+  if(has24(q,13,2))d=Math.max(1,d-6)
   if(has24(q,10,8))advance24(q,14)
   return has24(q,10,2)?Math.max(1,d-6):d
  }
@@ -46,6 +48,8 @@ function modify24(p,q,d,n){
 }
 function after24(p,q,n){
  if(!p.spec24)return
+ if(n==='STRIKE'&&has24(p,12,2))p.load26=Math.min(100,p.load26+25)
+ if(n==='STRIKE'&&has24(p,12,16))q.mark=true
  if(n==='STRIKE'||n==='MIND SPIKE'){
   if(has24(p,0,16)&&!q.hp)p.mp=3
   if(has24(p,1,4)||has24(p,5,2)||has24(p,7,2)||has24(p,11,2))q.mark=true
@@ -79,7 +83,7 @@ function options24(p){
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
- const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10].includes(id)
+ const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10,13].includes(id)
  active=null;p.mp-=2;p.g=0
  const link=primeB24(p,e),targetCount=alive().length
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
@@ -90,6 +94,8 @@ function cast24(p){
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
  switch(id){
+ case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=Math.floor(p.load26/2);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
+ case 13:p.load26=100;for(let u of living24())ward24(u,26);if(on(8))veil(1);if(on(32))interceptC=p;break
  case 0:hit(e,58+(e.mark?22:0),on(8));if(!e.hp&&on(32)){p.mp=3;p.g=65}break
  case 1:hit(e,36);for(const u of alive())if(u===e||on(32)){u.mark=true;advance24(u,u===e?-38:-25)}break
  case 2:for(const u of living24()){heal24(u,30);ward24(u,on(16)?26:12);if(on(32)&&u!==p)u.mp=Math.min(3,u.mp+1)}break
@@ -137,7 +143,7 @@ const tree24=$('#tree24'),names24=makeParty14().map(p=>p.n)
 function open24(i=0,again=false){
  if(tour21||!['title','walk','crew'].includes(mode)||document.querySelector('dialog[open]'))return
  keys={};preview24=mode==='title'
- available24=preview24?[0,1,2,3,4,5]:members().map(u=>u.i)
+ available24=preview24?[0,1,2,3,4,5,6]:members().map(u=>u.i)
  hero24=available24.includes(i)?i:0
  if(!again){
   trialGear=[];draft24=names24.map((_,j)=>preview24?0:mask24(j))
@@ -198,7 +204,7 @@ tree24.onclick=e=>{
 function trial24(){
  if(!preview24||!draft24[hero24])return
  tree24.close();reset();lab24=true;party=makeParty14();xp=1100;kit=3;route='';boost=0
- flags={orra:true,senn:true,kesh:true,atlas:true,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
+ flags={orra:true,senn:true,kesh:true,atlas:true,briggs:hero24===6,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
  pending=[15,5,2].map(i=>({...roster[i],hp:480}));wild=pending[0];battle(5);team[0].g=100;score()
 }
 function exit24(){

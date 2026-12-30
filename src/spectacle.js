@@ -1,6 +1,6 @@
 // Rendering reads the committed hits. All variations derive from phase, never from combat RNG.
 const turnC=Math.PI*2,unitC=x=>clamp(x,0,1),easeC=x=>1-(1-unitC(x))**3
-const auxC=['#fc4988','#55ffe3','#fff097','#5feaff','#ff6279','#ffdf73']
+const auxC=['#fc4988','#55ffe3','#fff097','#5feaff','#ff6279','#ffdf73','#ff622b']
 function polygonC(points,col){
  c.beginPath();for(let [x,y] of points)c.lineTo(Math.round(x),Math.round(y))
  c.closePath();c.fillStyle=col;c.fill()
@@ -36,6 +36,7 @@ function boltC(x,y,X,Y,k,col,w=2){
  }
 }
 function bustC(i,x,y,size,pose=0){
+ if(i===6)return c.drawImage(metal26,384*pose,0,384,384,x-size/2,y,size,size)
  const k=[0,3,1,2,4,5][i],top=[14,431,850,26,431,863][k],bottom=[395,815,1232,384,801,1219][k]
  c.save();c.translate(x,y);if(!k)c.scale(-1,1)
  c.drawImage(faces17[k<3?0:1],(pose*418+2)*2/3,top*2/3,276,(bottom-top)*2/3,-size/2,0,size,size*(bottom-top)/414);c.restore()
@@ -60,7 +61,7 @@ function bannerC(a,r){
  beam(233,20,183,250,3,col)
  const x=244+slide*205
  txt('0'+(i+1)+'    /    '+a.p.n+'    ◆    LIMIT',x,96,12,col,'left')
- const lines=[['BLACKOUT','PROTOCOL'],['EMERGENCY','FARE'],['HYMN OF THE','FIRST SPARK'],['BORROWED','TOMORROW'],['GARDEN OF','TEETH'],['ORBITAL','FOUNDRY']][i]
+ const lines=[['BLACKOUT','PROTOCOL'],['EMERGENCY','FARE'],['HYMN OF THE','FIRST SPARK'],['BORROWED','TOMORROW'],['GARDEN OF','TEETH'],['ORBITAL','FOUNDRY'],['INDUSTRIAL','REVOLUTION']][i]
  for(let j=0;j<2;j++){
   let y=131+j*33,x0=x-j*7
   txt(lines[j],x0+2,y+2,29,edge,'left');txt(lines[j],x0,y,29,j?col:'#ffffff','left')
@@ -204,6 +205,7 @@ function forgeC(a,s,x,y,X,Y,col,other){
  }
 }
 function drawSigC(a){
+ if(a.link?a.link.k>=8:a.p.i===6)return metalFX26(a)
  const r=unitC((t-a.time)/a.len),i=a.p.i,col=swatches[i],other=auxC[i],m=margin16
  const s=unitC((r-.275)/.69),h=unitC((r-.56)/.37),shock=h>0?Math.sin(h*Math.PI):0
  let x=a.q.x,y=a.q.y-(foes.length>1?41:62),X=a.p.x,Y=a.p.y-38
@@ -287,7 +289,7 @@ function soundTickC(a){
   if(r<[0,.285,.56][k]||a['sound'+k])continue
   a['sound'+k]=true
   if(!fx||!context())continue
-  let F=[180,490,720,290,110,72][i],len=Math.min(1,a.len/2.4)
+  let F=[180,490,720,290,110,72,85][i],len=Math.min(1,a.len/2.4)
   if(!k){air(170,3600,.45*len,.17);swoop(F*.4,F*2,.44*len,.097,0,'triangle');continue}
   if(k===1){
    if(i===0)for(let j=0;j<7;j++)swoop(340+j*190,110,.06,.043,j*.056*len,'square')
@@ -298,7 +300,7 @@ function soundTickC(a){
    if(i===5){air(128,6200,.55*len,.27);swoop(1200,85,.62*len,.1)}
    continue
   }
-  air([5400,3100,7200,2700,820,3500][i],100,.54*len,.32)
+  air([5400,3100,7200,2700,820,3500,4900][i],100,.54*len,.32)
   swoop(135+i*19,32,.54*len,.2)
   if(i===1||i===3)for(let j=0;j<3;j++)swoop(F*2,F*4,.29*len,.046,j*.088*len)
   else for(let j=0;j<4;j++)air(i===4?880:5600,170,.17*len,.16,j*.078*len)

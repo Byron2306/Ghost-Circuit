@@ -33,8 +33,8 @@
  restore14(read14(0,'.auto'));ok(flags.bayStage===2&&!flags.briggs,'saved testimony')
  enter26();join(1);restore14(read14(0,'.auto'))
  ok(flags.briggs&&flags.writ26===2,'saved recruit')
- open22();click(9);click(3);ok(mode==='deck22','quarters');leave22()
- wild=roster[0];battle(5);enemy.hp=enemy.max=800
+ open22();click(10);click(3);ok(mode==='deck22','quarters');leave22()
+ flags.senn=flags.orra=flags.atlas=true;wild=roster[0];battle(5);enemy.hp=enemy.max=800
  function call(k){
  active=team[0];commands(active)
  let b=Array.from($('nav').children).find(b=>b.textContent.includes('Briggs'))

@@ -8,7 +8,7 @@
  const before=JSON.stringify(localStorage)
  title()
  ok(relicArt.complete&&relicArt.naturalWidth>0,'atlas')
- for(let id=0;id<12;id++){
+ for(let id=0;id<14;id++){
   const i=id>>1,s=id%2
   open24(i);armory24(i);click('p'+s);click('fit')
   ok(forgeDraft[i]===13+s,'fit '+id)
@@ -27,7 +27,7 @@
   const result=[anim.hits.length===2&&anim.hits[1][1]===23,e.muteD,u.wardC,
    alive().every(v=>v.mark)&&anim.d===52+power(i),u.hp===29&&!u.poison,
    anim.hits.length===4&&anim.hits.at(-1)[1]===32,u.g===16&&u.shieldD>=12,
-   b.g===68&&e.muteD,anim.d===104+power(i),u.hp===32,interceptC===p,anim.d===122+power(i)]
+   b.g===68&&e.muteD,anim.d===104+power(i),u.hp===32,interceptC===p,anim.d===122+power(i),anim.hits.at(-1)?.[1]===27,u.g===15]
   ok(result[id],'effect '+id+' '+anim.d)
   ok(events20.at(-1).action.includes(itemB24(i,s)),'log '+id)
   glintB24(anim);exit24();tree24.close()
@@ -40,7 +40,7 @@
  armory24()
  ok(forge24.querySelector('[data-forge=i0]').disabled,'locked')
  click('close')
- for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+ for(let i=0;i<7;i++)for(let j=0;j<4;j++){
   const k=stashB24(i,j)
   flags[k]=true
   ok(unlockB24(i,j).ready&&lostB24(k).includes(itemB24(i,j)),'stash '+k)

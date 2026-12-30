@@ -16,7 +16,7 @@ if(acting&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(s
 contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0
-x-=acting?surge*(p.i===4?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
+x-=acting?surge*(p.i===4||p.i===6?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
 }else if(p.i===3){x-=acting?surge*22:0;contact16(p,x,p.y);body16(p,x,y,acting?88:76,acting?(r<.32?1:r<.73?(a.name==='VEIL'?3:2):0):-1)
 }else if(acting&&a.name!=='MEDKIT'){
 let k=r<.18?0:r<.38?1:r<.62?2:3

@@ -1,5 +1,5 @@
 let slot='gc-selene-3'
-const makeParty14=()=>['VEX','BIT','ORRA','SENNA','KESH','ATLAS'].map((n,i)=>({n,i,max:[118,92,108,96,128,162][i]}))
+const makeParty14=()=>['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'].map((n,i)=>({n,i,max:[118,92,108,96,128,162,151][i]}))
 const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V • Cathedral','VI • Pier Nine'],suffix14=['','-preview','-glass','-orchard','-cathedral','-pier9']
 const bank14=f=>f.preview15?5:f.preview13?4:f.preview12?3:f.preview11?2:f.preview10?1:0
 const key14=(b,type='')=>slot+suffix14[b]+type
@@ -12,8 +12,8 @@ function check14(d){
  if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15].includes(d.version)||!num(d.time,9e14)))fail()
  if(![d.xp,d.credits,d.smoke,d.kit,d.boost].every(n=>num(n))||!['','hack','fight'].includes(d.route)||![d.ward,d.distance,d.X,d.Y].every(Number.isFinite)||d.ward<0||d.ward>1e8||Math.abs(d.distance)>1e5)fail()
  if(!num(d.zone,names.length-1)||d.X<0||d.Y<0||d.X>72||d.Y>54)fail()
- if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>6||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
- while(d.equip.length<6)d.equip.push([0,0])
+ if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>7||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
+ while(d.equip.length<7)d.equip.push([0,0])
  const f=d.flags
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
@@ -31,18 +31,18 @@ function check14(d){
  if(k==='orderP'&&(![1,2,3].includes(v)||!f.heardP||!f.senn))fail()
  if(['heardP','hushP'].includes(k)&&(!num(v,63)||k!=='heardP'&&(v&~f.heardP)))fail()
  if(['clearW','archiveW','ownedW','deckW'].includes(k)&&!num(v,k==='deckW'?3:k==='ownedW'?15:63))fail()
- if(k==='lead25'&&!num(v,5)||k==='ready25'&&![1,3,4,6].includes(v))fail()
+ if(k==='lead25'&&!num(v,6)||k==='ready25'&&![1,3,4,6,7].includes(v))fail()
  if(k.startsWith('case25_')&&(!/^case25_[0-5]$/.test(k)||![1,2].includes(v)))fail()
  if(k.startsWith('study25_')){
   if(!/^study25_[0-5]$/.test(k)||!num(v,511))fail()
   for(let j=0;j<3;j++)if(!!(v>>j&1)!==!!(v>>(3+j*2)&3))fail()
  }
- if(k.startsWith('tap25_')&&(!/^tap25_([0-9]|[1-3][0-9]|40)$/.test(k)||!num(v,6)||!v))fail()
- if(k.startsWith('awaken24_')&&(!/^awaken24_([0-9]|1[01])$/.test(k)||v!==true))fail()
- if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
- if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
- if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
- else if(/^mod14[0-5]$/.test(k)){if(!num(v,3))fail()}
+ if(k.startsWith('tap25_')&&(!/^tap25_([0-9]|[1-3][0-9]|40)$/.test(k)||!num(v,7)||!v))fail()
+ if(k.startsWith('awaken24_')&&(!/^awaken24_([0-9]|1[0-3])$/.test(k)||v!==true))fail()
+ if(k.startsWith('relic24_')&&(!/^relic24_[0-6]$/.test(k)||!validB24(v)))fail()
+ if(k.startsWith('spec24_')&&(!/^spec24_[0-6]$/.test(k)||!valid24(v,d.xp)))fail()
+ if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,6))||new Set(v).size!==v.length)fail()}
+ else if(/^mod14[0-6]$/.test(k)){if(!num(v,3))fail()}
  else if(typeof v!=='boolean'&&!num(v,1e9)&&!(typeof v==='string'&&v.length<=100))fail()
  }
  if(['preview10','preview11','preview12','preview13','preview15'].filter(k=>f[k]).length>1)fail();if(f.end15&&!['rain','stay','both'].includes(f.end15))fail();if(d.zone>=35&&(!f.enter15||!f.senn||!f.end13))fail();let prior=flags

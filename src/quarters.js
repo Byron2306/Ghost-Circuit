@@ -51,13 +51,14 @@ const pair22=[
 ]
 const present22=i=>members().some(p=>p.i===i),done22=i=>flags['arc22_'+i]===3
 const real22=()=>!preview22&&!drill20&&runE<0&&demoD<0&&demoC<0
-function bonus22(k){return k<6&&real22()&&flags['bond22_'+k]&&!flags['off22_'+k]?' ◆ '+pair22[k][1]:''}
+function bonus22(k){return (k<6||k>=8)&&real22()&&flags['bond22_'+k]&&!flags['off22_'+k]?' ◆ '+pair22[k][1]:''}
 function apply22(k,units,f,mend){
  if(k===0&&f.hp)f.mark=true
  if(k===1)f.g=Math.max(0,f.g-20)
  if(k===2)units.forEach(u=>u.shieldD=Math.max(18,u.shieldD))
  if(k===3)units.forEach(u=>u.mp=Math.min(3,u.mp+1))
  if(k===4)team.filter(u=>u.hp).forEach(u=>u.poison=0)
+ if(k>=8)units.forEach(u=>ward24(u,20))
  if(k===5)units.forEach(u=>mend(u,20))
 }
 function set22(key,v){flags[key]=v;if(!preview22)checkpoint14(true)}
@@ -65,7 +66,7 @@ function open22(){
  if(tour21||!['title','walk'].includes(mode))return
  silence();keys={};path=[];aboard22=true
  if(mode==='title'){
-  reset();party=makeParty14();Object.assign(flags,{senn:true,orra:true,atlas:true,kesh:true,rescued:true})
+  reset();party=makeParty14();Object.assign(flags,{senn:true,orra:true,atlas:true,kesh:true,briggs:true,rescued:true})
   zone=11;X=10;Y=8;aboard22=preview22=true;return chess22()
  }
  deck22()
@@ -75,7 +76,7 @@ function leave22(){silence();aboard22=false;if(preview22){reset();title()}else w
 function deck22(){
  mode='deck22';room22=-1
  ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),'Choose a cabin. Finish both personal quests to unlock a pair scene. Bit and Atlas will play chess as soon as both are aboard.',
- ...arcs22.map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22],...(flags.briggs?[['Briggs',enter26]]:[]))
+ ...arcs22.slice(0,6).map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22],...(flags.briggs?[['Briggs',()=>cabin22(6)],['Bay 13',enter26]]:[]))
 }
 function cabin22(i,hint=''){
  if(!present22(i))return deck22()
@@ -92,7 +93,7 @@ function ready22(k){return linksD[k].ids.every(i=>present22(i)&&(k===4||done22(i
 function bonds22(){
  mode='deck22';room22=-2
  ui('THE PEREGRINE   /   BONDS','Select a pair to view the requirement, replay a scene or switch its Teamwork bonus on or off.',
- ...order22.map(k=>[linksD[k].name,()=>pairMenu22(k)]),['Deck',deck22])
+ ...order22.filter(k=>k<6||flags.briggs).map(k=>[linksD[k].name,()=>pairMenu22(k)]),['Deck',deck22])
 }
 function pairMenu22(k){
  mode='deck22';room22=-2
@@ -103,6 +104,7 @@ function pairMenu22(k){
  ...(got?[[flags[off]?'Enable':'Disable',()=>{set22(off,!flags[off]);pairMenu22(k)}]]:[]),['Bonds',bonds22],['Deck',deck22])
 }
 function image22(i,x,y,w,h){
+ if(i===6)return c.drawImage(briggs25,x,y,w,h)
  let sy=[5,383,762][i>>1],sh=i<4?365:485
  c.drawImage(berths22,6+627*(i%2),sy,614,sh,x,y,w,h)
 }
@@ -124,6 +126,23 @@ function drawDeck22(){
  }
  txt('P E R E G R I N E',11,19,13,aqua,'left')
  txt((preview22?'PREVIEW   /   ':'')+(r===-1?'CREW QUARTERS':'PAIR BONDS'),468,19,11,gold,'right')
+ if(flags.briggs){
+  const cabin=r===-1,h=cabin?115:76
+  for(let j=0;j<(cabin?7:12);j++){
+   const x=9+j%4*117,y=30+Math.floor(j/4)*h,k=order22[j],l=linksD[k],i=cabin?j:6
+   const ok=cabin?present22(j):ready22(k),col=ok?swatches[cabin?i:l.ids[1]]:'#7988a0'
+   rect(x,y,113,h-4,col);image22(cabin?i:l.ids[0],x+1,y+1,111,h-6)
+   rect(x+1,y+1,111,h-6,ok?'#090c2533':'#090c25dd')
+   if(ok)(cabin?[i]:l.ids).forEach((v,n)=>bustC(v,x+(cabin?57:29+n*55),y+2,h-22))
+   rect(x+1,y+h-34,111,29,'#04081bee')
+   txt(cabin?party[i].n:l.crew,x+56,y+h-23,10,col)
+   const label=cabin?arcs22[i][1]:l.name
+   txt(label,x+56,y+h-10,Math.min(10,165/label.length),'white')
+   rect(x+2,y+2,33,12,dark)
+   txt(!ok?'LOCK':cabin?done22(i)?'DONE':'0'+(i+1):flags['bond22_'+k]?flags['off22_'+k]?'OFF':'ON':'NEW',x+18,y+11,8,gold)
+  }
+  return
+ }
  for(let j=0;j<6;j++){
   let x=9+j%3*156,y=30+Math.floor(j/3)*115,k=order22[j],l=linksD[k],ok=r===-1?present22(j):ready22(k),i=r===-1?j:l.ids[0],col=ok?swatches[i]:'#71819f'
   rect(x,y,150,109,col);image22(i,x+1,y+1,148,85)
@@ -139,5 +158,10 @@ function drawDeck22(){
 cv.addEventListener('pointerdown',e=>{
  if(mode!=='deck22'||room22>=0)return
  let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width-9,y=(e.clientY-b.top)*270/b.height-30
+ if(flags.briggs){
+  const h=room22===-1?115:76,j=Math.floor(x/117)+4*Math.floor(y/h)
+  if(x>=0&&x<468&&y>=0&&j<(room22===-1?7:12)&&$('nav').children.length>6)$('nav').children[room22===-1&&j===6?9:j]?.click()
+  return
+ }
  if(x>=0&&y>=0&&x<468&&y<230&&x%156<150&&y%115<109)$('nav').children[Math.floor(x/156)+3*Math.floor(y/115)]?.click()
 })

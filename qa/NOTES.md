@@ -1,3 +1,7 @@
+# R26B • Full Metal
+
+qa/metal26.js covers six-slot migration, field leadership, ambush setup, Nine Minutes, saves, both builds, armour bonuses and front-line attacks. The signature, hunt, legendary, teamwork and quarters suites include the new crew member. The two new boss opening lines use subtitles. Their Briggs replies have audio cues.
+
 # R26A • The Company Man
 
 qa/briggs26.js tests the rescue, duel, both testimonies, three autosave boundaries, rehearsal isolation, quarters, support cooldown, load decay and rebuild.
