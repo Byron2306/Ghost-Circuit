@@ -1,4 +1,11 @@
-# Ghost Circuit R25A • Field Operations
+# Ghost Circuit R25B • Ghost in the Wire
+
+Press **B** at the title for an isolated six-network simulator with 600 practice credits. Press **B** while walking to put Vex in front and reach the current and earlier networks. On touchscreens use **Field files → Netrun**. The crew stays in formation.
+
+* Move one link with WASD, the arrows, a controller direction or a tap. Solve **K**, recover **A** if you can, then fight **G**. Puzzle mistakes cost no trace. Use Hint or Reset freely.
+* Red tiles add trace. At 100 the run ends. Spend 3 RAM to cloak past one patrol or red tile. A repair well (+) restores hull and RAM and clears 50 trace.
+* Surge spends RAM. Pulse and Guard bring it back. Jam cancels the incoming attack. Fully blocking a hit also stops its secondary effect.
+* First victory pays 100 credits and grants 12 shield per ally in local random battles. Extracting each archive pays another 65 once. Buy and fit rigs between runs. Purchases, completed roots and extracted archives autosave in campaign play. Exiting mid-run discards that attempt.
 
 ## Field Operations
 
@@ -27,9 +34,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R25A.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25B.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25A. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25B. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 

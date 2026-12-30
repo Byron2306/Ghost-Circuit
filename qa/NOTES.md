@@ -1,3 +1,7 @@
+# R25B • Ghost in the Wire
+
+The browser suite runs qa/wire25.js. It finds routes through each grid, solves the locks and clears all six roots with the starter deck. It checks simulator isolation, rig switching, trace failure, archive extraction, replay payouts, auto recovery and a subsequent campaign battle.
+
 # R25A • Field Operations
 Run qa/field25.js via qa/verify.py to exercise both sets of readings across the six chapters, movement, wrong orders, payout, save recovery, field support, practice isolation and Briggs’s load limits.
 
