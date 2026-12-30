@@ -54,6 +54,7 @@ function confirmC(){
 sigPanel.onclose=()=>{if(!sigPanel.open)planC=null}
 $('#sigFire').onclick=confirmC;$('#sigBack').onclick=()=>sigPanel.close();sigKey.onclick=previewC
 function organicC(f){
+ if(hunt24)return hunt24.r[3]==='BIO'
  const id=f.kind?.id
  return id==null?f.i===4:id<24?f.typeB==='BIO':id>=40&&id<56
 }

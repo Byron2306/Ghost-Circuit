@@ -91,7 +91,7 @@ let size=floor6.width/4
 c.drawImage(floor6,col*size+4+u*(size-8)/3,row*size+4+v*(size-8)/3,(size-8)/3,(size-8)/3,a-12,b-12,24,24)
 if(k===9){rect(a-12,b-12,24,24,'#04082099')
 if(zone===4||zone===3){buildings.push([zone===4?(r>.86?13:r>.68?14:12):9,a,b+15,zone===4?40:53]);return}
-if(i%3===0&&j%3===0)buildings.push([zone===1?Math.floor(r*3):zone===2?r>.45?4:5:6+Math.floor(r*2),a,b+35,78])}
+if(i%3===0&&j%3===0&&(zone!==2||r>.38))buildings.push([zone===1?Math.floor(r*3):zone===2?r>.45?4:5:6+Math.floor(r*2),a,b+35,78])}
 }
 function air6(){
 for(let i=0;i<45;i++){

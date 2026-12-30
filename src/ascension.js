@@ -74,14 +74,15 @@ function after24(p,q,n){
 }
 function options24(p){
  const row=paths24[path24(p)]
- return row?[[(bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
+ return row?[[(armB24(p)===path24(p)%2&&awakeH(path24(p))?'★ ':bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
 }
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10].includes(id)
  active=null;p.mp-=2;p.g=0
- const link=primeB24(p,e)
+ const link=primeB24(p,e),targetCount=alive().length
+ if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
   if(u===e||id===3)d+=link.bonus
   d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
@@ -104,11 +105,12 @@ function cast24(p){
  case 11:hit(e,68+(on(8)&&e.mark?24:0),true);if(on(32))for(const u of alive())if(u!==e)hit(u,32,true);break
  }
  resonateB24(link,p,e,hit)
- const relicName=link.id==null?null:itemB24(p.i,id%2)
+ const awakened=awakenH(id,p,e,hit,targetCount)
+ const relicName=awakened?'★ '+weaponH(id):link.id==null?null:itemB24(p.i,id%2)
  anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
- ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
+ ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(awakened?dossiers24[id][9]:relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
  const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()

@@ -7,7 +7,7 @@ function tick(dt){
 if(anim){if(anim.endE||anim.castE)soundE(anim);else if(anim.link)soundD(anim);else if(anim.sig)soundTickC(anim)
 else{if(!anim.wind){if(!anim.logged20)record20(anim);anim.wind=true;strikeSound(anim,true)}if(!anim.sounded&&t-anim.time>=anim.len*.44){anim.sounded=true;strikeSound(anim)}}
 if(t-anim.time<anim.len)return
-if(!anim.endE&&outroE())return
+if(hunt24){if(transitionH())return}else if(!anim.endE&&outroE())return
 anim=null
 if(lab24&&(!alive().length||!team.some(u=>u.hp)))return exit24()
 if(runE>=0&&(!alive().length||!team.some(u=>u.hp)))return resultE()
@@ -25,11 +25,12 @@ if(!chosen.hp)chosen=alive().find(q=>shield9(q,100)===100)||alive()[0]
 choose(chosen)
 for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;active=p
 if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
+if(hunt24){if(big&&p.anchored){p.anchored=false;return act(q,0,"ANCHORED")}return attackH(p,q,big,d)}
 if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
 if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by 34 HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.'][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[skill+' −1',p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...(lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by 34 HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.'][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[skill+' −1',p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...(hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)

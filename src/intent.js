@@ -2,6 +2,7 @@
 const strip20=$('#intents'),log20=$('#log20')
 let drill20=false,events20=[],before20=new Map(),start20=0
 function forecast20(f){
+ if(hunt24)return forecastH(f)
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]

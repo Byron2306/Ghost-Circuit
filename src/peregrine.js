@@ -34,7 +34,7 @@ if(k===9){
 rect(u,v,24,24,'#090f24')
 if(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43){if(r>.4)rect(u+r*22,v+random(j,i)*21,1,1,'#d0e4ff');return}
 rect(u+1,v+1,22,22,'#26334c');rect(u+2,v+2,20,2,col)
-if(i%2===0&&j%2===0)buildings.push([zone===9?9:zone===10?5:7,a,b+15,52]);return}
+if(i%2===0&&j%2===0&&r>.33)buildings.push([zone===9?9:zone===10?5:7,a,b+15,52]);return}
 let ix=zone===9?8:zone===10?5:4
 icon(ix+(r>.87?1:0),a,b+12,24,floor6)
 rect(u,v,24,24,zone===9?'#14584955':zone===10?'#602f7055':'#12183844')

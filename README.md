@@ -1,4 +1,4 @@
-# Ghost Circuit R24B • Legendary Equipment
+# Ghost Circuit R24C • Legendary Hunts
 
 [Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/index.html)
 
@@ -8,11 +8,30 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R24B.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R24C.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24B. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24C. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
+
+## Legendary Hunts
+
+Press **Y** at the title for practice, or during exploration for campaign contracts. Crew → Hunts also opens the board. Switch pages with Previous or Next. Each contract shows the recommended level, the weapon owner, the boss affinity and a counter. Bring the owner in the first four formation slots. Practice supplies a separate level 16 squad with matching gear.
+
+Walk with arrows or WASD, or tap a tile. Touch seals 1, 2 and 3 in order to uncover the story and cut starting boss HP by 20%. Approach the boss or choose Challenge to fight at any time. The second phase starts at half health. Check the intent display before committing your action.
+
+| Owner | First hunt | Second hunt |
+|---|---|---|
+| Vex | Vesper · Red Rain Roofs | The Switchboard · Chapel of Calls |
+| Bit | Collector 07 · Terminus Zero | Roadkill Rex · Mile Minus One |
+| Orra | Saint Nobody · Basilica of Dust | The Unmaker · Coil of Origin |
+| Senna | Mother Brine · Reservoir of Names | The Sleepless · Room 000 |
+| Kesh | Crown of Larvae · The Wax Parliament | The First Mouth · Garden of Teeth |
+| Atlas | The White Rook · Castle Endgame | Aphelion · Last Orbit |
+
+Campaign victories unlock the weapon and record its awakening in the current checkpoint. Use **G** to fit it and **K** to learn its matching technique. A star marks the awakened command. The full armour set adds its existing linked bonus independently. Save manually to update your manual slot. Hunts restore medkits and return to the same map position. Rematches and practice award no extra loot.
+
+The field renderer uses six new families of textures for existing dungeon floors, walls, trim, pillars and hazards. Map collision, entrances and story triggers remain unchanged.
 
 ## Legendary equipment
 

@@ -49,7 +49,7 @@ function unlockB24(i,j){
  const kills=roster.reduce((n,u)=>n+(traitD({kind:u,typeB:earlyType24(u.id)})===type?Number(flags['kill'+u.id])||0:0),0)
  const lv=[3,7,5,12][j],tier=[1,3,2,3][j],rank=equip[i][j<2?0:1],need=[3,6,4,10][j]
  const z=[1,3,2,4][j],cache=points[z].find(v=>v[3]===stashB24(i,j))
- const ready=flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
+ const ready=j<2&&awakeH(2*i+j)||flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
  return {ready,hint:'Lv '+lv+' or '+(j<2?'weapon':'armour')+' T'+tier+' or '+type+' kills '+Math.min(kills,need)+'/'+need+' • Stash in '+names[z]+' ('+cache[0]+', '+cache[1]+')'}
 }
 function startB24(p){
@@ -139,7 +139,7 @@ function drawForge24(){
  const gear=items.map(j=>{
   const ready=owned(j),w=j<2,held=fittedB24(m,j)
   const effect=w?r.arms[j][1]:j===2?'Start each battle with +9 turn.':'Start each battle with 14 shield.'
-  return btn('i'+j,iconB24(i,j)+'<div><small>'+['WEAPON I','WEAPON II','HEAD','BODY'][j]+'  /  '+(held?'◆ FITTED':ready?'EQUIP':'LOCKED')+'</small><strong>'+itemB24(i,j)+'</strong>'+effect+(!ready?'<em>'+unlockB24(i,j).hint+'</em>':'')+'</div>',held,!ready)
+  return btn('i'+j,iconB24(i,j)+'<div><small>'+['WEAPON I','WEAPON II','HEAD','BODY'][j]+'  /  '+(held?'◆ FITTED':ready?'EQUIP':'LOCKED')+'</small><strong>'+itemB24(i,j)+'</strong>'+effect+(w&&!forgeDemo&&awakeH(2*i+j)?'<em>★ '+dossiers24[2*i+j][9]+'</em>':'')+(!ready?'<em>'+unlockB24(i,j).hint+'</em>':'')+'</div>',held,!ready)
  }).join('')
  const how=forgeDemo?'Test a full set or mix parts. Campaign saves stay untouched.':done22(i)?'Personal quest complete. All four pieces are yours.':'Finish “'+arcs22[i][1]+'” in Quarters to unlock all four, or meet any listed condition per piece.'
  forge24.style.setProperty('--metal',coloursB24[i])
@@ -185,6 +185,12 @@ forge24.onclick=e=>{
 function glintB24(a){
  if(!a?.relicName)return
  const r=(t-a.time)/a.len,col=coloursB24[a.p.i]
+ if(a.relicName.startsWith('★')&&!reduce){
+  const u=a.p,theta=r*Math.PI*2
+  c.save();c.globalAlpha=Math.max(0,Math.sin(r*Math.PI));ring(u.x,u.y-35,30+26*r,gold,2)
+  for(let j=0;j<8;j++){let f=theta+j*Math.PI/4;beam(u.x+Math.cos(f)*28,u.y-35+Math.sin(f)*28,u.x+Math.cos(f)*48,u.y-35+Math.sin(f)*48,2,col)}
+  c.restore()
+ }
  c.save();c.globalAlpha=Math.min(1,Math.max(0,Math.sin(r*Math.PI)*2))
  rect(160,69,160,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,col)
  if(!reduce)for(let j=0;j<6;j++){

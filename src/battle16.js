@@ -102,6 +102,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(hunt24)return skyH(hunt24.id)
  let stamp=zone+'/'+cv.width+'/'+copper15()
  if(deckKey16!==stamp){deckKey16=stamp;buildDeck16()}
  c.drawImage(deck16,-margin16,0)

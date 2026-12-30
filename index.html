@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24B • Legendary Equipment</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24C • Legendary Hunts</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -238,7 +238,9 @@ body[data-screen=title] #open24{display:block;position:absolute;left:2%;top:calc
 #forge24 .bar24:last-of-type{position:sticky;bottom:0}
 #forge24 .bar24:has([data-forge=apply]){position:sticky;bottom:-10px;background:#0a1227;padding:6px 0}
 @media(max-width:460px){#tree24 .bar24 button{font-size:11px;padding:5px 3px}}
-</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
+body[data-screen=title] nav button:last-child{color:#ffda7b;border-color:#bd8249}
+body[data-screen=hunts] canvas,body[data-screen=lairH] canvas{cursor:pointer}
+</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
 <div id=sliders23></div>
@@ -262,7 +264,7 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
-function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;$('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;$('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(forge24.open){
   if(!e.repeat&&e.key.toLowerCase()==='g')forge24.close()
@@ -274,6 +276,8 @@ onkeydown=e=>{
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.key.toLowerCase()==='y'&&['title','walk','crew'].includes(mode))return huntsH()
+  if(e.key==='Escape'&&['hunts','lairH','briefH','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
   if(e.key.toLowerCase()==='g'&&['title','walk'].includes(mode))return armory24()
   if(e.key.toLowerCase()==='k'&&['title','walk','crew'].includes(mode))return open24(mode==='crew'&&tab==='Crew'?members()[sel].i:0)
   if(lab24&&e.key==='Escape'&&!casting)return exit24()
@@ -328,7 +332,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24B  •  LEGENDARY EQUIPMENT','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R24C  •  LEGENDARY HUNTS','Chapters I–VI • New shift starts at Pier Nine’s distress call. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -388,7 +392,7 @@ function navigate(a,b,target){let queue=[[...round(),[]]],seen=new Set()
 for(let k=0;k<queue.length;k++){let [i,j,r]=queue[k],id=i+','+j;if(seen.has(id))continue;seen.add(id)
 if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
-cv.onpointerdown=e=>{if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
+cv.onpointerdown=e=>{if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
 if(tap21(a,b))return
 let p=tour21?null:visible().find(q=>Math.abs(q[0]-a)<.95&&b>=q[1]-1.95&&b<q[1]+.58)
@@ -417,7 +421,7 @@ function tick(dt){
 if(anim){if(anim.endE||anim.castE)soundE(anim);else if(anim.link)soundD(anim);else if(anim.sig)soundTickC(anim)
 else{if(!anim.wind){if(!anim.logged20)record20(anim);anim.wind=true;strikeSound(anim,true)}if(!anim.sounded&&t-anim.time>=anim.len*.44){anim.sounded=true;strikeSound(anim)}}
 if(t-anim.time<anim.len)return
-if(!anim.endE&&outroE())return
+if(hunt24){if(transitionH())return}else if(!anim.endE&&outroE())return
 anim=null
 if(lab24&&(!alive().length||!team.some(u=>u.hp)))return exit24()
 if(runE>=0&&(!alive().length||!team.some(u=>u.hp)))return resultE()
@@ -435,11 +439,12 @@ if(!chosen.hp)chosen=alive().find(q=>shield9(q,100)===100)||alive()[0]
 choose(chosen)
 for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;active=p
 if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
+if(hunt24){if(big&&p.anchored){p.anchored=false;return act(q,0,"ANCHORED")}return attackH(p,q,big,d)}
 if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
 if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by 34 HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.'][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[skill+' −1',p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...(lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by 34 HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.'][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[skill+' −1',p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...(hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
@@ -477,9 +482,9 @@ rect(-margin16,0,cv.width,270,dark)
 buildings=[];let deco=[],accent=[aqua,pink,gold,aqua,'#de74ff',gold,pink,aqua][zone]
 for(let j=Math.floor(-oy/T)-1;j<=(270-oy)/T+2;j++)for(let i=Math.floor((-margin16-ox)/T)-1;i<=(480+margin16-ox)/T+1;i++){
 let a=ox+i*T,b=oy+j*T,r=random(i,j),k=tile(i,j),u=a-12,v=b-12
-if(large()){bigGround(a,b,i,j,k,r,accent);continue}
-if(k===9){rect(u,v,24,24,'#11152c');rect(u+2,v+2,20,20,'#202743');rect(u+4,v+6,16,2,accent);continue}
-if(zone){ground6(a,b,i,j,k,r);c.globalAlpha=.46;rect(u+1,v+1,23,23,['','#29304e','#39354a','#173948','#35233f','#353249','#46253a','#264457'][zone]);c.globalAlpha=1;rect(u+2,v+2,21,1,'#ffffff1a');if(i===8||i===12)rect(a,v,2,24,accent+'66');if(k===1)deco.push([zone===4?2:10,a,b+12,34]);continue}
+if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);continue}
+if(k===9){rect(u,v,24,24,'#11152c');rect(u+2,v+2,20,20,'#202743');rect(u+4,v+6,16,2,accent);if(zone)dungeonH(a,b,i,j,k,r);continue}
+if(zone){ground6(a,b,i,j,k,r);c.globalAlpha=.46;rect(u+1,v+1,23,23,['','#29304e','#39354a','#173948','#35233f','#353249','#46253a','#264457'][zone]);c.globalAlpha=1;rect(u+2,v+2,21,1,'#ffffff1a');if(i===8||i===12)rect(a,v,2,24,accent+'66');dungeonH(a,b,i,j,k,r);if(k===1)deco.push([zone===4?2:10,a,b+12,34]);continue}
 if(k===8){rect(u,v,24,24,'#0d3160');rect(u+2+Math.sin(t+i)*2,v+4+r*15,6+r*10,1,'#2484ad')
 for(let [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(tile(i+dx,j+dy)!==8){rect(u+(dx>0?20:0),v+(dy>0?20:0),dx?4:24,dy?4:24,'#28a8bd');rect(u+(dx>0?23:0),v+(dy>0?23:0),dx?1:24,dy?1:24,aqua)}continue}
 ground6(a,b,i,j,k,r);rect(u,v,24,24,'#15575288')
@@ -552,7 +557,7 @@ function themeBar(){
 const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64, 0.64, 0.6, 0.59, 0.64, 0.59, 0.62, 0.63, 0.54, 0.57, 0.55, 0.51, 0.55, 0.51, 0.51, 0.48, 0.48, 0.49, 0.55, 0.55, 0.62, 0.52, 0.53, 0.5, 0.49, 0.48, 0.47, 0.55, 0.62, 0.55, 0.66, 0.52, 0.6, 0.49, 0.54, 0.55, 0.49, 0.53, 0.52, 0.7, 0.98, 0.8, 0.82, 0.71, 0.74, 0.65, 0.61, 0.6, 0.56, 0.56, 0.59, 0.57, 0.53, 0.52, 0.5, 0.47, 0.46, 0.45, 0.43, 0.44, 0.44, 0.44, 0.43, 0.44, 0.42, 0.41, 0.39, 0.4, 0.39, 0.38, 0.39, 0.38, 0.37, 0.37, 0.38, 0.37, 0.36, 0.36, 0.36, 0.34, 0.35, 0.37, 0.36, 0.36, 0.37, 0.37, 0.37, 0.38, 0.38, 0.55, 0.88, 0.76, 0.71, 0.67, 0.66, 0.64, 0.59, 0.61, 0.59, 0.68, 0.6, 0.56, 0.54, 0.53, 0.54, 0.54, 0.6, 0.57, 0.5, 0.52, 0.56, 0.6, 0.49, 0.53, 0.46, 0.52, 0.47, 0.46, 0.48, 0.44, 0.41, 0.43, 0.47, 0.46, 0.43, 0.43, 0.44, 0.44, 0.42, 0.46, 0.44, 0.41, 0.52, 0.43, 0.47, 0.49, 0.45, 0.43, 0.47, 0.54, 0.82, 0.67, 0.62, 0.61, 0.61, 0.6, 0.59, 0.61, 0.57, 0.57, 0.55, 0.53, 0.52, 0.5, 0.51, 0.5, 0.49, 0.5, 0.5, 0.51, 0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.47, 0.47, 0.46, 0.46, 0.45, 0.46, 0.45, 0.46, 0.45, 0.43, 0.44, 0.44, 0.54, 0.58, 0.75, 0.67, 0.47, 0.56, 0.58, 0.52, 0.55, 0.59, 0.69, 0.77, 0.99, 0.79, 0.78, 0.83, 0.77, 0.74, 0.8, 0.74, 0.7, 0.75, 0.74, 0.66, 0.77, 0.63, 0.68, 0.65, 0.6, 0.62, 0.68, 0.64, 0.71, 0.67, 0.69, 0.72, 0.77, 0.69, 0.61, 0.64, 0.65, 0.63, 0.64, 0.66, 0.63, 0.66, 0.65, 0.71, 0.71, 0.78, 0.62, 0.71, 0.64, 0.63, 0.69, 0.63, 0.61, 0.73, 0.7, 0.61, 0.69, 0.8, 1.0, 0.97, 0.91, 0.86, 0.84, 0.86, 0.88, 0.89, 0.82, 0.77, 0.78, 0.83, 0.87, 0.78, 0.71, 0.77, 0.81, 0.84, 0.78, 0.76, 0.73, 0.74, 0.85, 0.8, 0.75, 0.88, 0.82, 0.76, 0.75, 0.82, 0.85, 0.77, 0.77, 0.69, 0.68, 0.68, 0.68, 0.82, 0.83, 0.75, 0.72, 0.75, 0.8, 0.76, 0.73, 0.76, 0.75, 0.81, 0.8, 0.79, 0.95, 0.99, 0.89, 0.92, 0.94, 0.89, 0.91, 0.87, 0.88, 0.79, 0.72, 0.72, 0.87, 0.72, 0.79, 0.68, 0.72, 0.79, 0.76, 0.66, 0.79, 0.75, 0.77, 0.71, 0.78, 0.76, 0.73, 0.73, 0.69, 0.73, 0.75, 0.76, 0.76, 0.74, 0.64, 0.73, 0.74, 0.89, 0.73, 0.78, 0.67, 0.7, 0.71, 0.72, 0.7, 0.79, 0.69, 0.73, 0.72, 0.81, 1.0, 0.88, 0.81, 0.87, 0.85, 0.84, 0.84, 0.84, 0.82, 0.78, 0.8, 0.76, 0.87, 0.77, 0.77, 0.68, 0.63, 0.61, 0.68, 0.7, 0.75, 0.72, 0.69, 0.74, 0.82, 0.75, 0.7, 0.7, 0.64, 0.61, 0.63, 0.69, 0.68, 0.7, 0.69, 0.7, 0.72, 0.8, 0.67, 0.67, 0.64, 0.68, 0.63, 0.65, 0.65, 0.7, 0.73, 0.66, 0.7, 0.84, 1.0, 0.91, 0.9, 0.95, 0.99, 0.96, 0.94, 1.0, 1.0, 1.0, 0.99, 0.97, 0.97, 0.83, 0.92, 0.92, 0.81, 0.69, 0.88, 1.0, 1.0, 0.96, 0.95, 0.89, 0.9, 0.81, 0.82, 0.81, 0.81, 0.74, 0.71, 0.75, 0.72, 0.74, 0.8, 0.89, 0.83, 0.93, 0.84, 0.79, 0.77, 0.82, 0.78, 0.73, 0.8, 0.86, 0.78, 0.75, 0.81, 0.86, 1.0, 1.0, 1.0, 0.99, 0.99, 0.97, 0.97, 0.97, 0.89, 0.84, 0.87, 0.87, 0.98, 0.96, 0.84, 0.83, 0.84, 0.81, 0.83, 0.92, 0.86, 0.76, 0.83, 0.89, 0.86, 1.0, 0.99, 0.84, 0.78, 0.96, 1.0, 0.97, 0.84, 0.74, 0.83, 0.95, 0.96, 1.0, 0.99, 0.86, 0.75, 0.79, 0.79, 0.79, 0.9, 0.92, 0.87, 0.83, 0.82, 0.92, 1.0, 1.0, 0.95, 0.91, 0.97, 0.89, 0.88, 0.89, 0.9, 0.92, 0.9, 0.87, 0.95, 0.8, 0.9, 0.8, 0.76, 0.83, 0.8, 0.75, 0.85, 0.82, 0.84, 0.81, 0.82, 0.83, 0.81, 0.78, 0.78, 0.82, 0.82, 0.84, 0.82, 0.83, 0.69, 0.76, 0.79, 0.93, 0.82, 0.9, 0.78, 0.81, 0.81, 0.77, 0.83, 0.82, 0.72, 0.79, 0.83, 0.86, 1.0, 0.95, 0.91, 0.91, 0.89, 0.91, 0.87, 0.86, 0.9, 0.88, 0.85, 0.81, 0.92, 0.87, 0.8, 0.75, 0.7, 0.69, 0.77, 0.72, 0.71, 0.73, 0.73, 0.79, 0.9, 0.77, 0.77, 0.76, 0.71, 0.76, 0.7, 0.74, 0.73, 0.75, 0.72, 0.74, 0.8, 0.89, 0.78, 0.75, 0.71, 0.75, 0.69, 0.72, 0.7, 0.74, 0.76, 0.71, 0.75, 0.88, 1.0, 1.0, 1.0, 0.96, 0.93, 0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 0.86, 0.82, 0.83, 0.97, 0.98, 1.0, 0.93, 0.87, 0.74, 0.84, 0.78, 0.87, 0.81, 0.76, 0.86, 0.76, 0.8, 0.72, 0.77, 0.87, 0.81, 0.89, 0.95, 0.87, 0.79, 0.74, 0.79, 0.85, 0.87, 0.88, 0.88, 0.76, 0.79, 0.78, 0.89, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 0.94, 0.88, 0.78, 0.86, 0.87, 0.99, 0.82, 0.8, 0.8, 0.76, 0.8, 0.95, 1.0, 0.86, 0.78, 0.68, 0.69, 0.84, 1.0, 0.97, 0.96, 0.91, 0.91, 0.85, 1.0, 0.85, 0.7, 0.69, 0.8, 0.82, 1.0, 0.96, 0.94, 0.77, 0.75, 0.7, 0.76, 0.84, 0.85, 0.84, 0.87, 0.81, 0.92, 1.0, 1.0, 0.96, 0.96, 0.91, 0.92, 0.95, 0.86, 0.9, 0.77, 0.79, 0.83, 1.0, 0.89, 0.96, 0.87, 0.88, 0.87, 0.86, 0.87, 0.87, 0.81, 0.84, 0.76, 0.87, 0.94, 0.93, 0.89, 0.77, 0.86, 0.82, 0.81, 0.83, 0.94, 0.8, 0.81, 0.8, 0.95, 0.81, 0.9, 0.78, 0.81, 0.8, 0.77, 0.82, 0.82, 0.73, 0.78, 0.75, 0.82, 1.0, 0.99, 0.87, 0.91, 1.0, 0.89, 0.97, 0.9, 0.87, 0.87, 0.85, 0.86, 0.94, 0.88, 0.82, 0.74, 0.77, 0.8, 0.77, 0.78, 0.79, 0.72, 0.76, 0.81, 0.88, 0.92, 0.79, 0.79, 0.74, 0.79, 0.7, 0.8, 0.78, 0.79, 0.75, 0.76, 0.83, 0.88, 0.81, 0.76, 0.76, 0.73, 0.85, 0.77, 0.86, 0.81, 0.85, 0.89, 0.86, 0.88]
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
-function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
+function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=hunt24?4:['lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 if(!music||current===i)return;current=i;songs.forEach((s,j)=>{if(j!==i)s.pause()});balance23(1);songs[i].play().catch(()=>{if(current===i)current=-1})}
 $('#music').onclick=e=>{music=!music;theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
 function effect(k){if(!fx||!ac)return
@@ -606,7 +611,7 @@ mode='crew';tab=page
 let count=page==='Spells'?spells.length:page==='Bestiary'?roster.length:page==='Log'?5:page==='Items'?3:members().length
 sel=(index+count)%count
 let hint=page==='Spells'?spellInfo(sel):page==='Crew'?['Breach marks a target and delays its next action.','Patch heals every standing ally for 34 HP.','Storm consumes a mark to double its base damage.',flags.enter15?'Anchor cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges. Mind Spike adds 18 against marked targets.':'Mind Spike adds 18 damage to marked targets. Veil halves the next two direct hits.',flags.reveal12?'Grafted Rend heals the line by 22 and severs Recall.':'Rend shatters guard and heals Kesh for up to 22 HP.','Salvo strikes all enemies for one energy.'][members()[sel].i]:page==='Gear'?'Legends opens relics. Shop upgrades stack with them. Module (G) tunes stats.':page==='Items'?items[sel][2]:page==='Bestiary'?traits[roster[sel].trait]:lead()+' '+postHint()
-ui(page.toUpperCase()+'  /  '+(sel+1)+' OF '+count,hint,...tabs.map(n=>[n,()=>openMenu(n,n===page?sel:['Crew','Gear'].includes(n)&&['Crew','Gear'].includes(page)?sel:0)]),['◀',()=>openMenu(page,sel-1)],['▶',()=>openMenu(page,sel+1)],...(page==='Items'&&sel===1?[['Use mist',smoke?()=>{smoke--;ward+=100;openMenu('Items',1)}:null]]:[]),['Save',saveGame],['Close',walk],...(page==='Gear'?[['Module',tune14],...(!tour21?[[ 'Legends',()=>armory24(members()[sel].i)]]:[])]:[]),['Saves',()=>vault14()],...(page==='Crew'&&!tour21?[[mask24(members()[sel].i)?paths24[members()[sel].i*2+(mask24(members()[sel].i)>>6)][0]+' · K':'Skills · K',()=>open24(members()[sel].i)]]:[]))
+ui(page.toUpperCase()+'  /  '+(sel+1)+' OF '+count,hint,...tabs.map(n=>[n,()=>openMenu(n,n===page?sel:['Crew','Gear'].includes(n)&&['Crew','Gear'].includes(page)?sel:0)]),['◀',()=>openMenu(page,sel-1)],['▶',()=>openMenu(page,sel+1)],...(page==='Items'&&sel===1?[['Use mist',smoke?()=>{smoke--;ward+=100;openMenu('Items',1)}:null]]:[]),['Save',saveGame],['Close',walk],...(page==='Gear'?[['Module',tune14],...(!tour21?[[ 'Legends',()=>armory24(members()[sel].i)]]:[])]:[]),['Saves',()=>vault14()],...(page==='Crew'&&!tour21?[['★ Hunts · Y',huntsH]]:[]),...(page==='Crew'&&!tour21?[[mask24(members()[sel].i)?paths24[members()[sel].i*2+(mask24(members()[sel].i)>>6)][0]+' · K':'Skills · K',()=>open24(members()[sel].i)]]:[]))
 }
 function row(a,b,y,col='white'){txt(a,205,y,10,'#9eb2d7','left');txt(b,454,y,11,col,'right')}
 function menuDraw(){
@@ -645,7 +650,7 @@ txt('◀   '+(sel+1)+'   ▶',99,258,11,gold);txt(tab==='Gear'?'MODULE  /  '+mod
 let poses,monsters
 const poseImg=new Image,monsterImg=new Image
 poseImg.pending16='assets/11-media.webp';monsterImg.pending16='assets/12-media.webp'
-function enemyArt(id,x,y,size){if(id>=72)return prop15(id-72,x,y,size);if(id>=56)return divine13(id-56,x,y,size);if(id>=40)return creature12(id-40,x,y,size);if(id>=24)return icon(id-24,x,y,size,swarm);if(id<8)icon(8+id,x,y,size,atlas3);else icon(id-8,x,y,size,monsters)}
+function enemyArt(id,x,y,size){if(id>=100&&id<112)return titanH(id-100,x,y,size);if(id>=72)return prop15(id-72,x,y,size);if(id>=56)return divine13(id-56,x,y,size);if(id>=40)return creature12(id-40,x,y,size);if(id>=24)return icon(id-24,x,y,size,swarm);if(id<8)icon(8+id,x,y,size,atlas3);else icon(id-8,x,y,size,monsters)}
 function beam(x,y,u,v,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
 function ring(x,y,r,col,w=2,aspect=1){c.beginPath();c.ellipse(x,y,r,r*aspect,0,0,Math.PI*2);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
 function motion(){
@@ -663,7 +668,7 @@ if(damage&&hit)c.filter='brightness(3)'
 if(foe){
 let ranged=wild?['shot','drain','delay','fire'].includes(wild.trait):p.i!==4
 if(acting&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(surge*Math.PI)*24}
-contact16(p,x,p.y);body16(p,x,y,foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
+contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0
 x-=acting?surge*(p.i===4?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
@@ -748,6 +753,7 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k.startsWith('awaken24_')&&(!/^awaken24_([0-9]|1[01])$/.test(k)||v!==true))fail()
  if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
  if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
  if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
@@ -771,12 +777,12 @@ function restore14(data){
  last14=stamp14();keys={};silence();walk();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(tour21||lab24)return
+function write14(type=''){if(tour21||lab24||practiceH)return
  let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
  if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
  localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
 }
-function checkpoint14(force=false){if(tour21||lab24)return
+function checkpoint14(force=false){if(tour21||lab24||practiceH)return
  let tag=stamp14()
  if(!force&&(!last14||last14===tag)){last14=tag;return}
  try{write14('.auto');flash14('CHECKPOINT  ◆')}catch{flash14('SAVE FAILED • EXPORT FILE')}
@@ -1027,7 +1033,7 @@ let size=floor6.width/4
 c.drawImage(floor6,col*size+4+u*(size-8)/3,row*size+4+v*(size-8)/3,(size-8)/3,(size-8)/3,a-12,b-12,24,24)
 if(k===9){rect(a-12,b-12,24,24,'#04082099')
 if(zone===4||zone===3){buildings.push([zone===4?(r>.86?13:r>.68?14:12):9,a,b+15,zone===4?40:53]);return}
-if(i%3===0&&j%3===0)buildings.push([zone===1?Math.floor(r*3):zone===2?r>.45?4:5:6+Math.floor(r*2),a,b+35,78])}
+if(i%3===0&&j%3===0&&(zone!==2||r>.38))buildings.push([zone===1?Math.floor(r*3):zone===2?r>.45?4:5:6+Math.floor(r*2),a,b+35,78])}
 }
 function air6(){
 for(let i=0;i<45;i++){
@@ -1249,7 +1255,7 @@ if(k===9){
 rect(u,v,24,24,'#090f24')
 if(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43){if(r>.4)rect(u+r*22,v+random(j,i)*21,1,1,'#d0e4ff');return}
 rect(u+1,v+1,22,22,'#26334c');rect(u+2,v+2,20,2,col)
-if(i%2===0&&j%2===0)buildings.push([zone===9?9:zone===10?5:7,a,b+15,52]);return}
+if(i%2===0&&j%2===0&&r>.33)buildings.push([zone===9?9:zone===10?5:7,a,b+15,52]);return}
 let ix=zone===9?8:zone===10?5:4
 icon(ix+(r>.87?1:0),a,b+12,24,floor6)
 rect(u,v,24,24,zone===9?'#14584955':zone===10?'#602f7055':'#12183844')
@@ -2629,6 +2635,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(hunt24)return skyH(hunt24.id)
  let stamp=zone+'/'+cv.width+'/'+copper15()
  if(deckKey16!==stamp){deckKey16=stamp;buildDeck16()}
  c.drawImage(deck16,-margin16,0)
@@ -3398,6 +3405,7 @@ function paint19(s){
 const strip20=$('#intents'),log20=$('#log20')
 let drill20=false,events20=[],before20=new Map(),start20=0
 function forecast20(f){
+ if(hunt24)return forecastH(f)
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]
@@ -3662,6 +3670,7 @@ function confirmC(){
 sigPanel.onclose=()=>{if(!sigPanel.open)planC=null}
 $('#sigFire').onclick=confirmC;$('#sigBack').onclick=()=>sigPanel.close();sigKey.onclick=previewC
 function organicC(f){
+ if(hunt24)return hunt24.r[3]==='BIO'
  const id=f.kind?.id
  return id==null?f.i===4:id<24?f.typeB==='BIO':id>=40&&id<56
 }
@@ -4052,6 +4061,7 @@ const linksD=[
 ].map(([ids,name,desc],k)=>({ids,name,desc,k,cost:ids.length,crew:ids.map(i=>makeParty14()[i].n).join(' + ')}))
 let screenD=$('#linksD'),offerD=null,demoD=-1,domeD=false,preD=null
 function traitD(f){
+ if(hunt24&&f===enemy)return hunt24.r[3]
  let id=f.kind?.id
  if(id==null||id<24)return f.typeB
  if(id>=40&&id<56)return 'BIO'
@@ -5021,11 +5031,13 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
- if(!modal&&mode==='walk')axis21=[dx,dy]
+ if(!modal&&mode==='lairH'&&nav&&!held21[20])stepH(mazeH.x+dx,mazeH.y+(dx?0:dy))
+ else if(!modal&&mode==='walk')axis21=[dx,dy]
  else if(nav&&!held21[20]&&opts.length){cursor21=(cursor21+Math.sign(nav)+opts.length)%opts.length;opts[cursor21].focus()}
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5)
  held21=down;held21[20]=!!nav
  if(!modal&&edge(9)&&!tour21&&['walk','title'].includes(mode))return open22()
+ if(!modal&&back&&['lairH','briefH','hunts','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
  if(!modal&&back&&['deck22','chess22'].includes(mode))return mode==='deck22'&&room22===-1?leave22():deck22()
  if(modal){
   if(back)modal.close()
@@ -6070,14 +6082,15 @@ function after24(p,q,n){
 }
 function options24(p){
  const row=paths24[path24(p)]
- return row?[[(bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
+ return row?[[(armB24(p)===path24(p)%2&&awakeH(path24(p))?'★ ':bondB24(p)?'◆ ':'')+row[2].split('|')[0]+' −2',p.mp>=2?()=>cast24(p):null]]:[]
 }
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10].includes(id)
  active=null;p.mp-=2;p.g=0
- const link=primeB24(p,e)
+ const link=primeB24(p,e),targetCount=alive().length
+ if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
   if(u===e||id===3)d+=link.bonus
   d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
@@ -6100,11 +6113,12 @@ function cast24(p){
  case 11:hit(e,68+(on(8)&&e.mark?24:0),true);if(on(32))for(const u of alive())if(u!==e)hit(u,32,true);break
  }
  resonateB24(link,p,e,hit)
- const relicName=link.id==null?null:itemB24(p.i,id%2)
+ const awakened=awakenH(id,p,e,hit,targetCount)
+ const relicName=awakened?'★ '+weaponH(id):link.id==null?null:itemB24(p.i,id%2)
  anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
- ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
+ ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(awakened?dossiers24[id][9]:relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
  const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()
@@ -6249,7 +6263,7 @@ function unlockB24(i,j){
  const kills=roster.reduce((n,u)=>n+(traitD({kind:u,typeB:earlyType24(u.id)})===type?Number(flags['kill'+u.id])||0:0),0)
  const lv=[3,7,5,12][j],tier=[1,3,2,3][j],rank=equip[i][j<2?0:1],need=[3,6,4,10][j]
  const z=[1,3,2,4][j],cache=points[z].find(v=>v[3]===stashB24(i,j))
- const ready=flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
+ const ready=j<2&&awakeH(2*i+j)||flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
  return {ready,hint:'Lv '+lv+' or '+(j<2?'weapon':'armour')+' T'+tier+' or '+type+' kills '+Math.min(kills,need)+'/'+need+' • Stash in '+names[z]+' ('+cache[0]+', '+cache[1]+')'}
 }
 function startB24(p){
@@ -6339,7 +6353,7 @@ function drawForge24(){
  const gear=items.map(j=>{
   const ready=owned(j),w=j<2,held=fittedB24(m,j)
   const effect=w?r.arms[j][1]:j===2?'Start each battle with +9 turn.':'Start each battle with 14 shield.'
-  return btn('i'+j,iconB24(i,j)+'<div><small>'+['WEAPON I','WEAPON II','HEAD','BODY'][j]+'  /  '+(held?'◆ FITTED':ready?'EQUIP':'LOCKED')+'</small><strong>'+itemB24(i,j)+'</strong>'+effect+(!ready?'<em>'+unlockB24(i,j).hint+'</em>':'')+'</div>',held,!ready)
+  return btn('i'+j,iconB24(i,j)+'<div><small>'+['WEAPON I','WEAPON II','HEAD','BODY'][j]+'  /  '+(held?'◆ FITTED':ready?'EQUIP':'LOCKED')+'</small><strong>'+itemB24(i,j)+'</strong>'+effect+(w&&!forgeDemo&&awakeH(2*i+j)?'<em>★ '+dossiers24[2*i+j][9]+'</em>':'')+(!ready?'<em>'+unlockB24(i,j).hint+'</em>':'')+'</div>',held,!ready)
  }).join('')
  const how=forgeDemo?'Test a full set or mix parts. Campaign saves stay untouched.':done22(i)?'Personal quest complete. All four pieces are yours.':'Finish “'+arcs22[i][1]+'” in Quarters to unlock all four, or meet any listed condition per piece.'
  forge24.style.setProperty('--metal',coloursB24[i])
@@ -6385,6 +6399,12 @@ forge24.onclick=e=>{
 function glintB24(a){
  if(!a?.relicName)return
  const r=(t-a.time)/a.len,col=coloursB24[a.p.i]
+ if(a.relicName.startsWith('★')&&!reduce){
+  const u=a.p,theta=r*Math.PI*2
+  c.save();c.globalAlpha=Math.max(0,Math.sin(r*Math.PI));ring(u.x,u.y-35,30+26*r,gold,2)
+  for(let j=0;j<8;j++){let f=theta+j*Math.PI/4;beam(u.x+Math.cos(f)*28,u.y-35+Math.sin(f)*28,u.x+Math.cos(f)*48,u.y-35+Math.sin(f)*48,2,col)}
+  c.restore()
+ }
  c.save();c.globalAlpha=Math.min(1,Math.max(0,Math.sin(r*Math.PI)*2))
  rect(160,69,160,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,col)
  if(!reduce)for(let j=0;j<6;j++){
@@ -6393,14 +6413,445 @@ function glintB24(a){
  }
  c.restore()
 }
+// Title hunts use a disposable crew. Field hunts never replace the campaign map.
+const titans24=new Image(),lairs24=new Image(),tilesC24=new Image()
+titans24.src='assets/titans.webp'
+lairs24.src='assets/lairs.webp'
+tilesC24.src='assets/tilesC.webp'
+const dossiers24=[
+// name, location, power, affinity, colour, tiles, story, counter, aftermath, awakening
+ ['Vesper','Red Rain Roofs','Last Cut','BIO','#ff6477',0,
+ 'A contract written in Vex’s own hand names tomorrow’s passenger. The killer waiting on the roof wears his old coat.',
+ 'Mark Vesper before Last Cut or the blade doubles its damage.',
+ 'Under the mask is an empty seat. Vex strikes his name off the contract and leaves the meter running.',
+ 'Ghost Cut refunds one energy on a surviving target.'],
+ ['The Switchboard','Chapel of Calls','Disconnect','MECH','#63caff',2,
+ 'Every call that went unanswered has grown a leg. The oldest recording is Vex asking his mother to pick up.',
+ 'Disconnect empties the crew’s energy. A mark grounds the surge.',
+ 'One last dial tone. This time Vex stays on the line until the frightened child hangs up first.',
+ 'Null Route also drains 25 turn from every foe.'],
+ ['Collector 07','Terminus Zero','Compound Due','MECH','#ffcf53',0,
+ 'Bit finds a platform of passengers charged for every minute they spent dead. The conductor is still taking fares.',
+ 'Compound Due steals life for each wounded crew member. Heal before it lands.',
+ 'Bit refunds nine million fares and charges the conductor a small processing fee. The fee is nine million fares.',
+ 'Hot Swap revives one fallen ally at 30 HP.'],
+ ['Roadkill Rex','Mile Minus One','Pileup','MECH','#ff834f',0,
+ 'The motorway loops through the same burning minute. A rescue truck has spent forty years trying to tow the sun.',
+ 'Pileup hits the whole crew and accelerates Rex. Mark him to reset his engine.',
+ 'Bit puts the fire out. For the first time, the truck rolls backwards. “Parallel parking. Beautiful.”',
+ 'Road Rage restores 18 turn per target struck.'],
+ ['Saint Nobody','Basilica of Dust','Tithe','MECH','#ffda91',4,
+ 'Orra recognises the saint whose face was removed from every manual. Its halo is made of discarded patient bracelets.',
+ 'Tithe converts shared Veil charges to healing. Mark the saint to invert the tithe.',
+ 'One bracelet bears Orra’s serial number. She pockets it before the others can see.',
+ 'Sanctum restores one energy to every other survivor.'],
+ ['The Unmaker','Coil of Origin','Overload','MECH','#cd84ff',1,
+ 'The smith who forged the first machine god has come to dismantle its descendants. Orra is first on the list.',
+ 'Overload scales with the smith’s guard. Break the guard with any attack first.',
+ 'Orra finds a tiny human thumbprint beneath the forging die. The gods began as a child’s repair project.',
+ 'Arc Flash strips guard and hits other foes for 24 extra damage.'],
+ ['Mother Brine','Reservoir of Names','Drowning','PSI','#65eeff',5,
+ 'Senna hears a lullaby from beneath the reservoir. Every bubble contains a name that someone paid to forget.',
+ 'Drowning poisons the crew. A shared Veil charge purifies everyone instead.',
+ 'Senna opens the sluice. For one evening every orphan in the city remembers a song.',
+ 'Recall heals 24 more HP and clears enemy marks into shield.'],
+ ['The Sleepless','Room 000','Sleep Debt','PSI','#ff6dce',5,
+ 'The door opens into Senna’s childhood room. Something under the bed is counting every night he stayed awake.',
+ 'Sleep Debt freezes turn gauges. Use a mark to trap the dreamer instead.',
+ 'The thing was keeping watch. Senna tucks it in, switches off the light and shuts the door gently.',
+ 'Night Terror adds one shared Veil charge and drains 20 more turn.'],
+ ['Crown of Larvae','The Wax Parliament','Hatch','BIO','#ffb44b',3,
+ 'Kesh returns to a chamber where every heir ate the sibling beside them. One egg has never opened.',
+ 'Hatch breeds a growing attack bonus. Mark the queen to destroy her brood.',
+ 'Kesh opens the egg with a careful claw. A small, furious thing demands breakfast. Fruit will do.',
+ 'Pounce heals Kesh by 32 and gains 20 turn.'],
+ ['The First Mouth','Garden of Teeth','Take Root','BIO','#ff648b',3,
+ 'Six graves stand open in an orchard that knows the crew by taste. The roots spell out Kesh’s birth name.',
+ 'Take Root drains poisoned survivors. Cleanse poison or keep the Mouth marked.',
+ 'Kesh feeds the roots a memory of hunger. The garden spends the rest of the night weeping.',
+ 'Life Tap heals all survivors by another 16 and removes poison.'],
+ ['The White Rook','Castle Endgame','Checkmate','MECH','#d1dcff',2,
+ 'Atlas recognises the fortress from his first training board. The pawns are real. They have been waiting for permission to move.',
+ 'Checkmate targets the weakest survivor. Give them a shield or activate Veil.',
+ 'Atlas resigns a won game. The pawns walk home. Bit files a formal complaint about sportsmanship.',
+ 'Bulwark gives every survivor 18 turn and cleanses poison.'],
+ ['Aphelion','Last Orbit','Planetfall','MECH','#ff9962',4,
+ 'An orbital gun tracks a city that no longer exists. Atlas discovers his own voice on the authorisation tape.',
+ 'Planetfall burns the entire crew. Mark the dragon or use Veil to weaken the blast.',
+ 'Atlas transmits a new order. The cannon points into space and fires six small lights into the dark.',
+ 'Railgun echoes for 35 damage and removes enemy guard.']
+]
+let hunt24=null,practiceH=false,bookH=0,entryH=0,mazeH=null
+const awakeH=id=>!!flags['awaken24_'+id],weaponH=id=>itemB24(id>>1,id%2)
+const atlasH=[],texturesH=[]
+function prepareH(){
+ const im=cut(titans24,1024)
+ for(let i=0;i<12;i++){
+  const tile=document.createElement('canvas');tile.width=tile.height=256
+  tile.getContext('2d').drawImage(im,256*(i%4),256*(i>>2),256,256,0,0,256,256)
+  atlasH.push(tile)
+ }
+ for(let i=0;i<36;i++){
+  const s=document.createElement('canvas'),g=s.getContext('2d'),w=tilesC24.width/6
+  s.width=s.height=24;g.imageSmoothingQuality='high'
+  g.drawImage(tilesC24,w*(i%6)+3,w*Math.floor(i/6)+3,w-6,w-6,0,0,24,24)
+  texturesH.push(s)
+ }
+}
+function skyH(id){
+ const w=lairs24.width/4,h=lairs24.height/3
+ c.drawImage(lairs24,w*(id%4)+3,h*Math.floor(id/4)+3,w-6,h-6,-margin16,0,cv.width,270)
+ if(reduce)return
+ for(let j=0;j<33;j++){
+  let x=(37*j+5*Math.sin(t+j))%cv.width-margin16,y=(j*29+t*(id===0?115:13))%270
+  rect(x,id===0?y:270-y,1,id===0?6:2,dossiers24[id][4]+'ae')
+ }
+}
+function titanH(id,x,y,w){
+ c.drawImage(atlasH[id],Math.round(x-w*.5),Math.round(y-w),w,w)
+}
+function huntsH(){
+ if(tour21||!['walk','title','crew'].includes(mode)||document.querySelector('dialog[open]'))return
+ practiceH=mode==='title';keys={};path=[]
+ if(practiceH){reset();party=makeParty14();flags={orra:true,senn:true,kesh:true,atlas:true};xp=1500;boost=12;kit=5;equip=party.map(()=>[2,2]);route=''}
+ boardH(0)
+}
+function boardH(page=bookH){
+ bookH=(page+3)%3;mode='hunts';hunt24=null;keys={};anim=active=null;wild=null;pending=[];mission='';casting=false
+ ui('LEGENDARY HUNTS   /   '+(practiceH?'PRACTICE':dossiers24.filter((_,i)=>awakeH(i)).length+' OF 12')+'   /   '+(bookH+1)+' • 3',
+ practiceH?'Simulated crew and equipment. No prizes or save changes.':'Bring the weapon’s owner in your fighting four. A first victory unlocks and awakens their weapon.',
+ ...dossiers24.slice(bookH*4,bookH*4+4).map((r,j)=>[r[0]+(awakeH(bookH*4+j)?' ★':''),()=>briefH(bookH*4+j)]),
+ ['◀ Previous',()=>boardH(bookH-1)],['Next ▶',()=>boardH(bookH+1)],[practiceH?'Title':'Return',closeH])
+}
+function closeH(){
+ hunt24=null;keys={};mission='';wild=active=anim=null;pending=[];casting=false
+ if(practiceH){practiceH=false;reset();title()}else walk()
+}
+function briefH(id){
+ entryH=id;bookH=id>>2;mode='briefH'
+ const r=dossiers24[id],owner=id>>1,allowed=practiceH||squad().slice(0,4).some(p=>p.i===owner)
+ ui(r[1].toUpperCase()+'  /  '+names24[owner]+' • '+weaponH(id),allowed?r[6]:'Recruit '+names24[owner]+' and put them in the front four using Formation.',
+ ['Enter lair',allowed?()=>enterH(id):null],['Intel',()=>ui(r[2]+'  /  '+r[3],r[7]+' ★ '+r[9],['Back',()=>briefH(id)])],['Hunts',()=>boardH()])
+}
+function paintBoardH(){
+ if(mode==='hunts'){
+  for(let j=0;j<4;j++){
+   const id=bookH*4+j,r=dossiers24[id],x=j*119+3
+   c.save();c.beginPath();c.rect(x,0,117,270);c.clip();c.translate(x-180,0);skyH(id);c.restore()
+   rect(x,0,117,270,'#04071c56');rect(x,0,117,3,r[4])
+   rect(x,8,117,41,'#070919df');txt(String(id+1).padStart(2,'0')+' / '+names24[id>>1],x+58,23,10,r[4])
+   txt(r[0],x+58,40,10)
+   titanH(id,x+58,186+(reduce?0:Math.sin(2*t+j)*3),114)
+   rect(x,204,117,64,'#060b21e8');txt(weaponH(id),x+58,223,11,r[4])
+   txt(awakeH(id)?'★ AWAKENED':'LV '+(10+(id>>1))+'  •  '+r[3],x+58,242,10,gold)
+   txt('['+(j+1)+']',x+58,260,11)
+  }
+  return
+ }
+ const i=entryH,r=dossiers24[i],won=mode==='wonH'
+ skyH(i);rect(0,0,480,270,'#05061a52')
+ if(!won)titanH(i,126,242+(reduce?0:Math.sin(2*t)*3),218)
+ else{
+  const z=reduce?0:Math.sin(t*3)*4
+  ring(116,133,88+z,r[4]);ring(116,133,93-z,gold)
+  c.drawImage(relicArt,(i>>1)*relicArt.width/6,(i%2)*relicArt.height/4,relicArt.width/6,relicArt.height/4,53,70+z,126,126)
+ }
+ rect(240,21,230,227,'#05091fed');rect(240,21,3,227,r[4])
+ txt(won?'★ '+weaponH(i):r[0],355,53,16,r[4])
+ txt(r[1],355,75,12);txt(won?'AWAKENING':r[2].toUpperCase()+' • '+r[3],355,105,11,gold)
+ let line='',y=132
+ for(const w of (won?r[9]:r[7]).split(' ')){
+  if((line+w).length>29){txt(line,355,y,11);line='';y+=15}
+  line+=w+' '
+ }
+ txt(line,355,y,11)
+ txt(practiceH?'SIMULATION':won?'PERSISTENT':'RECOMMENDED LV '+(10+(i>>1)),355,228,11,r[4])
+}
+// A corridor connects the four corners, with cross passages and a different seal order per contract.
+function enterH(id){
+ const seals=[[2,2],[16,2],[2,8],[16,8]],order=[id%4,(id%4+1+Math.floor(id/4))%4]
+ order.push([0,1,2,3].find(v=>!order.includes(v)))
+ const walls=new Set()
+ for(let y=1;y<10;y++)for(let x=1;x<18;x++){
+  if([2,9,16].includes(x)||[2,8].includes(y))continue
+  if((x*7+y*3+id)%5===0||x===4+id%4&&y<7||x===14-id%3&&y>3||y===4+id%3&&(x+id)%4)walls.add(y*19+x)
+ }
+ mazeH={x:9,y:8,walls,order,seals,n:0,next:0,path:[]}
+ mode='lairH';keys={};lairUI()
+}
+function lairUI(note=''){
+ const a=mazeH,r=dossiers24[entryH]
+ ui(r[1].toUpperCase()+'  /  '+a.n+' OF 3',note||(a.n===3?'Seal broken. The boss starts at 80% HP.':'Touch 1 → 2 → 3 for a weaker boss, or go straight to the skull. Tap a tile or use WASD.'),
+ ['Challenge',()=>startH()],['Intel',()=>lairUI(r[7])],['Hunts',()=>boardH()])
+}
+const openTileH=(x,y)=>x>=1&&x<=17&&y>=1&&y<=9&&!mazeH.walls.has(y*19+x)
+function travelH(event){
+ const b=cv.getBoundingClientRect(),x=Math.floor(((event.clientX-b.left)*cv.width/b.width-12)/24),y=Math.floor(((event.clientY-b.top)*270/b.height-3)/24)
+ const a=mazeH,q=[[a.x,a.y,[]]],seen=new Set()
+ for(let [i,j,path] of q){
+  const k=j*19+i
+  if(seen.has(k)||i===9&&j===2&&(x!==9||y!==2))continue
+  seen.add(k)
+  if(i===x&&j===y){a.path=path;return}
+  for(let [u,v] of [[i-1,j],[i+1,j],[i,j-1],[i,j+1]])if(openTileH(u,v))q.push([u,v,[...path,[u,v]]])
+ }
+}
+function stepH(x,y){
+ const a=mazeH
+ if(!openTileH(x,y))return
+ a.x=x;a.y=y
+ if(x===9&&y===2)return startH()
+ const s=a.order.findIndex(k=>a.seals[k][0]===x&&a.seals[k][1]===y)
+ if(s===a.n){a.n++;beep(420+a.n*100,.25,1100);lairUI(echoesH[entryH][s]+(a.n===3?' ◆ Boss HP −20%.':''))}
+ else if(s>a.n)lairUI('Seal dormant. Find '+(a.n+1)+' first.')
+}
+function drawLairH(){
+ const a=mazeH,id=entryH,r=dossiers24[id],h=r[4],row=r[5]
+ skyH(id);rect(0,0,480,270,'#0608218a')
+ for(let j=1;j<10;j++)for(let i=1;i<18;i++){
+  const u=i*24+12,v=j*24+3,wall=!openTileH(i,j)
+  c.drawImage(texturesH[row*6+(wall?((i+j)%4?3:4):(i*j+id)%7?0:1)],u,v)
+  if(wall)rect(u,v,24,2,h)
+  else rect(u,v,24,24,'#08091955')
+ }
+ a.order.forEach((k,j)=>{
+  const [x,y]=a.seals[k],u=x*24+24,v=y*24+15,col=j<a.n?aqua:j===a.n?gold:'#95a6c4'
+  ring(u,v,12+(j===a.n&&!reduce?Math.sin(t*5)*2:0),col)
+  rect(u-8,v-8,16,16,dark);txt(j<a.n?'✓':j+1,u,v+5,14,col)
+ })
+ for(const [x,y] of a.path)rect(x*24+23,y*24+14,3,3,gold)
+ titanH(id,240,81,65);txt('◆ BOSS',240,13,11,h)
+ icon(1,a.x*24+24,a.y*24+26,38,person)
+ txt(a.n===3?'SEAL OPEN  •  −20% HP':'SEALS  '+a.n+'/3  •  OPTIONAL',240,261,11,h)
+ if(t<a.next)return
+ const dx=+!!(keys.d||keys.arrowright)-+!!(keys.a||keys.arrowleft),dy=+!!(keys.s||keys.arrowdown)-+!!(keys.w||keys.arrowup)
+ if(dx||dy){a.path=[];stepH(a.x+dx,a.y+(dx?0:dy))}
+ else if(a.path.length)stepH(...a.path.shift())
+ a.next=t+.115
+}
+function startH(){
+ const id=entryH,r=dossiers24[id],i=id>>1
+ if(!practiceH&&!squad().slice(0,4).some(p=>p.i===i))return briefH(id)
+ if(practiceH){
+  flags.order=[...new Set([i,0,1,3,2,4,5])];kit=5
+  for(let j=0;j<6;j++){
+   const side=j===i?id%2:0
+   flags[key24(j)]=47|(side<<6);flags[slotB24(j)]=13+side
+  }
+ }
+ const hp=Math.round((1820+i*230+(id%2)*110)*(mazeH.n===3?.8:1))
+ hunt24={id,r,phase:1,brood:0,started:t}
+ keys={};pending=[];mission='legend';postal=false
+ wild={n:r[0].toUpperCase(),hp,s:63+2*i,d:55+3*i,trait:['rush','delay','leech','heavy','drain','heavy','venom','delay','rush','leech','heavy','shot'][id],skill:r[2].toUpperCase(),id:100+id}
+ battle(5);enemy.hp=enemy.max=hp;enemy.force14=1;enemy.g=33
+ enemy.typeB=r[3];enemy.guard=id===5
+ ui(wild.n+'  /  PHASE I',r[7])
+}
+function finishH(win){
+ const id=entryH,r=dossiers24[id],first=!awakeH(id)
+ hunt24=null;mission='';wild=active=anim=null;keys={};kit=savedKit;casting=false
+ mode=win?'wonH':'lostH'
+ if(win&&!practiceH&&first){
+  flags['awaken24_'+id]=true
+  checkpoint14(true)
+ }
+ ui((win?practiceH?'PRACTICE CLEAR':first?'AWAKENED':'REMATCH CLEAR':'SIGNAL LOST')+'  /  '+(win?weaponH(id):r[0]),win?r[8]:r[7],
+ [win?'Hunts':'Retry',win?()=>boardH():startH],['Combat log',open20],['Return',closeH])
+}
+function forecastH(f){
+ const a=hunt24,id=a.id,big=f.count%2===1,live=living24(),weak=live.slice().sort((u,v)=>u.hp-v.hp)[0]
+ const q=big&&[0,10].includes(id)?weak:live[f.count%live.length]
+ const stopped=f.cut20||big&&(f.muteD||f.reverseD&&drainD(f)||f.anchored)
+ return {q,big,stopped,open:false,move:stopped?'BLOCKED':big?f.kind.skill:'STRIKE',target:stopped?'SAFE':(q?.n||'—')+(big&&[1,3,6,7,9,11].includes(id)?' + ALL':'')}
+}
+function attackH(p,q,big,d){
+ const a=hunt24,id=a.id,mark=p.mark,live=living24(),name=big?p.kind.skill:'STRIKE'
+ const splash=n=>{for(const u of live)if(u!==q)u.hp=Math.max(1,u.hp-n)}
+ const mend=n=>p.hp=Math.min(p.max,p.hp+n)
+ let force=d+(a.phase===2?13:0)+a.brood
+ if(!big){
+  if(id===5||id===10)p.guard=true
+  if(id===9)q.poison=3
+  if(id===1||id===7)advance24(q,-20)
+  if(id===11||id===3)splash(11)
+ }else{
+  force+=24
+  switch(id){
+   case 0:force=mark?40:force*2;break
+   case 1:if(!mark)live.forEach(u=>u.mp=0);else force=36;break
+   case 2:{const n=live.filter(u=>u.hp<maxLife(u.i)*.75).length;mend(70*n);force+=12*n;break}
+   case 3:splash(mark?10:34);p.s=mark?58:Math.min(110,p.s+16);break
+   case 4:if(mark){p.hp=Math.max(1,p.hp-90);force=36}else{mend(90*pulse);force+=pulse*12;pulse=0}break
+   case 5:force=p.guard?force*2:Math.floor(force*.68);p.guard=false;break
+   case 6:live.forEach(u=>u.poison=pulse?0:4);splash(pulse?7:21);break
+   case 7:if(!mark)live.forEach(u=>u.g=0);else force=32;break
+   case 8:a.brood=mark?0:a.brood+22;force+=a.brood;break
+   case 9:for(const u of live)if(u.poison&&!mark){u.hp=Math.max(1,u.hp-35);mend(90)}break
+   case 10:force=q.shieldD||q.wardC||pulse?60:200;break
+   case 11:splash(mark||pulse?19:62);force=mark||pulse?72:160;break
+  }
+  if(a.phase===2)switch(id){
+   case 0:if(!mark)advance24(q,-24);break
+   case 1:if(!mark)splash(25);break
+   case 2:mend(live.filter(u=>u.hp<maxLife(u.i)*.75).length*70);break
+   case 3:if(!mark)q.poison=3;break
+   case 4:if(!mark)p.guard=true;break
+   case 5:splash(22);break
+   case 6:if(!pulse)live.forEach(u=>u.poison=7);break
+   case 7:if(mark)p.hp=Math.max(1,p.hp-85);break
+   case 8:if(!mark)a.brood+=10;break
+   case 9:if(!mark)live.forEach(u=>u.poison=2);break
+   case 10:p.guard=true;break
+   case 11:if(!mark&&!pulse)live.forEach(u=>advance24(u,-22));break
+  }
+  p.mark=false
+ }
+ act(q,force,name);anim.huntCast=big;anim.len=reduce?.7:big?1.65:.86
+ if(big)beep(145+id*17,.8,40)
+}
+function transitionH(){
+ const a=hunt24
+ if(anim.huntEnd){finishH(true);return true}
+ if(!enemy.hp){
+  anim={p:enemy,q:enemy,time:t,huntEnd:true,wind:true,sounded:true,len:reduce?.7:2.15,name:'FRACTURE',d:0}
+  beep(900,1.6,35);ui('SIGNAL FRACTURE',a.r[0]+' falls.');return true
+ }
+ if(!living24().length){finishH(false);return true}
+ if(a.phase===1&&enemy.hp<=enemy.max*.5){
+  a.phase=2;enemy.s+=20;enemy.g=65;enemy.guard=true
+  anim={p:enemy,q:enemy,time:t,huntRise:true,wind:true,sounded:true,len:reduce?.6:1.4,name:'ASCEND',d:0}
+  beep(100,.9,760);ui('PHASE II  /  '+a.r[0],phaseH[a.id]+' • '+a.r[7]);return true
+ }
+ return false
+}
+function awakenH(id,p,e,hit,targets){
+ if(!awakeH(id)||armB24(p)!==id%2)return false
+ const live=living24()
+ switch(id){
+ case 0:if(e.hp)p.mp=Math.min(3,p.mp+1);break
+ case 1:alive().forEach(u=>advance24(u,-25));break
+ case 2:{const u=team.find(v=>!v.hp);if(u)u.hp=30;break}
+ case 3:advance24(p,18*targets);break
+ case 4:live.forEach(u=>{if(u!==p)u.mp=Math.min(3,u.mp+1)});break
+ case 5:for(const u of alive())if(u!==e)hit(u,24,true,true);break
+ case 6:live.forEach(u=>{heal24(u,24);if(e.mark)ward24(u,15)});e.mark=false;break
+ case 7:pulse=Math.min(4,pulse+1);advance24(e,-20);break
+ case 8:heal24(p,32);advance24(p,20);break
+ case 9:live.forEach(u=>{heal24(u,16);u.poison=0});break
+ case 10:live.forEach(u=>{advance24(u,18);u.poison=0});break
+ case 11:if(e.hp)hit(e,35,true,true);break
+ }
+ return true
+}
+// Cache navigation edges only. Preserve scripted props, alternate realities and authored terrain.
+let edgeMapH=new Map(),edgeKeyH=''
+function dungeonH(x,y,i,j,k,r){
+ const row=zone>=35?5:zone>=28?4:zone>=22||zone===4?3:zone>=13||zone===1?2:zone>=8||zone===3?1:0
+ const key=zone+'-'+(zone>=35?copper15():0)+'-'+(zone===12?public10():0)
+ if(edgeKeyH!==key){edgeKeyH=key;edgeMapH.clear()}
+ const u=x-12,v=y-12,h=['#45e8ff','#cd87ff','#59ffe7','#ff6388','#ffc44e','#a997ff'][row]
+ const wall=k===9
+ if(i<1||j<1||i>71||j>53||zone>=22&&(i<5||i>67||j<6||j>50))return
+ if(wall&&zone>=8&&zone<=10&&(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43))return
+ const idx=j*80+i
+ let edge=edgeMapH.get(idx)
+ if(edge==null){
+  edge=0
+  for(let n=0;n<4;n++)if((tile(i+[0,1,0,-1][n],j+[1,0,-1,0][n])===9)!==wall)edge|=1<<n
+  edgeMapH.set(idx,edge)
+ }
+ const hazard=wall&&[4,16,19,23,29,36,39].includes(zone)
+ const variant=wall?hazard?5:edge&1?(r>.73?4:3):r>.9?4:2:(i+zone)%7===0&&j%3===0||r>.935?1:0
+ c.globalAlpha=wall?(hazard?.72:.85):variant?.67:.48
+ c.drawImage(texturesH[row*6+variant],u,v);c.globalAlpha=1
+ if(wall){
+  if(!edge)rect(u,v,24,24,'#03041c68')
+  if(edge&1){rect(u,v+22,24,2,'#050814');rect(u,v+21,24,1,h)}
+  if(edge&2)rect(u+23,v,1,24,h+'97')
+  if(edge&8)rect(u,v,1,24,h+'97')
+  if(edge&4)rect(u,v,24,1,h+'80')
+  if(!reduce&&r>.78)rect(u+8,v+6,8,1,'rgba(255,255,255,'+(.5+.45*Math.sin(t*3+i))+')')
+ }else{
+  if(edge&4)rect(u,v,24,6,'#03051e92')
+  if(edge&8)rect(u,v,4,24,'#02051d68')
+  if((i===34||i===38)&&j%3===1){rect(u+9,v+2,6,1,h);rect(u+10,v+3,4,1,h)}
+  if(r>.97&&!reduce)rect(u+9,v+12-7*Math.sin(t*2+j),2,2,h)
+ }
+}
+function huntFX(){
+ const {id,r,phase}=hunt24,h=r[4],a=anim
+ if(!a){
+  if(phase===2){rect(125,251,230,17,dark);txt(phaseH[id],240,263,11,h)}
+  rect(4-margin16,50,194,16,dark)
+  txt((phase===1?'I':'II')+' • '+r[3]+' / '+(forecastH(enemy).big?r[2]:'Strike'),101-margin16,62,11,h)
+  return
+ }
+ const z=clamp((t-a.time)/a.len,0,1),f=Math.sin(z*Math.PI),x=a.q.x,y=a.q.y-32
+ if(!a.huntCast&&!a.huntRise&&!a.huntEnd)return
+ c.save()
+ if(a.huntRise||a.huntEnd){
+  skyH(id);for(const u of team)if(u.hp)body16(u,u.x,u.y,76)
+  const span=166
+  if(a.huntEnd&&!reduce){
+   for(let j=0;j<16;j++)for(let i=0;i<16;i++){
+    const l=clamp(z*1.6-random(i,j)*.55,0,1)
+    c.globalAlpha=1-l
+    c.drawImage(atlasH[id],16*i,16*j,16,16,26+i*span/16+(i-8)*l*13,61+j*span/16-125*l+165*l*l+(j-8)*l*10,11,11)
+   }
+  }else{c.globalAlpha=a.huntEnd?1-z:1;titanH(id,109,225,span)}
+  c.globalAlpha=f;ring(109,143,30+100*z,h,4)
+  rect(125,106,230,37,dark);txt(a.huntEnd?'◆ WEAPON MEMORY ◆':'PHASE II  /  '+r[0],240,130,14,h)
+ }else{
+  c.globalAlpha=.3+.7*f
+  rect(142,51,196,19,dark);txt(r[2].toUpperCase(),240,65,12,h)
+  ring(x,y,reduce?33:50-28*z,h,2)
+  if(!reduce){
+   c.globalCompositeOperation='lighter'
+   for(let j=0;j<16;j++){
+    const ang=j*Math.PI/8+z*4,dx=Math.cos(ang),dy=Math.sin(ang),m=22+z*55
+    const u=116+(x-116)*z,v=145+(y-145)*z
+    switch(id){
+     case 0:if(j<5)beam(x-70+z*70,y+60-j*10,x+66,y-60+j*10,3,h);break
+     case 1:beam(120,110+j*3,u,v+Math.sin(z*20+j)*22,1,h);rect(u,v+j*2,7,2,'white');break
+     case 2:ring(x+dx*m,y+dy*m,6,gold,2,.6);break
+     case 3:rect(20+(z*620+j*47)%480,85+j*10,45,4,h);break
+     case 4:beam(x+dx*m,y+dy*m,x+dx*100,y+dy*100,2,h);break
+     case 5:beam(x+Math.sin(j*2+z*15)*16,j*y/16,x+Math.sin((j+1)*2+z*15)*16,(j+1)*y/16,4,h);break
+     case 6:ring(210+j*17,251-(z*196+j*35)%180,4+j%6,h,1);break
+     case 7:if(j<6)ring(x,y,14+j*10,h,2,.2+f*.42);break
+     case 8:beam(u+dx*m,v+dy*m,u+dx*(m-15),v+dy*(m-15),3,h);break
+     case 9:beam(x+dx*50,250,x+dx*(1-z)*55,y+dy*40,2,h);break
+     case 10:if((j+Math.floor(z*6))%2)rect(x-60+j%4*30,y-60+Math.floor(j/4)*30,29,29,h+'6a');break
+     case 11:if(j<4)beam(100,134,team[j%team.length].x,team[j%team.length].y-20,2+f*7,h);break
+    }
+   }
+  }
+ }
+ c.restore()
+}
+const echoesH=[
+ ['The lift has no button for this floor.','A wet coat hangs on an invisible hook.','The contract changes. The target is now the killer.'],
+ ['The first receiver is warm.','A child keeps breathing on the line.','Vex whispers his address. The wires recoil.'],
+ ['The ticket machine prints a birth certificate.','Two coins fall out. They have Bit’s face.','Bit finds a rounding error worth a city.'],
+ ['The skid marks run both ways.','Bit recognises the siren of a rescue vehicle.','Someone has finally cleared the road.'],
+ ['Orra hears a ventilator keeping time.','A patient bracelet is caught in the gears.','The last recital ends in a flat tone.'],
+ ['The blueprint has a margin full of doodles.','Small hands have worn the handles smooth.','A child signed the order to build a god.'],
+ ['Senna can feel someone braiding his hair.','A hundred tiny voices sing the same note.','A name rises to the surface. It is his.'],
+ ['The bedside clock has no hands.','There are claw marks on the inside of the door.','All the scratches point away from the bed.'],
+ ['The wax remembers a heartbeat.','One egg is still warm.','Kesh sings the breakfast call. Something answers.'],
+ ['The first grave is lined with teeth.','The roots repeat a name Kesh will not translate.','Six flowers turn to face the crew.'],
+ ['A pawn has scratched a map into its base.','Every square leads back to the barracks.','Atlas opens the gate on the eighth rank.'],
+ ['Something has deleted the target coordinates.','The barrel is still warm after a century.','Atlas hears his own countdown begin.']
+]
+const phaseH=['Blade steals 24 turn','Extra group shock','Life theft doubles','Burning wheels','Unmarked saint guards','Arc hits all','Deeper poison','Marked hits recoil','Brood grows faster','Spreads spores','Rook fortifies','Orbital aftershock']
 let last=0
 function frame(ms){gamepad21();if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
-else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE()}}
-else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
+else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
+else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
@@ -6442,8 +6893,8 @@ async function init16(){
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
- await Promise.all([berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
- title();requestAnimationFrame(frame)
+ await Promise.all([titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
+ prepareH();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
 </script></html>

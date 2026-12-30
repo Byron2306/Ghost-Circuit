@@ -11,6 +11,7 @@ const linksD=[
 ].map(([ids,name,desc],k)=>({ids,name,desc,k,cost:ids.length,crew:ids.map(i=>makeParty14()[i].n).join(' + ')}))
 let screenD=$('#linksD'),offerD=null,demoD=-1,domeD=false,preD=null
 function traitD(f){
+ if(hunt24&&f===enemy)return hunt24.r[3]
  let id=f.kind?.id
  if(id==null||id<24)return f.typeB
  if(id>=40&&id<56)return 'BIO'

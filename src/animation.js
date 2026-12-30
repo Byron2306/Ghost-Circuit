@@ -13,7 +13,7 @@ if(damage&&hit)c.filter='brightness(3)'
 if(foe){
 let ranged=wild?['shot','drain','delay','fire'].includes(wild.trait):p.i!==4
 if(acting&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(surge*Math.PI)*24}
-contact16(p,x,p.y);body16(p,x,y,foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
+contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0
 x-=acting?surge*(p.i===4?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
