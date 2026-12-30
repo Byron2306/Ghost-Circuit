@@ -18,6 +18,13 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k==='lead25'&&!num(v,5)||k==='ready25'&&![1,3,4,6].includes(v))fail()
+ if(k.startsWith('case25_')&&(!/^case25_[0-5]$/.test(k)||![1,2].includes(v)))fail()
+ if(k.startsWith('study25_')){
+  if(!/^study25_[0-5]$/.test(k)||!num(v,511))fail()
+  for(let j=0;j<3;j++)if(!!(v>>j&1)!==!!(v>>(3+j*2)&3))fail()
+ }
+ if(k.startsWith('tap25_')&&(!/^tap25_([0-9]|[1-3][0-9]|40)$/.test(k)||!num(v,6)||!v))fail()
  if(k.startsWith('awaken24_')&&(!/^awaken24_([0-9]|1[01])$/.test(k)||v!==true))fail()
  if(k.startsWith('relic24_')&&(!/^relic24_[0-5]$/.test(k)||!validB24(v)))fail()
  if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()

@@ -28,7 +28,8 @@ function reset(){aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rai
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
-spot21=near?null:nearest21()
+let site=near25()
+spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site][2]}:nearest21()
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
@@ -59,6 +60,11 @@ if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
 cv.onpointerdown=e=>{if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
+if(!tour21&&zone===file25().z){
+ let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
+ if(j>=0){if(near25()===j)return inspect25(j)
+ let [u,v]=file25().sites[j];return navigate(u,v,[u,v,-2,'case25',j])}
+}
 if(tap21(a,b))return
 let p=tour21?null:visible().find(q=>Math.abs(q[0]-a)<.95&&b>=q[1]-1.95&&b<q[1]+.58)
 if(p&&dist(p,here())<1.65){near=p;return interact()}
@@ -68,6 +74,7 @@ dx=dx||axis21[0];dy=dy||axis21[1]
 if(dx||dy){path=[];focusTarget=null}
 else if(path.length){dx=path[0][0]-X;dy=path[0][1]-Y;if(Math.hypot(dx,dy)<.16){[X,Y]=path.shift();dx=dy=0}}
 else if(focusTarget){let pick=focusTarget;focusTarget=null
+ if(pick[3]==='case25'&&near25()===pick[4])return inspect25(pick[4])
  if(pick[3]==='post21'&&dist(here(),pick)<1.65)return take21(pick[4]||{kind:'box',i:index21()})
  interact();return}
 let n=Math.hypot(dx,dy),v=Math.min(n,dt*5.7)/(n||1),old=here()

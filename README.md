@@ -1,4 +1,21 @@
-# Ghost Circuit R24D • Legendary Hunts
+# Ghost Circuit R25A • Field Operations
+
+## Field Operations
+
+Press **V** or tap **Field files** at the title to rehearse a case with all six crew or try Briggs’s rescue drill. These simulations leave your campaign untouched. Briggs is a prospective recruit with a dossier and a mechanical rig simulator.
+
+While exploring, **Q** cycles recruited leads. **V** opens field actions, the local investigation and Briggs’s file. The left and right controller bumpers cycle leads and open the panel. Changing leads keeps combat formation intact. Each map has one shared use of field support. A single ambush preparation can be pending at once. Bit supplies a kit and Kesh grants cover immediately.
+
+Select **Case**, pick a site and choose **Track** in its district. Approach the diamond and interact. Choose either available specialist. Read all three sites to unlock the reconstruction, then decide whether to publish the names for 160 credits or protect the witnesses for two kits. Cases are optional. Decisions, lead, evidence and spent actions are stored with the campaign. A partial answer can be retried without a cost.
+
+| Chapter | Investigation | District |
+|---|---|---|
+| I | Air on credit | Selene Expanse |
+| II | The fourth voice | The Choir |
+| III | One heart, twelve debts | Central Exchange |
+| IV | Patent pending | Ash Shore |
+| V | A god on lease | Nave of Wires |
+| VI | Shelter designation | Platform Zero |
 
 Press **Y** at the title, pick a contract and choose **Watch intro**. The White Rook is the third contract on page three. In a hunt, challenge the boss or walk onto its tile. Enter advances, 2 replays the line, 3 skips to battle and Escape returns to the lair. Retries go straight to combat.
 
@@ -10,9 +27,9 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R24D.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R25A.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24D. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R25A. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
 

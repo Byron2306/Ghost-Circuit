@@ -1,4 +1,6 @@
-# R24D • Legendary Hunts
+# R25A • Field Operations
+Run qa/field25.js via qa/verify.py to exercise both sets of readings across the six chapters, movement, wrong orders, payout, save recovery, field support, practice isolation and Briggs’s load limits.
+
 
 R24D adds 12 boss speeches, 16 short cuts from the crew recordings, a new vocoded Bit outburst and a parking inspector. The latter two appear in the eleven-line argument on the Peregrine. Press P then Hear argument at the title. Dialogue volume and ducking apply to introductions.
 
@@ -18,7 +20,7 @@ Run CHROME=/path/to/chromium python3 qa/verify.py after building. Use an isolate
 
 ## R23 • Resonance
 
-Open Ghost-Circuit-R24D.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
+Open Ghost-Circuit-R25A.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
 
 ## Listen
 

@@ -206,7 +206,7 @@ function drawLairH(){
  })
  for(const [x,y] of a.path)rect(x*24+23,y*24+14,3,3,gold)
  titanH(id,240,81,65);txt('◆ BOSS',240,13,11,h)
- icon(1,a.x*24+24,a.y*24+26,38,person)
+ fieldLead25(a.x*24+24,a.y*24+26,38)
  txt(a.n===3?'SEAL OPEN  •  −20% HP':'SEALS  '+a.n+'/3  •  OPTIONAL',240,261,11,h)
  if(t<a.next)return
  const dx=+!!(keys.d||keys.arrowright)-+!!(keys.a||keys.arrowleft),dy=+!!(keys.s||keys.arrowdown)-+!!(keys.w||keys.arrowup)

@@ -39,8 +39,8 @@ if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b
 }
 let a=ox+X*T,b=oy+Y*T
 rect(a-9,b+5,18,4,'#071523aa')
-if(pier15())lead15(a,b);else icon(face*4+(mode==='walk'&&walking?Math.floor(stride)%4:1),a,b+11,zone?43:36,person)
-sprite(1,a+17,b-6,22)
+if(mode==='walk')marks25()
+fieldLead25(a,b+11,zone?43:36)
 if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
 if(mode==='map'&&!large()){rect(0,0,480,270,'#070c21fa');mini(50,13,6,true)}
 }

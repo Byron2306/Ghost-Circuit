@@ -45,7 +45,7 @@ function room9(){
  if(k===51||k===53)draw8(k===51?5:4,x,y,54);else if(k===29)psi(0,x,y,52);else if(k>19)sprite(k-20,x,y,46);else if(k===11)icon(11,x,y,34)
  let s=label(p)+(flags[id+'Done']?' ✓':id==='radio9'&&flags.chapter2&&!flags.finish10?' !':'')
  let h=k===12?y+7:y-51;rect(x-s.length*3-4,h-10,s.length*6+8,13,dark);txt(s,x,h,10,near===p?gold:aqua)}
- icon(face*4+(walking?Math.floor(stride)%4:1),X*T,Y*T+10,42,person)
+ fieldLead25(X*T,Y*T+10,42)
 }
 let reserves=[],used9=new Set
 function squad(){return [...members()].sort((a,b)=>(flags.order?.indexOf(a.i)??-1)<0?((flags.order?.indexOf(b.i)??-1)<0?a.i-b.i:1):(flags.order?.indexOf(b.i)??-1)<0?-1:flags.order.indexOf(a.i)-flags.order.indexOf(b.i))}

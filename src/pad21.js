@@ -23,7 +23,9 @@ function poll21(pad){
   if(back)modal.close()
   else if(fire)(opts.includes(document.activeElement)?document.activeElement:opts[cursor21])?.click()
  }else if(mode==='walk'){
-  if(fire)interact()
+  if(left&&!tour21)cycle25()
+  else if(right&&!tour21)open25()
+  else if(fire)interact()
   else if(log||tour21&&map)log21()
   else if(map)showMap()
   else if(back&&!tour21)crew()

@@ -91,6 +91,7 @@ function found21(i){
 function take21(s){
  if(mode!=='walk'||!s)return
  path=[];focusTarget=null;keys={}
+ if(s.kind==='case25')return inspect25(s.j)
  if(s.kind==='box')return boxRead21(s.i)
  if(s.kind==='drop')return found21(s.i)
  const i=index21(),p=phase21(),a=s.actor
