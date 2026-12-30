@@ -75,7 +75,7 @@ function leave22(){silence();aboard22=false;if(preview22){reset();title()}else w
 function deck22(){
  mode='deck22';room22=-1
  ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),'Choose a cabin. Finish both personal quests to unlock a pair scene. Bit and Atlas will play chess as soon as both are aboard.',
- ...arcs22.map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22])
+ ...arcs22.map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22],...(flags.briggs?[['Briggs',enter26]]:[]))
 }
 function cabin22(i,hint=''){
  if(!present22(i))return deck22()

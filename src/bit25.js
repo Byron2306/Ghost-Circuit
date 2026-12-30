@@ -231,7 +231,7 @@ const radioG25=[
 function briggsG25(n){
  let w=medG25;w.page='radio';w.line=n
  ui('DARIUS BRIGGS   /   AFTER HOURS','Private channel • Crown Recovery, Bay 13',
- [n===4?'Return':'Next',n===4?deskG25:()=>briggsG25(n+1)],['Back',deskG25])
+ [n===4?'Return':'Next',n===4?deskG25:()=>briggsG25(n+1)],['Back',deskG25],...(n===4?[['Bay 13',enter26]]:[]))
 }
 function keyG25(k){
  let w=medG25

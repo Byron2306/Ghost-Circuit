@@ -14,6 +14,7 @@ function forecast20(f){
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
+ begin26()
  domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
  foes.forEach((f,i)=>{
@@ -40,6 +41,7 @@ function show20(){
  })
 }
 function record20(a){
+ if(post26&&team.includes(a.p))post26.wait=false
  cueE(a);resolveB(a)
  const changes=[]
  for(const u of [...team,...foes]){

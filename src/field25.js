@@ -141,7 +141,7 @@ function open25(){
 function desk25(){
  lab25.page='desk'
  ui('CROWN MERIDIAN   /   FIELD FILES','Six investigations. Practice with the full crew without touching campaign saves, or inspect the former recovery officer’s file.',
- ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25])
+ ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25],['Bay 13',enter26])
 }
 function back25(){return lab25.home?desk25():roster25()}
 function roster25(){
@@ -151,7 +151,7 @@ function roster25(){
  if(pending)note+=' Ready • '+skills25[pending-1][1]+'.'
  ui(names24[i]+'  /  '+skills25[i][0],skills25[i][2]+' '+note,
  ...members().map(p=>[(i===p.i?'◆ ':'')+p.n,()=>{changeLead25(p.i);roster25()}]),
- [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25])
+ [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25],['Clinic',openG25],['Bay 13',enter26])
 }
 const current25=()=>lab25.home?lab25.clue:chapter25()
 const evidence25=()=>lab25.home?lab25.sample:study25()
@@ -244,7 +244,7 @@ function briggsUI25(){
  const n=lab25.sheet
  ui('DARIUS BRIGGS   /   '+['RECOVERY','BENCH TEST','WITNESS','REFUSAL'][n],testimony25[n],
  ...['Badge','Rig','Band','Statement'].map((l,j)=>[l,n===j?null:()=>briggsFile25(j)]),
- ...(n===1?[['Overdrive',lab25.load>12.5?()=>{lab25.load/=2;beep(160,.22,60);briggsUI25()}:null],['Rebuild',()=>briggsFile25(1)]]:[]),['Back',back25],['Rescue drill',()=>rescue25(100,0)])
+ ...(n===1?[['Overdrive',lab25.load>12.5?()=>{lab25.load/=2;beep(160,.22,60);briggsUI25()}:null],['Rebuild',()=>briggsFile25(1)]]:[]),['Back',back25],['Rescue drill',()=>rescue25(100,0)],['Bay 13',enter26])
 }
 // Every emergency lift fatigues the yoke, even when a counterweight assists.
 function rescue25(load,mask,used=false,msg=''){

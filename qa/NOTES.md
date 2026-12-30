@@ -1,3 +1,7 @@
+# R26A • The Company Man
+
+qa/briggs26.js tests the rescue, duel, both testimonies, three autosave boundaries, rehearsal isolation, quarters, support cooldown, load decay and rebuild.
+
 # R25G • No Charge
 
 qa/bit25.js covers rescue paths, failed calls, rewinds, bypass expiry, valve puzzles, campaign and rehearsal isolation, the Briggs conversation, gold and Patch progression.

@@ -12,7 +12,7 @@ def embed(m):
 source=re.sub(r"'(?:data:[\w/]+;base64,)?\{\{(assets/[\w.-]+)\}\}'",embed,source)
 assert '{{assets/' not in source
 head,engine=source.split('<script>',1)
-target=root/'Ghost-Circuit-R25G.html'
+target=root/'Ghost-Circuit-R26A.html'
 with target.open('wb') as f:
     f.write(head.encode())
     f.write((root/'src/loader.html').read_bytes())
