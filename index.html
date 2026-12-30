@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R25E • The Hollow Brood</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R25F • The Last Amen</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -286,6 +286,8 @@ onkeydown=e=>{
   return
  }
  if(!document.querySelector('dialog[open]')&&!e.repeat){
+  if(e.shiftKey&&e.key.toLowerCase()==='r'&&['title','walk','field25'].includes(mode)&&!tour21){e.preventDefault();return openF25()}
+  if(mode==='rite25'&&keyF25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.key.toLowerCase()==='o'&&['title','walk','field25'].includes(mode)&&!tour21)return openK25()
   if(mode==='hive25'&&keyK25(e.key.toLowerCase())){e.preventDefault();return}
   if(e.key.toLowerCase()==='x'&&['title','walk','field25'].includes(mode)&&!tour21)return openA25()
@@ -354,7 +356,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25E  •  THE HOLLOW BROOD','O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun. Each chapter shortcut has a separate save.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R25F  •  THE LAST AMEN','Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -402,7 +404,7 @@ if(['weapons','armour','items'].includes(id))return shop(['weapons','armour','it
 if(id==='lift'){X=36;Y=50;effect(4);return walk()}
 if(id==='courier')return line('RIN|Six stashes in every district. Bring me the six from Sable for a bonus.' )
 if(id.startsWith('vault')){flags[id]=true;const report=lostB24(id);let pay=30+zone*5;credits+=pay;if(city()&&points[1].filter(p=>String(p[3]).startsWith('vault')).every(p=>flags[p[3]])){credits+=200;return line('RIN|All six recovered. Here’s your 200 credit bonus.'+report)}return line('BIT|Recovered '+pay+' credits.'+report)}
-if(id==='relay'){vexLine(2);mode='choice';return ui('VEX  /  NETWORK BREACH','Spoof your ID to disable the pier mech’s shields, or fight the sentry for +7 attack.', ['Forge ID',()=>{route='hack';flags.relay=true;line('BIT|Congratulations! You are now a municipal toilet. All security exemptions apply.')}],['Fight drone',()=>battle(5)],['Leave',walk])}
+if(id==='relay'){vexLine(2);mode='choice';return ui('VEX  /  NETWORK BREACH','Spoof your ID to disable the pier mech’s shields, or fight the sentry for +7 attack.', ['Forge ID',()=>{route='hack';flags.relay=true;line('BIT|Congratulations! You are now a municipal toilet. All security exemptions apply.')}],['Fight drone',()=>battle(5)],['Leave',walk],...(flags.orra&&flags.sealF&1?[['Orra • Absolve',()=>{route='hack';flags.relay=true;checkpoint14(true);line('ORRA|Take your hands away. I can hold them now.')}]]:[]))}
 if(id==='senn')return invite();if(flags.senn&&['taxi','record'].includes(id))return memory(id);if(id==='orra'){flags.orra=true;return talk(['ORRA|You have her pulse. I can hear it through the steel.','VEX|You knew my mother?','ORRA|She taught my people how to pray to broken machines. Now she lives in one.','BIT|New passenger detected. Please keep all six hands inside the vehicle.','ORRA|I have four.','BIT|Then we have a problem.','CREW +1|Orra joined. Use Breach before Storm for double damage.'],walk)}
 if(id==='beast'||id==='boss'){mode='choice';return ui(id==='boss'?'PIER NINE  /  FINAL ENCOUNTER':'MARROW HOUND',id==='boss'?'Free the passengers now? '+(teamMissing()?'Recruit Senna in Sable or Orra at the temple first. ':!flags.orra?'Orra can join you at the temple. ':'')+(!route?'The relay station can weaken this mech.':'The crew is ready.'):'Hunt the creature to salvage its conductive claws for +6 attack.', ['Engage',()=>id==='beast'?battle(4):talk([mum(0),mum(1),'VEX|Mum? I kept the porch light on. Even when they knocked the house down.',mum(4),'BIT|I was never angry. Your fare was paid in advance.','LOADER IX|Unlicensed retrieval. Disengage from the recorder.'],()=>battle(3))],['Leave',walk])}
 let lore={taxi:'BIT|My insurance only covers emotional damage.',vendor:'KIO|There’s a power cell south of the inland sea. It still holds a charge.',prayer:'ORRA|To wake the dead, speak into the wire.',record:'LOG 09|Backup complete. 6,204 neural signatures stored. Evacuation cancelled.',song:'JUKEBOX|Insert one memory to play your favourite song.',echo:'MOTHER|Little spark, if you hear this, follow the coastline east.'}
@@ -415,7 +417,7 @@ function navigate(a,b,target){let queue=[[...round(),[]]],seen=new Set()
 for(let k=0;k<queue.length;k++){let [i,j,r]=queue[k],id=i+','+j;if(seen.has(id))continue;seen.add(id)
 if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
-cv.onpointerdown=e=>{if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
+cv.onpointerdown=e=>{if(mode==='rite25')return tapF25(e);if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width),0,3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
 if(!tour21&&zone===file25().z){
  let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
@@ -586,7 +588,7 @@ function themeBar(){
 const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64, 0.64, 0.6, 0.59, 0.64, 0.59, 0.62, 0.63, 0.54, 0.57, 0.55, 0.51, 0.55, 0.51, 0.51, 0.48, 0.48, 0.49, 0.55, 0.55, 0.62, 0.52, 0.53, 0.5, 0.49, 0.48, 0.47, 0.55, 0.62, 0.55, 0.66, 0.52, 0.6, 0.49, 0.54, 0.55, 0.49, 0.53, 0.52, 0.7, 0.98, 0.8, 0.82, 0.71, 0.74, 0.65, 0.61, 0.6, 0.56, 0.56, 0.59, 0.57, 0.53, 0.52, 0.5, 0.47, 0.46, 0.45, 0.43, 0.44, 0.44, 0.44, 0.43, 0.44, 0.42, 0.41, 0.39, 0.4, 0.39, 0.38, 0.39, 0.38, 0.37, 0.37, 0.38, 0.37, 0.36, 0.36, 0.36, 0.34, 0.35, 0.37, 0.36, 0.36, 0.37, 0.37, 0.37, 0.38, 0.38, 0.55, 0.88, 0.76, 0.71, 0.67, 0.66, 0.64, 0.59, 0.61, 0.59, 0.68, 0.6, 0.56, 0.54, 0.53, 0.54, 0.54, 0.6, 0.57, 0.5, 0.52, 0.56, 0.6, 0.49, 0.53, 0.46, 0.52, 0.47, 0.46, 0.48, 0.44, 0.41, 0.43, 0.47, 0.46, 0.43, 0.43, 0.44, 0.44, 0.42, 0.46, 0.44, 0.41, 0.52, 0.43, 0.47, 0.49, 0.45, 0.43, 0.47, 0.54, 0.82, 0.67, 0.62, 0.61, 0.61, 0.6, 0.59, 0.61, 0.57, 0.57, 0.55, 0.53, 0.52, 0.5, 0.51, 0.5, 0.49, 0.5, 0.5, 0.51, 0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.47, 0.47, 0.46, 0.46, 0.45, 0.46, 0.45, 0.46, 0.45, 0.43, 0.44, 0.44, 0.54, 0.58, 0.75, 0.67, 0.47, 0.56, 0.58, 0.52, 0.55, 0.59, 0.69, 0.77, 0.99, 0.79, 0.78, 0.83, 0.77, 0.74, 0.8, 0.74, 0.7, 0.75, 0.74, 0.66, 0.77, 0.63, 0.68, 0.65, 0.6, 0.62, 0.68, 0.64, 0.71, 0.67, 0.69, 0.72, 0.77, 0.69, 0.61, 0.64, 0.65, 0.63, 0.64, 0.66, 0.63, 0.66, 0.65, 0.71, 0.71, 0.78, 0.62, 0.71, 0.64, 0.63, 0.69, 0.63, 0.61, 0.73, 0.7, 0.61, 0.69, 0.8, 1.0, 0.97, 0.91, 0.86, 0.84, 0.86, 0.88, 0.89, 0.82, 0.77, 0.78, 0.83, 0.87, 0.78, 0.71, 0.77, 0.81, 0.84, 0.78, 0.76, 0.73, 0.74, 0.85, 0.8, 0.75, 0.88, 0.82, 0.76, 0.75, 0.82, 0.85, 0.77, 0.77, 0.69, 0.68, 0.68, 0.68, 0.82, 0.83, 0.75, 0.72, 0.75, 0.8, 0.76, 0.73, 0.76, 0.75, 0.81, 0.8, 0.79, 0.95, 0.99, 0.89, 0.92, 0.94, 0.89, 0.91, 0.87, 0.88, 0.79, 0.72, 0.72, 0.87, 0.72, 0.79, 0.68, 0.72, 0.79, 0.76, 0.66, 0.79, 0.75, 0.77, 0.71, 0.78, 0.76, 0.73, 0.73, 0.69, 0.73, 0.75, 0.76, 0.76, 0.74, 0.64, 0.73, 0.74, 0.89, 0.73, 0.78, 0.67, 0.7, 0.71, 0.72, 0.7, 0.79, 0.69, 0.73, 0.72, 0.81, 1.0, 0.88, 0.81, 0.87, 0.85, 0.84, 0.84, 0.84, 0.82, 0.78, 0.8, 0.76, 0.87, 0.77, 0.77, 0.68, 0.63, 0.61, 0.68, 0.7, 0.75, 0.72, 0.69, 0.74, 0.82, 0.75, 0.7, 0.7, 0.64, 0.61, 0.63, 0.69, 0.68, 0.7, 0.69, 0.7, 0.72, 0.8, 0.67, 0.67, 0.64, 0.68, 0.63, 0.65, 0.65, 0.7, 0.73, 0.66, 0.7, 0.84, 1.0, 0.91, 0.9, 0.95, 0.99, 0.96, 0.94, 1.0, 1.0, 1.0, 0.99, 0.97, 0.97, 0.83, 0.92, 0.92, 0.81, 0.69, 0.88, 1.0, 1.0, 0.96, 0.95, 0.89, 0.9, 0.81, 0.82, 0.81, 0.81, 0.74, 0.71, 0.75, 0.72, 0.74, 0.8, 0.89, 0.83, 0.93, 0.84, 0.79, 0.77, 0.82, 0.78, 0.73, 0.8, 0.86, 0.78, 0.75, 0.81, 0.86, 1.0, 1.0, 1.0, 0.99, 0.99, 0.97, 0.97, 0.97, 0.89, 0.84, 0.87, 0.87, 0.98, 0.96, 0.84, 0.83, 0.84, 0.81, 0.83, 0.92, 0.86, 0.76, 0.83, 0.89, 0.86, 1.0, 0.99, 0.84, 0.78, 0.96, 1.0, 0.97, 0.84, 0.74, 0.83, 0.95, 0.96, 1.0, 0.99, 0.86, 0.75, 0.79, 0.79, 0.79, 0.9, 0.92, 0.87, 0.83, 0.82, 0.92, 1.0, 1.0, 0.95, 0.91, 0.97, 0.89, 0.88, 0.89, 0.9, 0.92, 0.9, 0.87, 0.95, 0.8, 0.9, 0.8, 0.76, 0.83, 0.8, 0.75, 0.85, 0.82, 0.84, 0.81, 0.82, 0.83, 0.81, 0.78, 0.78, 0.82, 0.82, 0.84, 0.82, 0.83, 0.69, 0.76, 0.79, 0.93, 0.82, 0.9, 0.78, 0.81, 0.81, 0.77, 0.83, 0.82, 0.72, 0.79, 0.83, 0.86, 1.0, 0.95, 0.91, 0.91, 0.89, 0.91, 0.87, 0.86, 0.9, 0.88, 0.85, 0.81, 0.92, 0.87, 0.8, 0.75, 0.7, 0.69, 0.77, 0.72, 0.71, 0.73, 0.73, 0.79, 0.9, 0.77, 0.77, 0.76, 0.71, 0.76, 0.7, 0.74, 0.73, 0.75, 0.72, 0.74, 0.8, 0.89, 0.78, 0.75, 0.71, 0.75, 0.69, 0.72, 0.7, 0.74, 0.76, 0.71, 0.75, 0.88, 1.0, 1.0, 1.0, 0.96, 0.93, 0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 0.86, 0.82, 0.83, 0.97, 0.98, 1.0, 0.93, 0.87, 0.74, 0.84, 0.78, 0.87, 0.81, 0.76, 0.86, 0.76, 0.8, 0.72, 0.77, 0.87, 0.81, 0.89, 0.95, 0.87, 0.79, 0.74, 0.79, 0.85, 0.87, 0.88, 0.88, 0.76, 0.79, 0.78, 0.89, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 0.94, 0.88, 0.78, 0.86, 0.87, 0.99, 0.82, 0.8, 0.8, 0.76, 0.8, 0.95, 1.0, 0.86, 0.78, 0.68, 0.69, 0.84, 1.0, 0.97, 0.96, 0.91, 0.91, 0.85, 1.0, 0.85, 0.7, 0.69, 0.8, 0.82, 1.0, 0.96, 0.94, 0.77, 0.75, 0.7, 0.76, 0.84, 0.85, 0.84, 0.87, 0.81, 0.92, 1.0, 1.0, 0.96, 0.96, 0.91, 0.92, 0.95, 0.86, 0.9, 0.77, 0.79, 0.83, 1.0, 0.89, 0.96, 0.87, 0.88, 0.87, 0.86, 0.87, 0.87, 0.81, 0.84, 0.76, 0.87, 0.94, 0.93, 0.89, 0.77, 0.86, 0.82, 0.81, 0.83, 0.94, 0.8, 0.81, 0.8, 0.95, 0.81, 0.9, 0.78, 0.81, 0.8, 0.77, 0.82, 0.82, 0.73, 0.78, 0.75, 0.82, 1.0, 0.99, 0.87, 0.91, 1.0, 0.89, 0.97, 0.9, 0.87, 0.87, 0.85, 0.86, 0.94, 0.88, 0.82, 0.74, 0.77, 0.8, 0.77, 0.78, 0.79, 0.72, 0.76, 0.81, 0.88, 0.92, 0.79, 0.79, 0.74, 0.79, 0.7, 0.8, 0.78, 0.79, 0.75, 0.76, 0.83, 0.88, 0.81, 0.76, 0.76, 0.73, 0.85, 0.77, 0.86, 0.81, 0.85, 0.89, 0.86, 0.88]
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
-function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
+function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 if(!music||current===i)return;current=i;songs.forEach((s,j)=>{if(j!==i)s.pause()});balance23(1);songs[i].play().catch(()=>{if(current===i)current=-1})}
 $('#music').onclick=e=>{music=!music;theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
 function effect(k){if(!fx||!ac)return
@@ -784,6 +786,8 @@ function check14(d){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
  if(k==='fateK'&&(![1,2,3].includes(v)||f.bloomK!==63||v===3&&f.huskK!==63))fail()
+ if(['sealF','mercyF','spentF'].includes(k)&&(!num(v,63)||k!=='sealF'&&(v&~f.sealF)))fail()
+ if(k==='fateF'&&(![1,2,3].includes(v)||f.sealF!==63||v===3&&f.mercyF!==63))fail()
  if(['warA','medalA'].includes(k)&&(!num(v,63)||k==='medalA'&&(v&~f.warA)))fail()
  if(k==='recordA'&&(![1,2].includes(v)||f.warA!==63))fail()
  if(k==='orderP'&&(![1,2,3].includes(v)||!f.heardP||!f.senn))fail()
@@ -873,6 +877,10 @@ if(ward>0){ward=Math.max(0,ward-delta);return}
 distance-=delta
 if(distance>0||visible().some(p=>dist(p,here())<2))return
 distance=(pier15()?63:cathedral()?51:orchard()?46:metro()?49:32)+Math.random()*24
+let seal=1<<chapter25()
+if(flags.orra&&lead25()===2&&(flags.sealF&seal)&&!(flags.spentF&seal)){
+ flags.spentF|=seal;checkpoint14(true);flash14('ORRA  /  SAFE PASSAGE');return
+}
 if(flags.ready25===4){delete flags.ready25;flash14('SENNA  /  PATROL DIVERTED');return}
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
@@ -7236,6 +7244,12 @@ function support25(){
 }
 function ambush25(){
  if(!wild||mission||!real22()||tour21||practiceH||lab24)return
+ if(flags.orra&&flags.fateF&&team.some(u=>u.i===2)){
+  for(let u of team){
+   if(flags.fateF&1)ward24(u,14)
+   if(flags.fateF&2)advance24(u,15)
+  }
+ }
  if(flags.clearW&1<<chapter25())team.forEach(u=>ward24(u,12))
  if(flags.senn&&flags.heardP&1<<chapter25()){
   if(flags.hushP&1<<chapter25())pulse++
@@ -7270,7 +7284,7 @@ function open25(){
 function desk25(){
  lab25.page='desk'
  ui('CROWN MERIDIAN   /   FIELD FILES','Six investigations. Practice with the full crew without touching campaign saves, or inspect the former recovery officer’s file.',
- ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25])
+ ...files25.map((f,i)=>[roman25[i]+' • '+names[f.z],()=>{lab25.clue=i;lab25.offset=0;lab25.sample=0;case25()}]),['Briggs',()=>briggsFile25(0)],['Title',title],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25])
 }
 function back25(){return lab25.home?desk25():roster25()}
 function roster25(){
@@ -7280,7 +7294,7 @@ function roster25(){
  if(pending)note+=' Ready • '+skills25[pending-1][1]+'.'
  ui(names24[i]+'  /  '+skills25[i][0],skills25[i][2]+' '+note,
  ...members().map(p=>[(i===p.i?'◆ ':'')+p.n,()=>{changeLead25(p.i);roster25()}]),
- [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25])
+ [skills25[i][1],used||pending&&![1,4].includes(i)?null:support25],['Case '+roman25[chapter25()],case25],['Briggs',()=>briggsFile25(0)],['Return',walk],['Netrun · B',openW25],['Mindwalk · Z',openP25],['Siege · X',openA25],['Hive · O',openK25],['Rites',openF25])
 }
 const current25=()=>lab25.home?lab25.clue:chapter25()
 const evidence25=()=>lab25.home?lab25.sample:study25()
@@ -9127,6 +9141,299 @@ function driftK25(w,u){
  }
  c.restore()
 }
+// R25F • The Last Amen
+const godsF25=new Image()
+godsF25.src='assets/godsF.webp'
+let riteF25=null
+const litanyF25=[
+ ['Portress','#ffda89','I taught a door to be frightened of the people on the other side.',
+ 'I locked the fever ward. The little ones slipped drawings under me. When the paper stopped coming I kept the gap warm.',
+ 'The gap is exactly wide enough for a small hand. A brass plate reads KEEP BOTH SIDES CLEAR. Someone has polished away BOTH.',
+ 'Slide a drawing back','Issue a pass',0,'Crayon dust. A house with a door standing open. On the other side a bolt slides back.',
+ 'Carry everyone right. The priest takes the child and the wolf takes the priest if left alone together. Cross with one or go alone.'],
+ ['Systole','#ff756c','The child died on the eleventh minute. The order was to keep the lungs moving.',
+ 'Once a year the father came to hear the bellows. Then his son came. Then his son. Yesterday a little boy brought me flowers and called me Grandmother.',
+ 'The diaphragm beats out a request between breaths. Divide my last eight seconds equally. Leave the third vessel empty for him.',
+ 'Wind the bellows','Share the breath',1,'For the first time in nine centuries the glass clouds on the outside. Someone has kissed it.',
+ 'Divide eight seconds into 4 / 4 / 0. Arrows pour between vessels. Flow stops only when full or empty.'],
+ ['Vigil','#85c9ff','I saw her come in.',
+ 'A woman in a blue coat knocks four times. I watch her enter. The priests rewind me. Four knocks. I watch her enter. Orra, did she ever get out?',
+ 'On the back of the film a tiny eye has scratched a picture of the street. Every face is turned toward the sun.',
+ 'Show the verdict','Turn to daylight',1,'Her yellow lining catches in the hinge. She frees it with a little kick. I almost missed that.',
+ 'Flip mirrors to carry light from the left through all five mirrors and out the gold socket below.'],
+ ['Cantor','#84f5b4','The priests stopped teaching the fourth verse. They said it made the miracles unreliable.',
+ 'The choir is made of last words. The bereaved can pay to have one taken out. I have been singing the same unfinished sneeze since the plague.',
+ 'A small invoice under the organ. Silence, one measure. The debtor column runs down the wall and into the crypt.',
+ 'Cancel the debt','Finish the hymn',0,'A thousand mouths close. In the dark a man laughs once, embarrassed at how loud it sounds.',
+ 'Silence every pipe. Touching a pipe reverses it and its immediate neighbours. The ends do not meet.'],
+ ['Almoner','#ffae68','Take your hands away. I can hold them now.',
+ 'Four halos. Four hands. Four little brass screws in the bones of your wrist. Hold up your palms, sister. Let me see what they wrote on the underside.',
+ 'There is a serial number on each palm. Under the last is a fifth impression. A thumbprint in wet paint. A child has signed for delivery.',
+ 'Offer my wrists','Leave a print',1,'The thumb fits yours. You were small once, even in the wall. Something enormous kneels to let you touch its face.',
+ 'Move all four halos to III. Arrows move halos between stacks. Only the top halo moves. Never put a large halo over a smaller one.'],
+ ['Vicar','#dfa1ff','I know that sound. It’s a person counting the seconds until someone else takes the chair.',
+ 'Sit. The velvet has kept your shape since before you grew a spine. Let me put the question to you just once. Will you still be willing yesterday?',
+ 'The cushion is breathing. Beneath the velvet a thousand tongues are sewn tip to root. One loose thread leads back to the first yes.',
+ 'Pull the thread','Take the oath',0,'The mouths come apart. Some say yes again. Others curse. One asks if it is still raining at Pier Nine.',
+ 'Swap the two processions. Each pilgrim moves forward into the gap or jumps one opposing pilgrim. Choose the colour to walk or leap.']
+]
+// Compact state graphs also drive the optional one-move counsel.
+const startF25=['0000','800','01000','100111','0000','>>>.<<<']
+const mirrorsF25=[2,5,3,6,8]
+function rayF25(s){
+ let x=-1,y=0,a=1,b=0,seen=0,points=[[-1,0]]
+ for(let j=0;j<32;j++){
+ x+=a;y+=b;points.push([x,y])
+ if(x<0||x>2||y<0||y>2)break
+ let k=mirrorsF25.indexOf(y*3+x)
+ if(k>=0){
+ seen|=1<<k
+ let sign=+s[k]?1:-1
+ ;[a,b]=[b*sign,a*sign]
+ }
+ }
+ return {points,ok:seen===31&&x===2&&y===3}
+}
+function solvedF25(i,s){
+ return i===2?rayF25(s).ok:s===['1111','440','','000000','2222','<<<.>>>'][i]
+}
+const stationsF25=['I','II','III']
+function movesF25(i,s){
+ let out=[],v=s.split('').map(Number),flip=(n,k)=>n===k?1-v[n]:v[n]
+ function add(label,next){out.push([label,next&&next.join('')])}
+ if(!i){
+ ;['Alone','Wolf','Priest','Child'].forEach((name,k)=>{
+ let b=v.map((n,j)=>j===0?1-n:flip(j,k))
+ add(name,v[k]===v[0]&&(b[2]===b[0]||b[1]!==b[2]&&b[3]!==b[2])?b:null)
+ })
+ }else if(i===1||i===4){
+ for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a!==b){
+ let n=v.slice(),ok
+ if(i===1){
+ let q=Math.min(v[a],[8,5,3][b]-v[b]);n[a]-=q;n[b]+=q;ok=q>0
+ }else{
+ let p=v.indexOf(a),r=v.indexOf(b);ok=p>=0&&(r<0||p<r);n[p]=b
+ }
+ add(stationsF25[a]+' → '+stationsF25[b],ok?n:null)
+ }
+ }else if(i===5){
+ let gap=s.indexOf('.')
+ for(let d of [1,2,-1,-2]){
+ let j=gap-d,m=d>0?'>':'<',b=s.split('')
+ b[gap]=m;b[j]='.'
+ add((d>0?'Gold ':'Blue ')+(Math.abs(d)===1?'step':'leap'),s[j]===m&&(Math.abs(d)===1||s[gap-d/2]!==m)?b:null)
+ }
+ }else v.forEach((_,k)=>add((i===2?'Lens ':'Pipe ')+(k+1),v.map((n,j)=>Math.abs(j-k)<=i-2?1-n:n)))
+ return out
+}
+function hintF25(i,s){
+ let queue=[[s,'']],seen=new Set([s])
+ for(let [node,first] of queue){
+ if(solvedF25(i,node))return first
+ for(let [action,next] of movesF25(i,node))if(next&&!seen.has(next)){
+ seen.add(next);queue.push([next,first||action])
+ }
+ }
+ return 'Dead end. Undo or reset.'
+}
+function openF25(){
+ if(!['title','walk','field25'].includes(mode)||tour21)return
+ let sim=mode==='title'||mode==='field25'&&lab25.home
+ if(!sim&&!flags.orra){if(mode==='field25')walk();return flash14('Find Orra • Temple of Static')}
+ if(!sim)changeLead25(2)
+ silence();keys={};path=[];focusTarget=null;mode='rite25'
+ riteF25={sim,f:sim?{}:flags,i:0};naveF25()
+}
+function exitF25(){
+ let sim=riteF25.sim
+ silence();riteF25=null;keys={}
+ if(sim)title();else walk()
+}
+function naveF25(){
+ silence()
+ let w=riteF25,f=w.f;w.page='nave'
+ ui('ORRA  /  THE LAST AMEN    •    '+(w.sim?'REHEARSAL':'PILGRIMAGE'),
+ 'Enter a reliquary. Listen before you answer. Each seal opens a patrol bypass in its chapter. Six witnesses restore the fourth verse.',
+ ...litanyF25.map(([name],i)=>[name,w.sim||!i||f.sealF>>(i-1)&1?()=>{w.i=i;w.listen=false;w.bond=false;w.hist=[startF25[i]];voiceF25()}:null]),
+ ['Last Amen',f.sealF===63?amenF25:null],[w.sim?'Title':'Return',exitF25])
+}
+function voiceF25(){
+ let w=riteF25,d=litanyF25[w.i]
+ silence();playRole18('ORRA',d[2]);w.page='voice'
+ ui('RELIC '+roman25[w.i]+'   /   '+d[0].toUpperCase(),'Orra lays four hands on the reliquary. An ancient intelligence stirs inside the security lattice.',
+ ['Commune',()=>answerF25(false)],['Replay',voiceF25],['Back',naveF25])
+}
+function answerF25(listen){
+ let w=riteF25,d=litanyF25[w.i]
+ silence();w.page=listen?'echo':'ask';w.listen||=listen
+ ui(d[0].toUpperCase()+'   /   '+(listen?'PRIVATE MEMORY':'PUBLIC PRAYER'),
+ 'A command can open the seal. To earn a witness, hear the private memory and honour the request.',
+ [listen?'Prayer':'Listen',()=>answerF25(!listen)],...[0,1].map(j=>[d[5+j],()=>{
+ w.bond=w.listen&&j===d[7];w.page='reply'
+ beep(w.bond?330:118,.7,w.bond?660:42)
+ ui(w.bond?'WITNESS   /   VOICE RESTORED':'OVERRIDE   /   VOICE MUTED','Complete the circuit to preserve this communion.',
+ ['Bypass',()=>gateF25()],['Ask again',()=>answerF25(false)],['Back',naveF25])
+ }]),['Back',naveF25])
+}
+function gateF25(note=''){
+ let w=riteF25,{i,hist}=w,s=hist.at(-1),d=litanyF25[i]
+ w.page='gate';w.note=note
+ let opts=movesF25(i,s).map(([label,next])=>[label,next?()=>{
+ hist.push(next);beep(165+18*hist.length,.19,95);w.hit=t
+ if(solvedF25(i,next))finishF25()
+ else gateF25(i===5&&hintF25(i,next).startsWith('Dead')?'Dead end. Undo or reset.':'')
+ }:null])
+ ui(d[0].toUpperCase()+'   /   SECURITY SEAL   •   '+(hist.length-1)+' MOVES',d[9],...opts,
+ ['Undo',hist.length>1?()=>{hist.pop();gateF25()}:null],['Reset',()=>{w.hist=[startF25[i]];gateF25()}],
+ ['Hint',()=>gateF25(hintF25(i,s))],['Back',naveF25])
+}
+function finishF25(){
+ let w=riteF25,{i,f}=w,bit=1<<i,first=!(f.sealF&bit)
+ f.sealF|=bit;if(w.bond)f.mercyF|=bit
+ if(!w.sim){if(first)credits+=75;checkpoint14(true)}
+ w.page='seal';beep(110,.9,880)
+ ui('CHAPTER '+roman25[i]+'   /   PASSAGE GRANTED'+(first&&!w.sim?'   +75 CR':''),
+ 'With Orra leading, the first random patrol in this chapter will stand down.'+(i===0?' Orra can also dismiss the Relay sentry.':''),
+ [f.sealF===63?'Last Amen':'Return',f.sealF===63?amenF25:naveF25],['Back',naveF25])
+}
+function amenF25(){
+ let w=riteF25,f=w.f
+ w.page='amen';w.i=5
+ ui('THE LAST AMEN   /   '+starsA25(f.mercyF)+' OF 6 WITNESSES',
+ 'Choose a blessing for random battles with Orra. Revisit to change it. A full choir can grant both.',
+ ...['Ward +14','Haste +15','Both gifts'].map((label,j)=>[label,j===2&&f.mercyF!==63?null:()=>{
+ f.fateF=j+1;w.page='end';if(!w.sim)checkpoint14(true)
+ ui('THE FOURTH VERSE   /   '+label.toUpperCase(),'Orra withdraws her hands. The gods remember your answer.',['Return',naveF25])
+ }]),['Back',naveF25])
+}
+function keyF25(k){
+ let w=riteF25
+ if(k==='escape'){if(w.page==='nave')exitF25();else naveF25();return true}
+ if(w.page==='gate'&&['u','0'].includes(k)){
+ let a=$('nav').children;a[k==='u'?a.length-4:9]?.click();return true
+ }
+ return false
+}
+function iconF25(i,x,y,b,h,u){
+ let r=380*Math.min(1,b/h),q=380*Math.min(1,h/b)
+ c.drawImage(godsF25,i%3*384+192-r/2,Math.floor(i/3)*384+192-q/2+Math.sin(u+i)*1.8,r,q,x,y,b,h)
+}
+function drawF25(){
+ let w=riteF25,{i,page,f}=w,d=litanyF25[i],col=d[1],u=reduce?0:t
+ rect(0,0,480,270,'#070614')
+ if(page==='nave'){
+ txt('✦  THE LAST AMEN',12,22,16,gold,'left')
+ txt(starsA25(f.sealF)+' SEALS   /   '+starsA25(f.mercyF)+' WITNESSES',468,21,11,aqua,'right')
+ litanyF25.forEach(([name,hue],j)=>{
+ let x=8+j%3*156,y=33+Math.floor(j/3)*106,ok=w.sim||!j||f.sealF>>(j-1)&1
+ iconF25(j,x,y,151,101,u)
+ if(!ok)rect(x,y,151,101,'#03051ac9')
+ rect(x,y+79,151,22,'#050518dc');rect(x,y,151,1,hue)
+ txt(roman25[j]+'  '+name,x+7,y+94,12,hue,'left')
+ txt(!ok?'×':f.mercyF>>j&1?'✦':f.sealF>>j&1?'✓':'',x+139,y+95,15,'white')
+ })
+ txt('✓  SEAL BROKEN       ✦  WITNESS       '+(w.sim?'REHEARSAL':'FIELD LINK'),240,261,10,gold)
+ return
+ }
+ iconF25(i,0,0,270,270,u)
+ for(let j=0;j<46;j++)rect((j*83+Math.sin(u+j)*8)%266,270-(j*53+u*(6+j%9))%270,1,2,col)
+ for(let j=0;j<12;j++)rect(198+j*6,0,6,270,'rgba(7,6,20,'+j/12+')')
+ if(page==='gate'){
+ rect(0,0,480,270,'#03031c88');paneW25(159,12,312,246,col)
+ txt(d[0].toUpperCase(),79,32,14,col)
+ txt('SEAL  /  '+roman25[i],79,50,10)
+ bustC(2,78,142,112)
+ txt(w.bond?'✦ WITNESS':'OVERRIDE',79,253,11,col)
+ drawLockF25(w,col,u)
+ if(!reduce&&t-w.hit<.32)ring(315,124,28+(t-w.hit)*280,col+'66')
+ return
+ }
+ let voice=page==='voice',body={
+ voice:d[2],ask:d[3],echo:d[4],reply:w.bond?d[8]:'The public voice says AMEN. Something still awake behind it is trying to get your attention.',
+ seal:w.bond?'The seal opens from within. One voice leaves the choir and follows you into the wiring.':'The lock retracts. Its little brass teeth keep chewing the air. You can return and listen again.',
+ amen:'The six locks open onto the back of your own head. A priest is kneeling there, threading a needle. “How long shall their promise last?”',
+ end:['“Until morning.” Six locks close around the sleeping wards. For once, the handles are on the inside.','“One heartbeat.” The clock spits out a second. Then another. Nine centuries of stolen time come rattling down the collection chute.','“Ask them.” Five voices say yes. The sixth says no. Orra waits with it through the night. At dawn it asks if she would like some tea.'][f.fateF-1]
+ }[page]
+ let label=voice?'ORRA':page==='echo'?'PRIVATE MEMORY':page==='end'?'BENEDICTION':d[0].toUpperCase()
+ if(voice)bustC(2,366,14,140,playing&&!reduce?Math.floor(t*9)%3:0)
+ let y=voice?142:49
+ txt('✦  '+label,259,y,15,col,'left')
+ rect(259,y+10,204,1,col)
+ words25(body,259,y+32,30,'#fff5e8',11)
+ for(let j=0;j<40;j++){
+ let h=2+Math.abs(Math.sin(j*3.6+u*3)*Math.cos(j*.17-u))*10
+ rect(260+j*5,245-h/2,2,h,col)
+ }
+}
+function drawLockF25(w,col,u){
+ let {i,hist}=w,s=hist.at(-1),v=s.split('').map(Number),blue='#77dcff'
+ let names=['WARD FERRY','BORROWED SECONDS','THE DAYLIGHT PATH','VOW OF SILENCE','FOUR HALOS','FUNERAL MARCH']
+ txt(names[i],315,36,13,col)
+ if(!i){
+ for(let j=0;j<2;j++){
+ let x=176+j*164
+ rect(x,53,114,159,'#34253a');txt(j?'STREET':'WARD',x+57,71,11,col)
+ }
+ ;['ORRA','WOLF','PRIEST','CHILD'].forEach((a,j)=>{
+ let x=233+164*v[j],y=98+j*31
+ rect(x-48,y-15,96,21,'#100c22');txt(a,x,y,12,j?col:blue)
+ })
+ txt('↔',315,134,21)
+ }else if(i===1||i===4){
+ stationsF25.forEach((n,j)=>{
+ let x=221+j*94
+ if(i===1){
+ let limit=[8,5,3][j]
+ for(let k=0;k<limit;k++)rect(x-27,177-k*16,54,14,k<v[j]?col:'#433049')
+ txt(v[j]+' / '+limit,x,209,11)
+ }else{
+ rect(x-2,72,4,117,col);rect(x-42,189,84,3,col)
+ let y=173
+ for(let k=3;k>=0;k--)if(v[k]===j){ring(x,y,16+8*k,k%2?col:blue,5,.21);y-=26}
+ }
+ txt(n,x,i===1?224:214,11,col)
+ })
+ }else if(i===2){
+ let x=j=>254+j*60,y=j=>87+j*44
+ let {points}=rayF25(s)
+ for(let j=1;j<points.length;j++){
+ let [a,b]=points[j-1],[p,q]=points[j]
+ beam(x(a),y(b),x(p),y(q),3,gold)
+ }
+ ring(x(2),221,6,gold);ring(194,87,5,gold)
+ mirrorsF25.forEach((n,j)=>{
+ let a=x(n%3),b=y(n/3|0),h=v[j]?14:-14
+ ring(a,b,20,col,1);beam(a-14,b-h,a+14,b+h,4,'white');txt(j+1,a-23,b-9,11,col)
+ })
+ }else if(i===3){
+ v.forEach((on,j)=>{
+ let x=195+j*48,h=80+20*Math.sin(j*.8)
+ rect(x-15,186-h,30,h,on?col:'#293448')
+ rect(x-9,192-h,18,h-6,'#100f21')
+ if(on)ring(x,177-h,9+2*Math.sin(u*3),col,2,.4)
+ txt(on?'ON':'OFF',x,166,10,on?col:'white');txt(j+1,x,206,12)
+ })
+ }else{
+ s.split('').forEach((a,j)=>{
+ let x=192+j*41,h=a==='>'?gold:blue
+ rect(x-18,108,36,44,'#241d3a')
+ if(a!=='.'){txt(a,x,137,22,h);ring(x,99,12,h,2,.3)}
+ })
+ txt('GOLD  →         ←  BLUE',315,185,12)
+ }
+ txt(w.note||['Keep them safe','Goal   4 / 4 / 0','Five lenses • one exit','All six OFF','I  →  III','Goal   <<< . >>>'][i],315,248,11,gold)
+}
+function tapF25(e){
+ let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height,w=riteF25
+ if(w.page==='nave'&&x>=8&&x<476&&y>=33&&y<245){
+ $('nav').children[Math.floor((x-8)/156)+3*Math.floor((y-33)/106)].click()
+ }
+ if(w.page!=='gate')return
+ if(w.i===2)mirrorsF25.forEach((n,j)=>{
+ if(Math.hypot(x-254-n%3*60,y-87-Math.floor(n/3)*44)<21)$('nav').children[j].click()
+ })
+ if(w.i===3&&x>=171&&x<459&&y>60&&y<211)$('nav').children[Math.floor((x-171)/48)].click()
+}
 let last=0
 function frame(ms){gamepad21();if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
@@ -9134,7 +9441,7 @@ c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
-else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
+else if(mode==='rite25')drawF25();else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
@@ -9177,7 +9484,7 @@ async function init16(){
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
- await Promise.all([broodK25,warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
+ await Promise.all([godsF25,broodK25,warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
  prepareH();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
