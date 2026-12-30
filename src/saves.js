@@ -18,6 +18,7 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
+ if(k.startsWith('spec24_')&&(!/^spec24_[0-5]$/.test(k)||!valid24(v,d.xp)))fail()
  if(k==='drive14'&&!num(v,1e7))fail();if(k==='order'){if(!Array.isArray(v)||!v.every(i=>num(i,5))||new Set(v).size!==v.length)fail()}
  else if(/^mod14[0-5]$/.test(k)){if(!num(v,3))fail()}
  else if(typeof v!=='boolean'&&!num(v,1e9)&&!(typeof v==='string'&&v.length<=100))fail()
@@ -39,12 +40,12 @@ function restore14(data){
  last14=stamp14();keys={};silence();walk();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(tour21)return
+function write14(type=''){if(tour21||lab24)return
  let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
  if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
  localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
 }
-function checkpoint14(force=false){if(tour21)return
+function checkpoint14(force=false){if(tour21||lab24)return
  let tag=stamp14()
  if(!force&&(!last14||last14===tag)){last14=tag;return}
  try{write14('.auto');flash14('CHECKPOINT  ◆')}catch{flash14('SAVE FAILED • EXPORT FILE')}

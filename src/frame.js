@@ -1,10 +1,10 @@
 let last=0
-function frame(ms){gamepad21();if(mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
+function frame(ms){gamepad21();if(tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
 if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
-else{fight();impact16();if(pier15())battleHud15();hudE()}}
+else{fight();impact16();if(anim?.specFX!=null)fx24(anim);if(pier15())battleHud15();hudE()}}
 else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   0'+(demoD+1)+' OF 08',240,24,12,aqua)}
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   06',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}

@@ -1,4 +1,4 @@
-# Ghost Circuit R23 • Resonance
+# Ghost Circuit R24A • Specialisations
 
 [Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/)
 
@@ -8,11 +8,19 @@ Press P at the title and choose Hear argument for the voiced chess scene. Press 
 
 Open index.html in the extracted folder, keeping assets beside it. Press N on the title screen for the Night Post tour, or while walking in a campaign for your letter log. H opens Boss Practice, J opens Teamwork and U opens Six Signatures. Read qa/NOTES.md for controls, testing and save transfer.
 
-Run `python3 build.py` from this directory. Open Ghost-Circuit-R23.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
+Run `python3 build.py` from this directory. Open Ghost-Circuit-R24A.html in a browser. The game runs offline. Python 3.9+ and its standard library are enough to build it.
 
-For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R23. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
+For GitHub Pages, commit the regenerated index.html and any changed assets alongside the source. The game is ready to publish from the root of main. The gh-pages branch also contains a runtime-only snapshot of R24A. If publishing from that branch, copy index.html, assets and .nojekyll to its root on each release and update version.json.
 
 The files under src share one browser script scope and load in order.json order. Edit them in place. The build writes each {{assets/filename}} token as a resource reference. src/loader.html unpacks the embedded resources into local object URLs. Use WebP artwork and MP3 sound to keep the same media formats when replacing art or audio. Clip mappings live in roles18.js, systems.js, theatre.js, dialogue.js and voice16.js. Match role and text together when editing dialogue.
+
+## Specialisations
+
+Press K on the title screen to test all six crew members against a three-enemy patrol. Each trial leads with the selected hero and leaves the rest of the squad unspecialised. Escape or Exit test returns to the tree. Simulations award nothing and cannot write campaign saves.
+
+In a campaign press K while exploring or open Menu → Crew → Skills. Each recruit receives one point at level 1 and another at levels 3, 5, 8 and 12, including levels already earned. Each node costs one point. Choose a technique, then follow either branch to tier II to unlock the star. Five points buy five of six nodes. Tap a learned node to refund it after removing dependants. Refund clears the hero. Auto-fill follows a preset. Changing path clears that hero's draft. Apply all equips every draft and creates a checkpoint. Close discards edits. Manual slots remain separate.
+
+Techniques cost two energy. Strike or Mind Spike restores one. Turn bonuses move the readiness gauge on its 0–100 scale. Shields stack up to 90 HP and Veil holds four charges. All bonuses reset between encounters. Boss, Break, Signature and Teamwork demonstrations keep their fixed loadouts.
 
 ## Opening
 

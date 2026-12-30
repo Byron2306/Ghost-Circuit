@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R23 • Resonance</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R24A • Specialisations</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -162,8 +162,45 @@ body[data-screen=opening] #audio23{display:none}
 #past23 strong{display:block;color:#80d7ff;font-size:.82em}
 @media(min-width:940px) and (min-height:521px){body[data-screen=talk] main{grid-template-rows:minmax(0,1fr) max(132px,calc(16dvh * var(--scale23,1))) clamp(32px,4.15dvh,70px)}}
 @media(max-width:1240px){#keys{display:none}}
-</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
-<dialog id=mix23 aria-label="Resonance sound and subtitles">
+#open24{display:none}
+body[data-screen=title] #open24{display:block;position:absolute;left:2%;top:calc(3% + clamp(88px,8.7vw,154px));font:bold clamp(10px,1vw,16px) monospace;background:#27172cf5;color:#ffd590;border-color:#ffba67;padding:.5em .8em}
+#tree24{width:min(940px,98vw);max-width:100vw;max-height:96dvh;padding:clamp(8px,1.4vw,18px);color:#effaff;background:radial-gradient(ellipse at top,#1a2946,#070b1c 80%);border:1px solid var(--tint);font:14px/1.3 monospace;scrollbar-color:var(--tint) #10172d}
+#tree24::backdrop{background:#040616df}
+#tree24 button{margin:0;flex:0 1 auto;border:1px solid #4d6182;border-radius:4px;background:#111b33;color:#d8e7ff;padding:7px 12px;font:bold 14px monospace;min-width:0;white-space:normal;cursor:pointer;text-transform:none}
+#tree24 button:disabled{opacity:.65;cursor:default}
+#tree24 button[aria-pressed=true],#tree24 button[data-key=go]{background:color-mix(in srgb,var(--tint) 16%,#080f24);color:var(--tint);border-color:var(--tint);opacity:1}
+#tree24 button:enabled:hover,#tree24 button:focus-visible{outline:2px solid white;outline-offset:1px}
+.bar24,.crew24,.paths24{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.bar24 strong{color:var(--tint);letter-spacing:2px}
+.bar24 span,#hint24{color:#b1c3e2;font-size:13px}
+#hint24{margin-top:8px}
+.crew24,.paths24{margin:10px 0}
+#tree24 .crew24 button{padding:2px 0 5px;flex:1;overflow:hidden}
+#tree24 .crew24 button:disabled{filter:grayscale(1);opacity:.32}
+#tree24 .crew24 canvas{display:block;width:auto;max-width:100%;height:clamp(48px,10vh,100px);margin:auto;object-fit:contain;background:none;border:none;pointer-events:none}
+#tree24 .paths24 button{flex:1;align-self:stretch}
+.nodes24{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:9px 0 12px;position:relative}
+#tree24 .nodes24 button{text-align:left;position:relative;line-height:1.25}
+.nodes24 span{display:block;font:13px/1.25 monospace;margin-top:3px;color:#d5e2ff}
+.nodes24 small{float:right;color:var(--tint)}
+.nodes24 button:first-child,.nodes24 button:last-child{grid-column:1/-1;width:64%;justify-self:center}
+.nodes24 button:nth-child(2):before,.nodes24 button:nth-child(3):before,.nodes24 button:nth-child(4):before,.nodes24 button:nth-child(5):before,.nodes24 button:nth-child(4):after,.nodes24 button:nth-child(5):after{content:"";position:absolute;left:50%;top:-15px;height:14px;width:2px;background:#506383}
+.nodes24 button:nth-child(4):after,.nodes24 button:nth-child(5):after{top:100%}
+.nodes24 button[aria-pressed=true]:before,.nodes24 button[aria-pressed=true]:after{background:var(--tint)}
+#tree24 button[data-key=go]{margin-left:auto}
+@media(max-width:600px){
+ #tree24 button{font-size:12px;padding:6px}
+ #tree24 .crew24 button{font-size:10px}
+ .bar24,.crew24,.paths24{gap:3px}
+ .bar24 strong{font-size:12px;letter-spacing:0}
+ .nodes24{gap:10px 6px}
+ .nodes24 button:first-child,.nodes24 button:last-child{width:90%}
+ .nodes24 span,.bar24 span,#hint24{font-size:11px}
+ #tree24 .nodes24 button:before{height:9px;top:-10px}
+ #tree24 .nodes24 button:after{height:9px}
+}
+</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open24 onclick="open24()">◆ SKILLS · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SIX SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
+<dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
 <div id=sliders23></div>
 <div id=example23>BIT  ›  Please fasten your organs.</div>

@@ -1,6 +1,18 @@
-# R23 • Resonance
+# R24A • Specialisations
 
-Open Ghost-Circuit-R23.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
+## Specialisations
+
+Press K on the title screen to test all six crew members against a three-enemy patrol. Each trial leads with the selected hero and leaves the rest of the squad unspecialised. Escape or Exit test returns to the tree. Simulations award nothing and cannot write campaign saves.
+
+In a campaign press K while exploring or open Menu → Crew → Skills. Each recruit receives one point at level 1 and another at levels 3, 5, 8 and 12, including levels already earned. Each node costs one point. Choose a technique, then follow either branch to tier II to unlock the star. Five points buy five of six nodes. Tap a learned node to refund it after removing dependants. Refund clears the hero. Auto-fill follows a preset. Changing path clears that hero's draft. Apply all equips every draft and creates a checkpoint. Close discards edits. Manual slots remain separate.
+
+Techniques cost two energy. Strike or Mind Spike restores one. Turn bonuses move the readiness gauge on its 0–100 scale. Shields stack up to 90 HP and Veil holds four charges. All bonuses reset between encounters. Boss, Break, Signature and Teamwork demonstrations keep their fixed loadouts.
+
+Run CHROME=/path/to/chromium python3 qa/verify.py after building. Use an isolated browser profile. qa/skills.js runs both branches of every path, practice battles, checkpoint and manual round trips, and invalid allocations.
+
+## R23 • Resonance
+
+Open Ghost-Circuit-R24A.html offline, or extract the whole ZIP and open index.html with assets beside it. The save format is unchanged. Browser storage may differ by file. Use Saves to export from R22 and import the JSON here. Keep the original backup.
 
 ## Listen
 
