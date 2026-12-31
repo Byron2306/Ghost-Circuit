@@ -9,6 +9,7 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(foe&&mission==='kinJaw'&&foes.includes(p)){let core=p===foes[1];return ship48(core?4:5,x,y+(reduce?0:4*Math.sin(t*3)),core?Math.round(w*1.55):w)}
  if(foe&&mission==='mindFare'&&foes.includes(p)){let core=p===foes[1];return prop47(core?2:3,x,y+(reduce||core?0:Math.sin(t*5)*5),core?Math.round(w*1.45):w)}
  if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
  if(foe&&mission==='rootwatch'&&foes.includes(p)){let core=p===foes[1];return prop45(core?3:2,x,y,core?Math.round(w*1.35)+(reduce?0:Math.round(Math.sin(t*4)*4)):w)}
@@ -115,6 +116,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(mission==='kinJaw'){sky48(5);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(mission==='mindFare'){scene47(4);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(mission==='tithe46'){arch46(7);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(mission==='rootwatch'){c.drawImage(below45,772,686,760,333,-margin16,0,cv.width,270);rect(-margin16,0,cv.width,270,'#08051988');return}

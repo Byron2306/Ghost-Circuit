@@ -9,6 +9,7 @@ else{if(!anim.wind){if(!anim.logged20)record20(anim);anim.wind=true;strikeSound(
 if(t-anim.time<anim.len)return
 if(hunt24){if(transitionH())return}else if(!anim.endE&&outroE())return
 anim=null
+if(mission==='kinJaw'&&(!alive().length||!team.some(u=>u.hp)))return finish48(!alive().length)
 if(void29()){
  if(!alive().length||!team.some(u=>u.hp))return finish29(!alive().length)
  if(!split29&&enemy.hp<=Math.ceil(enemy.max*.5))return erase29()

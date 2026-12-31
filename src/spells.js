@@ -19,6 +19,7 @@ foes=list.map((m,j)=>{let hp=Math.round(m.hp*(list.length===3?.48:.64))
 let [x,y]=(list.length===2?[[66,142],[152,231]]:[[55,134],[158,176],[65,243]])[j]
 return {...enemy,x,y,n:m.n,kind:m,hp,max:hp,s:m.s*(list.length===3?.58:.72),g:j*13,slot:j}})
 if(mission.startsWith('mind')){let f=foes[1];f.hp=f.max=f.kind.hp;f.s=f.kind.s;for(let a of [foes[0],foes[2]])a.hp=a.max=mission==='mind4'?260:205}if(mission.startsWith('cat')){let f=foes[1];Object.assign(f,{hp:f.kind.hp,max:f.kind.hp,s:f.kind.s});for(let u of [foes[0],foes[2]])u.hp=u.max=205}
+if(mission==='kinJaw')shape48()
 if(mission==='mindFare')inspector47()
 if(mission==='tithe46')shape46()
 if(mission==='rootwatch')build45()

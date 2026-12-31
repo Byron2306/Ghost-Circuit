@@ -44,6 +44,7 @@ function walkTo291(x,y,action=null){
  }
 }
 function inspect291(){
+ if(flags.mother29){let i=near48();if(i>=0)return enter48(i)}
  route291=[];target291=null
  const [u,v]=deck291[cell29]
  if(Math.hypot(helm291.x-u,helm291.y-v+2)>2.45)return walkTo291(u,v-1,inspect291)
@@ -75,6 +76,7 @@ function steer291(e){
 cv.addEventListener('pointerdown',e=>{
  if(mode!=='ark29')return
  const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*480/r.width,py=(e.clientY-r.top)*270/r.height
+ if(on48())return tap48(px,py)
  if(page29==='map'){
   const i=coords29.findIndex(([x,y])=>Math.abs(px-x)<37&&py>=y-16&&py<=y+29)
   if(i>=0){map29();walkTo291(...deck291[i])}
@@ -84,6 +86,7 @@ cv.addEventListener('pointerdown',e=>{
  if(px>=375&&py<=71)return chart291()
  const [a,b]=cam291()
  let x=Math.round((px+a)/20),y=Math.round((py+b)/20)
+ if(flags.mother29){let i=kin48.findIndex(({port:[u,v]})=>Math.abs(u-x)<=1&&y>=v-3&&y<=v);if(i>=0)return route48(i)}
  let [u,v]=deck291[cell29]
  if(Math.abs(x-u)<=1&&Math.abs(y-v+2)<=2)return walkTo291(u,v-1,inspect291)
  if(!floor291(x,y))return
@@ -163,6 +166,7 @@ function drawShip291(){
   let mate=[1,5,4,6,3,2,7][i]
   if(mate!==p.lead&&members().some(n=>n.i===mate))body16({i:mate,x:mate},x+84,y+35+Math.sin(z+mate)*3,40)
  }
+ if(flags.mother29)ports48(z)
  let x=Math.round(p.x*20),y=Math.round(p.y*20)
  ring(x,y,11,col,1,.28)
  if(!p.lead)icon(p.face*4+(p.step&&!reduce?Math.floor(p.step)%4:1),x,y,36,person)

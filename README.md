@@ -1,4 +1,14 @@
-# Ghost Circuit • R33F The War of Memories
+# Ghost Circuit • R33G The Things Between Galaxies
+
+Choose Chapter VII → Skip scene → Awake preview for a rehearsal. Choose Shelter or Listen and open Kin. For permanent progress, continue from Chapter VI and recover the three gold memories aboard the Peregrine. Open the door in the mess. Existing awakened saves can go straight to Kin.
+
+Walk to the four signals or use Kin to route to a gate. Cross and use arrow keys, WASD or tap a direction. Space or R shifts the tide. Find A and B, use their testimony at C and bring the survivor at R home. Records, awakened hearts and rescues persist in campaign saves. Returning to an Ark starts at its gate.
+
+Petitions pair the passengers for bonus resonance and stronger CALL HOME protection. Visit the Family album. After the Interval, return to Deck and open Kin → Graveyard with all four hearts awake. First crossing and Hunt are optional. The Empty Cradle decision is permanent. All four rescues unlock the third choice.
+
+Run qa/kin48.py and qa/mother29.py with Playwright, CHROME pointing to Chromium and GAME_URL pointing at the served index.html.
+
+## Ghost Circuit • R33F The War of Memories
 
 Select Chapter VI, choose Orra’s outcome and Answer. On Platform Zero use Map → Underpass. Each of the six districts has a booth. The original three witness trials open Last Departure and the three payphones open Staff Kitchen.
 
@@ -104,7 +114,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33F-The-War-of-Memories-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33G-The-Things-Between-Galaxies-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

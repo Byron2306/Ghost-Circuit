@@ -4,7 +4,7 @@ stage30(panels29,'{{assets/ark29.webp}}')
 let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
 let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
 const void29=()=>mission==='void29'
-const ready29=()=>!!flags.mother29&&(!sim29||void29())&&!lab24&&!drill20&&demoC<0&&demoD<0
+const ready29=()=>!!flags.mother29&&(!sim29||void29()||mission==='kinJaw')&&!lab24&&!drill20&&demoC<0&&demoD<0
 function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
  silence();keys={};mode='ark29';age29=t;page29=page;art29=img
@@ -53,14 +53,14 @@ const solved29=()=>flags.echo29===7
 function map29(n=cell29){
  if(!helm291||nearest291(helm291.x,helm291.y)!==n)embark291(n)
  cell29=n
- let task=[flags.home29?'Visit the far side again for a rematch.':flags.mother29?'Follow the outgoing signal to the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
+ let task=[flags.home29?'Open Kin to trace the Arks, or revisit the far side.':flags.mother29?'Open Kin to follow the Arks. The Interval waits on the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
  'The cradle stops turning when a light goes out.','A living sample. Something is tapping on the glass.','A maintenance ticket filed before this hull existed.',
  'Mum’s recording has a second voice underneath it.','The stars behind you are going out, one by one.','There is a bicycle bell welded to the outer hull.'][n]
  let op=[solved29()&&!flags.mother29?awaken29:null,bit29(0)?null:()=>lights29(5),bit29(1)?null:()=>river29(0,0),flags.hull29?null:repair29,bit29(2)?null:()=>song29([]),flags.mother29?fight29:null,bell29][n]
  ops291=op
  let label=['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n]
  room29('deck',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
- [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29])
+ [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29],...(flags.mother29?[['Kin',menu48]]:sim29?[['Awake preview',()=>{flags.echo29=7;awaken29()}]]:[]))
 }
 function gain29(i,rows){
  flags.echo29=(flags.echo29||0)|(1<<i);store29()
@@ -117,7 +117,7 @@ function fight29(){
 }
 function start29(){
  used29=split29=answered29=false;guard29=0;cut29=null
- res29=(flags.hull29&&!flags.brass29?15:0)+(flags.mother29===2?15:0)
+ res29=(boon48(0)?10:0)+(flags.hull29&&!flags.brass29?15:0)+(flags.mother29===2?15:0)
 }
 function feed29(a){
  if(!ready29()||used29||a.home29)return
@@ -214,7 +214,7 @@ function resolve29(){
  for(let u of team){
   u.hp=maxLife(u.i);u.mp=3;u.poison=0;chargeB[u.i]=3
  }
- guard29=3+(flags.brass29?1:0)+(flags.mother29===1?1:0)
+ guard29=3+(boon48(1)?1:0)+(flags.brass29?1:0)+(flags.mother29===1?1:0)
  mode='battle';anim={home29:true,logged20:true,wind:true,sounded:true,p,q:enemy,hits,d:hits[0][1],name:'CALL HOME',time:t,len:1.1}
  record20(anim)
  ui('MOTHER   /   '+(void29()?'999,999':hits.map(h=>h[1]).join(' • ')),'All crew restored. Incoming damage blocked for '+guard29+' hits.')
@@ -284,6 +284,7 @@ function rail29(){
  txt('M • '+msg,36-margin16,y,9,gold,'left')
 }
 function draw29(){
+ if(on48())return draw48()
  if(mode==='call29')return cinema29()
  if(page29==='deck')return drawShip291()
  const z=reduce?0:t
@@ -394,6 +395,7 @@ function cinema29(){
    beam(240,126,x,y,1,'#fff4b848');glowC(x,y,4,gold,.78)
   }
   for(let j=0;j<6;j++)ring(240,126,(j*32+z*48)%196,'#ffd7826c',1,.62)
+  chorus48(r,z)
   glowC(240,126,25+80*(r-.3),gold,.68)
   txt(r<.55?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
  }else{
