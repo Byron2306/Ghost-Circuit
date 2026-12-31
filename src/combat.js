@@ -1,4 +1,4 @@
-function battle(i){casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
+function battle(i){stage28=0;casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
 mode='battle';anim=active=null;savedKit=kit;pulse=(flags.end15==='both'?1:0)+(flags.ending12==="door"?1:0)+(flags.veil11?2:flags.chime10?1:0);used9.clear();let lineup9=squad();team=lineup9.slice(0,4);reserves=lineup9.slice(4);team.forEach((p,j)=>Object.assign(p,{hp:maxLife(p.i),mp:3,poison:0,g:(flags.fast11?93:75)-12*j,s:speed14(p.i),x:team.length>4?265+(j%3)*75+Math.floor(j/3)*22:team.length===4?266+j*56:288+j*69,y:team.length>4?148+(j%3)*9+Math.floor(j/3)*84:team.length===4?151+j*32:180+30*j}))
 let hp=i===5?135:i===4?330:(route==='hack'?450:610)+(team.length-2)*105
 enemy={i,n:['PORT AUTHORITY IX','MARROW HOUND','TOLL DRONE'][i-3],hp,max:hp,s:[58,49,40][i-3],g:0,x:110,y:216,count:0,mark:false}
@@ -25,17 +25,19 @@ if(!chosen.hp)chosen=alive().find(q=>shield9(q,100)===100)||alive()[0]
 choose(chosen)
 for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;active=p
 if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
+if(p.rewindT)return act(q,p.rewindT===2?0:Math.min(d,8),p.rewindT===2?"FLOP":"THROW ROCK")
 if(hunt24){if(big&&p.anchored){p.anchored=false;return act(q,0,"ANCHORED")}return attackH(p,q,big,d)}
 if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
 if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
+if(p.i===7)p.evoT=Math.min(5,p.evoT+1)
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.'][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
 if(p.i===3&&k!==2){if(k)return veil();speak14(enemy.mark?9:7);p.mp=Math.min(3,p.mp+1);return act(enemy,20+boost+(flags.end15==='rain'?12:0)+(enemy.mark?18:0),'MIND SPIKE')}if(k===2){if(!p.i)vexLine(30);else callout(2);kit--;return act([...team].sort((a,b)=>a.hp-b.hp)[0],-65,'MEDKIT')}
-if(k===0){p.mp=Math.min(3,p.mp+1);return act(enemy,[29,21,23,20,32,36,34][p.i]+boost,'STRIKE')}
+if(k===0){p.mp=Math.min(3,p.mp+1);return act(enemy,[29,21,23,20,32,36,34,24][p.i]+boost,'STRIKE')}
 p.mp--
 if(!p.i){if(forecast20(enemy).open)enemy.cut20=true;if(!enemy.recoverB&&(!firstB||!enemy.cut20))enemy.g=Math.max(0,enemy.g-32);let result=act(enemy,19+boost,'BREACH');enemy.mark=true;return result}
 if(p.i===1){team.forEach(q=>{if(q!==p&&q.hp)q.hp=Math.min(maxLife(q.i),q.hp+patchG25())});return act(p,-patchG25(),'PATCH')}
@@ -44,7 +46,7 @@ function act(q,d,name,fare=null){let p=active;
 let amount=firstB&&foes.includes(q)?gainB(p,q,name):0;active=null;p.g=0;
 if(d>0)d=p===enemy?Math.max(2,Math.round(d*(p.force14||1))-equip[q.i][1]*(wild?.trait==="shot"&&name===wild.skill?2:4)):d+power(p.i)-boost
 if(!firstB&&team.includes(p)&&foes.includes(q)&&d>0&&({MECH:'BREACH',BIO:'STRIKE',PSI:'MIND SPIKE'})[traitD(q)]===name)d+=10
-d=baseB24(p,q,name,modify24(p,q,d,name))
+d=adaptT(p,q,d);d=baseB24(p,q,name,modify24(p,q,d,name))
 if(p===enemy){let wall=domeD&&d>0;d=protectD(q,d);if(wall)name+=' / LAST LINE'}
 if(p===enemy&&d>0&&interceptC?.hp){q=interceptC;interceptC=null;d=Math.ceil(d*.2);name+=' / INTERCEPT'}
 else if(p===enemy&&d>0&&q.wardC){q.wardC=false;d=0;name+=' / TIME SHIELD'}

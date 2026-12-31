@@ -9,8 +9,8 @@ const reels17={
  VEX:[audio20('{{assets/vex17.mp3}}'),[[0.5,3.6,"That was me. I was waiting for the next one."],[4.8,7.6,"Bit, how long did you wait outside my house?"],[8.8,12.6,"Mum hid their minds in the recorder. Where are the bodies?"],[13.7,16.7,"We need the log in the east wing of Pier Nine."],[18,20.6,"Let’s check the yellow cab where we landed."],[21.8,28,"Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button."],[29.2,32.3,"Senna, open the link. Bit, open the doors."],[33.6,35,"Give us a minute."],[36.3,38.4,"The seats were here all along."],[39.6,42.9,"East side of the hangar. The lift jack. On it."],[44.1,46.3,"What if we can make them ring again?"],[47.5,49.6,"I never told anyone about that."],[50.8,53.9,"We could use someone who can carry a little weight."],[55,60,"I’m hearing my mother sing. I don’t know the words, but I know the tune."],[61.2,63.4,"I thought I brought you home from Pier Nine."],[64.6,66.7,"Still down there. Bit, turn us around."]]],
  BIT:[audio20('{{assets/bit17.mp3}}'),[[0.4,5.9,"I challenge the gentleman at the ticket window to a game of chess."],[7,8.9,"I have reconsidered."],[10,14.9,"Fare 0001. One little passenger. I kept the receipt."],[16,21.9,"I found my first receipt. No driver signature. Just a little yellow star."],[23,25.7,"My shift is still in progress."],[27,29.2,"One request received."],[30.4,31.2,"Two."],[32.5,33.3,"Oh."],[34.6,41.6,"Passenger number two has entered the vehicle. Would you like me to start a new shift?"],[43,49.5,"Two crew signatures. One is breathing. The other is complaining about his back."],[51,56.8,"I would like to withdraw my complaint about the length of my shift."],[58,63.4,"Would you like me to tell the people at Pier Nine their ride is here?"],[65,69.3,"All 6,204 passengers accounted for."],[70.5,77.3,"I have a small bookkeeping question. Who pays for thirty years of parking?"],[78.5,82.4,"I was never angry. Your fare was paid in advance."],[83.7,87.3,"My insurance only covers emotional damage."],[88.5,94,"Found a medkit! I checked the expiry date and chose optimism."],[95.3,102,"Congratulations! You are now a municipal toilet. All security exemptions apply."]]]
 }
-const faceNames17=['VEX','ORRA','SENNA','BIT','KESH','ATLAS','MOTHER','DISPATCH','MARA','IRA','SOL','COPY','MAKER','KEEPER','REGISTRAR','BRIGGS']
-const tones17=[pink,gold,'#e3a0ff',aqua,'#98f6ad','#ff906d',gold,pink,'#caa6ff','#ffc57a',aqua,'#91ceff',gold,aqua,pink,'#ffb254']
+const faceNames17=['VEX','ORRA','SENNA','BIT','KESH','ATLAS','MOTHER','DISPATCH','MARA','IRA','SOL','COPY','MAKER','KEEPER','REGISTRAR','BRIGGS','NÝR']
+const tones17=[pink,gold,'#e3a0ff',aqua,'#98f6ad','#ff906d',gold,pink,'#caa6ff','#ffc57a',aqua,'#91ceff',gold,aqua,pink,'#ffb254',aqua]
 function id17(name){return faceNames17.indexOf(({'OTHER SENNA':'SENNA','ELEVEN':'SENNA','LEFT EAR':'SENNA','RIGHT EAR':'SENNA','RADIO':'DISPATCH','CUSTODIAN':'REGISTRAR'})[name]||name)}
 function prepare17(im,index){
  const sheet=cut(im)
@@ -85,6 +85,7 @@ function face17(name,side,lead,s,level){
  c.save();c.translate(x,y)
  if((k===0)!==!!side)c.scale(-1,1)
  if(!lead)c.globalAlpha=.62
+ if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return}
  if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);c.restore();return}
  if(name==='OTHER SENNA'||name==='RIGHT EAR')c.filter='hue-rotate(104deg)'
  let sheet=faces17[k<3?0:k<6?1:2],row=k<6?k%3:Math.floor((k-6)/3),column=k<6?pose:(k-6)%3

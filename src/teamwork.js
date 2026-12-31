@@ -13,7 +13,8 @@ const linksD=[
  [[6,2],'Last Rites','Shock the line and silence the chosen foe.'],
  [[6,3],'Phantom Limb','Steal initiative and shield Senna.'],
  [[6,4],'Bone Riveter','Pierce armour and heal both partners.'],
- [[6,5],'Health and Safety Violation','Atlas launches Briggs. Crush every guard and pin the target.']
+ [[6,5],'Health and Safety Violation','Atlas launches Briggs. Crush every guard and pin the target.'],
+ [[7,3],'Generational Trauma','Rewind a living target to a fish. Pin protected targets instead.']
 ].map(([ids,name,desc],k)=>({ids,name,desc,k,cost:ids.length,crew:ids.map(i=>makeParty14()[i].n).join(' + ')}))
 let screenD=$('#linksD'),offerD=null,demoD=-1,domeD=false,preD=null
 function traitD(f){
@@ -93,7 +94,7 @@ function castD(l){
  active=null;casting=false;p.g=0;choose(f)
  let targets=[3,6,7,10,13].includes(k)?alive():[f]
  for(let u of targets){
-  let d=[next.big?108:76,91,112+(u.max>=300?42:0),55,56,88,119,128+42*marks,122,74,77,105,149,112][k]+(k?powerD:power(p.i))
+  let d=[next.big?108:76,91,112+(u.max>=300?42:0),55,56,88,119,128+42*marks,122,74,77,105,149,112,105][k]+(k?powerD:power(p.i))
   if(u.guard&&![2,8,12,13].includes(k))d=Math.ceil(d/2)
   u.guard=false
   let n=Math.min(u.hp,shield9(u,d));u.hp-=n;hits.push([u,n])
@@ -113,7 +114,8 @@ function castD(l){
  }
  if(k===5)team.filter(u=>u.hp).forEach(u=>mend(u,Math.ceil(hits[0][1]*.42)))
  if(k===6)domeD=true
- if(k>=8){
+ if(k===14){rewindT(f,2);f.g=0;voiceT(6)}
+ if(k>=8&&k<14){
   const b=units[0]
   if(k===8){f.mark=true;advance24(f,-48)}
   if(k===9){b.load26=100;mend(team.find(u=>!u.hp)||weakB24(),65)}
@@ -133,18 +135,18 @@ function playD(k){
  if(mode!=='title'&&demoD<0)return
  screenD.close();silence();reset();party=makeParty14()
  let l=linksD[k],order=[...l.ids,...[0,1,2,3,4,5].filter(i=>!l.ids.includes(i))]
- Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:k>=8,order})
+ Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:k>=8,nyr:k===14,order})
  kit=2;boost=0;route='';drill20=true;packB=false;demoD=k
- conflict('',[4,9,11])
+ conflict('',[k===14?5:4,9,11])
  for(let u of foes){u.hp=u.max=340;u.mark=k===7;u.guard=k===2;u.count=1}
  for(let u of team)u.hp=Math.ceil(maxLife(u.i)*.54)
- choose(foes[1]);active=team[0];chargeB.fill(3)
+ choose(foes[k===14?0:1]);active=team[0];chargeB.fill(3)
  before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  castD(l)
 }
 function finishD(){
  const k=demoD,l=linksD[k];mode='dead'
- ui(l.name.toUpperCase()+'  /  '+(k+1)+' OF 14',l.desc,['Next ›',()=>playD((k+1)%14)],['Replay',()=>playD(k)],['Teamwork',()=>{end20();menuD()}],['Title',end20])
+ ui(l.name.toUpperCase()+'  /  '+(k+1)+' OF 15',l.desc,['Next ›',()=>playD((k+1)%15)],['Replay',()=>playD(k)],['Teamwork',()=>{end20();menuD()}],['Title',end20])
 }
 function incomingD(p,q,big,move){
  preD=null

@@ -76,7 +76,7 @@ function leave22(){silence();aboard22=false;if(preview22){reset();title()}else w
 function deck22(){
  mode='deck22';room22=-1
  ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),'Choose a cabin. Finish both personal quests to unlock a pair scene. Bit and Atlas will play chess as soon as both are aboard.',
- ...arcs22.slice(0,6).map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22],...(flags.briggs?[['Briggs',()=>cabin22(6)],['Bay 13',enter26]]:[]))
+ ...arcs22.slice(0,6).map((a,i)=>[party[i].n+(done22(i)?' ✓':''),present22(i)?()=>cabin22(i):null]),['Chess',present22(5)?()=>chess22():null],['Bonds',bonds22],[preview22?'Title':'Return',leave22],...(flags.nyr?[['Nýr',()=>cabin22(7)]]:[]),...(flags.briggs?[['Briggs',()=>cabin22(6)],['Bay 13',enter26]]:[]))
 }
 function cabin22(i,hint=''){
  if(!present22(i))return deck22()
@@ -104,6 +104,7 @@ function pairMenu22(k){
  ...(got?[[flags[off]?'Enable':'Disable',()=>{set22(off,!flags[off]);pairMenu22(k)}]]:[]),['Bonds',bonds22],['Deck',deck22])
 }
 function image22(i,x,y,w,h){
+ if(i===7)return panelT(5,x,y,w,h)
  if(i===6)return c.drawImage(briggs25,x,y,w,h)
  let sy=[5,383,762][i>>1],sh=i<4?365:485
  c.drawImage(berths22,6+627*(i%2),sy,614,sh,x,y,w,h)
@@ -126,9 +127,9 @@ function drawDeck22(){
  }
  txt('P E R E G R I N E',11,19,13,aqua,'left')
  txt((preview22?'PREVIEW   /   ':'')+(r===-1?'CREW QUARTERS':'PAIR BONDS'),468,19,11,gold,'right')
- if(flags.briggs){
+ if(flags.briggs||flags.nyr&&r===-1){
   const cabin=r===-1,h=cabin?115:76
-  for(let j=0;j<(cabin?7:12);j++){
+  for(let j=0;j<(cabin?(flags.nyr?8:7):12);j++){
    const x=9+j%4*117,y=30+Math.floor(j/4)*h,k=order22[j],l=linksD[k],i=cabin?j:6
    const ok=cabin?present22(j):ready22(k),col=ok?swatches[cabin?i:l.ids[1]]:'#7988a0'
    rect(x,y,113,h-4,col);image22(cabin?i:l.ids[0],x+1,y+1,111,h-6)

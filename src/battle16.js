@@ -2,6 +2,8 @@
 // The last substantial opaque row is the point of contact, regardless of atlas padding.
 const frames16=new Map()
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(!foe&&p.i===7)return bowlT(x,y,w,pose)
+ if(foe&&p.rewindT)return formT(p,x,y,w)
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
  let f=frames16.get(key)

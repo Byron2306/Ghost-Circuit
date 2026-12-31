@@ -1,10 +1,11 @@
 const songs=['{{assets/03-songs.mp3}}','{{assets/04-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/05-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/06-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/07-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/08-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/09-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/piernine.mp3}}'].map(s=>{let a=audio20(s);a.loop=true;a.volume=.45;return a})
 let music=true,current=-1
-const night=audio20('data:audio/mpeg;base64,{{assets/10-media.mp3}}')
+const night=audio20('data:audio/mpeg;base64,{{assets/arkTitle.mp3}}')
 night.loop=true;night.volume=.46
-const inTitle=()=>mode==='title'||mode==='gallery'||(mode==='vault'&&home14)
+const inTitle=()=>mode==='title'||(mode==='vault'&&home14)
 let nightHold=false,playTicket=0,trying=false
 function playNight(){
+ if(inTitle()&&current!==-1){songs[current].pause();current=-1}
  if(!music||nightHold||!inTitle()||trying||!night.paused)return
  let ticket=++playTicket;trying=true;night.volume=opts23.music*(playing?.paused===false?opts23.duck*.52:.52)
  night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket)trying=false})
@@ -25,10 +26,10 @@ function blendNight(dt){
  if((!music||!inTitle())&&night.volume===0){quietNight();night.currentTime=0}
 }
 function themeBar(){
- const running=!night.paused&&music,f=night.currentTime/(night.duration||80)
+ const running=!night.paused&&music,f=night.currentTime/(night.duration||180)
  rect(12,219,202,39,'#06091cef');rect(12,219,3,39,aqua)
  if(running){rect(25,229,3,13,aqua);rect(31,229,3,13,aqua)}else for(let j=0;j<7;j++)rect(25+j,229+j,1,13-2*j,aqua)
- txt(running?'NIGHT SHIFT':nightHold?'RESUME THEME':'PLAY TITLE THEME',45,234,11,'white','left')
+ txt(running?'THE LONG WAY HOME':nightHold?'RESUME THEME':'PLAY TITLE THEME',45,234,11,'white','left')
  txt(running?'TITLE THEME   /   T TO PAUSE':'TAP ART  /  PRESS T',45,247,8,'#b4cce6','left')
  rect(45,251,156,2,'#293354');rect(45,251,156*f,2,pink)
  for(let j=0;j<7;j++){
@@ -40,9 +41,81 @@ const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
 function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='bay26'?bay26.page==='duel'?1:2:mode==='med25'?3:mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
-if(!music||current===i)return;current=i;songs.forEach((s,j)=>{if(j!==i)s.pause()});balance23(1);songs[i].play().catch(()=>{if(current===i)current=-1})}
-$('#music').onclick=e=>{music=!music;theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
+route28(i)}
+$('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
 function effect(k){if(!fx||!ac)return
 let len=[.24,.45,.38,.5,.3][k],buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0),low=0
 for(let i=0;i<d.length;i++){let r=i/d.length,n=Math.random()*2-1,a=i/ac.sampleRate;low=low*.89+n*.11;d[i]=[n*.16*Math.sin(r*3)+.11*Math.sin(6100*a*(1-r*.45)),n*.23*(Math.sin(a*58)>.2?1:.18)+.08*Math.sign(Math.sin(3100*a)),low*.85+.21*Math.sin(a*510/(1+r*2)),.1*Math.sin(a*4400*(1+r))+.08*Math.sin(a*6600),low*.55+.09*Math.sin(a*1450*(1+r))][k]*(1-r)**1.6}
 let src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start()}
+
+// R28 • All media uses audio20 (preload none). Keep the original area score as fallback.
+const crewTunes28=['Cut the Power, Keep the Lights','Warranty Void If Hugged','A Prayer for Broken Things','Someone Else Woke Up','What the Hive Forgot','The Weight of Orders','Some Assembly Regretted','Before the First Shore']
+const base28=songs.length
+const [fight28,boss28,final28,phase28,remember28,lullaby28,...crew28]=[
+ '{{assets/arkFight.mp3}}','{{assets/arkBoss.mp3}}','{{assets/arkFinal.mp3}}',
+ '{{assets/arkPhase.mp3}}','{{assets/arkRemember.mp3}}','{{assets/arkLullaby.mp3}}',
+ '{{assets/arkVex.mp3}}','{{assets/arkBit.mp3}}','{{assets/arkOrra.mp3}}','{{assets/arkSenna.mp3}}',
+ '{{assets/arkKesh.mp3}}','{{assets/arkAtlas.mp3}}','{{assets/arkBriggs.mp3}}','{{assets/arkNyr.mp3}}'
+].map(src=>{let a=audio20(src);a.loop=true;return songs.push(a)-1})
+const hums28=['{{assets/ark1.mp3}}','{{assets/ark2.mp3}}','{{assets/ark3.mp3}}','{{assets/ark4.mp3}}'].map(audio20)
+let humming28=null,quiet28=0,wait28=32+Math.random()*30,lastHum28=-1,stamp28=0
+function stopHum28(){
+ if(humming28){humming28.pause();humming28=null}
+}
+function humTick28(ms){
+ const dt=Math.min(.1,(ms-stamp28)/1000);stamp28=ms
+ const free=mode==='walk'&&(zone===11||zone===0||metro()&&safe11(district()))||mode==='deck22'&&!preview22&&room22===-1
+ if(!free||!music||!voices||playing||!opts23.music||!volume18||document.hidden||document.querySelector('dialog[open]')){
+  quiet28=0;stopHum28();return
+ }
+ if(humming28){if(humming28.ended)stopHum28();return}
+ quiet28+=dt;wait28-=dt
+ if(wait28>0||quiet28<5)return
+ const count=flags.end15?4:3
+ lastHum28=lastHum28<0?0:(lastHum28+1+Math.floor(Math.random()*(count-1)))%count
+ const a=humming28=hums28[lastHum28]
+ wait28=145+Math.random()*145
+ a.volume=.55*volume18*Math.min(1,opts23.music/.6);a.currentTime=0
+ a.play().catch(()=>{if(a===humming28)stopHum28()})
+}
+const domains28={wire25:0,med25:1,rite25:2,psy25:3,hive25:4,siege25:5,bay26:6}
+let stage28=0,retry28=0
+function pick28(i){
+ if(mode==='gallery')return crew28[gallery]
+ if(mode==='crew'&&(tab==='Crew'||tab==='Gear'))return crew28[members()[sel]?.i]??i
+ if((mode==='deck22'||mode==='talk'&&aboard22)&&room22>=0)return crew28[room22]??i
+ if(mode==='crown27'&&op27.page==='tide')return crew28[7]
+ if(mode==='wire25'&&w25.page==='duel')return w25.boss?boss28:fight28
+ if(mode==='bay26'&&bay26.page==='duel'||mode==='siege25'&&siege25.page==='field')return fight28
+ if(Object.hasOwn(domains28,mode))return crew28[domains28[mode]]
+ if(mode==='battle'||mode==='talk'&&mission==='mind4'&&foes?.[1]?.split15){
+  if(hunt24)return boss28
+  if(mission==='mind4'){
+   if(foes[1]?.split15){
+    // Continue without cutting the first movement when already near the collapse.
+    if(current===final28&&songs[final28].currentTime>=55&&stage28===0)stage28=3
+    else if(stage28!==3)stage28=2
+   }
+   else if(stage28===0&&current===final28&&songs[final28].currentTime>=62)stage28=1
+   return [final28,phase28,remember28,final28][stage28]
+  }
+  return indexE>=0?boss28:fight28
+ }
+ if(mode==='win'&&indexE===5&&!briefE)return stage28===3?final28:remember28
+ if((mode==='memory'||mode==='talk'&&pier15())&&flags?.end15)return lullaby28
+ if(mode==='deck22'&&room22===-1&&!preview22&&flags.arc22_0===3)return lullaby28
+ return i
+}
+function route28(normal){
+ if(!music)return
+ let i=pick28(normal)
+ if(songs[i].error)i=normal
+ if(current===i||performance.now()<retry28)return
+ const old=songs[current],next=songs[i]
+ if(old)old.pause()
+ if(i>=base28)next.currentTime=0
+ current=i;balance23(1)
+ next.play().catch(()=>{
+  if(current===i&&next.paused){current=-1;retry28=performance.now()+1500}
+ })
+}

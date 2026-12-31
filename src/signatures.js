@@ -1,5 +1,5 @@
 // Each charge slot belongs to a crew ID, independent of formation and turn order.
-const sigNames=['Blackout Protocol','Emergency Fare','Hymn of the First Spark','Borrowed Tomorrow','Garden of Teeth','Orbital Foundry','Industrial Revolution']
+const sigNames=['Blackout Protocol','Emergency Fare','Hymn of the First Spark','Borrowed Tomorrow','Garden of Teeth','Orbital Foundry','Industrial Revolution','Four Billion Years']
 const sigInfo=[
  'Pierce guard, mark the target and cancel one attack. Scripted threats are delayed instead.',
  'Blast one foe. Restore 45% HP to standing allies, clear poison and revive one ally at half health.',
@@ -7,7 +7,8 @@ const sigInfo=[
  'Turn back the target’s gauge. Shield the predicted victim against the next direct hit.',
  'Drain a foe to heal the crew. Bind organic prey and sever the Orchard’s Recall.',
  'Break enemy guards and bombard the entire line. Atlas intercepts the next direct hit.',
- 'Disengage the governors. Crush all guards, stagger the line and rebuild to full load.'
+ 'Disengage the governors. Crush all guards, stagger the line and rebuild to full load.',
+ 'Flood the line for 72 + 9 per evolution stage. Heal the crew by 30 and restart evolution.'
 ]
 const sigPanel=$('#sigPanel'),sigKey=$('#sigKey'),sigLab=$('#sigLab')
 let demoC=-1,planC=null,fastC=false,interceptC=null
@@ -35,7 +36,7 @@ function previewC(){
  $('#sigName').textContent=p.n+'  /  '+sigNames[i].toUpperCase()
  sigPanel.style.setProperty('--hue',swatches[i])
  $('#sigDesc').textContent=sigInfo[i]
- let detail=[2,5,6].includes(i)?'All standing enemies':f.n
+ let detail=[2,5,6,7].includes(i)?'All standing enemies':f.n
  if(i===3)detail+=' • Protect '+(next.q?.n||p.n)
  if(i===1)detail+=' • '+(team.find(a=>!a.hp)?.n||'Crew')+' recovery'
  if(i===0&&(f.recoverB||f.cut20||next.stopped))detail+=' • No extra interrupt'
@@ -61,14 +62,14 @@ function organicC(f){
 }
 function castC(p,f){
  if(!readyC(p)||f!==chosen)return false
- const i=p.i,targets=[2,5,6].includes(i)?alive():[f],victim=forecast20(f).q||p
+ const i=p.i,targets=[2,5,6,7].includes(i)?alive():[f],victim=forecast20(f).q||p
  const hits=[],protectedC=f.cut20||f.recoverB
  // Commit everything here. Animation and sound never write to the combat state.
  chargeB[i]=0;active=null;casting=false;p.g=0;choose(f)
  const wasDead=team.find(q=>!q.hp)
  const heal=(q,d)=>{let n=Math.min(d,maxLife(q.i)-q.hp);if(n>0){q.hp+=n;hits.push([q,-n])}}
  for(const q of targets){
-  let d=[94,48,72,88,115,87,99][i]+power(i)
+  let d=[94,48,72,88,115,87,99,72+9*(p.evoT||0)][i]+power(i)
   if(i===0||i===5||i===6)q.guard=false
   if(i===2&&q.mark){d+=60;q.mark=false}
   if(q.guard){d=Math.ceil(d/2);q.guard=false}
@@ -93,8 +94,9 @@ function castC(p,f){
   for(let u of team)if(u.hp)heal(u,Math.ceil(hits[0][1]*.3))
  }
  if(i===5)interceptC=p
+ if(i===7){p.evoT=0;for(const u of living24())heal(u,30);voiceT(7)}
  if(i===6){callMetal(9);p.load26=100;for(let u of alive())advance24(u,-35)}
- anim={p,q:f,d:hits.find(([u])=>u===f)[1],hits,name:sigNames[i].toUpperCase(),sig:true,victim,revived:i===1?wasDead:null,time:t,len:(reduce?1.2:2.48)/(fastC?2:1),logged20:true}
+ anim={p,q:f,d:hits.find(([u])=>u===f)[1],hits,name:sigNames[i].toUpperCase(),sig:true,victim,revived:i===1?wasDead:null,time:t,len:(reduce?1.2:i===7?4:2.48)/(fastC?2:1),logged20:true}
  record20(anim)
  ui(p.n+'  /  '+anim.name, hits.map(([u,d])=>u.n+' '+(d<0?'+':'−')+Math.abs(d)).join('   •   '))
  return true
@@ -107,7 +109,7 @@ function playC(i){
  if(mode!=='title'&&demoC<0)return
  sigLab.close();silence();reset();party=makeParty14()
  const line=[i,...[0,1,2,3,4,5].filter(k=>k!==i)].slice(0,4)
- Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:i===6,order:line})
+ Object.assign(flags,{orra:true,senn:true,kesh:true,atlas:true,briggs:i===6,nyr:i===7,order:line})
  kit=2;boost=0;route='';demoC=i;drill20=true;packB=false
  conflict('',[4,9,11]);let f=foes[1]
  for(let u of foes){u.hp=u.max=180;u.mark=i===2;u.guard=i===5||i===6}
@@ -118,11 +120,11 @@ function playC(i){
 }
 function finishC(){
  let i=demoC;mode='dead'
- ui(sigNames[i].toUpperCase()+' / '+(i+1)+' OF 7',sigInfo[i],['Next ›',()=>playC((i+1)%7)],['Replay',()=>playC(i)],['Choose crew',()=>{end20();labC()}],['Title',end20])
+ ui(sigNames[i].toUpperCase()+' / '+(i+1)+' OF 8',sigInfo[i],['Next ›',()=>playC((i+1)%8)],['Replay',()=>playC(i)],['Choose crew',()=>{end20();labC()}],['Title',end20])
 }
 $('#openC').onclick=labC
 $('#leaveC').onclick=()=>sigLab.close()
-for(let i=0;i<7;i++){
+for(let i=0;i<8;i++){
  let e=document.createElement('button'),n=makeParty14()[i].n
  e.style.setProperty('--hue',swatches[i])
  e.innerHTML='<strong>'+(i+1)+' / '+n+'</strong><span>'+sigNames[i]+'</span>'

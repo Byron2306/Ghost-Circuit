@@ -45,12 +45,12 @@ function lostB24(id){
  return j==null?'':' ◆ '+names24[i]+' / '+itemB24(i,j)+' • Legends'
 }
 function unlockB24(i,j){
- const type=['MECH','MECH','PSI','PSI','BIO','MECH','MECH'][i]
+ const type=['MECH','MECH','PSI','PSI','BIO','MECH','MECH','BIO'][i]
  const kills=roster.reduce((n,u)=>n+(traitD({kind:u,typeB:earlyType24(u.id)})===type?Number(flags['kill'+u.id])||0:0),0)
  const lv=[3,7,5,12][j],tier=[1,3,2,3][j],rank=equip[i][j<2?0:1],need=[3,6,4,10][j]
  const z=[1,3,2,4][j],cache=points[z].find(v=>v[3]===stashB24(i,j))
  const ready=j<2&&awakeH(2*i+j)||flags[stashB24(i,j)]||done22(i)||level()>=lv||rank>=tier||kills>=need
- return {ready,hint:'Lv '+lv+' or '+(j<2?'weapon':'armour')+' T'+tier+' or '+type+' kills '+Math.min(kills,need)+'/'+need+' • Stash in '+names[z]+' ('+cache[0]+', '+cache[1]+')'}
+ return {ready,hint:'Lv '+lv+' or '+(j<2?'weapon':'armour')+' T'+tier+' or '+type+' kills '+Math.min(kills,need)+'/'+need+(cache?' • Stash in '+names[z]+' ('+cache[0]+', '+cache[1]+')':'')}
 }
 function startB24(p){
  p.relic24=real22()?gearB24(p.i):0
@@ -65,6 +65,7 @@ function baseB24(p,q,n,d){
  if(!p.relic24||!foes.includes(q))return d
  const w=armB24(p)
  if(n==='STRIKE'){
+  if(p.i===7&&w===0)d+=10
   if(w===0&&p.i===6)d+=12
   if(w===1&&p.i===1)q.guard=false
   if(w===0&&p.i===4&&q.hp<q.max/2)d+=12
@@ -86,7 +87,9 @@ function procB24(p,n,q){
  }
  if(w===1&&p.i===0&&n==='BREACH')advance24(q,-15)
  if(w===1&&p.i===4&&n==='REND')for(const u of living24())u.poison=0
+ if(p.i===7&&w===1&&n==="STRIKE")heal24(weakB24(),12)
  if(!pairB24(p))return
+ if(p.i===7)ward24(p,10)
  if(n==='STORM')pulse=Math.min(4,pulse+1)
  for(const u of living24()){
   if(n==='PATCH')ward24(u,10)
@@ -104,6 +107,8 @@ function primeB24(p,e){
 }
 function resonateB24(link,p,e,hit){
  switch(link.id){
+ case 14:alive().forEach(u=>u.mark=true);break
+ case 15:living24().forEach(u=>advance24(u,16));break
  case 12:if(e.hp)hit(e,27,true,true);break
  case 13:living24().forEach(u=>advance24(u,15));break
  case 0:if(e.hp)hit(e,23,false,true);break
@@ -121,6 +126,7 @@ function resonateB24(link,p,e,hit){
 const forge24=$('#forge24'),coloursB24=['#ff81ad','#ffd65d','#d2a8ff','#75ebff','#9df580','#ff995c']
 let forgeHero=0,forgeDemo=false,forgeDraft=[],forgeSide=[],forgeFromTree=false,trialGear=[]
 function iconB24(i,j){
+ if(i===7)return '<div class="iconB24" style="font-size:32px;color:cyan">'+["♆","✧","♛","⚓"][j]+"</div>"
  if(i===6)return '<div class="iconB24" style="background-image:url(&quot;'+gearArt26.src+'&quot;);background-size:200% 200%;background-position:'+j%2*100+'% '+(j>>1)*100+'%"></div>'
  return '<div class="iconB24" style="background-image:url(&quot;'+relicArt.src+'&quot;);background-position:'+i*20+'% '+[0,33,65,98][j]+'%"></div>'
 }

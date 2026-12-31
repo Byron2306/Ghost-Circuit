@@ -118,7 +118,7 @@ function board27(){
  ...sites27.map(([name,z],i)=>[(done27(f,i)?'✓ ':'')+name,()=>{
   if(!w.sim&&district()!==z){cityDock(z);mode='crown27'}
   w.i=i;contact27()
- }]),['Undertow',den27],['Intel',intel27],[w.sim?'Title':'Streets',close27])
+ }]),['Undertow',den27],['Intel',intel27],[w.sim?'Title':'Streets',close27],[f.nyr?'Nýr • Replay':'Nýr • Auction',()=>sceneT(0)])
 }
 function contact27(){
  let w=op27,[z,,name,n,msg,,,a,b]=sites27[w.i],d=done27(w.f,w.i)
@@ -318,6 +318,7 @@ function drone27(x,y,col){
  rect(x-5,y-5,10,11,navy27);rect(x-3,y-3,6,5,col);rect(x-1,y-2,2,2,'white')
 }
 function draw27(){
+ if(op27.page==="tide")return drawT()
  const w=op27,{page:p,f,i}=w,a=sites27[i],h=heat27(f),ink=[mint27,'#ff994e','#c194ff'][i]
  rect(0,0,480,270,navy27)
  function bar(){
@@ -414,6 +415,7 @@ function draw27(){
 }
 function key27(e){
  let k=e.key.toLowerCase(),w=op27
+ if(w.page==='tide'&&k==='escape'){silence();board27();return true}
  if(k==='r'&&w.page==='floor'){if(!e.repeat)$('nav').children[5].click();return true}
  if(k==='escape'){if(w.page==='verdict')return true;if(w.page==='board')close27();else if(w.second&&['pick','lock'].includes(w.page))floor27();else board27();return true}
  if(w.page!=='floor')return false

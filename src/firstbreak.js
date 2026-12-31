@@ -4,7 +4,7 @@ let firstB=false,chargeB=[0,0],offerB=null,packB=false
 const earlyType24=id=>[1,3,10,14,16,17,19].includes(id)?'PSI':[0,2,6,7,8,9,20,21,22,23].includes(id)?'BIO':'MECH'
 function beginB(){
  firstB=drill20||(!mission&&!postal&&zone<=5&&(!wild||foes.every(u=>u.kind.id<24)))
- chargeB=Array(7).fill(drill20?2:1);offerB=null;planC=null;interceptC=null
+ chargeB=Array(8).fill(drill20?2:1);offerB=null;planC=null;interceptC=null
  for(let u of team)u.wardC=false
  fareButton.hidden=!firstB
  for(let f of foes){

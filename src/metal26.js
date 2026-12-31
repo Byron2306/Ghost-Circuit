@@ -58,7 +58,7 @@ echoesH.push(['A tray of wedding rings.','The sorter asks for a thumb.','Piece r
 duetsD.push([ 'THE PICKER|Agent Briggs. Your replacement hands are ready.', 'BRIGGS|Stand clear.' ],['BAILIFF ZERO|Everything behind you belongs to Crown.', 'BRIGGS|Get behind me.' ])
 function metalBanner26(l){
  rect(0,39,480,175,'#061225ed')
- bustC(6,118,40,166,1);bustC(l.ids[1],362,40,166,1)
+ bustC(l.ids[0],118,40,166,1);bustC(l.ids[1],362,40,166,1)
  rect(0,169,480,47,dark);txt(l.crew,240,185,10,aqua)
  txt(l.name.toUpperCase(),240,206,17,amber26)
 }

@@ -7,6 +7,7 @@ const arrivals=['{{assets/29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 function voice8(i,j){let cuts=[0,4.78,10.83,15.28,19.32,22.75,26.32];if(j<0)return silence();if(!i)return playRole18('KESH',shipLines[0][j]);clip7(arrivals[0],cuts[j],cuts[j+1]-.015)}
 function quote(i,j){return shipRoles[i]+'|'+shipLines[i][j]}
 function draw8(i,x,y,w,k=0){
+if(i===7)return bowlT(x,y,w,k)
 if(i===6)return rig26(x,y,w,k)
 let start=[0,443,810,1330,1774],a=start[k],b=start[k+1],h=443
 c.drawImage(recruits,a,(i-4)*h,b-a,h,Math.round(x-w/2),Math.round(y-w+2*Math.sin(t*4)),w,w)}

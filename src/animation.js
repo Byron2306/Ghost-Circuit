@@ -41,7 +41,7 @@ if(a?.name==='INTERRUPTED'){
  }
  rect(x-44,y-11,88,21,dark);txt('B R E A K',x,y+4,13,aqua)
 }else if(a?.rig!=null){supportFX26(a)}else if(a){
-let {p,q,d,name}=a,x=q.x,y=q.y-(q===enemy?62:37),col=d<0?aqua:p===enemy?pink:[aqua,gold,'#cd8dff','#dd85ff','#76ffb8','#ff8855'][p.i]
+let {p,q,d,name}=a,x=q.x,y=q.y-(q===enemy?62:37),col=d<0?aqua:p===enemy?pink:[aqua,gold,'#cd8dff','#dd85ff','#76ffb8','#ff8855',gold,aqua][p.i]
 c.save();c.globalCompositeOperation='lighter'
 if(a.fare){c.globalCompositeOperation="source-over";returnArtB(a,r)}else if(a.hits)spellFx(a,r);else if(p!==enemy&&p.i===3&&d>=0)psiFX(a,r);else if(d<0){
 for(let u of team)if((name==='PATCH'&&u.hp)||q===u){

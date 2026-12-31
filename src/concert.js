@@ -138,6 +138,7 @@ function sceneD(a,s,x,y){
  }
 }
 function soundD(a){
+ if(a.link.k===14)return soundTickC(a)
  if(a.link.k>=8)return metalSound26(a)
  const r=(t-a.time)/a.len,k=a.link.k,z=a.len/(a.link.cost===3?3.4:2.8)
  for(let [j,at] of [0,.12,.285,.44,.56,.68].entries()){

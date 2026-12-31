@@ -83,7 +83,7 @@ function options24(p){
 function cast24(p){
  const id=path24(p),row=paths24[id],on=b=>!!(p.spec24&b)
  if(!row||active!==p||p.mp<2||anim)return
- const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10,13].includes(id)
+ const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10,13,15].includes(id)
  active=null;p.mp-=2;p.g=0
  const link=primeB24(p,e),targetCount=alive().length
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
@@ -94,6 +94,8 @@ function cast24(p){
  }
  const veil=n=>pulse=Math.min(4,pulse+n)
  switch(id){
+ case 14:for(const u of alive()){hit(u,34+(on(8)?10:0));seedT(u,on(32)?3:2);if(on(16))advance24(u,-18)}break
+ case 15:for(const u of living24()){heal24(u,on(8)?40:26);if(on(16))ward24(u,16);u.poison=0}if(on(32))veil(1);break
  case 12:hit(e,54+Math.floor(p.load26/2),true);p.load26=wear26(p.load26);if(on(8))advance24(e,-30);if(on(32))for(let u of alive())if(u!==e)hit(u,40,true);break
  case 13:p.load26=100;for(let u of living24())ward24(u,26);if(on(8))veil(1);if(on(32))interceptC=p;break
  case 0:hit(e,58+(e.mark?22:0),on(8));if(!e.hp&&on(32)){p.mp=3;p.g=65}break
@@ -143,7 +145,7 @@ const tree24=$('#tree24'),names24=makeParty14().map(p=>p.n)
 function open24(i=0,again=false){
  if(tour21||!['title','walk','crew'].includes(mode)||document.querySelector('dialog[open]'))return
  keys={};preview24=mode==='title'
- available24=preview24?[0,1,2,3,4,5,6]:members().map(u=>u.i)
+ available24=preview24?[0,1,2,3,4,5,6,7]:members().map(u=>u.i)
  hero24=available24.includes(i)?i:0
  if(!again){
   trialGear=[];draft24=names24.map((_,j)=>preview24?0:mask24(j))
@@ -204,7 +206,7 @@ tree24.onclick=e=>{
 function trial24(){
  if(!preview24||!draft24[hero24])return
  tree24.close();reset();lab24=true;party=makeParty14();xp=1100;kit=3;route='';boost=0
- flags={orra:true,senn:true,kesh:true,atlas:true,briggs:hero24===6,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
+ flags={orra:true,senn:true,kesh:true,atlas:true,briggs:hero24===6,nyr:hero24===7,order:[hero24],[slotB24(hero24)]:trialGear[hero24]||0,[key24(hero24)]:draft24[hero24]}
  pending=[15,5,2].map(i=>({...roster[i],hp:480}));wild=pending[0];battle(5);team[0].g=100;score()
 }
 function exit24(){

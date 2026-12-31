@@ -2,6 +2,7 @@
 const strip20=$('#intents'),log20=$('#log20')
 let drill20=false,events20=[],before20=new Map(),start20=0
 function forecast20(f){
+ if(f.rewindT&&!f.cut20){let q=living24()[0];return {big:false,q,move:f.rewindT===2?"FLOP":"THROW ROCK",target:q?.n||"—"}}
  if(hunt24)return forecastH(f)
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
  let q=live[(f.count+(f.slot||0))%live.length]
@@ -15,7 +16,7 @@ function forecast20(f){
 }
 function begin20(){
  begin26()
- domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
+ domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();beginT();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
  foes.forEach((f,i)=>{
   let b=document.createElement('button');b.onclick=()=>{if(mode==='battle'&&active&&!anim){switchTo(f);show20()}}
@@ -42,7 +43,7 @@ function show20(){
 }
 function record20(a){
  if(post26&&team.includes(a.p))post26.wait=false
- cueE(a);resolveB(a)
+ cueE(a);resolveT(a);resolveB(a)
  const changes=[]
  for(const u of [...team,...foes]){
   const diff=u.hp-before20.get(u)

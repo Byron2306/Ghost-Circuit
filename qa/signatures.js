@@ -3,11 +3,11 @@
  const report=[]
  function ok(v,k){if(!v)throw Error(k+' '+mode+' '+$('b').innerText);report.push(k)}
  function next(){for(let k=0;k<500&&!active&&mode==='battle';k++){t+=.05;tick(.05)}}
- for(let i=0;i<7;i++)for(let speed of [false,true])for(let low of [false,true]){
+ for(let i=0;i<8;i++)for(let speed of [false,true])for(let low of [false,true]){
   title();fastC=speed;reduce=low;playC(i)
   const a=anim,f=foes[1],n=a.name+' '+speed+' '+low
-  ok(a.p.i===i&&a.len===(low?1.2:2.48)/(speed?2:1)&&chargeB[i]===0,n+' cost')
-  ok([f.mark&&f.cut20,a.revived?.hp===Math.ceil(maxLife(0)/2),foes.every(q=>!q.mark&&q.hp<60),!f.g&&a.victim.wardC,!f.g&&team.every(q=>q.hp>maxLife(q.i)*.58),interceptC===a.p&&foes.every(q=>!q.guard&&q.hp<100),a.p.load26===100&&f.g===49&&foes.every(q=>!q.guard&&q.hp<100)][i],n+' effect')
+  ok(a.p.i===i&&a.len===(low?1.2:i===7?4:2.48)/(speed?2:1)&&chargeB[i]===0,n+' cost')
+  ok([f.mark&&f.cut20,a.revived?.hp===Math.ceil(maxLife(0)/2),foes.every(q=>!q.mark&&q.hp<60),!f.g&&a.victim.wardC,!f.g&&team.every(q=>q.hp>maxLife(q.i)*.58),interceptC===a.p&&foes.every(q=>!q.guard&&q.hp<100),a.p.load26===100&&f.g===49&&foes.every(q=>!q.guard&&q.hp<100),foes.every(q=>q.hp===108)&&a.p.evoT===0][i],n+' effect')
   let before=foes.map(q=>q.hp).join()
   confirmC();castC(a.p,f);next()
   ok(mode==='dead'&&events20.length===1&&before===foes.map(q=>q.hp).join(),n+' once')

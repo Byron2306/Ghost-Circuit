@@ -18,7 +18,7 @@ function applyMix23(){
  if(mode==='opening')theme19.volume=opts23.music*.67
 }
 function balance23(dt){
- const v=opts23.music*.5*(playing?opts23.duck:1)
+ const v=opts23.music*.5*(playing?opts23.duck:humming28?.24:1)
  for(let a of songs)if(!a.paused||a===songs[current]){
   let d=v-a.volume
   if(Math.abs(d)>.0001)a.volume=Math.max(0,Math.min(1,a.volume+d*Math.min(1,dt*(d<0?25:4))))

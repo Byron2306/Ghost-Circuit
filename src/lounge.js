@@ -69,7 +69,7 @@ function lineup(pick=-1){
  ui('FORMATION  /  '+(pick<0?'SELECT TWO TO SWAP':'SWAP '+party[pick].n+' WITH…'),'First four fight. Reserves assist once. Briggs can operate his rig repeatedly from reserve. Duets need both partners up front and 2 Resonance each.',...list.map((p,j)=>[(j<4?'◆ ':'◇ ')+p.n,()=>{if(pick<0)return lineup(p.i);let ids=list.map(q=>q.i),k=ids.indexOf(pick);[ids[k],ids[j]]=[ids[j],ids[k]];flags.order=ids;lineup()}]),['Done',walk])}
 function roster9(){
  rect(0,0,480,270,dark);txt('F I E L D   T E A M',240,24,13,aqua)
- squad().forEach((p,j)=>{let x=j<4?72+112*j:116+(j-4)*124,y=j<4?110:209
+ squad().forEach((p,j)=>{let x=j<4?72+112*j:72+(j-4)*112,y=j<4?110:209
  if(p.i>=4)draw8(p.i,x,y,78);else if(p.i===3)psi(0,x,y,78);else sprite(p.i,x,y,72)
  txt(p.n,x,y+13,11,j<4?aqua:gold)})
  txt('R E S E R V E',240,147,10,gold)
@@ -81,7 +81,7 @@ function tactics9(p){
  if(q.i===3){pulse=Math.max(3,pulse);speak14(6)}
  if(q.i===0)enemy.mark=true
  if(q.i===4)enemy.guard=false
- act(enemy,[49,16,24,21,62,72][q.i]+boost,'ASSIST • '+q.n);anim.partner=q
+ act(enemy,[49,16,24,21,62,72,0,54][q.i]+boost,'ASSIST • '+q.n);anim.partner=q
  }])
  links9.forEach(([a,b,name],j)=>{
  if(!bonded(j)||used9.has(j)||![a,b].includes(p.i))return

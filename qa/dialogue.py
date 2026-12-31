@@ -13,6 +13,7 @@ def inventory(p):
    if m:trigger=f.stem+'.'+m[1]
    for n,msg in re.findall(r"""['"]([A-Z0-9][A-Z0-9 .-]{0,28})\|([^'"\n]+?)['"]""",line):
     rows.setdefault(n+'|'+msg,[]).append((ch,trigger))
+ if p.url.startswith("http"):p.evaluate("names=>window.assets16=names.map(n=>new URL('assets/'+n,location.href).href)",assets)
  data=p.evaluate("""texts=>{
  const old=clip7,orig=voices,labels={},put=(role,msg,tag)=>{labels[role+'|'+msg]=tag}
  for(let [n,msg,k] of rows23)put(n,msg,'R23-'+k)

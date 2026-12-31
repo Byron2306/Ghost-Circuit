@@ -48,10 +48,10 @@ if(!voices||!context())return
 for(let i=0;i<3;i++){swoop(330+i*10,615+i*12,.48,.041,i*.032);swoop(620+i*7,237,.52,.034,.16+i*.018)}
 }
 function selectHero(i=0){
-mode='gallery';playNight();gallery=(i+7)%7;silence()
-let names=['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS']
-if(!gallery)vexLine(0);else if(gallery===1)say('BIT',0);else if(gallery===2)say('ORRA',0);else if(gallery===3)introVoice?intro():speak14(10);else if(gallery===6)callMetal(3);else voice8(gallery-4,gallery===4?1:0)
-ui(names[gallery]+'  /  '+jobs[gallery],['“Name’s Vex. I fix things that don’t want to be fixed.”','“Good evening, passenger! Please fasten your organs.”','“You have her pulse. I can hear it through the steel.”',introVoice?'“I’m Senna. I used to take tickets on Pier Nine.”':'“Three moves ahead, Bit. Try to keep up.”','“I am Kesh, keeper of the garden.”','“Cargo unit Atlas reporting for duty.”','“Old rack and pinion. See that little brass pin? Pull it.”'][gallery],...names.map((n,j)=>[n,()=>selectHero(j)]),...(gallery===0?[['Voice reel',()=>audition16()]]:[]),...(gallery===3?[['Voice reel',()=>reel14()],['Custom intro',addVoice]]:[]),['Back',title])
+mode='gallery';gallery=(i+8)%8;silence();score()
+let names=['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS','NÝR']
+if(!gallery)vexLine(0);else if(gallery===1)say('BIT',0);else if(gallery===2)say('ORRA',0);else if(gallery===3)introVoice?intro():speak14(10);else if(gallery===6)callMetal(3);else if(gallery===7)voiceT(1);else voice8(gallery-4,gallery===4?1:0)
+ui(names[gallery]+'  /  '+jobs[gallery],['“Name’s Vex. I fix things that don’t want to be fixed.”','“Good evening, passenger! Please fasten your organs.”','“You have her pulse. I can hear it through the steel.”',introVoice?'“I’m Senna. I used to take tickets on Pier Nine.”':'“Three moves ahead, Bit. Try to keep up.”','“I am Kesh, keeper of the garden.”','“Cargo unit Atlas reporting for duty.”','“Old rack and pinion. See that little brass pin? Pull it.”','“I have held ten trillion lives. I will not be sold by the litre.”'][gallery],...names.map((n,j)=>[n,()=>selectHero(j)]),...(gallery===0?[['Voice reel',()=>audition16()]]:[]),...(gallery===3?[['Voice reel',()=>reel14()],['Custom intro',addVoice]]:[]),['Back',title])
 }
 function galleryArt(){
 let i=gallery,h=clr[i]
@@ -59,12 +59,12 @@ c.drawImage(cover,0,0,480,270);rect(0,0,480,270,'#040820eb')
 for(let j=0;j<6;j++)ring(121,137,48+j*12+Math.sin(t+j)*3,h+'4a',1)
 if(i>=4)draw8(i,118,223,184);else if(i===3)psi(3,118,226,193);else sprite(i,119,215,176)
 txt('0'+(i+1)+'   /   CREW FILE',242,54,11,h,'left')
-txt(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'][i],240,106,42,'white','left')
+txt(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS','NÝR'][i],240,106,42,'white','left')
 rect(242,119,199,2,h)
 txt(jobs[i],242,143,14,h,'left')
-txt(['Katana   /   Breach','Cannon   /   Patch','Rune rod   /   Storm','Mind Spike   /   Veil','Claws   /   Rend','Cannons   /   Salvo','Pistons   /   Ram'][i],242,175,12,'white','left')
-txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Chapter II • Bay 13'][i],242,202,11,gold,'left')
-if(i===3)txt(introVoice?'Local voice loaded':'Telepathic signal',242,221,10,h,'left')
+txt(['Katana   /   Breach','Cannon   /   Patch','Rune rod   /   Storm','Mind Spike   /   Veil','Claws   /   Rend','Cannons   /   Salvo','Pistons   /   Ram','Evolve   /   Devolve'][i],242,175,12,'white','left')
+txt(['Starting crew','Starting crew','Recruit at the temple','Recruit in Sable City','Peregrine • Seed Vault','Peregrine • Hangar 12','Chapter II • Bay 13','Glass Meridian • Auction'][i],242,202,11,gold,'left')
+txt('♫ '+crewTunes28[i],242,241,9,aqua,'left');if(i===3)txt(introVoice?'Local voice loaded':'Telepathic signal',242,221,10,h,'left')
 }
 function titleArt(){
 c.drawImage(cover,0,0,480,270)
@@ -78,7 +78,7 @@ if(Math.random()<.36)emit(Math.random()*480,267,Math.random()<.5?pink:aqua,1,1,t
 }
 themeBar()
 }
-const motes=[],swatches=['#4cf9ff','#ffc562','#9e94ff','#ff80ff','#62ffab','#fa7541','#ffbf58']
+const motes=[],swatches=['#4cf9ff','#ffc562','#9e94ff','#ff80ff','#62ffab','#fa7541','#ffbf58','#55eeff']
 function emit(x,y,col,n,power=1,up=false){
 if(reduce)return
 for(let i=0;i<n&&motes.length<118;i++){
@@ -91,7 +91,7 @@ if(mode==='battle'&&anim){
 let a=anim,f=(t-a.time)/a.len
 if(f>.08&&f<.38&&Math.random()<.6)emit(a.p.x,a.p.y-35,foes.includes(a.p)?pink:swatches[a.p.i],1,.5,true)}
 if(mode==='walk'&&walking&&Math.random()<dt*11)emit(camera()[0]+X*T,camera()[1]+Y*T+6,zone===4?'#cc88ff':aqua,2,.29)
-if(mode==='talk'&&Math.random()<dt*6)emit(240+Math.random()*140-70,210,swatches[['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'].indexOf(speaker)]||aqua,1,.6,true)
+if(mode==='talk'&&Math.random()<dt*6)emit(240+Math.random()*140-70,210,swatches[['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS','NÝR'].indexOf(speaker)]||aqua,1,.6,true)
 c.save();c.globalCompositeOperation='lighter'
 for(let i=motes.length-1;i>=0;i--){let p=motes[i];p.left-=dt
 if(p.left<=0){motes.splice(i,1);continue}

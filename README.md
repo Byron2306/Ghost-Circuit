@@ -1,3 +1,17 @@
+# Ghost Circuit R28 • The Long Way Home
+
+[Play on GitHub Pages](https://byron2306.github.io/Ghost-Circuit/index.html)
+
+Tap the title artwork or press T if autoplay is blocked. Meet the crew previews all eight themes, including Nýr. The same tracks follow crew inspection, quarters and personal missions. Complete Vex’s cabin story and return to the deck for The First Lullaby. Leave Music and Voice enabled to hear her occasional synthesized humming in quiet areas. The fourth fragment unlocks after Chapter VI.
+
+Bad Odds, Good Company plays during ordinary encounters. Hostile Takeover covers bosses and legendary hunts. Nobody Takes My Children follows The Promise in Chapter VI, with an extended combat loop and the return of the lullaby at the midpoint transition. The prologue keeps its synchronized score.
+
+Build both the web entry and standalone R28 with `python build.py`. Run `python qa/music28.py URL` against a server supporting HTTP range requests to exercise playback. Set CHROME to a local Chromium executable if needed.
+
+## R27T • The Sovereign Tide
+
+Press R in Glass Meridian and pick Nýr’s auction to recruit him. The title-screen rehearsal does not change saves.
+
 # Ghost Circuit R27A + R27B • Corporate Occupation
 
 Press **R** or choose **Crown** in Glass Meridian to use the resistance network. At the title, R runs a separate rehearsal with all seven operators. The campaign uses the crew you have recruited. No new game required.

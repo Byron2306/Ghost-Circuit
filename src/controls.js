@@ -73,7 +73,7 @@ onkeydown=e=>{
  if(!document.querySelector('dialog[open]')&&e.key.toLowerCase()==='j'&&!e.repeat){menuD();return}
  if(sigPanel.open||sigLab.open){
   if(e.repeat){e.preventDefault();return}
-  if(sigLab.open&&/^[1-7]$/.test(e.key)){e.preventDefault();playC(+e.key-1)}
+  if(sigLab.open&&/^[1-8]$/.test(e.key)){e.preventDefault();playC(+e.key-1)}
   else if(sigPanel.open&&e.key==='Enter'&&planC&&!e.target.matches('.speedC,#sigBack')){e.preventDefault();confirmC()}
   return
  }
@@ -85,7 +85,7 @@ onkeydown=e=>{
  if(!log20.open&&mode==='battle'&&firstB&&e.key.toLowerCase()==='b'){if(!e.repeat)previewB();return}
  if(log20.open){if(e.key.toLowerCase()==='l'&&!e.repeat)log20.close();return}
 if(!e.repeat&&e.key.toLowerCase()==='l'&&(mode==='battle'||mode==='walk'&&events20.length)){open20();return}
-if(mode==='title'&&!e.repeat&&e.key==='0'){practice20();return}if(e.target===gain18&&e.key.startsWith('Arrow'))return;let k=e.key.toLowerCase();if(mode==='opening'&&['escape',' ','p'].includes(k)){e.preventDefault();if(!e.repeat)k==='escape'?finish19():pause19();return}if(e.target===expand16&&(k===' '||k==='enter')&&e.target.matches(':focus-visible'))return;if(k==='r'&&mode==='walk'&&pier15()){if(!e.repeat)shift15();return}if(['enter',' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();if(inTitle()&&k==='t'){if(!e.repeat)toggleNight();return}if(mode==='gallery'&&['arrowright','arrowleft','escape'].includes(k)){if(!e.repeat)k==='escape'?title():selectHero(gallery+(k==='arrowright'?1:-1));return}
+if(mode==='title'&&!e.repeat&&e.key==='0'){practice20();return}if(e.target===gain18&&e.key.startsWith('Arrow'))return;let k=e.key.toLowerCase();if(mode==='opening'&&['escape',' ','p'].includes(k)){e.preventDefault();if(!e.repeat)k==='escape'?finish19():pause19();return}if(e.target===expand16&&(k===' '||k==='enter')&&e.target.matches(':focus-visible'))return;if(k==='r'&&mode==='walk'&&pier15()){if(!e.repeat)shift15();return}if(['enter',' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();if(mode==='gallery'&&k==='t'){if(!e.repeat)$('#music').click();return}if(inTitle()&&k==='t'){if(!e.repeat)toggleNight();return}if(mode==='gallery'&&['arrowright','arrowleft','escape'].includes(k)){if(!e.repeat)k==='escape'?title():selectHero(gallery+(k==='arrowright'?1:-1));return}
 if(mode==='battle'&&active&&['arrowleft','arrowright','t'].includes(k)){if(!e.repeat)cycle(k==='arrowleft'?-1:1);return}if(!e.repeat&&k==='c'&&mode==='walk'){crew();return}
 if(mode==='battle'&&casting&&k==='escape'){commands(active);return}
 if(k==='0'&&mode==='walk'&&!e.repeat){$('nav').children[9]?.click();return}if(k==='0'&&mode==='vault'){$('nav').children[9]?.click();return}if(k==='0'&&mode==='transit'){$('nav').children[9]?.click();return}if(k==='0'&&mode==='battle'){$('nav').children[9]?.click();return}
@@ -96,4 +96,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R27AB  •  CORPORATE OCCUPATION','R • Crown   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R28  •  THE LONG WAY HOME','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27])}

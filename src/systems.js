@@ -7,7 +7,7 @@ function reel14(j=10){
  ui('SENNA  /  PSIONIC    ◆    '+(j+1)+' OF 11','“'+speech14[j][2]+'”',['◀',()=>reel14((j+10)%11)],['Replay',()=>reel14(j)],['▶',()=>reel14((j+1)%11)],['Crew',()=>selectHero(3)],['Title',title])
 }
 const mod14=i=>flags['mod14'+i]||0
-const speed14=i=>[38,35,31,34,40,26,29][i]+[0,6,-3,0][mod14(i)]
+const speed14=i=>[38,35,31,34,40,26,29,33][i]+[0,6,-3,0][mod14(i)]
 const mods14=['Standard','Reflex','Bulwark','Grounded']
 function tune14(){
  let i=members()[sel].i;mode='module'

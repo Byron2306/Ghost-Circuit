@@ -387,6 +387,7 @@ for(const [key,rows] of Object.entries(roleCues18)){
  for(const [a,b,msg] of rows)cueIndex18.set(key18(role,msg),[roleAudio18[key],a-.26,b+.30])
 }
 function playRole18(n,msg){
+ if(n==="NÝR")glubT()
  if(['OTHER SENNA','ELEVEN','LEFT EAR','RIGHT EAR'].includes(n))n='SENNA'
  let cue=cueIndex18.get(key18(n,msg))
  if(!cue)return false
