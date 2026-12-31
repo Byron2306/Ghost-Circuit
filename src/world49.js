@@ -31,6 +31,7 @@ function visitor49(){
  return i<0||tour21?null:[stops49[i][1],stops49[i][2],166,'fare49_'+i,i]
 }
 function drawVisitor49(p,x,y){
+ if(p[5]){walker21({id:p[5].sprite,step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y);txt(p[5].name,x,y-43,10,aqua);return}
  const i=p[4],live=i===next49(),col=live?gold:aqua
  glowC(x,y-14,29,col,.24)
  walker21({id:stops49[i][3],step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y)
@@ -176,7 +177,8 @@ function world49(rail,title,card,launch,redraw){
  }
  const galaxy=galaxy50()
  card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
- for(const r of galaxy.regions)card(r.name,r.condition+' • '+r.age+' epochs since arrival','REGIONAL STATE')
+ for(const r of settlement50())card(r.name,r.condition+' • '+r.age+' epochs since arrival • '+['Initial','Relief station','Outpost','Established hub'][r.stage],'REGIONAL STATE')
+ for(const r of travellers50())card(r.name,r.job+' • '+regions50[r.region],'TRAVELLING CIVILIAN')
  const rows=history49(flags)
  if(rows.length)for(const [k,v] of rows.reverse())card(k,v,'WORLD RECORD')
  else card('First shift','Decisions from your campaign will appear here.')
@@ -212,4 +214,59 @@ function galaxy50(f=flags){
  f.home29?'Homeward signal':f.mother29?'MOTHER awakened':'Uncharted'
  ]
  return {clock,regions:regions50.slice(0,ch).map((name,i)=>({name,condition:conditions[i],age:Math.max(0,clock-i)}))}
+}
+
+// R34B.2: deterministic civilian migration, independent of Long Fare actors.
+const routes50=[
+ ['Iona','Relief courier',1,[0,1,2,3,4,5]],
+ ['Tavi','Salvage merchant',9,[1,2,3,4,5]],
+ ['Merrin','Pilgrim',4,[0,2,4,5]]
+]
+function travellers50(f=flags){
+ const g=galaxy50(f)
+ return routes50.map(([name,job,sprite,route],i)=>{
+  const open=route.filter(r=>r<g.regions.length)
+  const region=open.length?open[(g.clock+i)%open.length]:-1
+  return {name,job,sprite,region}
+ }).filter(r=>r.region>=0)
+}
+function migrants50(){
+ if(tour21||indoors33())return []
+ const i=stops49.findIndex(s=>s[0]===zone)
+ if(i<0)return []
+ const [_,x,y]=stops49[i]
+ const occupied=points[zone].map(p=>p.slice(0,2).join(','))
+ occupied.push([x,y].join(','))
+ const spots=[]
+ for(const [dx,dy] of [[2,0],[-2,0],[0,-2],[2,-2],[-2,-2],[0,2]]){
+  const a=x+dx,b=y+dy
+  if([1,2,3,6].includes(tile(a,b,zone))&&!occupied.includes([a,b].join(',')))spots.push([a,b])
+ }
+ return travellers50().filter(r=>r.region===i).slice(0,spots.length).map((r,j)=>[...spots[j],166,'migrant50_'+j,7+j,r])
+}
+function migrantTalk50(r){
+ const condition=galaxy50().regions[r.region].condition
+ mode='fare49'
+ ui(r.name,r.job+' • '+condition+'. '+({Iona:'The relief ships follow the lights. I carry the names of everyone still waiting.',Tavi:'Every port has something another port needs. Even the broken ones.',Merrin:'I used to follow the gods. Now I follow the people who survived them.'}[r.name]),['Back',walk])
+}
+
+// Settlement dressing follows signed decisions and elapsed campaign epochs.
+function settlement50(f=flags){
+ const g=galaxy50(f)
+ return g.regions.map((r,i)=>({ ...r,stage:Math.min(3,Math.floor(r.age/2)+(i===0&&f.grid33===4||i===3&&fare49(3,f)?1:0))}))
+}
+function drawSettlement50(ox,oy){
+ if(tour21||indoors33())return
+ const i=stops49.findIndex(s=>s[0]===zone),r=settlement50()[i]
+ if(!r||!r.stage)return
+ const [,x,y]=stops49[i],a=ox+x*T,b=oy+y*T+10
+ if(a< -100||a>580||b< -100||b>370)return
+ const col=['#68d8d0','#e9c77b','#c7a3ff'][r.stage-1]
+ for(let j=0;j<r.stage;j++){
+  const u=a-42+j*28,v=b-25
+  rect(u,v,19,15,'#18283e');rect(u,v,19,3,col)
+  rect(u+3,v+5,5,5,col);rect(u+11,v+5,5,5,'#53677b')
+  rect(u+7,v+15,5,3,'#101929')
+ }
+ txt(['','RELIEF','OUTPOST','HUB'][r.stage],a,b-50,9,col)
 }

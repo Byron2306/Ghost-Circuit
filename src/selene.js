@@ -22,7 +22,7 @@ if(points[0].some(p=>dist(p,[a,b])<2.6))return 6
 let v=Math.sin(a*.49)+Math.cos(b*.71)+Math.sin(a*.35+b*.62)
 return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
-function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);return ps}
+function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);ps.push(...migrants50());return ps}
 function label(p){if(p[2]===166)return stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
 function reset(){car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
@@ -40,7 +40,7 @@ function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'Sout
 function change(z){if(z===1&&indoors33())return leave33();annex33=0;effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
 refresh();if(spot21)return take21(spot21);if(!near)return
-if(near[2]===166)return visitorTalk49(near[4]);let id=near[3];if(typeof id==='number')return change(id)
+if(near[2]===166)return near[5]?migrantTalk50(near[5]):visitorTalk49(near[4]);let id=near[3];if(typeof id==='number')return change(id)
 if(String(id).startsWith('ark43_'))return visit43(+id.slice(6))
 if(String(id).startsWith('sx'))return inspect33(id)
 if(zone===1&&String(id).startsWith('fuse33'))return use33(Number(id.slice(-1)))

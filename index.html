@@ -552,7 +552,7 @@ if(points[0].some(p=>dist(p,[a,b])<2.6))return 6
 let v=Math.sin(a*.49)+Math.cos(b*.71)+Math.sin(a*.35+b*.62)
 return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
-function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);return ps}
+function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);ps.push(...migrants50());return ps}
 function label(p){if(p[2]===166)return stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
 function reset(){car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
@@ -570,7 +570,7 @@ function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'Sout
 function change(z){if(z===1&&indoors33())return leave33();annex33=0;effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
 refresh();if(spot21)return take21(spot21);if(!near)return
-if(near[2]===166)return visitorTalk49(near[4]);let id=near[3];if(typeof id==='number')return change(id)
+if(near[2]===166)return near[5]?migrantTalk50(near[5]):visitorTalk49(near[4]);let id=near[3];if(typeof id==='number')return change(id)
 if(String(id).startsWith('ark43_'))return visit43(+id.slice(6))
 if(String(id).startsWith('sx'))return inspect33(id)
 if(zone===1&&String(id).startsWith('fuse33'))return use33(Number(id.slice(-1)))
@@ -731,6 +731,7 @@ if(orchard()&&!tour21)skin45(ox,oy)
 if(cathedral()&&!tour21)lantern46(ox,oy)
 if(pier15()&&!tour21)field47(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
+drawSettlement50(ox,oy)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue
 let w=k>19?62:typeof id==='number'?62:35
 if(k===166)drawVisitor49(p,a,b);else if(k===165)prop47(copper15()?1:5,a,b,47);else if(k===164)prop47(4,a,b,64);else if(k===163)saint46(7,a,b,49);else if(k===162)saint46(4,a,b,67);else if(k===161)prop45(4,a,b,68);else if(k===160)prop44(4,a,b,62);else if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
@@ -5392,7 +5393,7 @@ function lanes21(){
  if(local21===zone)return
  local21=zone;actors21=[]
  if(!city21())return
- let keep=points[zone].slice(),i=index21();if(visitor49())keep.push(visitor49())
+ let keep=points[zone].slice(),i=index21();if(visitor49())keep.push(visitor49());keep.push(...migrants50())
  if(i>=0)keep.push(box21(i),drop21(i))
  let safe=(x,y)=>pass(x,y)&&keep.every(p=>Math.abs(p[0]-x)>2||Math.abs(p[1]-y)>2)
  let id=0
@@ -12265,6 +12266,7 @@ function visitor49(){
  return i<0||tour21?null:[stops49[i][1],stops49[i][2],166,'fare49_'+i,i]
 }
 function drawVisitor49(p,x,y){
+ if(p[5]){walker21({id:p[5].sprite,step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y);txt(p[5].name,x,y-43,10,aqua);return}
  const i=p[4],live=i===next49(),col=live?gold:aqua
  glowC(x,y-14,29,col,.24)
  walker21({id:stops49[i][3],step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y)
@@ -12410,7 +12412,8 @@ function world49(rail,title,card,launch,redraw){
  }
  const galaxy=galaxy50()
  card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
- for(const r of galaxy.regions)card(r.name,r.condition+' • '+r.age+' epochs since arrival','REGIONAL STATE')
+ for(const r of settlement50())card(r.name,r.condition+' • '+r.age+' epochs since arrival • '+['Initial','Relief station','Outpost','Established hub'][r.stage],'REGIONAL STATE')
+ for(const r of travellers50())card(r.name,r.job+' • '+regions50[r.region],'TRAVELLING CIVILIAN')
  const rows=history49(flags)
  if(rows.length)for(const [k,v] of rows.reverse())card(k,v,'WORLD RECORD')
  else card('First shift','Decisions from your campaign will appear here.')
@@ -12446,6 +12449,61 @@ function galaxy50(f=flags){
  f.home29?'Homeward signal':f.mother29?'MOTHER awakened':'Uncharted'
  ]
  return {clock,regions:regions50.slice(0,ch).map((name,i)=>({name,condition:conditions[i],age:Math.max(0,clock-i)}))}
+}
+
+// R34B.2: deterministic civilian migration, independent of Long Fare actors.
+const routes50=[
+ ['Iona','Relief courier',1,[0,1,2,3,4,5]],
+ ['Tavi','Salvage merchant',9,[1,2,3,4,5]],
+ ['Merrin','Pilgrim',4,[0,2,4,5]]
+]
+function travellers50(f=flags){
+ const g=galaxy50(f)
+ return routes50.map(([name,job,sprite,route],i)=>{
+  const open=route.filter(r=>r<g.regions.length)
+  const region=open.length?open[(g.clock+i)%open.length]:-1
+  return {name,job,sprite,region}
+ }).filter(r=>r.region>=0)
+}
+function migrants50(){
+ if(tour21||indoors33())return []
+ const i=stops49.findIndex(s=>s[0]===zone)
+ if(i<0)return []
+ const [_,x,y]=stops49[i]
+ const occupied=points[zone].map(p=>p.slice(0,2).join(','))
+ occupied.push([x,y].join(','))
+ const spots=[]
+ for(const [dx,dy] of [[2,0],[-2,0],[0,-2],[2,-2],[-2,-2],[0,2]]){
+  const a=x+dx,b=y+dy
+  if([1,2,3,6].includes(tile(a,b,zone))&&!occupied.includes([a,b].join(',')))spots.push([a,b])
+ }
+ return travellers50().filter(r=>r.region===i).slice(0,spots.length).map((r,j)=>[...spots[j],166,'migrant50_'+j,7+j,r])
+}
+function migrantTalk50(r){
+ const condition=galaxy50().regions[r.region].condition
+ mode='fare49'
+ ui(r.name,r.job+' • '+condition+'. '+({Iona:'The relief ships follow the lights. I carry the names of everyone still waiting.',Tavi:'Every port has something another port needs. Even the broken ones.',Merrin:'I used to follow the gods. Now I follow the people who survived them.'}[r.name]),['Back',walk])
+}
+
+// Settlement dressing follows signed decisions and elapsed campaign epochs.
+function settlement50(f=flags){
+ const g=galaxy50(f)
+ return g.regions.map((r,i)=>({ ...r,stage:Math.min(3,Math.floor(r.age/2)+(i===0&&f.grid33===4||i===3&&fare49(3,f)?1:0))}))
+}
+function drawSettlement50(ox,oy){
+ if(tour21||indoors33())return
+ const i=stops49.findIndex(s=>s[0]===zone),r=settlement50()[i]
+ if(!r||!r.stage)return
+ const [,x,y]=stops49[i],a=ox+x*T,b=oy+y*T+10
+ if(a< -100||a>580||b< -100||b>370)return
+ const col=['#68d8d0','#e9c77b','#c7a3ff'][r.stage-1]
+ for(let j=0;j<r.stage;j++){
+  const u=a-42+j*28,v=b-25
+  rect(u,v,19,15,'#18283e');rect(u,v,19,3,col)
+  rect(u+3,v+5,5,5,col);rect(u+11,v+5,5,5,'#53677b')
+  rect(u+7,v+15,5,3,'#101929')
+ }
+ txt(['','RELIEF','OUTPOST','HUB'][r.stage],a,b-50,9,col)
 }
 // One modal shell, sharing live campaign values with the field and combat.
 const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System','World']

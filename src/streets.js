@@ -6,7 +6,7 @@ function lanes21(){
  if(local21===zone)return
  local21=zone;actors21=[]
  if(!city21())return
- let keep=points[zone].slice(),i=index21();if(visitor49())keep.push(visitor49())
+ let keep=points[zone].slice(),i=index21();if(visitor49())keep.push(visitor49());keep.push(...migrants50())
  if(i>=0)keep.push(box21(i),drop21(i))
  let safe=(x,y)=>pass(x,y)&&keep.every(p=>Math.abs(p[0]-x)>2||Math.abs(p[1]-y)>2)
  let id=0
