@@ -10,11 +10,12 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
  }
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(aboard291()&&steer291(e))return
  if(mode==='call29'||mode==='ark29'){
   if(!e.repeat){
    let k=e.key.toLowerCase()
    if(k==='enter'||k===' '||k==='e'||+k){e.preventDefault();$('nav').children[+k?+k-1:0]?.click()}
-   if(k==='escape'&&mode==='ark29'&&page29==='map')exit29()
+   if(k==='escape'&&mode==='ark29'&&page29==='map')map29()
   }
   return
  }
@@ -104,4 +105,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29.1  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}

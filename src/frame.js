@@ -2,6 +2,7 @@ let last=0
 function frame(ms){gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 c.drawImage(bg,-Math.round(12),-14,536,302)
+if(aboard291())move291(dt)
 if(mode==='battle')tick(dt)
 if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();effectsT(anim);if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
@@ -18,6 +19,7 @@ requestAnimationFrame(frame)}
 bg.src='data:image/png;base64,{{assets/42-media.webp}}';atlas.pending16='data:image/png;base64,{{assets/43-media.webp}}'
 
 async function init16(){
+ if(location.protocol==="file:")await new Promise(done=>setTimeout(done,350))
  // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
  function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
  const queue=[
@@ -51,10 +53,10 @@ async function init16(){
   try{prepare(bitmap)}finally{bitmap.close();URL.revokeObjectURL(source29)}
  }
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
- if(i%3===2)await new Promise(done=>setTimeout(done,0))
+ await new Promise(done=>setTimeout(done,8))
  }
  // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
- for(const im of [cover,bg,panels29,metal26,titans24,tilesC24,rigArt26,artT])await im.decode()
- prepareH();title();requestAnimationFrame(frame)
+ for(const im of [cover,bg,mural291,panels29,metal26,titans24,tilesC24,rigArt26,artT])await im.decode()
+ prepareH();await preload291();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})

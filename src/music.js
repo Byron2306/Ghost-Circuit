@@ -83,7 +83,7 @@ let stage28=0,retry28=0
 function pick28(i){
  if(mode==='call29')return remember28
  if(mode==='ark29'){
-  if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map')return remember28
+  if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map'&&page29!=='deck')return remember28
   return art29===2?phase28:lullaby28
  }
  if(mode==='battle'&&void29())return split29?remember28:phase28

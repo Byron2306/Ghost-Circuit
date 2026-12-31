@@ -9,6 +9,12 @@ function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
  silence();keys={};mode='ark29';age29=t;page29=page;art29=img
  ui(head,text,...buttons)
+ if(lines291[text]){
+  narrate291(text)
+  let b=document.createElement('button');b.textContent='↻ Replay'
+  b.onclick=()=>narrate291(text);$('nav').append(b)
+  layoutButtons16([...buttons,['Replay']])
+ }
 }
 function story29(rows,after,i=0){
  if(i>=rows.length)return after()
@@ -28,7 +34,7 @@ function enter29(){
  if(!flags.end15)return
  answered29=false
  aboard22=false;keys={};path=[];focusTarget=null;cell29=0
- if(flags.signal29)return map29()
+ embark291();if(flags.signal29)return map29()
  story29([
  [0,'VII   /   THE THINGS BETWEEN GALAXIES','Three minutes after the last train, every screen aboard the Peregrine displays the same departure time. Eleven billion years ago.'],
  [2,'INCOMING   /   CONTINUITY VESSEL 0007','Your position has been confirmed. Resume evacuation. They have crossed the void.'],
@@ -44,14 +50,16 @@ const coords29=[[88,121],[172,60],[192,122],[172,188],[305,65],[402,120],[304,18
 const bit29=i=>!!((flags.echo29||0)&(1<<i))
 const solved29=()=>flags.echo29===7
 function map29(n=cell29){
+ if(!helm291||nearest291(helm291.x,helm291.y)!==n)embark291(n)
  cell29=n
  let task=[flags.home29?'Visit the far side again for a rematch.':flags.mother29?'Follow the outgoing signal to the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
  'The cradle stops turning when a light goes out.','A living sample. Something is tapping on the glass.','A maintenance ticket filed before this hull existed.',
  'Mum’s recording has a second voice underneath it.','The stars behind you are going out, one by one.','There is a bicycle bell welded to the outer hull.'][n]
  let op=[solved29()&&!flags.mother29?awaken29:null,bit29(0)?null:()=>lights29(5),bit29(1)?null:()=>river29(0,0),flags.hull29?null:repair29,bit29(2)?null:()=>song29([]),flags.mother29?fight29:null,bell29][n]
- room29('map',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
- ...(op?[[['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n],op]]:[]),
- ...trails29[n].map(i=>[places29[i],()=>map29(i)]),[sim29?'Title':'Disembark',exit29])
+ ops291=op
+ let label=['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n]
+ room29('deck',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
+ [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29])
 }
 function gain29(i,rows){
  flags.echo29=(flags.echo29||0)|(1<<i);store29()
@@ -179,7 +187,12 @@ function ask29(){
 function invoke29(p,short){
  if(used29||mode!=='ark29'||page29!=='request')return
  used29=true;res29=0;active=null;p.g=0
- cut29={p,start:t,len:short||reduce?3:16}
+ const crew=members(),at=[0]
+ for(let u of crew){
+  let [a,b]=lines291[calls291[u.i]]
+  at.push(at.at(-1)+b-a+.17)
+ }
+ cut29={p,start:t,len:short||reduce?3:at.at(-1)+12,at,spoken:-1}
  mode='call29';silence()
  if(music&&current===remember28)songs[remember28].currentTime=40
  ui('CONTINUITY PROTOCOL  /  ARK VII','A BILLION YEARS OF GRIEF',...(flags.seen29?[['Skip',resolve29]]:[]))
@@ -190,7 +203,7 @@ function invoke29(p,short){
 }
 function resolve29(){
  if(!cut29||mode!=='call29')return
- let {p}=cut29;cut29=null
+ let {p}=cut29;cut29=null;silence()
  flags.seen29=true
  let hits=alive().map(f=>{
   const damage=void29()?999999:hunt24?Math.ceil(f.max*.23):Math.max(460,Math.ceil(f.max*.55))
@@ -271,6 +284,7 @@ function rail29(){
 }
 function draw29(){
  if(mode==='call29')return cinema29()
+ if(page29==='deck')return drawShip291()
  const z=reduce?0:t
  sky29(art29)
  if(page29==='story'&&art29===1){
@@ -357,14 +371,20 @@ function abyss29(x,y,w){
  for(let i=0;i<3;i++)ring(x,y-w*.5,w*(.46+i*.036)+2*Math.sin((reduce?0:t)*4+i),i===1?pink:'#800b51',1)
 }
 function cinema29(){
- const r=clamp((t-cut29.start)/cut29.len,0,1),z=reduce?0:t
+ const elapsed=t-cut29.start,at=cut29.at,brief=cut29.len===3,z=reduce?0:t
+ const r=brief?clamp(elapsed/3,0,1):elapsed<at.at(-1)?.3*elapsed/at.at(-1):clamp(.3+.7*(elapsed-at.at(-1))/12,0,1)
+ let index=brief?Math.floor(r/.3*members().length):at.filter(v=>v<=elapsed).length-1
+ if(!brief&&index!==cut29.spoken){
+  cut29.spoken=index
+  narrate291(index<members().length?calls291[members()[index].i]:'Close your eyes, children.')
+ }
  const crew=members()
  if(r<.3){
   sky29(0);stars29()
-  const p=crew[Math.min(crew.length-1,Math.floor(r/.3*crew.length))]
+  const p=crew[Math.min(crew.length-1,index)]
   rect(0,182,480,88,'#06051cd9');body16({...p,x:62},62,262,72)
   txt(p.n,123,212,13,gold,'left')
-  txt(['Peregrine. We need you.','Please.','Ancient mother. Awaken.','You’re not alone.','We remember.','REQUESTING ORBITAL SUPPORT.','Give ’em hell, sweetheart.','Glub. Demonstrate our superiority.'][p.i],123,239,13,'white','left')
+  txt(calls291[p.i],123,239,13,'white','left')
  }else if(r<.73){
   sky29(1);stars29(3)
   if(!reduce)for(let side of [-1,1])for(let j=0;j<19;j++){
@@ -373,7 +393,7 @@ function cinema29(){
   }
   for(let j=0;j<6;j++)ring(240,126,(j*32+z*48)%196,'#ffd7826c',1,.62)
   glowC(240,126,25+80*(r-.3),gold,.68)
-  txt(r<.46?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
+  txt(r<.55?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
  }else{
   sky29(2);let h=clamp((r-.73)/.17,0,1)
   if(!reduce){

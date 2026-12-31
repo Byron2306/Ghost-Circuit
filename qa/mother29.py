@@ -6,11 +6,18 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':720,'height':480})
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print(e.stack)))
- p.goto(os.getenv('GAME_URL') or Path('Ghost-Circuit-R29.html').resolve().as_uri(),wait_until='domcontentloaded')
+ p.goto(os.getenv('GAME_URL') or Path('Ghost-Circuit-R29.1.html').resolve().as_uri(),wait_until='domcontentloaded')
  p.wait_for_selector('nav button',timeout=30000)
  E=p.evaluate
  def press(label):
+  if E('s=>aboard291()&&places29.includes(s)',label):press('Deck map')
   E("""label=>{const a=[...document.querySelectorAll("nav button")];let q=a.find(b=>b.textContent.endsWith(label));if(!q||q.disabled)throw Error(label+' '+a.map(b=>b.textContent));q.click();if(mode==='ark29')draw29()}""",label)
+  E("""()=>{for(let j=0;j<600&&aboard291()&&route291.length;j++)move291(.05)}""")
+  if label=='Chapter VII' and E("page29==='story'"):
+   p.wait_for_function('playing===speech291&&!playing.muted&&playing.currentTime>lines291[document.querySelector("p").textContent][0]&&playing.currentTime<playing.stopAt',timeout=4500)
+  if label=='Skip scene' and E("aboard291()&&cell29===0"):
+   p.wait_for_timeout(60)
+   if os.getenv("SHOT"):p.screenshot(path="/tmp/deck291.png")
  def go(s):
   for label in s.split('/'):press(label)
  E('window.preSave=JSON.stringify(localStorage)')
@@ -25,7 +32,7 @@ with sync_playwright() as w:
  go('Hold on/Hold on/Hold on/Hold on')
  for i in range(7):press('Remember')
  go('Sing back/Skip scene/CALL HOME/Cancel/CALL HOME/Call home')
- E('()=>{for(let j=0;j<16;j++){t=cut29.start+j;cinema29()}}')
+ E('()=>{for(let j=0;j<cut29.len;j++){t=cut29.start+j;cinema29()}}')
  p.wait_for_timeout(200)
  E('()=>{if(cut29)resolve29();t+=3;tick(.05)}')
  print('Result',E('[mode,page29,enemy.hp,used29]'))

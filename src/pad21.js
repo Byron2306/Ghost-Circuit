@@ -16,10 +16,17 @@ function poll21(pad){
  else if(!modal&&mode==='psy25'&&psy25.page==='walk'&&nav&&!held21[20])moveP25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='wire25'&&w25.page==='map'&&nav&&!held21[20])moveW25(dx||11*dy)
  else if(!modal&&mode==='lairH'&&nav&&!held21[20])stepH(mazeH.x+dx,mazeH.y+(dx?0:dy))
- else if(!modal&&mode==='walk')axis21=[dx,dy]
+ else if(!modal&&(mode==='walk'||aboard291()))axis21=[dx,dy]
  else if(nav&&!held21[20]&&opts.length){cursor21=(cursor21+Math.sign(nav)+opts.length)%opts.length;opts[cursor21].focus()}
  let fire=edge(0),back=edge(1),log=edge(2),map=edge(3),left=edge(4),right=edge(5),stomp=edge(10)
  held21=down;held21[20]=!!nav
+ if(!modal&&aboard291()){
+  if(back)exit29()
+  else if(fire)inspect291()
+  else if(map)chart291()
+  else if(left||right)switch291()
+  return
+ }
  if(!modal&&mode==='crown27'&&op27.page==='floor'){
   if(back)board27()
   else if(fire)step27(4)

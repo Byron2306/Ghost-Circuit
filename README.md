@@ -1,8 +1,12 @@
-# Ghost Circuit R29 • The Things Between Galaxies
+# Ghost Circuit R29.1 • The Things Between Galaxies
 
-[Play Chapter VII](https://byron2306.github.io/Ghost-Circuit/index.html)
+[Play Chapter VII](https://byron2306.github.io/Ghost-Circuit/)
 
 Choose **Chapter VII** on the title screen to rehearse with all eight recruits. That session never writes a save. To keep your rewards, use Chapter VII at the Chapter VI epilogue or load a completed VI save and choose Chapter VII while exploring. The autosave records solved memories and the awakening. Disembark to change formation or make a manual save.
+
+Walk freely with WASD, arrows or the controller stick. Hold Shift to run. Tap the deck to walk or tap a console to approach it. E or the first action button approaches and operates the current station. Q cycles recruits. M opens the chart where a destination plots a walk through the ship. Escape leaves the deck. Re-entering starts at the mess with puzzle progress intact.
+
+Chapter VII has a 70-cue voice bank, including branching memories and all eight full-length summon lines. Replay repeats a spoken line. The short summon omits the crew roll call. MOTHER and Vex’s mother use separate voices. The web release streams its game assets and buffers the voice bank for accurate seeking. The offline build embeds its assets and staggers sprite decoding after parsing.
 
 Visit the nursery, orchard and voiceprint in any order. The pressure lock and outer skin are optional. Return to the mess to wake MOTHER. Shelter gives another protected hit. Listen gives 15 starting resonance.
 
@@ -12,7 +16,7 @@ Build with `python build.py`. Use `GAME_URL=http://localhost:8000/index.html pyt
 
 # Ghost Circuit R28 • The Long Way Home
 
-[Play on GitHub Pages](https://byron2306.github.io/Ghost-Circuit/index.html)
+[Play on GitHub Pages](https://byron2306.github.io/Ghost-Circuit/)
 
 Tap the title artwork or press T if autoplay is blocked. Meet the crew previews all eight themes, including Nýr. The same tracks follow crew inspection, quarters and personal missions. Complete Vex’s cabin story and return to the deck for The First Lullaby. Leave Music and Voice enabled to hear her occasional synthesized humming in quiet areas. The fourth fragment unlocks after Chapter VI.
 
@@ -154,7 +158,7 @@ Select **Case**, pick a site and choose **Track** in its district. Approach the 
 
 Press **Y** at the title, pick a contract and choose **Watch intro**. The White Rook is the third contract on page three. In a hunt, challenge the boss or walk onto its tile. Enter advances, 2 replays the line, 3 skips to battle and Escape returns to the lair. Retries go straight to combat.
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/index.html)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/)
 
 Choose **New shift** to begin. Use WASD or the arrow keys to move, Enter to interact and F for fullscreen. To continue a downloaded game, export your save from the old copy and import it through **Saves** on the website.
 
