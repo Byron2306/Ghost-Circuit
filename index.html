@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R28 • The Long Way Home</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R29 • The Things Between Galaxies</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -245,6 +245,9 @@ body[data-screen=title] #open25{left:auto;right:2%}
 body[data-screen=title] #open25,body[data-screen=walk] #open25{display:block}
 body[data-screen=field25] nav button{overflow-wrap:anywhere}
 body[data-screen=walk] #open25{bottom:1.6%;left:1%}
+body[data-mother=yes] section{border-color:#ffd780;box-shadow:inset 0 1px #efb64b,0 0 18px #efad4724}
+body[data-mother=yes] nav button:focus-visible,body[data-mother=yes] nav button:hover{outline:2px solid #ffdc88}
+nav button.home29{background:linear-gradient(120deg,#663569,#245372);color:#fff2ad;border:1px solid #ffd564}
 </style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SEVEN SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
@@ -269,13 +272,21 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
-function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;
+function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;document.body.dataset.mother=flags.mother29&&!inTitle()?'yes':'no';
  if(mode==='title'||mode==='walk'){
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
- $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(mode==='call29'||mode==='ark29'){
+  if(!e.repeat){
+   let k=e.key.toLowerCase()
+   if(k==='enter'||k===' '||k==='e'||+k){e.preventDefault();$('nav').children[+k?+k-1:0]?.click()}
+   if(k==='escape'&&mode==='ark29'&&page29==='map')exit29()
+  }
+  return
+ }
  if(forge24.open){
   if(!e.repeat&&e.key.toLowerCase()==='g')forge24.close()
   return
@@ -362,7 +373,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R28  •  THE LONG WAY HOME','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -389,7 +400,7 @@ return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);return ps}
 function label(p){return names[p[3]]||labels[p[3]]}
-function reset(){aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
+function reset(){sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
@@ -398,7 +409,7 @@ spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site]
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
-ui(names[zone].toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Menu',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22])}
+ui(names[zone].toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Menu',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
 function showMap(){if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
 function change(z){effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
@@ -449,7 +460,7 @@ if(pass(Math.round(X),Math.round(Y+dy*v)))Y+=dy*v
 walking=dist(old,here())>0;if(walking){stride+=dt*10;steps14+=dist(old,here());danger(dist(old,here()));if(mode!=="walk")return;if(steps14>=90){steps14=0;checkpoint14(true)}}
 refresh()}
 let team=[],savedKit
-function battle(i){stage28=0;casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
+function battle(i){stage28=0;start29();casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
 mode='battle';anim=active=null;savedKit=kit;pulse=(flags.end15==='both'?1:0)+(flags.ending12==="door"?1:0)+(flags.veil11?2:flags.chime10?1:0);used9.clear();let lineup9=squad();team=lineup9.slice(0,4);reserves=lineup9.slice(4);team.forEach((p,j)=>Object.assign(p,{hp:maxLife(p.i),mp:3,poison:0,g:(flags.fast11?93:75)-12*j,s:speed14(p.i),x:team.length>4?265+(j%3)*75+Math.floor(j/3)*22:team.length===4?266+j*56:288+j*69,y:team.length>4?148+(j%3)*9+Math.floor(j/3)*84:team.length===4?151+j*32:180+30*j}))
 let hp=i===5?135:i===4?330:(route==='hack'?450:610)+(team.length-2)*105
 enemy={i,n:['PORT AUTHORITY IX','MARROW HOUND','TOLL DRONE'][i-3],hp,max:hp,s:[58,49,40][i-3],g:0,x:110,y:216,count:0,mark:false}
@@ -460,6 +471,10 @@ else{if(!anim.wind){if(!anim.logged20)record20(anim);anim.wind=true;strikeSound(
 if(t-anim.time<anim.len)return
 if(hunt24){if(transitionH())return}else if(!anim.endE&&outroE())return
 anim=null
+if(void29()){
+ if(!alive().length||!team.some(u=>u.hp))return finish29(!alive().length)
+ if(!split29&&enemy.hp<=Math.ceil(enemy.max*.5))return erase29()
+}
 if(lab24&&(!alive().length||!team.some(u=>u.hp)))return exit24()
 if(runE>=0&&(!alive().length||!team.some(u=>u.hp)))return resultE()
 if(demoD>=0)return finishD()
@@ -478,12 +493,12 @@ for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;active=p
 if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
 if(p.rewindT)return act(q,p.rewindT===2?0:Math.min(d,8),p.rewindT===2?"FLOP":"THROW ROCK")
 if(hunt24){if(big&&p.anchored){p.anchored=false;return act(q,0,"ANCHORED")}return attackH(p,q,big,d)}
-if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
+if(void29())return unname29(p,q,big,d);if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
 if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 if(p.i===7)p.evoT=Math.min(5,p.evoT+1)
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(ready29()&&!used29&&res29>=100?[['CALL HOME',ask29]]:[]),...(void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
@@ -503,6 +518,7 @@ if(p===enemy&&d>0&&interceptC?.hp){q=interceptC;interceptC=null;d=Math.ceil(d*.2
 else if(p===enemy&&d>0&&q.wardC){q.wardC=false;d=0;name+=' / TIME SHIELD'}
 if(p===enemy&&d>0&&pulse>0){pulse--;d=Math.ceil(d/2)}if(q===enemy&&q.guard){if(name!=='BREACH')d=Math.ceil(d/2);q.guard=false}
 if(name==='BREACH')hack16();if(name==='STORM')say('ORRA',4);if(name==='PATCH'){if(p.mp===0)callout(4);else say('BIT',5)};
+if(p===enemy&&d>0&&guard29){guard29--;d=0;name='MOTHER • SHELTER'}
 d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);procB24(p,name,q);anim={p,q,d,name,fare,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.')}
 function ending(){silence();if(flags.spell8&&!flags.finale){flags.finale=true;return talk(flags.market?['IRA|The market is open. Every shop has put a kettle on.','SOL|Six thousand cups. You were right to keep the big kettle.','VEX|Do you think they’ll recognise the city?','IRA|We left the old street names up for them.']:['SOL|I patched the recorder into the city radio. Listen.','RADIO|Mum? I’m at the tram stop. I’m wearing your red coat.','RADIO|We never sold the piano. It’s still out of tune.','BIT|I am receiving a great many requests to leave the meter off.'],ending)}mode='choice';ui('FLIGHT RECORDER  /  6,204 VOICES','The cab can hold one mind. Erase Bit’s navigation core to carry everyone, and he’ll never fly again.', ['Erase core',()=>epilogue(true)],['Take Mum',()=>epilogue(false)],...(flags.rescued?[['Board the ark',arkEnd]]:[]),...(flags.ledger&&flags.meter?[['Wake all • Keep Bit',home]]:[]))}
 function epilogue(all){talk(all?['BIT|I have always wanted to try walking.','VEX|You don’t have legs.','BIT|I was hoping you could be involved.',(flags.orra?'ORRA':'VEX')+'|Six thousand voices are singing through the radio. One is asking you to put on a coat.']:['MOTHER|You came for me. Where are the others?','VEX|Still down there. Bit, turn us around.','BIT|Already on it. I have requested six thousand two hundred and three additional taxis.'],()=>{mode='end';ui('END OF CHAPTER 01  /  '+(all?'A LONG WALK HOME':'THE CONVOY'),all?'Bit rides home in Vex’s backpack. The meter is still running.':'Across the city, every available cab turns toward the dead moon.',['Play again',title])})}
@@ -638,6 +654,12 @@ function humTick28(ms){
 const domains28={wire25:0,med25:1,rite25:2,psy25:3,hive25:4,siege25:5,bay26:6}
 let stage28=0,retry28=0
 function pick28(i){
+ if(mode==='call29')return remember28
+ if(mode==='ark29'){
+  if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map')return remember28
+  return art29===2?phase28:lullaby28
+ }
+ if(mode==='battle'&&void29())return split29?remember28:phase28
  if(mode==='gallery')return crew28[gallery]
  if(mode==='crew'&&(tab==='Crew'||tab==='Gear'))return crew28[members()[sel]?.i]??i
  if((mode==='deck22'||mode==='talk'&&aboard22)&&room22>=0)return crew28[room22]??i
@@ -671,6 +693,8 @@ function route28(normal){
  const old=songs[current],next=songs[i]
  if(old)old.pause()
  if(i>=base28)next.currentTime=0
+ // The first choir entry belongs to the invocation, even after a fast menu skip.
+ if(i===remember28&&mode==='call29')next.currentTime=40
  current=i;balance23(1)
  next.play().catch(()=>{
   if(current===i&&next.paused){current=-1;retry28=performance.now()+1500}
@@ -865,6 +889,8 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
+ if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
+ if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
  if(!valid27(k,v))fail()
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
@@ -911,7 +937,7 @@ function restore14(data){
  last14=stamp14();keys={};silence();walk();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(tour21||lab24||practiceH)return
+function write14(type=''){if(sim29||tour21||lab24||practiceH)return
  let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
  if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
  localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
@@ -2478,7 +2504,7 @@ function epilogue15(){
  mode='memory'
  let k=flags.end15
  ui('VI COMPLETE  /  '+({rain:'ONE PAIR OF EYES',stay:'RELIEF OPERATOR',both:'TWO TICKETS'})[k],({rain:'Mind Spike gains 12 damage.',stay:'Veil adds three charges.',both:'Begin each battle with one extra shield charge.'})[k]+' The clock advances. Somewhere in Sable, every ticket machine prints the same destination. EARTH.',
- ['Platform',()=>jump15(0)],['Nave',()=>go13(0)],['Save',saveGame])
+ ['Chapter VII',enter29],['Platform',()=>jump15(0)],['Nave',()=>go13(0)],['Save',saveGame])
 }
 function initFight15(){if(!pier15())return
  if(mission.startsWith('mind'))foes[1].anchored=false
@@ -2695,6 +2721,7 @@ labelCalls16()
 // The last substantial opaque row is the point of contact, regardless of atlas padding.
 const frames16=new Map()
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
  let kind=foe?p.kind:null
@@ -2797,6 +2824,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(void29()){sky29(2);rect(-margin16,0,cv.width,270,'#050418b5');stars29(.45);return}
  if(hunt24)return skyH(hunt24.id)
  let stamp=zone+'/'+cv.width+'/'+copper15()
  if(deckKey16!==stamp){deckKey16=stamp;buildDeck16()}
@@ -3579,7 +3607,7 @@ function forecast20(f){
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]
  const core=f===foes[1],root=mission==='rootheart'&&core
- const stopped=f.cut20||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
+ const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
  const muted=big&&!stopped&&(f.muteD||f.reverseD&&drainD(f))
  const open=!f.recoverB&&!firstB&&big&&!stopped&&(!k||k.trait==='heavy'&&!mission)
  const splash=big&&(root||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
@@ -3613,6 +3641,7 @@ function show20(){
  })
 }
 function record20(a){
+ feed29(a)
  if(post26&&team.includes(a.p))post26.wait=false
  cueE(a);resolveT(a);resolveB(a)
  const changes=[]
@@ -11178,12 +11207,402 @@ function limitT(a){
  rect(0,231,480,39,'#040f23ed')
  txt(a.link?'BIT   /   Can we keep him?':r<.65?'Before your gods learned to speak…':'I taught life to breathe.',240,254,13,gold)
 }
+// VII • Keep free play outside the save banks. Campaign anchors live in flags.
+const panels29=new Image()
+panels29.src='assets/ark29.webp'
+let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
+let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
+const void29=()=>mission==='void29'
+const ready29=()=>!!flags.mother29&&(!sim29||void29())&&!lab24&&!drill20&&demoC<0&&demoD<0
+function store29(){if(!sim29)checkpoint14(true)}
+function room29(page,img,head,text,...buttons){
+ silence();keys={};mode='ark29';age29=t;page29=page;art29=img
+ ui(head,text,...buttons)
+}
+function story29(rows,after,i=0){
+ if(i>=rows.length)return after()
+ let [pic,who,line]=rows[i]
+ room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
+}
+function rehearsal29(){
+ reset();sim29=true;silence();party=makeParty14();xp=1760;boost=23;kit=12;credits=2400;equip=party.map(()=>[2,2])
+ Object.assign(flags,{end15:'both',enter15:true,end13:'open',chapter2:true,orra:true,senn:true,kesh:true,atlas:true,briggs:true,nyr:true,order:[0,1,3,7,2,4,5,6]})
+ enter29()
+}
+function exit29(){
+ silence();mission='';wild=anim=active=null;pending=[];cut29=null
+ if(sim29){reset();title()}else walk()
+}
+function enter29(){
+ if(!flags.end15)return
+ answered29=false
+ aboard22=false;keys={};path=[];focusTarget=null;cell29=0
+ if(flags.signal29)return map29()
+ story29([
+ [0,'VII   /   THE THINGS BETWEEN GALAXIES','Three minutes after the last train, every screen aboard the Peregrine displays the same departure time. Eleven billion years ago.'],
+ [2,'INCOMING   /   CONTINUITY VESSEL 0007','Your position has been confirmed. Resume evacuation. They have crossed the void.'],
+ [0,'BIT','Vex? I just did a head count. The ship says we have one more passenger than we have people.'],
+ [3,'SENNA','I hear somebody counting us in her sleep. She starts over every time I move.'],
+ [0,'VEX','Show me the manifest.'],
+ [3,'PASSENGER 09   /   PEREGRINE','I am afraid.']
+ ],()=>{flags.signal29=true;store29();map29()})
+}
+const places29=['The mess','Nursery','Last orchard','Pressure lock','Voiceprint','The far side','Outer skin']
+const trails29=[[1,2,3],[0,4],[0,4,6],[0,6],[1,2,5],[4,6],[2,3,5]]
+const coords29=[[88,121],[172,60],[192,122],[172,188],[305,65],[402,120],[304,186]]
+const bit29=i=>!!((flags.echo29||0)&(1<<i))
+const solved29=()=>flags.echo29===7
+function map29(n=cell29){
+ cell29=n
+ let task=[flags.home29?'Visit the far side again for a rematch.':flags.mother29?'Follow the outgoing signal to the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
+ 'The cradle stops turning when a light goes out.','A living sample. Something is tapping on the glass.','A maintenance ticket filed before this hull existed.',
+ 'Mum’s recording has a second voice underneath it.','The stars behind you are going out, one by one.','There is a bicycle bell welded to the outer hull.'][n]
+ let op=[solved29()&&!flags.mother29?awaken29:null,bit29(0)?null:()=>lights29(5),bit29(1)?null:()=>river29(0,0),flags.hull29?null:repair29,bit29(2)?null:()=>song29([]),flags.mother29?fight29:null,bell29][n]
+ room29('map',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
+ ...(op?[[['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n],op]]:[]),
+ ...trails29[n].map(i=>[places29[i],()=>map29(i)]),[sim29?'Title':'Disembark',exit29])
+}
+function gain29(i,rows){
+ flags.echo29=(flags.echo29||0)|(1<<i);store29()
+ story29(rows,()=>map29())
+}
+function lights29(mask){
+ mask29=mask
+ if(mask===15)return gain29(0,[[3,'BIT','These aren’t hospital beds. They’re incubators. This one has an entire atmosphere.'],[3,'PEREGRINE','They woke in shifts. I had four suns and seven hundred thousand mornings to arrange.']])
+ room29('lights',3,'01  /  CRADLE OF SUNS','Light all four suns. A switch flips its own sun and both immediate neighbours. The ends do not wrap.',
+ ...[3,7,14,12].map((m,j)=>['Sun '+(j+1),()=>lights29(mask^m)]),['Reset',()=>lights29(5)],['Leave',()=>map29()])
+}
+function river29(i,bits){
+ // Transfer the keeper and at most one specimen across the membrane.
+ mask29=bits
+ if(bits===15)return gain29(1,[[3,'GENETIC ARCHIVE   /   SPECIMEN 014',flags.nyr?'NYR: Glub. I demand that you sort this catalogue by importance.':'A drop of sea water. Someone drew a tiny crown on the label.'],[3,'SENNA','She thought the archive died. Look at the branches. Every species out there is her family.']])
+ function ferry(j){
+  let next=bits^8^j,alone=next&8?~next:next
+  if((alone&3)===3||(alone&6)===6)return river29(1,bits)
+  river29(0,next)
+ }
+ room29('river',3,'02  /  THE LIVING FERRY',i?'Unsafe crossing. The grazer eats the seed. The fang eats the grazer. Try another passenger.':'Move everyone right. The keeper carries one or none. Never leave Seed with Grazer, or Grazer with Fang, unsupervised.',
+ ...[1,2,4,0].map((j,k)=>[['Seed','Grazer','Fang','Alone'][k],!j||!!(bits&j)===!!(bits&8)?()=>ferry(j):null]),['Reset',()=>river29(0,0)],['Leave',()=>map29()])
+}
+function song29(seq,miss=false){
+ seq29=seq
+ const notes=[0,2,3,2,1],hz=[294,349,440,466],labels=['Rain','Glass','Wire','Star']
+ function play(i,d=0){if(fx&&context())swoop(hz[i],hz[i],.35,.07,d,'sine')}
+ if(seq.length===5)return gain29(2,[[3,'RECOVERED VOICE   /   VEX’S MOTHER','If something happens to me, will you look after her?'],[0,'PEREGRINE','I have forgotten how.'],[3,'VEX’S MOTHER','So had I. Then one night she cried and I got up. Start there.']])
+ room29('notes',0,'03  /  THE FIRST LULLABY',miss?'The tape folds back. Start with Rain.':'Play the five notes on the tape. Read left to right, low to high. The recorder also works without sound.',
+ ...labels.map((label,i)=>[label,()=>{play(i);i===notes[seq.length]?song29([...seq,i]):song29([],true)}]),['Hear tape',()=>notes.forEach((v,i)=>play(v,i*.45))],['Leave',()=>map29()])
+}
+function repair29(){
+ let fix=()=>{flags.hull29=true;store29();map29()}
+ room29('story',0,'SERVICE REQUEST  /  LEFT ACTUATOR','A worn brass joint flexes inside the wall. Replace it for an extra shield charge, or let the ship grow it back for starting resonance.',
+ ['Fit brass',()=>{flags.brass29=true;fix()}],['Let it heal',fix],['Back',()=>map29()])
+}
+function bell29(){
+ story29([[0,'SERVICE LOG   /   UNBILLED','Two wheels. One patch. Adhesive eyes, assorted. One bell, audible from the bridge.'],[3,'BIT','He thinks that button calls the admiralty.'],[3,'PEREGRINE','It does. I always answer.']],()=>{flags.bell29=true;store29();map29()})
+}
+function awaken29(){
+ story29([[3,'SENNA','How long have you been alone?'],[3,'PEREGRINE','I don’t remember.'],[3,'SENNA','What do you remember?'],[3,'PEREGRINE','All of you.'],[1,'ARK VII   /   M.O.T.H.E.R.','Mnemonic Organic Transgalactic Habitat for Evolutionary Renewal. Primary function restored. Nurture.'],[1,'VEX','That tune. Mum used to sing it when I was scared.'],[1,'MOTHER','She taught it to me. She said you hated the last verse. It meant she was leaving the room.']],
+ ()=>room29('story',1,'MOTHER  /  A REQUEST','I can shield you, or I can help you hear one another. Which would you like?',
+ ...['Shelter','Listen'].map((s,i)=>[s,()=>{flags.mother29=i+1;store29();map29()}])))
+}
+
+function fight29(){
+ answered29=false
+ mission='void29';pending=[];hunt24=null;postal=false
+ wild={id:129,n:'THE INTERVAL',s:59,hp:1820,d:42,skill:'UNNAME',trait:'drain'}
+ battle(5)
+ enemy.max=enemy.hp=390*team.length+250
+ enemy.force14=1;enemy.g=15
+ ui('THE INTERVAL   /   I','It eats names. Mark it before UNNAME to reflect the drain. Keep changing who acts to build resonance.')
+}
+function start29(){
+ used29=split29=answered29=false;guard29=0;cut29=null
+ res29=(flags.hull29&&!flags.brass29?15:0)+(flags.mother29===2?15:0)
+}
+function feed29(a){
+ if(!ready29()||used29||a.home29)return
+ const own=team.includes(a.p)
+ const saved=team.some(p=>!before20.get(p)&&p.hp>0)
+ const healed=team.some(p=>p.hp>before20.get(p))
+ let add=saved?45:a.link||a.fare?38:a.sig?23:healed&&own?24:own&&a.name==='BREACH'?17:own?9:4
+ if(own&&a.p.n!==events20.at(-1)?.actor)add+=5
+ res29=Math.min(100,res29+add)
+ // The midpoint must survive even a party-wide limit break.
+ if(void29()){
+  const f=foes[0],floor=split29?1:Math.ceil(f.max*.5)
+  if(f.hp<floor)f.hp=floor
+ }
+}
+function unname29(p,q,big,d){
+ if(!big)return act(q,d,'COLD SUN')
+ if(p.mark){p.mark=false;res29=Math.min(100,res29+18);p.g=0;return act(q,0,'NAME RETURNED')}
+ if(!guard29)q.mp=0
+ return act(q,Math.round(d*1.32),'UNNAME')
+}
+function erase29(){
+ split29=true;active=anim=null
+ for(const p of team)p.hp=Math.min(1,p.hp)
+ const lost=[
+ ['ITEMS','I know what hurts. I cannot find the medicine.'],
+ ['TECHNIQUES','Vex? I am having difficulty remembering your face.'],
+ ['ATTACK','Were we going somewhere?'],
+ ['RESONANCE','VEX  /  Home. You were taking us home.']]
+ function lose(i){
+  if(i===4)return remember29(0)
+  room29('erase',2,'CHANNEL LOST   /   '+lost[i][0],lost[i][1],['Hold on',()=>lose(i+1)])
+  breath29=i
+ }
+ lose(0)
+}
+function remember29(i){
+ const crew=members(),p=crew[i]
+ if(!p){
+  answered29=true
+  return story29([[3,'PEREGRINE','Oh. There you are.'],[1,'MOTHER','You have called for me so many times. This time, I came on my own.'],[1,'VEX','You never left the room.']],
+  ()=>{
+   for(let u of team){u.hp=maxLife(u.i);u.g=85;u.mp=3;u.poison=0}
+   res29=100;guard29=2;mode='battle';active=team[0];active.g=100;commands(active);$('p').textContent='The Interval cannot be killed by weapons. Ask Mother. Choose CALL HOME.'
+  })
+ }
+ const line=[
+ flags.arc22_0===3?'The last passenger. Two credits. Mum kept that fare open for nine years.':'Cab Seven. Six thousand, two hundred and four passengers. Bring my daughter.',
+ flags.tea15?'The tea ticket. You kept the kettle warm.':'The cab that asked me to fasten my organs.',
+ flags.end13==='chair'?'The woman who stayed in the chair.':'A priest who taught a machine to say no.',
+ flags.end15==='both'?'Two tickets. Enough time to finish the tea.':flags.end15==='stay'?'The relief operator who stayed behind.':'Two men who chose to share the rain.',
+ flags.ending12==='door'?'The orchard became a door.':'A garden that remembered the dead.',
+ flags.bond22_4?'The chess match. Bit swore the bishop had always moved like that.':'A siege engine that chose to guard the garden.',
+ flags.brass29?'The worn joint. You kept the old pin in your pocket.':'A man who asked what the repairs would cost before he asked if he would live.',
+ flags.bell29?'The admiralty. One bell. One answer.':'A whole ocean asking us to take the castle out of his bowl.'
+ ][p.i]
+ breath29=i
+ room29('remember',3,'REMEMBER   /   '+p.n,line,[i+1===crew.length?'Sing back':'Remember',()=>remember29(i+1)])
+ beep(294*2**([0,7,8,7,3,2,3,0][i]/12),.45)
+}
+function ask29(){
+ if(mode!=='battle'||!active||anim||used29||res29<100||!ready29())return
+ if(void29()&&!split29)return ui('NO CARRIER','The Interval still has her voice. Break its first half.',['Back',()=>commands(active)])
+ let p=active
+ room29('request',0,'CALL HOME  /  ONCE PER BATTLE','Ask the Peregrine to intervene. All enemies take piercing damage. Everyone returns with full health and energy.',
+ ['Call home',()=>invoke29(p,false)],...(flags.seen29?[['Short cut',()=>invoke29(p,true)]]:[]),['Cancel',()=>{mode='battle';commands(p)}])
+}
+function invoke29(p,short){
+ if(used29||mode!=='ark29'||page29!=='request')return
+ used29=true;res29=0;active=null;p.g=0
+ cut29={p,start:t,len:short||reduce?3:16}
+ mode='call29';silence()
+ if(music&&current===remember28)songs[remember28].currentTime=40
+ ui('CONTINUITY PROTOCOL  /  ARK VII','A BILLION YEARS OF GRIEF',...(flags.seen29?[['Skip',resolve29]]:[]))
+ if(fx&&context()){
+  swoop(55,110,cut29.len*.65,.075,0,'sine')
+  for(let j=0;j<6;j++)swoop(220*2**([0,7,12,15,19,24][j]/12),440,.75,.038,cut29.len*(.35+j*.055),'sine')
+ }
+}
+function resolve29(){
+ if(!cut29||mode!=='call29')return
+ let {p}=cut29;cut29=null
+ flags.seen29=true
+ let hits=alive().map(f=>{
+  const damage=void29()?999999:hunt24?Math.ceil(f.max*.23):Math.max(460,Math.ceil(f.max*.55))
+  f.hp=Math.max(0,f.hp-damage);f.guard=false
+  return [f,damage]
+ })
+ for(let u of team){
+  u.hp=maxLife(u.i);u.mp=3;u.poison=0;chargeB[u.i]=3
+ }
+ guard29=3+(flags.brass29?1:0)+(flags.mother29===1?1:0)
+ mode='battle';anim={home29:true,logged20:true,wind:true,sounded:true,p,q:enemy,hits,d:hits[0][1],name:'CALL HOME',time:t,len:1.1}
+ record20(anim)
+ ui('MOTHER   /   '+(void29()?'999,999':hits.map(h=>h[1]).join(' • ')),'All crew restored. Incoming damage blocked for '+guard29+' hits.')
+}
+function finish29(win){
+ active=anim=wild=null;mission='';pending=[]
+ if(!win){
+  kit=savedKit
+  return room29('story',2,'SIGNAL LOST','You can still hear her counting. Mark before UNNAME. Patch, revive and alternate attacks to charge CALL HOME.',['Retry',fight29],['Deck',()=>map29(0)])
+ }
+ answered29=true
+ story29([[2,'THE INTERVAL','You carry a dead galaxy. Why will you not put it down?'],[0,'MOTHER','I thought I had lost you.'],[3,'SENNA','Listen.'],[1,'THE FIRST LULLABY','In Glass Meridian a stranger hums into a disconnected phone. In the Orchard, a billion wings pick up the next note.'],[1,'MOTHER','There are so many…'],[3,'VEX','Yeah, Mum. We grew up.']],
+ ()=>room29('story',1,'CONTINUITY   /   THE LAST INSTRUCTION','There are other Arks out there. Broadcasting will reveal us. Listening will leave them to choose.',
+ ...(flags.home29?[[ 'Recall decision',()=>end29(flags.home29)]]:['Send our song','Keep watch'].map((n,i)=>[n,()=>end29(i+1)]))))
+}
+function end29(choice){
+ if(flags.home29)choice=flags.home29
+ if(!flags.home29){flags.home29=choice;credits+=1000;xp+=300;store29()}
+ story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.']],
+ ()=>room29('end',0,'VII COMPLETE   /   THE LONG WAY HOME',sim29?'Rehearsal complete. Continue a campaign after Pier Nine to keep CALL HOME.':'CALL HOME is yours in future battles. First clear grants 1,000 credits and 300 XP.',[sim29?'Title':'Return',exit29],['Deck',()=>map29(0)]))
+}
+
+function sky29(i,alpha=1){
+ c.save();c.globalAlpha=alpha
+ const w=panels29.naturalWidth/2,h=panels29.naturalHeight/2
+ if(w)c.drawImage(panels29,i%2*w+3,(i>>1)*h+4,w-6,h-10,-margin16,0,cv.width,270)
+ c.restore()
+}
+function stars29(speed=1){
+ const z=reduce?0:t*speed
+ for(let j=0;j<84;j++){
+  let a=j*2.4,r=(j*41+z*18)%340,x=240+r*Math.cos(a),y=135+r*Math.sin(a)*.64
+  rect(x,y,j%6?1:2,1,j%2?'#ffe59a':'#81fff6')
+ }
+}
+function counsel29(){
+ const wounded=team.find(u=>!u.hp)
+ if(wounded)return wounded.n+' is down. '+(kit?'Use a kit.':'I still hear them.')
+ if(void29()&&split29)return 'Vex? I am here.'
+ if(void29()&&enemy.count%2&&!enemy.mark)return 'Mark it before UNNAME.'
+ if(guard29)return 'I have you. '+guard29+' hits.'
+ if(used29)return 'I need a moment.'
+ if(res29===100)return void29()?'Break the signal.':'Ask me. I can help.'
+ return active?.i===1?'Healing builds resonance.':'I hear you together.'
+}
+function rail29(){
+ if(mode==='battle'&&ready29()){
+  const v=used29?'ARK • '+(guard29?'SHIELD ×'+guard29:'RESTING'):res29===100?'◆ CALL HOME':'RESONANCE '+res29+'%'
+  rect(4-margin16,49,134,17,'#050722ed')
+  if(!anim&&active){
+   rect(4-margin16,67,158,13,'#050722e6');txt(counsel29(),8-margin16,77,9,aqua,'left')
+  }
+  rect(4-margin16,64,134*res29/100,2,gold);txt(v,71-margin16,60,10,used29?aqua:gold)
+ }
+ if(!flags.mother29||!['walk','crew','vault','deck22','formation'].includes(mode))return
+ let msg=mode==='crew'?tab==='Items'?'I kept these for you.':tab==='Bestiary'?'I remember their names.':'I count you twice.':mode==='vault'?'I will keep this moment.':mode==='deck22'?'Welcome home.':mode==='formation'?'I have the others.':near?'I see it too.':flags.bell29?'Admiralty standing by.':'Still with you.'
+ if(mode==='crew'&&tab==='Crew'){
+  const p=members()[sel]
+  if(p)msg=['She taught me your song.','You may keep the bishop.','I hear your prayers.','Sleep. I will take watch.','Your garden is growing.','My doors are yours.','Left actuator. Again.','Admiral. Your bell works.'][p.i]
+ }
+ let y=mode==='walk'?32:258
+ rect(3-margin16,y-10,189,15,'#060819ee')
+ for(let i=0;i<24;i++){
+  let h=reduce?1:1+4*Math.exp(-(((i-t*16%32+4)/3)**2))*Math.sin(i*1.3)
+  rect(7+i-margin16,y-h,1,2*h,gold)
+ }
+ txt('M • '+msg,36-margin16,y,9,gold,'left')
+}
+function draw29(){
+ if(mode==='call29')return cinema29()
+ const z=reduce?0:t
+ sky29(art29)
+ if(page29==='story'&&art29===1){
+  const count=members().length
+  for(let j=0;j<count;j++){
+   const a=j*Math.PI*2/count+z*.18
+   glowC(240+115*Math.cos(a),123+72*Math.sin(a),7,gold,.9)
+  }
+  rect(147,201,186,17,'#090720de')
+  txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
+ }
+ if(art29!==3)stars29(.32)
+ if(page29==='map'){
+  rect(0,0,480,270,'#020824b5')
+  trails29.forEach((row,i)=>row.forEach(j=>{
+   if(j<i)return
+   const [x,y]=coords29[i],[u,v]=coords29[j]
+   beam(x,y,u,v,2,'#54708b')
+   const h=(z*.42+i*.3)%1
+   rect(x+(u-x)*h,y+(v-y)*h,3,3,gold)
+  }))
+  coords29.forEach(([x,y],i)=>{
+   let b=[1,2,4].indexOf(i),col=i===cell29?'#ffffff':b>=0&&!bit29(b)?gold:i===5?pink:aqua
+   glowC(x,y,23,col,.4);ring(x,y,i===cell29?13+Math.sin(z*3):7,col,2)
+   rect(x-2,y-2,5,5,col);txt(places29[i],x,y+25,10,col)
+  })
+  txt('P E R E G R I N E   /   D E E P   S T R U C T U R E',240,21,10,gold)
+  txt(flags.mother29?'ARK VII    ◆    MOTHER ONLINE':'HULL TEMPERATURE    36.8°C',240,252,10,aqua)
+ }else if(page29==='lights'||page29==='river'||page29==='notes'){
+  rect(23,25,434,215,'#03081ae6')
+  if(page29==='lights'){
+   for(let i=0;i<4;i++){
+    let x=102+i*92,on=mask29>>i&1
+    if(on)glowC(x,125,46,gold,.88)
+    ring(x,125,23+Math.sin(z*3+i)*2,on?gold:'#62758d',2)
+    txt(on?'ON':'OFF',x,129,12,on?'white':'#8199bd')
+    txt('0'+(i+1),x,185,12,aqua)
+   }
+  }else if(page29==='river'){
+   txt('SOURCE',123,56,12,gold);txt('SANCTUARY',357,56,12,aqua)
+   for(let i=0;i<4;i++){
+    let x=mask29>>i&1?357:123,y=83+i*39
+    ring(x-53,y,7,i===3?gold:aqua,2);txt(['SEED','GRAZER','FANG','KEEPER'][i],x,y+4,12)
+   }
+   for(let i=0;i<80;i++)rect(240+6*Math.sin(z*3+i/7),37+i*2.4,2,2,aqua)
+  }else{
+   for(let j=0;j<4;j++){
+    let y=191-j*43
+    txt(['RAIN','GLASS','WIRE','STAR'][j],80,y+3,10,aqua)
+    rect(116,y,315,1,'#446183')
+   }
+   ;[0,2,3,2,1].forEach((n,i)=>{let x=144+i*64,y=191-n*43
+    ring(x,y,10,i<seq29.length?aqua:gold,2);txt(i+1,x,y+4,10)
+    if(seq29.length===i)glowC(x,y,22,gold,.6)
+   })
+  }
+ }else if(page29==='erase'){
+  rect(0,0,480,270,'#05041488')
+  for(let j=0;j<4;j++){
+   let y=62+j*45
+   rect(112,y,256,31,'#090718ef')
+   txt(j<=breath29?'—   MISSING   —':['ITEMS','TECHNIQUES','ATTACK','RESONANCE'][j],240,y+20,13,j<=breath29?pink:aqua)
+  }
+  if(!reduce)for(let j=0;j<25;j++)rect((j*183+z*55)%480,j*11,47,1,'#ff456578')
+ }else if(page29==='remember'){
+  rect(0,0,480,270,'#0706248a')
+  const crew=members()
+  crew.forEach((p,i)=>{
+   let x=240+(i-(crew.length-1)/2)*56
+   if(i<=breath29){glowC(x,166,42,gold,.45);body16({...p,x},x,194,52);txt(p.n,x,211,9,gold)}
+   else ring(x,167,12,'#7c7091',1)
+  })
+  txt('A SEAT AT THE TABLE',240,49,15,gold)
+ }else{
+  rect(0,224,480,46,'#050618bc')
+  txt($('b').textContent,240,244,12,gold)
+  txt('VII   /   THE THINGS BETWEEN GALAXIES',240,260,9,aqua)
+ }
+}
+function abyss29(x,y,w){
+ c.save();c.beginPath();c.arc(x,y-w*.5,w*.47,0,7);c.clip()
+ c.drawImage(panels29,154,507,424,424,x-w/2,y-w,w,w)
+ c.restore()
+ for(let i=0;i<3;i++)ring(x,y-w*.5,w*(.46+i*.036)+2*Math.sin((reduce?0:t)*4+i),i===1?pink:'#800b51',1)
+}
+function cinema29(){
+ const r=clamp((t-cut29.start)/cut29.len,0,1),z=reduce?0:t
+ const crew=members()
+ if(r<.3){
+  sky29(0);stars29()
+  const p=crew[Math.min(crew.length-1,Math.floor(r/.3*crew.length))]
+  rect(0,182,480,88,'#06051cd9');body16({...p,x:62},62,262,72)
+  txt(p.n,123,212,13,gold,'left')
+  txt(['Peregrine. We need you.','Please.','Ancient mother. Awaken.','You’re not alone.','We remember.','REQUESTING ORBITAL SUPPORT.','Give ’em hell, sweetheart.','Glub. Demonstrate our superiority.'][p.i],123,239,13,'white','left')
+ }else if(r<.73){
+  sky29(1);stars29(3)
+  if(!reduce)for(let side of [-1,1])for(let j=0;j<19;j++){
+   const a=(j-9)*.082,d=clamp((r-.3-j*.004)*5,0,1),x=240+side*Math.cos(a)*223*d,y=120+Math.sin(a)*139*d
+   beam(240,126,x,y,1,'#fff4b848');glowC(x,y,4,gold,.78)
+  }
+  for(let j=0;j<6;j++)ring(240,126,(j*32+z*48)%196,'#ffd7826c',1,.62)
+  glowC(240,126,25+80*(r-.3),gold,.68)
+  txt(r<.46?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
+ }else{
+  sky29(2);let h=clamp((r-.73)/.17,0,1)
+  if(!reduce){
+   rect(0,0,480,270,'rgba(0,0,12,'+h+')')
+   for(let j=0;j<150;j++){
+    let a=j*2.4+h*3,d=(1-h)*(j*17%300)
+    rect(240+d*Math.cos(a),135+d*Math.sin(a),2,2,j%3?gold:aqua)
+   }
+   if(r>.9)glowC(240,135,Math.max(1,(r-.9)*4200),'#fff6d1',.9)
+  }
+  txt(r>.91&&void29()?'999,999':'A BILLION YEARS OF GRIEF',240,228,r>.91?23:17,gold)
+ }
+ if(r>=1)resolve29()
+}
 let last=0
 function frame(ms){gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='battle')tick(dt)
-if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
+if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
 else{fight();impact16();effectsT(anim);if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
 else if(mode==='crown27')draw27();else if(mode==='bay26')draw26();else if(mode==='med25')drawG25();else if(mode==='rite25')drawF25();else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   '+(demoD+1)+' OF 15',240,24,12,aqua)}
@@ -11191,7 +11610,7 @@ else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATU
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
 else if(mode==='memory')opening15();else if(mode==='cathedral')naveArt13();else if(mode==='orch')vista12();else if(mode==='transit')grid11();else if(mode==='glass')c.drawImage(cityBG,0,0,480,270);else if(mode==='choir'||mode==='preview')art10();else if(mode==='approach')c.drawImage(ark,0,0,480,270);else if(mode==='title')titleArt();else if(mode==='gallery')galleryArt();else if(mode==='end'){rect(0,0,480,270,'#06062444');psi(3,128,239,121);sprite(2,350,243,134);sprite(1,203,230,88);sprite(0,262,257,143);txt('GHOST CIRCUIT',240,76,50,pink);txt('GHOST CIRCUIT',238,73,50,'#ecffff');rect(137,84,206,18,dark);txt('T H E   L A S T   F A R E',240,97,11,aqua)}
 else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
-dust(dt);if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
+dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
 if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
 if(!reduce&&(['title','end'].includes(mode)||mode==='battle'&&zone===5))for(let j=0;j<115;j++){let y=(j*73+t*(136+j%5*32))%272;rect((j*119-y/6+cv.width)%cv.width-margin16,y,1,5,'#bcecff55')}
 requestAnimationFrame(frame)}
@@ -11228,7 +11647,8 @@ async function init16(){
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
- await Promise.all([artT,metal26,gearArt26,bayArt26,rigArt26,briggs25,wardG25,godsF25,broodK25,warA25,dreamP25,skyW25,titans24,lairs24,tilesC24,berths22,art19,mark19,bg,floor6,stage6,cover,ark,lounge,choir10,cityBG,black12,rose13,station15].map(im=>im.decode()))
+ // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
+ for(const im of [cover,bg,panels29,metal26,titans24,tilesC24,rigArt26,artT])await im.decode()
  prepareH();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
