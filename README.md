@@ -1,3 +1,15 @@
+# Ghost Circuit R29 • The Things Between Galaxies
+
+[Play Chapter VII](https://byron2306.github.io/Ghost-Circuit/index.html)
+
+Choose **Chapter VII** on the title screen to rehearse with all eight recruits. That session never writes a save. To keep your rewards, use Chapter VII at the Chapter VI epilogue or load a completed VI save and choose Chapter VII while exploring. The autosave records solved memories and the awakening. Disembark to change formation or make a manual save.
+
+Visit the nursery, orchard and voiceprint in any order. The pressure lock and outer skin are optional. Return to the mess to wake MOTHER. Shelter gives another protected hit. Listen gives 15 starting resonance.
+
+Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
+
+Build with `python build.py`. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+
 # Ghost Circuit R28 • The Long Way Home
 
 [Play on GitHub Pages](https://byron2306.github.io/Ghost-Circuit/index.html)

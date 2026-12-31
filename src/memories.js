@@ -176,7 +176,7 @@ function epilogue15(){
  mode='memory'
  let k=flags.end15
  ui('VI COMPLETE  /  '+({rain:'ONE PAIR OF EYES',stay:'RELIEF OPERATOR',both:'TWO TICKETS'})[k],({rain:'Mind Spike gains 12 damage.',stay:'Veil adds three charges.',both:'Begin each battle with one extra shield charge.'})[k]+' The clock advances. Somewhere in Sable, every ticket machine prints the same destination. EARTH.',
- ['Platform',()=>jump15(0)],['Nave',()=>go13(0)],['Save',saveGame])
+ ['Chapter VII',enter29],['Platform',()=>jump15(0)],['Nave',()=>go13(0)],['Save',saveGame])
 }
 function initFight15(){if(!pier15())return
  if(mission.startsWith('mind'))foes[1].anchored=false

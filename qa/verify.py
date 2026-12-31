@@ -10,7 +10,7 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':1366,'height':768})
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  start=time.monotonic()
- p.goto(os.getenv("GAME_URL") or Path("Ghost-Circuit-R28.html").resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
+ p.goto(os.getenv("GAME_URL") or Path("Ghost-Circuit-R29.html").resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
  p.wait_for_selector('nav button',timeout=80000)
  perf={'chromium':b.version,'OS':platform.system(),'title_seconds':round(time.monotonic()-start,2)}
  print(perf)

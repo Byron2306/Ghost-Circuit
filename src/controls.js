@@ -3,13 +3,21 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
-function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;
+function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;document.body.dataset.mother=flags.mother29&&!inTitle()?'yes':'no';
  if(mode==='title'||mode==='walk'){
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
- $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(mode==='call29'||mode==='ark29'){
+  if(!e.repeat){
+   let k=e.key.toLowerCase()
+   if(k==='enter'||k===' '||k==='e'||+k){e.preventDefault();$('nav').children[+k?+k-1:0]?.click()}
+   if(k==='escape'&&mode==='ark29'&&page29==='map')exit29()
+  }
+  return
+ }
  if(forge24.open){
   if(!e.repeat&&e.key.toLowerCase()==='g')forge24.close()
   return
@@ -96,4 +104,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R28  •  THE LONG WAY HOME','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}

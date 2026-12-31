@@ -8,7 +8,7 @@ function forecast20(f){
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]
  const core=f===foes[1],root=mission==='rootheart'&&core
- const stopped=f.cut20||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
+ const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
  const muted=big&&!stopped&&(f.muteD||f.reverseD&&drainD(f))
  const open=!f.recoverB&&!firstB&&big&&!stopped&&(!k||k.trait==='heavy'&&!mission)
  const splash=big&&(root||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
@@ -42,6 +42,7 @@ function show20(){
  })
 }
 function record20(a){
+ feed29(a)
  if(post26&&team.includes(a.p))post26.wait=false
  cueE(a);resolveT(a);resolveB(a)
  const changes=[]

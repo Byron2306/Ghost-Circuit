@@ -81,6 +81,12 @@ function humTick28(ms){
 const domains28={wire25:0,med25:1,rite25:2,psy25:3,hive25:4,siege25:5,bay26:6}
 let stage28=0,retry28=0
 function pick28(i){
+ if(mode==='call29')return remember28
+ if(mode==='ark29'){
+  if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map')return remember28
+  return art29===2?phase28:lullaby28
+ }
+ if(mode==='battle'&&void29())return split29?remember28:phase28
  if(mode==='gallery')return crew28[gallery]
  if(mode==='crew'&&(tab==='Crew'||tab==='Gear'))return crew28[members()[sel]?.i]??i
  if((mode==='deck22'||mode==='talk'&&aboard22)&&room22>=0)return crew28[room22]??i
@@ -114,6 +120,8 @@ function route28(normal){
  const old=songs[current],next=songs[i]
  if(old)old.pause()
  if(i>=base28)next.currentTime=0
+ // The first choir entry belongs to the invocation, even after a fast menu skip.
+ if(i===remember28&&mode==='call29')next.currentTime=40
  current=i;balance23(1)
  next.play().catch(()=>{
   if(current===i&&next.paused){current=-1;retry28=performance.now()+1500}

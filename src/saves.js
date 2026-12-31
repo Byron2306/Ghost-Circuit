@@ -18,6 +18,8 @@ function check14(d){
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
+ if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
+ if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
  if(!valid27(k,v))fail()
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
@@ -64,7 +66,7 @@ function restore14(data){
  last14=stamp14();keys={};silence();walk();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(tour21||lab24||practiceH)return
+function write14(type=''){if(sim29||tour21||lab24||practiceH)return
  let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
  if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
  localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
