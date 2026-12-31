@@ -19,7 +19,8 @@ requestAnimationFrame(frame)}
 bg.src='data:image/png;base64,{{assets/42-media.webp}}';atlas.pending16='data:image/png;base64,{{assets/43-media.webp}}'
 
 async function init16(){
- if(location.protocol==="file:")await new Promise(done=>setTimeout(done,350))
+ // Let the parser and initial media requests settle before decoding the atlases.
+ await new Promise(done=>setTimeout(done,350))
  // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
  function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
  const queue=[
