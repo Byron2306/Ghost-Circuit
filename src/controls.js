@@ -18,22 +18,49 @@ function trim30(limit=8){
  }
 }
 function audio20(url){
- let media=null,cursor=0
+ let media=null,cursor=0,blob32=null,fetch32=null,loading32=null
+ // A server without byte ranges can silently reset a nonzero voice seek to zero.
+ // Only dialogue banks use this path. Release their URLs with the audio LRU.
+ async function cue32(s){
+  // A released bank can retain a later playhead while its new URL loads.
+  cursor=s
+  if(s>0&&url.startsWith('assets/')&&location.protocol!=='file:'&&!blob32){
+   fetch32=new AbortController()
+   const signal=fetch32.signal
+   const r=await fetch(url,{signal})
+   if(!r.ok)throw Error('Voice unavailable')
+   const data=await r.blob()
+   if(signal.aborted)return
+   blob32=URL.createObjectURL(data)
+   cursor=0
+   if(media)media.src=blob32
+   fetch32=null
+  }
+  open().currentTime=s
+ }
  function release(){
   cursor=media.ended?0:media.currentTime
   media.removeAttribute('src');media.load();media=null
+  if(blob32){URL.revokeObjectURL(blob32);blob32=null}
  }
  const settings={loop:false,volume:1,muted:false,playbackRate:1,preservesPitch:true}
  function open(){
   if(!media){
-   media=new Audio();media.preload='none';Object.assign(media,settings);media.src=url
+   media=new Audio();media.preload='none';Object.assign(media,settings);media.src=blob32||url
    if(cursor)media.currentTime=cursor
   }
   pool30.delete(track);trim30(7);pool30.set(track,release)
   return media
  }
  const track={
-  play(){return open().play()},pause(){media?.pause()},
+  cue32(s){return loading32=cue32(s)},
+  async play(){
+   const pending=loading32
+   if(pending){await pending;if(pending!==loading32)return;loading32=null}
+   return open().play()
+  },
+  pause(){media?.pause()},
+  cancel32(){fetch32?.abort();fetch32=null;loading32=null;media?.pause()},
   get paused(){return !media||media.paused},get error(){return media?.error},
   get ended(){return media?.ended||false},get duration(){return media?.duration||0},
   get currentTime(){return media?.currentTime??cursor},
@@ -53,6 +80,9 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
+ $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'?'Q Lead   M Map   V Field   K Skills':'GHOST CIRCUIT   /   07'
+ $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(aboard291()&&steer291(e))return
@@ -150,4 +180,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R30A + R30B  •  FOUNDATION & CONTINUITY','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R32  •  DIRECTOR’S CUT','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}

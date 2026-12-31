@@ -1,7 +1,7 @@
 const sen14=audio20('data:audio/mpeg;base64,{{assets/41-media.mp3}}')
 const speech14=[[0.4,1.9,"Let me carry the noise."],[2.9,5.7,"He can hear us. Let him speak first."],[6.8,10.8,"For the first time, they’re dreaming different dreams."],[12,16.4,"Give the voices a sound they’ve never heard. See which one notices."],[17.6,21.4,"I hear a garden growing inside the hull. Two voices are keeping it alive."],[22.6,25.6,"Those bells are still ringing, even here."],[26.8,28,"Behind me!"],[29.2,30.4,"Mind spike!"],[31.6,33,"Veil is up."],[34.2,35.9,"I saw that coming."],[37,40,"Three moves ahead, Bit. Try to keep up."]]
 
-function speak14(j){let [s,e]=speech14[j];clip7(sen14,s-.14,e+.18)}
+function speak14(j){playRole18('SENNA',speech14[j][2])}
 function reel14(j=10){
  gallery=3;mode='gallery';speak14(j)
  ui('SENNA  /  PSIONIC    ◆    '+(j+1)+' OF 11','“'+speech14[j][2]+'”',['◀',()=>reel14((j+10)%11)],['Replay',()=>reel14(j)],['▶',()=>reel14((j+1)%11)],['Crew',()=>selectHero(3)],['Title',title])

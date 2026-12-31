@@ -118,7 +118,7 @@ function manual26(){
  ['Back',hub26],['Service record',()=>bench26(bay26.f,manual26)])
 }
 function scene26(lines,end,n=0){
- let w=bay26;w.page='scene';w.line=lines[n];silence();if(w.line[0]==="BRIGGS")playRole18("BRIGGS",w.line[1])
+ let w=bay26;w.page='scene';w.line=lines[n];silence();record32(...w.line,"BAY 13",playRole18(...w.line))
  ui('BAY 13   /   '+w.line[0],w.line[1],
  [n+1===lines.length?'Continue':'Next',()=>n+1===lines.length?end():scene26(lines,end,n+1)],['Back',hub26])
 }
@@ -272,9 +272,9 @@ function draw26(){
  rect(14,61,184,2,amber26)
  if(p==='scene'){
  words25(w.line[1],14,86,26,'white',12)
- if(who==='BRIGGS')bustC(6,65,168,90,playing&&!reduce?Math.floor(t*9)%3:0)
+ if(who==='BRIGGS')bustC(6,65,168,90,level32()>3?1:0)
  if(who==='KIT')faceG25(5,15,171,88)
- if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,reduce?0:Math.floor(u*6)%3)
+ if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,level32()>3?1:0)
  }else if(p==='manual'){
  txt('BIT   /   MK II   •   '+keep26(w.f)+'%',14,84,12,amber26,'left')
  let tons=100

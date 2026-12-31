@@ -4,7 +4,7 @@ stage30(ark,'data:image/png;base64,{{assets/26-media.webp}}')
 let recruits,mission='',introVoice
 const shipRoles=['KESH','ATLAS'],shipLines=[['You speak the language of my hive.','I am Kesh, keeper of the garden.','These flowers carry our memories.','Take one with you.','My claws are yours.','We grow together.'],['Cargo unit Atlas reporting for duty.','I have been holding this ceiling up for thirty years.','Would you mind pressing the button?','Oh, that feels better.','Cannons ready.','I love this job.']]
 const arrivals=['{{assets/29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}'].map(src=>audio20(src))
-function voice8(i,j){let cuts=[0,4.78,10.83,15.28,19.32,22.75,26.32];if(j<0)return silence();if(!i)return playRole18('KESH',shipLines[0][j]);clip7(arrivals[0],cuts[j],cuts[j+1]-.015)}
+function voice8(i,j){if(j<0)return silence();playRole18(shipRoles[i],shipLines[i][j])}
 function quote(i,j){return shipRoles[i]+'|'+shipLines[i][j]}
 function draw8(i,x,y,w,k=0){
 if(i===7)return bowlT(x,y,w,k)

@@ -1,5 +1,5 @@
 let last=0
-function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);return}auto30(ms);gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
+function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);return}auto30(ms);gamepad21();humTick28(ms);if(bridge31.open||forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||!playing.paused&&playing.currentTime>=playing.stopAt))silence();let dt=clamp((ms-last)/1000,0,.05);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 if(mode!=='title')c.drawImage(bg,-Math.round(12),-14,536,302)
 if(aboard291())move291(dt)

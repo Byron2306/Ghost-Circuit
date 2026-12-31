@@ -10,7 +10,7 @@ try{
 }catch{}
 function save23(){try{localStorage.setItem('gc-mix23',JSON.stringify(opts23))}catch{}}
 function volume23(){
- return mode==='battle'||mode==='win'?opts23.calls:volume18
+ return Math.min(1,(mode==='battle'||mode==='win'?opts23.calls:volume18)*mixGain32)
 }
 function applyMix23(){
  document.documentElement.style.setProperty('--scale23',opts23.size)

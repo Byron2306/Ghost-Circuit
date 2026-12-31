@@ -15,33 +15,40 @@ gain18.oninput=()=>{
 }
 function silence(){
  ++ticket18;clearTimeout(stopTimer18)
- if(playing){playing.pause();playing=null}
+ if(playing){if(playing.cancel32)playing.cancel32();else playing.pause();playing=null}
  watch23=null
 }
 function clip7(a,s,e){
  silence()
  if(!audible16()||!a)return
  const ticket=ticket18
- playing=a;a.volume=volume23();a.playbackRate=1;a.preservesPitch=true
- a.stopAt=e;a.currentTime=Math.max(0,s)
+ playing=a;mixGain32=gain32(a,s);a.volume=volume23();a.playbackRate=1;a.preservesPitch=true
+ a.stopAt=e
  let shot=mode==='talk'?shot17:mode==='introD'?shotD:null
- if(shot){shot.hadAudio=true;setStatus23(shot,'LOADING')}
+ if(shot){shot.cueStart32=s;shot.hadAudio=true;setStatus23(shot,'LOADING')}
  balance23(1)
  const fail=()=>{if(ticket===ticket18){if(shot){shot.hadAudio=false;setStatus23(shot,'TEXT • RETRY')}silence()}}
  stopTimer18=setTimeout(fail,5500)
  function watch(){
-  if(ticket!==ticket18||mix23.open)return
+  if(ticket!==ticket18||mix23.open||bridge31.open)return
   let left=e-a.currentTime
   if(a.ended||left<=.006){silence();return}
   stopTimer18=setTimeout(watch,Math.max(12,Math.min(250,left*1000)))
  }
  watch23=watch
- a.play().then(()=>{
+ const begin=()=>{
   if(ticket!==ticket18)return
+  if(!a.cue32)a.currentTime=Math.max(0,s)
+  if(bridge31.open||mix23.open)return
+  return a.play()
+ }
+ const ready=a.cue32?a.cue32(Math.max(0,s)):Promise.resolve()
+ ready.then(begin).then(()=>{
+  if(ticket!==ticket18||bridge31.open||mix23.open)return
   clearTimeout(stopTimer18)
   if(shot)setStatus23(shot,'VOICE')
   watch()
- }).catch(()=>{if(!mix23.open)fail()})
+ }).catch(()=>{if(!mix23.open&&!bridge31.open)fail()})
 }
 function linkTone(){
 if(!voices||!context())return

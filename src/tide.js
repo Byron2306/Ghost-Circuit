@@ -15,7 +15,49 @@ function panelT(i,x,y,w,h){
  const a=artT.width/2,b=artT.height/3
  if(a&&b)c.drawImage(artT,i%2*a+3,Math.floor(i/2)*b+3,a-6,b-6,x,y,w,h)
 }
+const sovereign38=stage30(new Image(),'{{assets/sovereign.webp}}')
 function bowlT(x,y,w,k=0,stage=3){
+ if(stage<3)return fitting38(x,y,w,k,stage)
+ const u=reduce?0:t,voice=reduce?0:k===2?Math.max(.4,level32()/9):0
+ c.save()
+ c.translate(Math.round(x),Math.round(y))
+ c.scale(w/380,w/380);c.translate(-190,-379)
+ // Wheel hubs stay planted while the suspension absorbs the tank's motion.
+ const bob=reduce?0:Math.round((2+4*voice)*Math.sin(u*4))
+ c.drawImage(sovereign38,0,314,380,65,0,314,380,65)
+ c.drawImage(sovereign38,0,0,380,314,0,bob,380,314)
+ if(bob<0)c.drawImage(sovereign38,0,313,380,1,0,314+bob,380,-bob)
+ if(!reduce&&w>38){
+  for(let x of [99,265]){
+   for(let j=0;j<5;j++){
+    const a=u*1.4+j*1.257
+    beam(x,347,x+16*Math.cos(a),347+16*Math.sin(a),1.7,'#c2faff88')
+   }
+  }
+  c.translate(0,bob)
+  for(let j=0;j<14;j++){
+   const a=(u*(.18+voice*.07)+j*.381)%1
+   let x=188+Math.cos(j*5+u)*32+(j%2?1:-1)*75,y=264-a*193
+   if(y<191&&y>83)continue
+   ring(x,y,2+j%4,'#8fffffd9',1.8)
+  }
+  for(let j=0;j<3;j++){
+   const a=u*1.4+2.094*j,x=186+29*Math.cos(a),y=132+13*Math.sin(a)-10*Math.cos(a)
+   rect(x-5,y,11,2,'#adffff');rect(x,y-5,2,11,'#fff')
+  }
+  // Floating pupils lag behind each other. Preserve the asymmetric taped rims.
+  for(let [x,y,dx,dy] of [[111,140,-15,16],[256,121,0,-16]]){
+   const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,6.284);c.fillStyle=col;c.fill()}
+   dot(x,y,33,'#efe4ff')
+   const g=Math.sin(u*3+x)*voice*6+Math.sin(u*1.8)*3
+   x+=dx*.73+g;y+=dy*.8+Math.cos(u*4+x)*voice*5
+   dot(x,y,15+voice*1.8,'#100e20');dot(x-6,y-7,4,'#fff')
+  }
+  if(voice)ring(307,272,16+8*Math.sin(u*8),gold+'ac',2)
+ }
+ c.restore()
+}
+function fitting38(x,y,w,k=0,stage=3){
  const u=reduce?0:t,bob=Math.sin(u*4),tilt=k===2?4:1
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(w/80,w/80)
  function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
@@ -91,7 +133,8 @@ function sceneT(n){
  let [name,msg,,id]=auctionT[n];if(n===9&&!w.sim&&!flags.senn){name='BIT';msg='His new job title is fish.'}
  if([0,1,3,5].includes(n)){let j=[0,1,3,5].indexOf(n);clip7(directorT,[0,7,13,16][j],[6.9,12.9,15.9,23.95][j])}
  else if(id!=null)voiceT(id)
- else if(name==='NÝR')glubT()
+ else playRole18(name,msg)
+ record32(name,msg,'Glass Meridian • Auction',!!playing)
  if(n===15)bellT()
  if(n===13)beep(1450,.19,470)
  if(n===5||n===9){glubT();beep(900,.55,68)}
@@ -115,10 +158,15 @@ function drawT(){
   const talk=name==='NÝR'
   if(talk)glowC(240,115,115,aqua,.24)
   bowlT(240,196,talk?172:147,talk?2:0,stage)
-  if(n===15||n===13||n===18||n===20)bustC(n===20?6:1,80,61,131,1)
+
   if(n===15)txt('♪ DING DING',365,104,13,gold)
   if(talk)txt('° glub glub',363,148,12,aqua)
- }else if(n===6||n===7||n===8||n===10||n===12)bustC(n===6?6:n===8?3:1,75,68,126,1)
+ }
+ if(['SENNA','BRIGGS','BIT'].includes(name)){
+  const s={name,msg,born:at,beat:beat32(msg),partner:false}
+  c.save();c.translate(76-240*.51,65);c.scale(.51,.51)
+  face17(name,0,true,s,level32());c.restore()
+ }
  rect(0,198,480,72,'#070e22f5');rect(0,198,480,2,aqua)
  txt('CROWN MERIDIAN   /   HOSTILE TAKEOVER',12,16,10,aqua,'left')
  txt(sim?'REHEARSAL':'LOT 08',467,16,10,gold,'right')

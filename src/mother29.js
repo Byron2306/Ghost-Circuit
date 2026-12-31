@@ -19,6 +19,7 @@ function room29(page,img,head,text,...buttons){
 function story29(rows,after,i=0){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
+ record32(who,line,'PEREGRINE  /  VII',!!lines291[line])
  room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
 }
 function rehearsal29(){
@@ -297,6 +298,7 @@ function draw29(){
   txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
  }
  if(art29!==3)stars29(.32)
+ if(page29==='story')arkShot32()
  if(page29==='map'){
   rect(0,0,480,270,'#020824b5')
   trails29.forEach((row,i)=>row.forEach(j=>{

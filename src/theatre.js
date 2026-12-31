@@ -9,21 +9,21 @@ function id17(name){return faceNames17.indexOf(({'OTHER SENNA':'SENNA','ELEVEN':
 let shot17=null,auto17=false
 function perform17(){
  const s=shot17
- silence();s.start=t;s.last=t;s.hadAudio=false
+ silence();s.start=t;s.last=t;s.beat=beat32(s.msg);s.hadAudio=false
  setStatus23(s,voices?'TEXT':'MUTED')
  if(!voices)return
- if(speaker==='SENNA'&&introVoice&&s.msg.startsWith('I’m Senna'))return intro()
 
- if(playRole18(speaker,s.msg)||aboard22)return
+ if(speaker==='SENNA'&&introVoice&&s.msg.startsWith('I’m Senna'))return intro()
+ if(playRole18(speaker,s.msg))return
  if(speaker==='KIO'&&s.msg.startsWith('The spell shop'))return clip7(market7,9.38,11.82)
  let [reel,lines]=reels17[speaker]||[null,[]],row=lines.find(a=>a[2]===s.msg)
 
  if(row)clip7(reel,row[0]-.23,row[1]+.25)
  else voiceLine(speaker,s.msg)
 }
-function talk(lines,next){
+function talk(lines,next,screen=false){
  let lines17=lines.map(l=>{let j=l.indexOf("|");return j<0?["TRANSMISSION",l]:[l.slice(0,j),l.slice(j+1)]}),idx=0,previous=null
- auto17=false
+ auto17=screen
  function advance(){
   silence()
   if(idx===lines17.length){shot17=null;auto17=false;next();return}
@@ -34,11 +34,11 @@ function talk(lines,next){
   let partner=previous&&known(previous.name)?previous.name:[previous?.partner,...lines17.slice(idx).map(l=>l[0])].find(known)
   if(!partner&&id17(n)>0&&n!=='OTHER SENNA'&&!pier15()&&lines17.some(l=>l[0]==='VEX'))partner='VEX'
   let side=previous?.name===n?previous.side:previous?.partner===n?1-previous.side:previous?1-previous.side:0
-  const s=shot17=previous={name:n,msg,side,partner,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
-  startLine23(s);perform17()
-  ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17)perform17()}],['Auto '+(auto17?'ON':'OFF'),()=>{
-   auto17=!auto17;s.last=t;$('nav').lastChild.textContent='3 Auto '+(auto17?'ON':'OFF')
-  }])
+  const s=shot17=previous={name:n,msg,side,partner,screen,reverse:previous?.partner===n&&previous.name===partner,cut:previous&&previous.name!==n&&previous.partner!==n,chess:lines===dispute32,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
+  document.body.style.setProperty("--actor",tones17[id17(n)]||aqua);startLine23(s);perform17()
+  ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17){s.born=t;s.reverse=s.cut=false;perform17()}}],['Auto '+(auto17?'ON':'OFF'),()=>{
+   auto17=!auto17;s.last=t;$('nav').children[2].textContent='3 Auto '+(auto17?'ON':'OFF')
+  }],...(screen?[["Exit reel",exitReel32]]:[]))
   $('b').style.color=tones17[id17(n)]||aqua
  }
  advance()
@@ -54,6 +54,7 @@ function signal17(s){
 function face17(name,side,lead,s,level){
  const k=id17(name),col=tones17[k],time=reduce?0:t
  let blink=!reduce&&(time+k*.71+side*1.2)%(3.35+k*.08)<.135
+ if(!reduce&&lead&&s.beat==='quiet'&&t-s.born>.36&&t-s.born<.74)blink=true
  let open=lead&&level>=(k===3?1:4)&&!reduce
  let pose=blink?2:open?1:0
  let entry=reduce?0:Math.pow(Math.max(0,1-(t-s.born)*4.7),3)
@@ -63,11 +64,11 @@ function face17(name,side,lead,s,level){
  let x=Math.round(240+d*(offset+entry*11)),w=Math.round((lead?255:213)*(k===3?.86:1))
  let bob=reduce?0:Math.sin(time*2.5+k)*(k===3?4:1.45)
  let y=Math.round(252+bob+nod+(lead?entry*6:0))
- c.save();c.translate(x,y)
+ c.save();c.translate(x,y);focus38(s,lead,d);pose32(s,k,lead,d,level);blocking32(s,k,lead,d)
  if((k===0)!==!!side)c.scale(-1,1)
- if(!lead)c.globalAlpha=.62
- if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return}
- if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);c.restore();return}
+ if(!lead)c.globalAlpha=reduce?.72:.68+.19*Math.sin(Math.min(Math.PI,Math.max(0,t-s.born-.35)*3))
+ if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return x}
+ if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);act32(k,w,w,s,lead,level,blink);c.restore();return x}
  if(name==='OTHER SENNA'||name==='RIGHT EAR')c.filter='hue-rotate(104deg)'
  let sheet=faces17[k<3?0:k<6?1:2],row=k<6?k%3:Math.floor((k-6)/3),column=k<6?pose:(k-6)%3
  let top=[14,431,850,26,431,863][k]??row*418+2,bottom=[395,815,1232,384,801,1219][k]??row*418+418
@@ -79,6 +80,7 @@ function face17(name,side,lead,s,level){
   let a=k===14?52:39,b=k===14?41:26
   c.drawImage(faces17[3],(column*418+cx-a)*2/3,(row*418+cy-b)*2/3,4*a/3,4*b/3,Math.round(-w/2+(cx-a-2)*w/414),Math.round(-h+(cy-b-2)*w/414),Math.ceil(2*a*w/414),Math.ceil(2*b*w/414))
  }
+ act32(k,w,h,s,lead,level,blink)
  if(k>=6){
   // Relay traffic has a scan raster and animated carrier.
   let start=Math.round(-h+(time*50)%h)
@@ -113,9 +115,9 @@ function scene(){
   if(k===2||k===1)for(let j=0;j<3;j++)ring(focus,144,82+((time*8+23*j)%69),col+'55',1)
   let otherX=s.partner?face17(s.partner,1-s.side,false,s,0):0
   let x=face17(speaker,s.side,true,s,level)
-  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
+  if(s.chess)meter32(s)
   rect(-margin16,240,cv.width,30,'#070b20')
-  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
+  if(!reduce&&s.msg===partsD[12][0].slice(4))panicD(x,level,time)
   rect(-margin16,240,cv.width,1,'#394364')
   rect(x-58,239,116,2,col)
   txt(speaker,x,260,13,col)
@@ -130,6 +132,7 @@ function scene(){
  rect(-margin16,0,cv.width,16,'#070b20eb')
  txt((aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
  txt((s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
- if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.hadAudio?.29:.53)&&s.index<s.total)s.advance()
+ stage32(s,col)
+ if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.chess&&s.index===10?1.12:s.hadAudio?.34:.53)&&s.index<s.total)s.advance()
 }
 

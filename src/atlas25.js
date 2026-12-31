@@ -81,8 +81,9 @@ function storyA25(i,after){
  lineA25()
 }
 function lineA25(){
- let w=siege25;w.page='story';silence()
+ let w=siege25;w.page='story';w.born32=t;silence()
  let [who,line]=w.lines[w.n].split('|')
+ if(w.record32!==w.op.name+line){w.record32=w.op.name+line;record32(who,line,w.op.name,true)}
  w.actor=who==='KESH'?4:who==='ATLAS'?5:0
  if(!playRole18(who,line)&&w.actor===5&&shipLines[1].includes(line))voice8(1,shipLines[1].indexOf(line))
  let proceed=w.after?reportA25:deployA25
@@ -290,11 +291,7 @@ function drawA25(){
  if(w.page==='story'){
  let k=w.actor,side=k===5?1:-1,x=240+side*125
  rect(0,0,480,270,'#060c1966')
- if(!k)bustC(0,x,26,185,playing&&!reduce?Math.floor(u*9)%3:0)
- else{
- c.save();c.translate(x,0);c.scale(side,1)
- body16({i:k,x:0},0,213+Math.sin(u*2)*2,178,playing&&!reduce?1:0);c.restore()
- }
+ warShot32(w)
  paneW25(9,188,462,77,k===4?aqua:steelA25)
  let [name,msg]=w.lines[w.n].split('|')
  txt(name+'   /   '+(w.after?'DEBRIEF':'RECORDER')+'    '+(w.n+1)+' OF '+w.lines.length,20,206,11,k===4?aqua:steelA25,'left')

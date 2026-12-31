@@ -389,7 +389,7 @@ for(const [key,rows] of Object.entries(roleCues18)){
 function playRole18(n,msg){
  if(n==="NÝR")glubT()
  if(['OTHER SENNA','ELEVEN','LEFT EAR','RIGHT EAR'].includes(n))n='SENNA'
- let cue=cueIndex18.get(key18(n,msg))
+ let cue=cueIndex18.get(key18(n,msg))||repliesD.get(n+"|"+msg)||match32(n,msg)
  if(!cue)return false
  clip7(...cue)
  return true

@@ -77,7 +77,8 @@ let count=zone===0&&level()===1?2:Math.random()<.45?3:2
 let pool=regions[zone].filter(i=>i!==wild.id);pending=[wild]
 while(pending.length<count)pending.push(roster[pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
 const bit6=audio20('data:audio/mpeg;base64,{{assets/18-media.mp3}}')
-function callout(j){let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
+const medic38=["Multiple fares detected.", "Please form an orderly queue.", "Medical assistance arriving.", "Everyone back on your feet!", "My battery is not a charity.", "No extra charge."]
+function callout(j){if(playRole18('BIT',medic38[j]))return;let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
 const stage6=new Image;stage30(stage6,'data:image/png;base64,{{assets/19-media.webp}}');const floor6=new Image
 stage30(floor6,'data:image/png;base64,{{assets/20-media.webp}}')
 

@@ -57,7 +57,7 @@ for(const [key,a,levels] of [
  levels17.set(a,levels)
 }
 function cueD(key){
- return repliesD.get(key)||cueIndex18.get(key18(...key.split('|')))
+ return cueIndex18.get(key18(...key.split('|')))||repliesD.get(key)
 }
 let shotD=null
 function introD(preview=false){
@@ -78,7 +78,7 @@ function takeD(index,preview){
  const lines=duetsD[entryH],key=lines[index]
  if(!key)return endD(true)
  const [name,msg]=key.split('|'),cue=cueD(key)
- const s=shotD={index,preview,name,msg,cue,start:t,born:t,last:t,read:Math.max(2.4,msg.length/15+.8)}
+ const s=shotD={index,preview,name,msg,beat:beat32(msg),cue,start:t,born:t,last:t,read:Math.max(2.4,msg.length/15+.8)}
  startLine23(s);s.entry.location=dossiers24[entryH][1]
  setStatus23(s,voices?'TEXT':'MUTED')
  if(voices&&cue)clip7(...cue)
@@ -184,8 +184,10 @@ function drawIntroD(){
  if(crew){
   rect(240,0,240+margin16,270,'#060b20bd');beam(240,0,240,270,2,h)
   let z=360+q*115
-  bustC(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'].indexOf(s.name),z,41+Math.sin(u*3)*2,216,!reduce&&age%3.1<.09?2:v>3?1:0)
-  if(i===10&&s.name==='BIT')panicD(z,v,u)
+  c.save();c.translate(z-240*.84,19);c.scale(.84,.84)
+  face17(s.name,1,true,s,v)
+  c.restore()
+  if(!reduce&&i===10&&s.name==='BIT')panicD(z,v,u)
  }
  rect(-margin16,0,cv.width,23,dark);rect(-margin16,22,cv.width,1,h)
  txt('HUNT  '+String(i+1).padStart(2,'0')+'   /   '+place.toUpperCase(),12,15,11,h,'left')
