@@ -12,7 +12,7 @@ rect(-margin16,0,cv.width,270,dark)
 buildings=[];let deco=[],accent=[aqua,pink,gold,aqua,'#de74ff',gold,pink,aqua][zone]
 for(let j=Math.floor(-oy/T)-1;j<=(270-oy)/T+2;j++)for(let i=Math.floor((-margin16-ox)/T)-1;i<=(480+margin16-ox)/T+1;i++){
 let a=ox+i*T,b=oy+j*T,r=random(i,j),k=tile(i,j),u=a-12,v=b-12
-if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);continue}
+if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);if(original43())bulkhead43(a,b,i,j,k,r);continue}
 if(k===9){rect(u,v,24,24,'#11152c');rect(u+2,v+2,20,20,'#202743');rect(u+4,v+6,16,2,accent);if(zone)dungeonH(a,b,i,j,k,r);continue}
 if(zone){ground6(a,b,i,j,k,r);c.globalAlpha=.46;rect(u+1,v+1,23,23,['','#29304e','#39354a','#173948','#35233f','#353249','#46253a','#264457'][zone]);c.globalAlpha=1;rect(u+2,v+2,21,1,'#ffffff1a');if(i===8||i===12)rect(a,v,2,24,accent+'66');dungeonH(a,b,i,j,k,r);if(k===1)deco.push([zone===4?2:10,a,b+12,34]);continue}
 if(k===8){rect(u,v,24,24,'#0d3160');rect(u+2+Math.sin(t+i)*2,v+4+r*15,6+r*10,1,'#2484ad')
@@ -37,18 +37,19 @@ if(zone===1){
  }
 }
 if(zone>=2&&zone<=5)region33(ox,oy)
+if(original43())shadows43(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue
 let w=k>19?62:typeof id==='number'?62:35
-if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
+if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
 if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b-w,15,265);if(b<0||b>325)continue;if(zone===12&&Math.abs(a-240)<44&&y>84&&y<156)y=clamp(b+12,18,264);rect(a-l/2,y-10,l,13,dark);txt(s,a,y,10,near===p?gold:aqua)}
 }
 let a=ox+X*T,b=oy+Y*T
 rect(a-9,b+5,18,4,'#071523aa')
 if(mode==='walk'){streetArt27(ox,oy);marks25();trailKesh25()}
 fieldLead25(a,b+11,zone?43:36)
-if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
+if(original43())cabinLight43();if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
 if(mode==='map'&&!large()){rect(0,0,480,270,'#070c21fa');mini(50,13,6,true)}
 }
 let mapTiles;function mini(x,y,s,full=false){mapTiles??=Array.from({length:W*H},(_,i)=>tile(i%W,Math.floor(i/W),0));for(let j=0;j<H;j++)for(let i=0;i<W;i++){let k=mapTiles[j*W+i];rect(x+i*s,y+j*s,Math.ceil(s),Math.ceil(s),k===8?'#123567':k===0?'#91a0b6':k===1?'#78529b':'#287072')}

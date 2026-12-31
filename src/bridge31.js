@@ -152,6 +152,7 @@ function paint31(page){
   if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
+  if(zone>=8&&zone<=12||flags.find43)journal43(card)
   if(zone<8||flags.paper33||flags.soup33||flags.tapes33)journalCards33(card)
   if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
   card(f.title,closed25(ch)?outcome25(closed25(ch)):f.brief+'   '+f.sites.map(([x,y,n],j)=>(study25()>>j&1?'◆ ':'◇ ')+n+' '+x+', '+y).join('  •  '),closed25(ch)?'CLOSED':names[f.z])

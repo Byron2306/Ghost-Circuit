@@ -53,6 +53,13 @@ function check14(d){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
  if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
+ if(k==='find43'&&!num(v,4095))fail()
+ if(k==='end43'&&(![1,2].includes(v)||(f.find43&281)!==281))fail()
+ if(k==='echo43'&&(v!==true||!f.end43||!f.verdict))fail()
+ if(['shift43','lung43','channel43','cot43'].includes(k)){
+  const required={shift43:7,lung43:112,channel43:1792,cot43:128}[k]
+  if(v!==true||(f.find43&required)!==required)fail()
+ }
  if(k==='trace33'&&!num(v,15)||k==='paper33'&&!num(v,7)||k==='tapes33'&&!num(v,15)||k==='soup33'&&![1,2].includes(v))fail()
  if(k==='radio33'&&(![1,2].includes(v)||f.tapes33!==15)||k==='fare33'&&(v!==true||f.paper33!==7))fail()
  if(k==='grid33'&&![1,2,3,4].includes(v))fail()

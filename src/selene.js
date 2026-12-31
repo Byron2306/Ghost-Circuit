@@ -24,7 +24,7 @@ return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);return ps}
 function label(p){return names[p[3]]||labels[p[3]]}
-function reset(){annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
+function reset(){car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
@@ -34,11 +34,14 @@ let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
 ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
-function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
+function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(original43()){
+ mode='map';return ui(names[zone]+'   /   SALVAGE MAP','Choose a destination to walk there. Three brass tags open Car Seven at 41,25 in the hangar.',['Back',walk],...areas43.flatMap(([z,a,b,,name],i)=>z===zone?[[name,()=>{walk();navigate(a,b,points[z].find(p=>p[3]==='ark43_'+i))}]]:[]))
+}if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
 function change(z){if(z===1&&indoors33())return leave33();annex33=0;effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
 refresh();if(spot21)return take21(spot21);if(!near)return
 let id=near[3];if(typeof id==='number')return change(id)
+if(String(id).startsWith('ark43_'))return visit43(+id.slice(6))
 if(String(id).startsWith('sx'))return inspect33(id)
 if(zone===1&&String(id).startsWith('fuse33'))return use33(Number(id.slice(-1)))
 if(['school','ira','post','chime','tower'].includes(id))return postStory(id);if(id==="ark"||inArk())return arkStory(id);if(id==='exit')return change(zone>5?1:0)
@@ -80,6 +83,7 @@ else if(focusTarget){let pick=focusTarget;focusTarget=null
  if(pick[3]==='case25'&&near25()===pick[4])return inspect25(pick[4])
  if(pick[3]==='post21'&&dist(here(),pick)<1.65)return take21(pick[4]||{kind:'box',i:index21()})
  if(indoors33()&&pick[3]==='exit'&&dist(pick,here())<=1.65)return leave33()
+ if(String(pick[3]).startsWith('ark43_')&&dist(pick,here())<=1.65)return visit43(+pick[3].slice(6))
  if(String(pick[3]).startsWith('sx')&&dist(pick,here())<=1.65)return inspect33(pick[3]);interact();return}
 let n=Math.hypot(dx,dy),v=Math.min(n,dt*5.7)/(n||1),old=here()
 if(n)face=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3

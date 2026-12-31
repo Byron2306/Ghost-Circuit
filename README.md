@@ -1,4 +1,14 @@
-# Ghost Circuit • R33A Neon Rebirth
+# Ghost Circuit • R33B Beyond the Atmosphere
+
+Select Chapter II → Derelict Ark to enter Hangar 12 at level four in the Chapter II preview slot. Or visit the Peregrine in the existing campaign. Atlas and Kesh still have their original recruitment encounters. Visit the lounge receiver for Bay 13 after departure. Existing ledger shortcuts skip ahead to the Choir.
+
+Open the map on each of the three decks to route to investigation sites. Command Deck → Quests tracks the evidence. Punch Out, One City of Air and Dead Air are optional. The brass tags at Suit 17, Glass lung and Flight spool open Car Seven at Hangar 41,25.
+
+In Car Seven, trip both breakers and reach X. Use the arrows, WASD, controller or on-screen directions. Ring with E, Space or the action button. The porter advances every other move. Leaving or reloading resets the pursuit. The outcome is saved once you choose, with a follow-up in the Choir on either ledger route.
+
+Run qa/derelict43.py with CHROME and GAME_URL set for the browser regression. Use python build.py --web to generate just the Pages entry point.
+
+## Ghost Circuit • R33A Neon Rebirth
 
 ### Selene and the last train
 
@@ -54,7 +64,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33A-Neon-Rebirth-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33B-Beyond-the-Atmosphere-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

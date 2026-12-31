@@ -4,7 +4,7 @@ const public10=()=>flags.verdict==='names', side10=()=>public10()?-1:1
 names.push('The Choir')
 const communal10=[[36,47,52,'return10'],[36,11,54,'cradle10'],[36,27,54,'lock10'],[36,38,52,'hatch10']]
 points.push(communal10)
-const route10=()=>[...communal10,[36+side10()*18,40,52,'relay10'],[36+side10()*21,18,54,'trace10'],[36+side10()*10,30,52,'locker10']]
+const route10=()=>[...communal10,...(flags.end43?[[36+side10()*19,33,153,'shadow43']]:[]),[36+side10()*18,40,52,'relay10'],[36+side10()*21,18,54,'trace10'],[36+side10()*10,30,52,'locker10']]
 Object.assign(labels,{return10:'Lounge',cradle10:'Twin signals',lock10:'Seal',hatch10:'Service lift',relay10:'Anchor',trace10:'Playback',locker10:'Lost property'})
 function shortcut10(){return public10()?flags.orra:flags.senn}
 function guide10(){
@@ -39,11 +39,11 @@ function floor10(x,y,i,j,k,r){
  if(j===41&&(i-36)*side10()>0)rect(a,b+10,24,2,h)
 }
 function preview10(){
- mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. Level 4. Choose a ledger outcome to skip to Deck 12, or start at the distress call.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
+ mode='preview';ui('CHAPTER II  /  QUICK START','Level 4 • separate save. Derelict Ark begins at Hangar 12. Broadcast and Go dark skip to the Choir.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
  start();xp=315;kit=5;credits=760
  Object.assign(flags,{preview10:true,rescued:true,boarded:true,atlas:true,kesh:true,senn:true,orra:true})
  begin9()
- }])}
+ }],['Derelict Ark',()=>{if(saved10()){mode='preview';return ui('DERELICT ARK','A fresh start replaces the Chapter II autosave. The main campaign stays separate.',['Start fresh',preview43],['Resume',()=>loadGame(true)],['Back',preview10])}preview43()}])}
 function saved10(){return !!newest14(1)}
 function seed10(pub){
  start();xp=315;kit=5;credits=760;boost=pub?3:0
@@ -56,7 +56,7 @@ function enter10(){
  talk(lines,()=>{flags.visited10=true;dock(12,36,45)})}
 function board10(){silence();
  mode='choir';ui('DECK 12  /  THE CHOIR',public10()?'A family has lit the west gallery for you. Their voices carry through the walls.':'No names on file. The service gallery to the east is running on battery power.', ['Enter deck',enter10],['Back',walk])}
-function deck10(id){
+function deck10(id){if(id==='shadow43')return echo43();
  let pub=public10(),say10=(...lines)=>talk(lines,walk)
  if(id==='return10')return dock(11,10,8)
  if(id==='locker10'){
