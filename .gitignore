@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 /Ghost-Circuit-R*.html
 .DS_Store
+/Ghost-Circuit-R*-offline.zip

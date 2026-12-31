@@ -6,7 +6,14 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':720,'height':480})
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print(e.stack)))
- p.goto(os.getenv('GAME_URL') or Path('Ghost-Circuit-R29.1.html').resolve().as_uri(),wait_until='domcontentloaded')
+ url=os.getenv('GAME_URL')
+ if not url:
+  from tempfile import TemporaryDirectory
+  from zipfile import ZipFile
+  folder=TemporaryDirectory()
+  with ZipFile('Ghost-Circuit-R29.1-offline.zip') as z:z.extractall(folder.name)
+  url=(Path(folder.name)/'index.html').as_uri()
+ p.goto(url,wait_until='domcontentloaded')
  p.wait_for_selector('nav button',timeout=30000)
  E=p.evaluate
  def press(label):
