@@ -174,6 +174,9 @@ function world49(rail,title,card,launch,redraw){
   const m=memory49(p.i)
   if(m)card(p.n,m,'CREW MEMORY')
  }
+ const galaxy=galaxy50()
+ card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
+ for(const r of galaxy.regions)card(r.name,r.condition+' • '+r.age+' epochs since arrival','REGIONAL STATE')
  const rows=history49(flags)
  if(rows.length)for(const [k,v] of rows.reverse())card(k,v,'WORLD RECORD')
  else card('First shift','Decisions from your campaign will appear here.')
@@ -185,4 +188,28 @@ function fareEnd49(){
  return flags.home29===1?
   'The song came back as the sound of keys in locks. Each door opened on a different morning.':
   'I gave back the last key. Someone slipped it under my door with a note. “You live here too.”'
+}
+
+// R34B.1: deterministic campaign clock, independent of wall time.
+const regions50=['Sable City','Sleeping Ark','Glass Meridian','Black Orchard','Machine Cathedral','Pier Nine','Intergalactic Void']
+function valid50(f){
+ return (!('clock50' in f)||Number.isInteger(f.clock50)&&f.clock50>=0&&f.clock50<=1000000)&&(!('chapter50' in f)||Number.isInteger(f.chapter50)&&f.chapter50>=1&&f.chapter50<=chapter49(f))&&(('clock50' in f)===('chapter50' in f))
+}
+function advance50(f=flags){
+ const ch=chapter49(f),prior=f.chapter50||1
+ f.clock50=Math.min(1000000,(f.clock50||0)+Math.max(0,ch-prior))
+ f.chapter50=ch
+}
+function galaxy50(f=flags){
+ const ch=chapter49(f),clock=(f.clock50||0)+Math.max(0,ch-(f.chapter50||1))
+ const conditions=[
+ f.grid33===4?'Power restored':f.soup33===2?'Clinic supplied':'Recovery pending',
+ f.verdict==='names'?'Public refugee register':f.verdict?'Protected passengers':'Convoy forming',
+ f.done11==='shell'?'Embodied citizens':f.done11==='net'?'Network citizens':f.done11?'Individual hearings':'Corporate control',
+ fare49(3,f)===1?'Shelter established':fare49(3,f)===2?'Transmitter established':'Settlement forming',
+ f.end13==='break'?'Wire severed':f.end13==='chair'?'Shared stewardship':f.end13==='open'?'Gods released':'Pilgrimage',
+ f.end15?'Temporal crossing resolved':'Temporal instability',
+ f.home29?'Homeward signal':f.mother29?'MOTHER awakened':'Uncharted'
+ ]
+ return {clock,regions:regions50.slice(0,ch).map((name,i)=>({name,condition:conditions[i],age:Math.max(0,clock-i)}))}
 }
