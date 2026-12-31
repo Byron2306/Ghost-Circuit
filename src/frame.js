@@ -23,26 +23,39 @@ async function init16(){
  await new Promise(done=>setTimeout(done,350))
  // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
  function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
+ // Keyed sprite textures are generated once, then decoded by the browser as needed.
+ function texture(url){
+  const im=new Image()
+  sheets.push(new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject}))
+  im.src=url
+  return im
+ }
+ const sheets=[]
+ iceW25=texture('{{assets/tex291-0.webp}}')
+ faces17[0]=texture('{{assets/tex291-1.webp}}')
+ faces17[1]=texture('{{assets/tex291-2.webp}}')
+ faces17[2]=texture('{{assets/tex291-3.webp}}')
+ faces17[3]=texture('{{assets/tex291-4.webp}}')
+ faces17[4]=texture('{{assets/tex291-5.webp}}')
+ art15=texture('{{assets/tex291-6.webp}}')
+ icons13=texture('{{assets/tex291-7.webp}}')
+ gods13=texture('{{assets/tex291-8.webp}}')
+ trees12=texture('{{assets/tex291-9.webp}}')
+ maw12=texture('{{assets/tex291-10.webp}}')
+ skyline=texture('{{assets/tex291-11.webp}}')
+ swarm=texture('{{assets/tex291-12.webp}}')
+ art6=texture('{{assets/tex291-13.webp}}')
+ recruits=texture('{{assets/tex291-14.webp}}')
+ psiSheet=texture('{{assets/tex291-15.webp}}')
+ poses=texture('{{assets/tex291-16.webp}}')
+ monsters=texture('{{assets/tex291-17.webp}}')
+ atlas3=texture('{{assets/tex291-18.webp}}')
+ land=texture('{{assets/tex291-19.webp}}')
+ person=texture('{{assets/tex291-20.webp}}')
+ await Promise.all(sheets)
  const queue=[
- [rawW25,(src=rawW25)=>{iceW25=cut(src,768)}],
  [peopleSheet22,slice22],
- ...faces17.map((im,i)=>[im,(src=im)=>prepare17(src,i)]),
  [atlas,(src=atlas)=>{for(let i=0;i<6;i++){let s=document.createElement('canvas');s.width=s.height=512;let g=s.getContext('2d',{willReadFrequently:true});g.drawImage(src,-512*(i%3),i<3?0:-512);let im=g.getImageData(0,0,512,512),d=im.data;for(let j=0;j<d.length;j+=4){let m=Math.max(d[j],d[j+2]);if(d[j+1]>m+42)d[j+3]=0;else d[j+1]=Math.min(d[j+1],m+10)}g.putImageData(im,0,0);S.push(s)}}],
- [sheet15,(src=sheet15)=>{art15=cut(src,768)}],
- [prop13,(src=prop13)=>{icons13=cut(src,768)}],
- [idol13,(src=idol13)=>{gods13=cut(src)}],
- [bark12,(src=bark12)=>{trees12=cut(src,768)}],
- [beast12,(src=beast12)=>{maw12=cut(src)}],
- [cityRaw,(src=cityRaw)=>{skyline=cut(src,768)}],
- [mobRaw,(src=mobRaw)=>{swarm=cut(src,768)}],
- [props6,(src=props6)=>{art6=cut(src,768)}],
- [duo,(src=duo)=>{recruits=cut(src)}],
- [psiSource,(src=psiSource)=>{psiSheet=cut(src,768)}],
- [poseImg,(src=poseImg)=>{poses=cut(src,768)}],
- [monsterImg,(src=monsterImg)=>{monsters=cut(src,768)}],
- [extra,(src=extra)=>{atlas3=cut(src,768)}],
- [scenery,(src=scenery)=>{land=cut(src,768)}],
- [hero,(src=hero)=>{person=cut(src,768)}]
  ]
  for(let [i,[im,prepare]] of queue.entries()){
  const source29=im.pending16
@@ -57,7 +70,7 @@ async function init16(){
  await new Promise(done=>setTimeout(done,8))
  }
  // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
- for(const im of [cover,bg,mural291,panels29,metal26,titans24,tilesC24,rigArt26,artT])await im.decode()
+ for(const im of [cover,bg,metal26,titans24,tilesC24])await im.decode()
  prepareH();await preload291();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})

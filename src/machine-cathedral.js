@@ -1,8 +1,8 @@
 const cathedral=()=>zone>=28&&zone<35,aisle=()=>zone-28
-const rose13=new Image,prop13=new Image,idol13=new Image
+const rose13=new Image
 rose13.src='data:image/png;base64,{{assets/38-media.webp}}'
-prop13.pending16='data:image/png;base64,{{assets/39-media.webp}}'
-idol13.pending16='data:image/png;base64,{{assets/40-media.webp}}'
+
+
 let icons13,gods13
 const saints=['SYSTOLE','VIGIL','CANTOR','THE VICAR']
 const halls=['Nave of Wires','Mercy Engines','Court of Eyes','Organ Sea','Ward Zero','The Reliquary','Seat of Heaven']

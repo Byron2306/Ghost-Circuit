@@ -527,8 +527,7 @@ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run?Math.abs(Math.sin(t*13))*5:0
 c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.beginPath();c.ellipse(0,0,w*.4,w*.065,0,0,7);c.fill();c.scale(flip?-1:1,1);c.drawImage(S[i],-Math.floor(w/2),-w-Math.round(bob+f*1.5)+Math.floor(w*.06),w,w+Math.round(f*1.5));c.restore()}
-const scenery=new Image,hero=new Image
-scenery.pending16='assets/01-media.webp';hero.pending16='assets/02-media.webp'
+
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}
 let land,person
 function icon(i,x,y,w,img=land){let k=img.width/4;c.drawImage(img,i%4*k,Math.floor(i/4)*k,k,k,Math.round(x-w/2),Math.round(y-w),w,w)}
@@ -785,8 +784,7 @@ row('STATUS',[flags.junk?'Parcel found':'Find parcel',route||'Relay online',flag
 row('THREATS',regions[z].length,145);row('POSITION',names[zone],183);row('COORDINATES',round().join(' / '),208)}
 txt('◀   '+(sel+1)+'   ▶',99,258,11,gold);txt(tab==='Gear'?'MODULE  /  '+mods14[mod14(i)].toUpperCase()+'   •   '+maxLife(i)+' HP   '+speed14(i)+' SPD':'SELECT TAB   /   ARROWS TO BROWSE',332,258,10,aqua)}
 let poses,monsters
-const poseImg=new Image,monsterImg=new Image
-poseImg.pending16='assets/11-media.webp';monsterImg.pending16='assets/12-media.webp'
+
 function enemyArt(id,x,y,size){if(id>=100&&id<114)return titanH(id-100,x,y,size);if(id>=72)return prop15(id-72,x,y,size);if(id>=56)return divine13(id-56,x,y,size);if(id>=40)return creature12(id-40,x,y,size);if(id>=24)return icon(id-24,x,y,size,swarm);if(id<8)icon(8+id,x,y,size,atlas3);else icon(id-8,x,y,size,monsters)}
 function beam(x,y,u,v,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
 function ring(x,y,r,col,w=2,aspect=1){c.beginPath();c.ellipse(x,y,r,r*aspect,0,0,Math.PI*2);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
@@ -1055,8 +1053,7 @@ c.drawImage(plans[zone],x,y,s*73,s*55)
 for(let p of visible()){let a=x+p[0]*s,b=y+p[1]*s;rect(a-2,b-2,4,4,p[2]===10?aqua:pink)
 if(full&&p[2]!==10){let l=label(p).length*6+4;let dy=metro()&&(p[3].startsWith('way')||p[3]==='rail')?13:0;rect(a-l/2,b-10+dy,l,11,dark);txt(label(p),a,b-2+dy,10,dy?gold:'white')}}
 radar21(x,y,s);rect(x+X*s-2,y+Y*s-2,5,5,gold)}
-let extra=new Image,atlas3
-extra.pending16='assets/13-media.webp'
+let atlas3
 const cast=['assets/14-cast.mp3','assets/15-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg.mp3','assets/16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3'].map(a=>audio20(a))
 function say(n,j){
  if(j<0){silence();return}
@@ -1069,8 +1066,8 @@ let j=mother.indexOf(msg),cuts=[0,4.8,9.85,15.78,20.78,24.8,27.2,29.9];clip7(cas
 let list=n==='BIT'?['Good evening','A fare','New passenger','Then we']:n==='ORRA'?['You have','She taught','I have four','Follow the signal']:[]
 say(n,list.findIndex(a=>msg.startsWith(a)))}
 
-let psiSheet,psiSource=new Image,speaker='',pulse=0
-psiSource.pending16='assets/17-media.webp'
+let psiSheet,speaker='',pulse=0
+
 function psi(k,x,y,w){let u=psiSheet.width/2;c.drawImage(psiSheet,k%2*u,Math.floor(k/2)*u,u,u,Math.round(x-w/2),Math.round(y-w+Math.sin(t*3)*3),w,w)}
 const mother=['Vex? Oh, sweetheart. You came.','I saved everyone I could in the flight recorder.','You were six when I put you in that yellow taxi.','I promised I would take the next one.','Tell the driver I’m sorry.','You can stop counting now.','I’m coming home.']
 const mum=i=>'MOTHER|'+mother[i]
@@ -1186,9 +1183,9 @@ let pool=regions[zone].filter(i=>i!==wild.id);pending=[wild]
 while(pending.length<count)pending.push(roster[pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
 const bit6=new Audio('assets/18-media.mp3')
 function callout(j){let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
-const stage6=new Image;stage6.src='assets/19-media.webp';const floor6=new Image,props6=new Image
+const stage6=new Image;stage6.src='assets/19-media.webp';const floor6=new Image
 floor6.src='assets/20-media.webp'
-props6.pending16='assets/21-media.webp'
+
 let art6
 function ground6(a,b,i,j,k,r){
 let ix=Math.floor(i/3),iy=Math.floor(j/3),u=((i%3)+3)%3,v=((j%3)+3)%3
@@ -1385,9 +1382,9 @@ if(a.p.i===1)for(let j=0;j<3;j++){swoop(1100,65,.16,.12,j*.07,'triangle');air(30
 if(a.p.i===2){air(470,3490,.31,.28);swoop(810,57,.39,.18);swoop(1630,345,.31,.07,.03,'triangle')}
 if(a.p.i===3){for(let f of [225,231,452])swoop(f,66,.51,.107);swoop(230,2170,.36,.052,.02,'triangle')}}
 
-const ark=new Image,duo=new Image
+const ark=new Image
 ark.src='assets/26-media.webp'
-duo.pending16='assets/27-media.webp'
+
 let recruits,mission='',introVoice
 const shipRoles=['KESH','ATLAS'],shipLines=[['You speak the language of my hive.','I am Kesh, keeper of the garden.','These flowers carry our memories.','Take one with you.','My claws are yours.','We grow together.'],['Cargo unit Atlas reporting for duty.','I have been holding this ceiling up for thirty years.','Would you mind pressing the button?','Oh, that feels better.','Cannons ready.','I love this job.']]
 const arrivals=['assets/29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3'].map(src=>audio20(src))
@@ -1708,10 +1705,10 @@ function art10(){
  for(let i=0;i<31;i++){let h=4+Math.abs(Math.sin(i*.6+t*4)*Math.cos(i*.35-t*5))*24;rect(x+i*4-61,226-h/2,2,h,channel10?aqua:gold)}}
  for(let j=0;j<30;j++)rect(j*79%480,235-(j*33+t*9)%226,1,2,j%2?aqua:gold)}
 
-const cityBG=new Image,cityRaw=new Image,mobRaw=new Image
+const cityBG=new Image
 cityBG.src='assets/32-media.webp'
-cityRaw.pending16='assets/33-media.webp'
-mobRaw.pending16='assets/34-media.webp'
+
+
 let skyline,swarm
 const metro=()=>zone>=13&&zone<22, district=()=>zone-13
 const wards=['Bell Gardens','High Court','Halo Foundry','Tideglass','Central Exchange','Jade Arcade','Undertow','Cab Terminal','Night Market']
@@ -1919,10 +1916,10 @@ function cityWeather(ox,oy){
 }
 
 const orchard=()=>zone>=22&&zone<28, grove=()=>zone-22
-const black12=new Image,bark12=new Image,beast12=new Image
+const black12=new Image
 black12.src='assets/35-media.webp'
-bark12.pending16='assets/36-media.webp'
-beast12.pending16='assets/37-media.webp'
+
+
 let trees12,maw12
 const dir12=['Ash Shore','Bell Thicket','Salt Womb','Ivory Choir','Still Nursery','The First Mouth']
 const tint12=['#ff9159','#53ffee','#ef88bd','#dcbdff','#ffd26a','#ff5548']
@@ -2082,10 +2079,10 @@ function echoArt12(){
  return false}
 
 const cathedral=()=>zone>=28&&zone<35,aisle=()=>zone-28
-const rose13=new Image,prop13=new Image,idol13=new Image
+const rose13=new Image
 rose13.src='assets/38-media.webp'
-prop13.pending16='assets/39-media.webp'
-idol13.pending16='assets/40-media.webp'
+
+
 let icons13,gods13
 const saints=['SYSTOLE','VIGIL','CANTOR','THE VICAR']
 const halls=['Nave of Wires','Mercy Engines','Court of Eyes','Organ Sea','Ward Zero','The Reliquary','Seat of Heaven']
@@ -2328,9 +2325,9 @@ function weather14(){if(pier15())return;
 }
 
 // VI — Two recollections share the same coordinates. Only the geometry and testimony change.
-const station15=new Image,sheet15=new Image
+const station15=new Image
 station15.src='assets/station.webp'
-sheet15.pending16='assets/anomalies.webp'
+
 let art15,ripple15=-1
 const lines15=[[0.5,3.8,"Bit, play both calls. Put one in each ear."],[5,8.8,"That little cough before I speak? I still do that."],[10,13,"There were two of us on the night shift."],[14,17.8,"I remember the rain. He remembers the smell of hot pennies."],[19,22.7,"We used to leave each other notes inside the clock."],[24,27,"I wrote this one tomorrow."],[28.2,32.9,"I made a copy of myself to stay with the people behind the doors."],[34,37.5,"I told him it would only be eleven minutes."],[39,43,"He spent thirty years counting to six hundred and sixty."],[44.5,47.5,"I know what you did. I was there."],[49,52,"My turn. You can let go now."],[53.2,57,"I don't want forgiveness. I want to take the next shift."],[58.2,61,"Two cups, please. He takes sugar."],[62.2,65.8,"For the first time in years, I can hear the rain."],[67,70,"Tell me when you're ready. I'll wait."],[71.3,74,"Nobody gets left on the platform."]]
 const S15=i=>'SENNA|'+lines15[i][2],pier15=()=>zone>=35,room15=()=>zone-35
@@ -2894,13 +2891,7 @@ function guard16(p){
  }
  c.restore()
 }
-const faces17=[new Image,new Image,new Image]
-faces17[4]=new Image;faces17[4].pending16='assets/siblings19.webp'
-faces17[0].pending16='assets/cab17.webp'
-faces17[1].pending16='assets/ark17.webp'
-faces17[2].pending16='assets/city17.webp'
-faces17[3]=new Image
-faces17[3].pending16='assets/citySpeech17.webp'
+const faces17=[]
 const reels17={
  VEX:[audio20('assets/vex17.mp3'),[[0.5,3.6,"That was me. I was waiting for the next one."],[4.8,7.6,"Bit, how long did you wait outside my house?"],[8.8,12.6,"Mum hid their minds in the recorder. Where are the bodies?"],[13.7,16.7,"We need the log in the east wing of Pier Nine."],[18,20.6,"Let’s check the yellow cab where we landed."],[21.8,28,"Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button."],[29.2,32.3,"Senna, open the link. Bit, open the doors."],[33.6,35,"Give us a minute."],[36.3,38.4,"The seats were here all along."],[39.6,42.9,"East side of the hangar. The lift jack. On it."],[44.1,46.3,"What if we can make them ring again?"],[47.5,49.6,"I never told anyone about that."],[50.8,53.9,"We could use someone who can carry a little weight."],[55,60,"I’m hearing my mother sing. I don’t know the words, but I know the tune."],[61.2,63.4,"I thought I brought you home from Pier Nine."],[64.6,66.7,"Still down there. Bit, turn us around."]]],
  BIT:[audio20('assets/bit17.mp3'),[[0.4,5.9,"I challenge the gentleman at the ticket window to a game of chess."],[7,8.9,"I have reconsidered."],[10,14.9,"Fare 0001. One little passenger. I kept the receipt."],[16,21.9,"I found my first receipt. No driver signature. Just a little yellow star."],[23,25.7,"My shift is still in progress."],[27,29.2,"One request received."],[30.4,31.2,"Two."],[32.5,33.3,"Oh."],[34.6,41.6,"Passenger number two has entered the vehicle. Would you like me to start a new shift?"],[43,49.5,"Two crew signatures. One is breathing. The other is complaining about his back."],[51,56.8,"I would like to withdraw my complaint about the length of my shift."],[58,63.4,"Would you like me to tell the people at Pier Nine their ride is here?"],[65,69.3,"All 6,204 passengers accounted for."],[70.5,77.3,"I have a small bookkeeping question. Who pays for thirty years of parking?"],[78.5,82.4,"I was never angry. Your fare was paid in advance."],[83.7,87.3,"My insurance only covers emotional damage."],[88.5,94,"Found a medkit! I checked the expiry date and chose optimism."],[95.3,102,"Congratulations! You are now a municipal toilet. All security exemptions apply."]]]
@@ -2908,19 +2899,6 @@ const reels17={
 const faceNames17=['VEX','ORRA','SENNA','BIT','KESH','ATLAS','MOTHER','DISPATCH','MARA','IRA','SOL','COPY','MAKER','KEEPER','REGISTRAR','BRIGGS','NÝR']
 const tones17=[pink,gold,'#e3a0ff',aqua,'#98f6ad','#ff906d',gold,pink,'#caa6ff','#ffc57a',aqua,'#91ceff',gold,aqua,pink,'#ffb254',aqua]
 function id17(name){return faceNames17.indexOf(({'OTHER SENNA':'SENNA','ELEVEN':'SENNA','LEFT EAR':'SENNA','RIGHT EAR':'SENNA','RADIO':'DISPATCH','CUSTODIAN':'REGISTRAR'})[name]||name)}
-function prepare17(im,index){
- const sheet=cut(im)
- if(!index){
-  // Cut the little companion out of the pilot's silhouette. Bit has his own channel.
-  const g=sheet.getContext('2d')
-  for(let i=0;i<3;i++){
-   g.save();g.translate(i*418,0);g.beginPath()
-   for(let [x,y] of [[284,236],[350,180],[418,180],[418,360],[366,347],[350,327],[330,308],[313,293],[284,273]])g.lineTo(x,y)
-   g.clip();g.clearRect(0,0,418,418);g.restore()
-  }
- }
- const out=document.createElement("canvas");out.width=out.height=836;out.getContext("2d").drawImage(sheet,0,0,836,836);sheet.width=0;faces17[index]=out
-}
 let shot17=null,auto17=false
 function perform17(){
  const s=shot17
@@ -7802,9 +7780,9 @@ function inspect25(j){
  open25();site25(j)
 }
 // Ghost in the Wire. Only fitted hardware, recovered archives and cleared roots persist.
-const skyW25=new Image,rawW25=new Image
+const skyW25=new Image
 skyW25.src='assets/gridB.webp'
-rawW25.pending16='assets/iceB.webp'
+
 let iceW25,w25
 const sectorsW25=[
  ['Breath Tax','Every ventilator on Selene takes a coin. Kill the counter.','Dispatch 09. Recovery officer Briggs paid for eighteen beds from his wages.','The counter rolls back to zero. In eighteen rooms, the night shift sleeps.','S..#..!.A../.#.g.#.##.G/..!..#..#../##.#.+#...#/K..##..g.#./.#..!.##.../...#.....!.'],
@@ -11847,26 +11825,39 @@ async function init16(){
  await new Promise(done=>setTimeout(done,350))
  // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
  function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
+ // Keyed sprite textures are generated once, then decoded by the browser as needed.
+ function texture(url){
+  const im=new Image()
+  sheets.push(new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject}))
+  im.src=url
+  return im
+ }
+ const sheets=[]
+ iceW25=texture('assets/tex291-0.webp')
+ faces17[0]=texture('assets/tex291-1.webp')
+ faces17[1]=texture('assets/tex291-2.webp')
+ faces17[2]=texture('assets/tex291-3.webp')
+ faces17[3]=texture('assets/tex291-4.webp')
+ faces17[4]=texture('assets/tex291-5.webp')
+ art15=texture('assets/tex291-6.webp')
+ icons13=texture('assets/tex291-7.webp')
+ gods13=texture('assets/tex291-8.webp')
+ trees12=texture('assets/tex291-9.webp')
+ maw12=texture('assets/tex291-10.webp')
+ skyline=texture('assets/tex291-11.webp')
+ swarm=texture('assets/tex291-12.webp')
+ art6=texture('assets/tex291-13.webp')
+ recruits=texture('assets/tex291-14.webp')
+ psiSheet=texture('assets/tex291-15.webp')
+ poses=texture('assets/tex291-16.webp')
+ monsters=texture('assets/tex291-17.webp')
+ atlas3=texture('assets/tex291-18.webp')
+ land=texture('assets/tex291-19.webp')
+ person=texture('assets/tex291-20.webp')
+ await Promise.all(sheets)
  const queue=[
- [rawW25,(src=rawW25)=>{iceW25=cut(src,768)}],
  [peopleSheet22,slice22],
- ...faces17.map((im,i)=>[im,(src=im)=>prepare17(src,i)]),
  [atlas,(src=atlas)=>{for(let i=0;i<6;i++){let s=document.createElement('canvas');s.width=s.height=512;let g=s.getContext('2d',{willReadFrequently:true});g.drawImage(src,-512*(i%3),i<3?0:-512);let im=g.getImageData(0,0,512,512),d=im.data;for(let j=0;j<d.length;j+=4){let m=Math.max(d[j],d[j+2]);if(d[j+1]>m+42)d[j+3]=0;else d[j+1]=Math.min(d[j+1],m+10)}g.putImageData(im,0,0);S.push(s)}}],
- [sheet15,(src=sheet15)=>{art15=cut(src,768)}],
- [prop13,(src=prop13)=>{icons13=cut(src,768)}],
- [idol13,(src=idol13)=>{gods13=cut(src)}],
- [bark12,(src=bark12)=>{trees12=cut(src,768)}],
- [beast12,(src=beast12)=>{maw12=cut(src)}],
- [cityRaw,(src=cityRaw)=>{skyline=cut(src,768)}],
- [mobRaw,(src=mobRaw)=>{swarm=cut(src,768)}],
- [props6,(src=props6)=>{art6=cut(src,768)}],
- [duo,(src=duo)=>{recruits=cut(src)}],
- [psiSource,(src=psiSource)=>{psiSheet=cut(src,768)}],
- [poseImg,(src=poseImg)=>{poses=cut(src,768)}],
- [monsterImg,(src=monsterImg)=>{monsters=cut(src,768)}],
- [extra,(src=extra)=>{atlas3=cut(src,768)}],
- [scenery,(src=scenery)=>{land=cut(src,768)}],
- [hero,(src=hero)=>{person=cut(src,768)}]
  ]
  for(let [i,[im,prepare]] of queue.entries()){
  const source29=im.pending16
@@ -11881,7 +11872,7 @@ async function init16(){
  await new Promise(done=>setTimeout(done,8))
  }
  // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
- for(const im of [cover,bg,mural291,panels29,metal26,titans24,tilesC24,rigArt26,artT])await im.decode()
+ for(const im of [cover,bg,metal26,titans24,tilesC24])await im.decode()
  prepareH();await preload291();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})

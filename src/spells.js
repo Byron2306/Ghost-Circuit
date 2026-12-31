@@ -78,9 +78,9 @@ let pool=regions[zone].filter(i=>i!==wild.id);pending=[wild]
 while(pending.length<count)pending.push(roster[pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
 const bit6=new Audio('data:audio/mpeg;base64,{{assets/18-media.mp3}}')
 function callout(j){let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
-const stage6=new Image;stage6.src='data:image/png;base64,{{assets/19-media.webp}}';const floor6=new Image,props6=new Image
+const stage6=new Image;stage6.src='data:image/png;base64,{{assets/19-media.webp}}';const floor6=new Image
 floor6.src='data:image/png;base64,{{assets/20-media.webp}}'
-props6.pending16='data:image/png;base64,{{assets/21-media.webp}}'
+
 let art6
 function ground6(a,b,i,j,k,r){
 let ix=Math.floor(i/3),iy=Math.floor(j/3),u=((i%3)+3)%3,v=((j%3)+3)%3

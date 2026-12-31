@@ -1,7 +1,7 @@
 // VI — Two recollections share the same coordinates. Only the geometry and testimony change.
-const station15=new Image,sheet15=new Image
+const station15=new Image
 station15.src='data:image/png;base64,{{assets/station.webp}}'
-sheet15.pending16='data:image/png;base64,{{assets/anomalies.webp}}'
+
 let art15,ripple15=-1
 const lines15=[[0.5,3.8,"Bit, play both calls. Put one in each ear."],[5,8.8,"That little cough before I speak? I still do that."],[10,13,"There were two of us on the night shift."],[14,17.8,"I remember the rain. He remembers the smell of hot pennies."],[19,22.7,"We used to leave each other notes inside the clock."],[24,27,"I wrote this one tomorrow."],[28.2,32.9,"I made a copy of myself to stay with the people behind the doors."],[34,37.5,"I told him it would only be eleven minutes."],[39,43,"He spent thirty years counting to six hundred and sixty."],[44.5,47.5,"I know what you did. I was there."],[49,52,"My turn. You can let go now."],[53.2,57,"I don't want forgiveness. I want to take the next shift."],[58.2,61,"Two cups, please. He takes sugar."],[62.2,65.8,"For the first time in years, I can hear the rain."],[67,70,"Tell me when you're ready. I'll wait."],[71.3,74,"Nobody gets left on the platform."]]
 const S15=i=>'SENNA|'+lines15[i][2],pier15=()=>zone>=35,room15=()=>zone-35

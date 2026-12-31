@@ -1,7 +1,7 @@
-const cityBG=new Image,cityRaw=new Image,mobRaw=new Image
+const cityBG=new Image
 cityBG.src='data:image/png;base64,{{assets/32-media.webp}}'
-cityRaw.pending16='data:image/png;base64,{{assets/33-media.webp}}'
-mobRaw.pending16='data:image/png;base64,{{assets/34-media.webp}}'
+
+
 let skyline,swarm
 const metro=()=>zone>=13&&zone<22, district=()=>zone-13
 const wards=['Bell Gardens','High Court','Halo Foundry','Tideglass','Central Exchange','Jade Arcade','Undertow','Cab Terminal','Night Market']

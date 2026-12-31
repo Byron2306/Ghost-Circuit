@@ -1,8 +1,8 @@
 const orchard=()=>zone>=22&&zone<28, grove=()=>zone-22
-const black12=new Image,bark12=new Image,beast12=new Image
+const black12=new Image
 black12.src='data:image/png;base64,{{assets/35-media.webp}}'
-bark12.pending16='data:image/png;base64,{{assets/36-media.webp}}'
-beast12.pending16='data:image/png;base64,{{assets/37-media.webp}}'
+
+
 let trees12,maw12
 const dir12=['Ash Shore','Bell Thicket','Salt Womb','Ivory Choir','Still Nursery','The First Mouth']
 const tint12=['#ff9159','#53ffee','#ef88bd','#dcbdff','#ffd26a','#ff5548']

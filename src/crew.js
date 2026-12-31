@@ -44,8 +44,7 @@ row('STATUS',[flags.junk?'Parcel found':'Find parcel',route||'Relay online',flag
 row('THREATS',regions[z].length,145);row('POSITION',names[zone],183);row('COORDINATES',round().join(' / '),208)}
 txt('◀   '+(sel+1)+'   ▶',99,258,11,gold);txt(tab==='Gear'?'MODULE  /  '+mods14[mod14(i)].toUpperCase()+'   •   '+maxLife(i)+' HP   '+speed14(i)+' SPD':'SELECT TAB   /   ARROWS TO BROWSE',332,258,10,aqua)}
 let poses,monsters
-const poseImg=new Image,monsterImg=new Image
-poseImg.pending16='data:image/png;base64,{{assets/11-media.webp}}';monsterImg.pending16='data:image/png;base64,{{assets/12-media.webp}}'
+
 function enemyArt(id,x,y,size){if(id>=100&&id<114)return titanH(id-100,x,y,size);if(id>=72)return prop15(id-72,x,y,size);if(id>=56)return divine13(id-56,x,y,size);if(id>=40)return creature12(id-40,x,y,size);if(id>=24)return icon(id-24,x,y,size,swarm);if(id<8)icon(8+id,x,y,size,atlas3);else icon(id-8,x,y,size,monsters)}
 function beam(x,y,u,v,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
 function ring(x,y,r,col,w=2,aspect=1){c.beginPath();c.ellipse(x,y,r,r*aspect,0,0,Math.PI*2);c.lineWidth=w;c.strokeStyle=col;c.stroke()}

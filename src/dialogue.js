@@ -10,8 +10,8 @@ let j=mother.indexOf(msg),cuts=[0,4.8,9.85,15.78,20.78,24.8,27.2,29.9];clip7(cas
 let list=n==='BIT'?['Good evening','A fare','New passenger','Then we']:n==='ORRA'?['You have','She taught','I have four','Follow the signal']:[]
 say(n,list.findIndex(a=>msg.startsWith(a)))}
 
-let psiSheet,psiSource=new Image,speaker='',pulse=0
-psiSource.pending16='data:image/png;base64,{{assets/17-media.webp}}'
+let psiSheet,speaker='',pulse=0
+
 function psi(k,x,y,w){let u=psiSheet.width/2;c.drawImage(psiSheet,k%2*u,Math.floor(k/2)*u,u,u,Math.round(x-w/2),Math.round(y-w+Math.sin(t*3)*3),w,w)}
 const mother=['Vex? Oh, sweetheart. You came.','I saved everyone I could in the flight recorder.','You were six when I put you in that yellow taxi.','I promised I would take the next one.','Tell the driver I’m sorry.','You can stop counting now.','I’m coming home.']
 const mum=i=>'MOTHER|'+mother[i]

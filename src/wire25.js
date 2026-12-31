@@ -1,7 +1,7 @@
 // Ghost in the Wire. Only fitted hardware, recovered archives and cleared roots persist.
-const skyW25=new Image,rawW25=new Image
+const skyW25=new Image
 skyW25.src='{{assets/gridB.webp}}'
-rawW25.pending16='{{assets/iceB.webp}}'
+
 let iceW25,w25
 const sectorsW25=[
  ['Breath Tax','Every ventilator on Selene takes a coin. Kill the counter.','Dispatch 09. Recovery officer Briggs paid for eighteen beds from his wages.','The counter rolls back to zero. In eighteen rooms, the night shift sleeps.','S..#..!.A../.#.g.#.##.G/..!..#..#../##.#.+#...#/K..##..g.#./.#..!.##.../...#.....!.'],
