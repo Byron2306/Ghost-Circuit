@@ -1,4 +1,14 @@
-# Ghost Circuit • R33C Glass Meridian
+# Ghost Circuit • R33D The Black Orchard
+
+Select Chapter IV, choose a hearing outcome and land. On Ash Shore, open Map → Cinder Reef. Each of the six groves contains one descent. Kesh can track an unfinished root from anywhere in its grove. The existing lullabies open Still Nursery and the Black stump opens the route to the First Mouth after the three original memories.
+
+Use arrows, WASD or tap a direction to move one cell. Wait with Space to change the tide, use Q to see three future hunter positions, and press E on a landmark to use it again. Controller controls are D-pad, X to wait, Y to sense, A to inspect and B to return. Avoid both the current and next hunter cells. Its path passes through walls. Keep the gold grub safe all the way to the bottom gate. Recordings, completed altars and rescues persist. Surfacing or loading resets the local route and any unsecured cargo.
+
+Read two shell recordings in each chamber. Use the altar to restore a memory. The Quest log tracks three paired salvage quests. With six memories, return to Cinder Reef for Channel 40, a transmission decision and an optional hunt. The third transmission requires all six rescues. The original chapter ending changes Kesh’s reply on a later listen. New story scenes use text and sound effects.
+
+Set CHROME and GAME_URL and run python qa/undertree45.py against the web build. It checks routes, clues, rescues, receiver choices, the Listener fight, reward persistence and save compatibility.
+
+## Ghost Circuit • R33C Glass Meridian
 
 Choose Chapter III → Broadcast or Go dark → Land, or continue the campaign. At Cab Terminal open Map → Last Dispatch. Jobs → Night Census routes you to any of nine venues. Check Command Deck → Quests for evidence and district ownership.
 
@@ -72,7 +82,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33C-Glass-Meridian-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33D-The-Black-Orchard-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

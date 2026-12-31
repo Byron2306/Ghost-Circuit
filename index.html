@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33C • Glass Meridian</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33D • The Black Orchard</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -423,6 +423,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(!document.querySelector('dialog[open]')){
+  if(mode==='burrow45'&&(e.repeat||key45(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='civic44'&& (e.repeat||key44(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='coach43'&&(e.repeat||steer43(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='archive43'&&e.key==='Escape'){walk();return}
@@ -523,7 +524,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33C  •  GLASS MERIDIAN','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33D  •  THE BLACK ORCHARD','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -559,7 +560,7 @@ spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site]
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
-ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
+ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':orchard()?'Map • '+roots45[grove()][2]+' leads below. '+hint12():inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
 function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(original43()){
  mode='map';return ui(names[zone]+'   /   SALVAGE MAP','Choose a destination to walk there. Three brass tags open Car Seven at 41,25 in the hangar.',['Back',walk],...areas43.flatMap(([z,a,b,,name],i)=>z===zone?[[name,()=>{walk();navigate(a,b,points[z].find(p=>p[3]==='ark43_'+i))}]]:[]))
 }if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
@@ -589,7 +590,7 @@ function navigate(a,b,target){let queue=[[...round(),[]]],seen=new Set()
 for(let k=0;k<queue.length;k++){let [i,j,r]=queue[k],id=i+','+j;if(seen.has(id))continue;seen.add(id)
 if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
-cv.onpointerdown=e=>{if(mode==='civic44')return tap44(e);if(mode==='crown27')return tap27(e);if(mode==='bay26')return tap26(e);if(mode==='med25')return tapG25(e);if(mode==='rite25')return tapF25(e);if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width)-(bookH===3?1:0),0,bookH===3?1:3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
+cv.onpointerdown=e=>{if(mode==='burrow45')return tap45(e);if(mode==='civic44')return tap44(e);if(mode==='crown27')return tap27(e);if(mode==='bay26')return tap26(e);if(mode==='med25')return tapG25(e);if(mode==='rite25')return tapF25(e);if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width)-(bookH===3?1:0),0,bookH===3?1:3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
 if(!tour21&&zone===file25().z){
  let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
@@ -658,7 +659,7 @@ commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
 ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(ready29()&&!used29&&res29>=100?[['CALL HOME',ask29]]:[]),...(void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
-if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
+if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(mission==='rootwatch')enemy.pruned=true;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
 if(p.i===3&&k!==2){if(k)return veil();speak14(enemy.mark?9:7);p.mp=Math.min(3,p.mp+1);return act(enemy,20+boost+(flags.end15==='rain'?12:0)+(enemy.mark?18:0),'MIND SPIKE')}if(k===2){if(!p.i)vexLine(30);else callout(2);kit--;return act([...team].sort((a,b)=>a.hp-b.hp)[0],-65,'MEDKIT')}
 if(k===0){p.mp=Math.min(3,p.mp+1);return act(enemy,[29,21,23,20,32,36,34,24][p.i]+boost,'STRIKE')}
@@ -722,10 +723,11 @@ if(zone>=2&&zone<=5)region33(ox,oy)
 if(original43())shadows43(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
 if(metro()&&!tour21)street44(ox,oy)
+if(orchard()&&!tour21)skin45(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue
 let w=k>19?62:typeof id==='number'?62:35
-if(k===160)prop44(4,a,b,62);else if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
+if(k===161)prop45(4,a,b,68);else if(k===160)prop44(4,a,b,62);else if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
 if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b-w,15,265);if(b<0||b>325)continue;if(zone===12&&Math.abs(a-240)<44&&y>84&&y<156)y=clamp(b+12,18,264);rect(a-l/2,y-10,l,13,dark);txt(s,a,y,10,near===p?gold:aqua)}
 }
 let a=ox+X*T,b=oy+Y*T
@@ -788,7 +790,7 @@ function themeBar(){
 const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64, 0.64, 0.6, 0.59, 0.64, 0.59, 0.62, 0.63, 0.54, 0.57, 0.55, 0.51, 0.55, 0.51, 0.51, 0.48, 0.48, 0.49, 0.55, 0.55, 0.62, 0.52, 0.53, 0.5, 0.49, 0.48, 0.47, 0.55, 0.62, 0.55, 0.66, 0.52, 0.6, 0.49, 0.54, 0.55, 0.49, 0.53, 0.52, 0.7, 0.98, 0.8, 0.82, 0.71, 0.74, 0.65, 0.61, 0.6, 0.56, 0.56, 0.59, 0.57, 0.53, 0.52, 0.5, 0.47, 0.46, 0.45, 0.43, 0.44, 0.44, 0.44, 0.43, 0.44, 0.42, 0.41, 0.39, 0.4, 0.39, 0.38, 0.39, 0.38, 0.37, 0.37, 0.38, 0.37, 0.36, 0.36, 0.36, 0.34, 0.35, 0.37, 0.36, 0.36, 0.37, 0.37, 0.37, 0.38, 0.38, 0.55, 0.88, 0.76, 0.71, 0.67, 0.66, 0.64, 0.59, 0.61, 0.59, 0.68, 0.6, 0.56, 0.54, 0.53, 0.54, 0.54, 0.6, 0.57, 0.5, 0.52, 0.56, 0.6, 0.49, 0.53, 0.46, 0.52, 0.47, 0.46, 0.48, 0.44, 0.41, 0.43, 0.47, 0.46, 0.43, 0.43, 0.44, 0.44, 0.42, 0.46, 0.44, 0.41, 0.52, 0.43, 0.47, 0.49, 0.45, 0.43, 0.47, 0.54, 0.82, 0.67, 0.62, 0.61, 0.61, 0.6, 0.59, 0.61, 0.57, 0.57, 0.55, 0.53, 0.52, 0.5, 0.51, 0.5, 0.49, 0.5, 0.5, 0.51, 0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.47, 0.47, 0.46, 0.46, 0.45, 0.46, 0.45, 0.46, 0.45, 0.43, 0.44, 0.44, 0.54, 0.58, 0.75, 0.67, 0.47, 0.56, 0.58, 0.52, 0.55, 0.59, 0.69, 0.77, 0.99, 0.79, 0.78, 0.83, 0.77, 0.74, 0.8, 0.74, 0.7, 0.75, 0.74, 0.66, 0.77, 0.63, 0.68, 0.65, 0.6, 0.62, 0.68, 0.64, 0.71, 0.67, 0.69, 0.72, 0.77, 0.69, 0.61, 0.64, 0.65, 0.63, 0.64, 0.66, 0.63, 0.66, 0.65, 0.71, 0.71, 0.78, 0.62, 0.71, 0.64, 0.63, 0.69, 0.63, 0.61, 0.73, 0.7, 0.61, 0.69, 0.8, 1.0, 0.97, 0.91, 0.86, 0.84, 0.86, 0.88, 0.89, 0.82, 0.77, 0.78, 0.83, 0.87, 0.78, 0.71, 0.77, 0.81, 0.84, 0.78, 0.76, 0.73, 0.74, 0.85, 0.8, 0.75, 0.88, 0.82, 0.76, 0.75, 0.82, 0.85, 0.77, 0.77, 0.69, 0.68, 0.68, 0.68, 0.82, 0.83, 0.75, 0.72, 0.75, 0.8, 0.76, 0.73, 0.76, 0.75, 0.81, 0.8, 0.79, 0.95, 0.99, 0.89, 0.92, 0.94, 0.89, 0.91, 0.87, 0.88, 0.79, 0.72, 0.72, 0.87, 0.72, 0.79, 0.68, 0.72, 0.79, 0.76, 0.66, 0.79, 0.75, 0.77, 0.71, 0.78, 0.76, 0.73, 0.73, 0.69, 0.73, 0.75, 0.76, 0.76, 0.74, 0.64, 0.73, 0.74, 0.89, 0.73, 0.78, 0.67, 0.7, 0.71, 0.72, 0.7, 0.79, 0.69, 0.73, 0.72, 0.81, 1.0, 0.88, 0.81, 0.87, 0.85, 0.84, 0.84, 0.84, 0.82, 0.78, 0.8, 0.76, 0.87, 0.77, 0.77, 0.68, 0.63, 0.61, 0.68, 0.7, 0.75, 0.72, 0.69, 0.74, 0.82, 0.75, 0.7, 0.7, 0.64, 0.61, 0.63, 0.69, 0.68, 0.7, 0.69, 0.7, 0.72, 0.8, 0.67, 0.67, 0.64, 0.68, 0.63, 0.65, 0.65, 0.7, 0.73, 0.66, 0.7, 0.84, 1.0, 0.91, 0.9, 0.95, 0.99, 0.96, 0.94, 1.0, 1.0, 1.0, 0.99, 0.97, 0.97, 0.83, 0.92, 0.92, 0.81, 0.69, 0.88, 1.0, 1.0, 0.96, 0.95, 0.89, 0.9, 0.81, 0.82, 0.81, 0.81, 0.74, 0.71, 0.75, 0.72, 0.74, 0.8, 0.89, 0.83, 0.93, 0.84, 0.79, 0.77, 0.82, 0.78, 0.73, 0.8, 0.86, 0.78, 0.75, 0.81, 0.86, 1.0, 1.0, 1.0, 0.99, 0.99, 0.97, 0.97, 0.97, 0.89, 0.84, 0.87, 0.87, 0.98, 0.96, 0.84, 0.83, 0.84, 0.81, 0.83, 0.92, 0.86, 0.76, 0.83, 0.89, 0.86, 1.0, 0.99, 0.84, 0.78, 0.96, 1.0, 0.97, 0.84, 0.74, 0.83, 0.95, 0.96, 1.0, 0.99, 0.86, 0.75, 0.79, 0.79, 0.79, 0.9, 0.92, 0.87, 0.83, 0.82, 0.92, 1.0, 1.0, 0.95, 0.91, 0.97, 0.89, 0.88, 0.89, 0.9, 0.92, 0.9, 0.87, 0.95, 0.8, 0.9, 0.8, 0.76, 0.83, 0.8, 0.75, 0.85, 0.82, 0.84, 0.81, 0.82, 0.83, 0.81, 0.78, 0.78, 0.82, 0.82, 0.84, 0.82, 0.83, 0.69, 0.76, 0.79, 0.93, 0.82, 0.9, 0.78, 0.81, 0.81, 0.77, 0.83, 0.82, 0.72, 0.79, 0.83, 0.86, 1.0, 0.95, 0.91, 0.91, 0.89, 0.91, 0.87, 0.86, 0.9, 0.88, 0.85, 0.81, 0.92, 0.87, 0.8, 0.75, 0.7, 0.69, 0.77, 0.72, 0.71, 0.73, 0.73, 0.79, 0.9, 0.77, 0.77, 0.76, 0.71, 0.76, 0.7, 0.74, 0.73, 0.75, 0.72, 0.74, 0.8, 0.89, 0.78, 0.75, 0.71, 0.75, 0.69, 0.72, 0.7, 0.74, 0.76, 0.71, 0.75, 0.88, 1.0, 1.0, 1.0, 0.96, 0.93, 0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 0.86, 0.82, 0.83, 0.97, 0.98, 1.0, 0.93, 0.87, 0.74, 0.84, 0.78, 0.87, 0.81, 0.76, 0.86, 0.76, 0.8, 0.72, 0.77, 0.87, 0.81, 0.89, 0.95, 0.87, 0.79, 0.74, 0.79, 0.85, 0.87, 0.88, 0.88, 0.76, 0.79, 0.78, 0.89, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 0.94, 0.88, 0.78, 0.86, 0.87, 0.99, 0.82, 0.8, 0.8, 0.76, 0.8, 0.95, 1.0, 0.86, 0.78, 0.68, 0.69, 0.84, 1.0, 0.97, 0.96, 0.91, 0.91, 0.85, 1.0, 0.85, 0.7, 0.69, 0.8, 0.82, 1.0, 0.96, 0.94, 0.77, 0.75, 0.7, 0.76, 0.84, 0.85, 0.84, 0.87, 0.81, 0.92, 1.0, 1.0, 0.96, 0.96, 0.91, 0.92, 0.95, 0.86, 0.9, 0.77, 0.79, 0.83, 1.0, 0.89, 0.96, 0.87, 0.88, 0.87, 0.86, 0.87, 0.87, 0.81, 0.84, 0.76, 0.87, 0.94, 0.93, 0.89, 0.77, 0.86, 0.82, 0.81, 0.83, 0.94, 0.8, 0.81, 0.8, 0.95, 0.81, 0.9, 0.78, 0.81, 0.8, 0.77, 0.82, 0.82, 0.73, 0.78, 0.75, 0.82, 1.0, 0.99, 0.87, 0.91, 1.0, 0.89, 0.97, 0.9, 0.87, 0.87, 0.85, 0.86, 0.94, 0.88, 0.82, 0.74, 0.77, 0.8, 0.77, 0.78, 0.79, 0.72, 0.76, 0.81, 0.88, 0.92, 0.79, 0.79, 0.74, 0.79, 0.7, 0.8, 0.78, 0.79, 0.75, 0.76, 0.83, 0.88, 0.81, 0.76, 0.76, 0.73, 0.85, 0.77, 0.86, 0.81, 0.85, 0.89, 0.86, 0.88]
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
-function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='bay26'?bay26.page==='duel'?1:2:mode==='med25'?3:mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
+function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='bay26'?bay26.page==='duel'?1:2:mode==='med25'?3:mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'||mission==='rootwatch'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 route28(i)}
 $('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
 function effect(k){if(!fx||!ac)return
@@ -901,6 +903,7 @@ const roster=[
 ].map(([n,hp,d,s,skill,trait],id)=>({id,n:n.toUpperCase(),hp,d,s,skill:skill.toUpperCase(),trait}))
 const traits={rush:'Pounces on the weakest crew member.',drain:'Burns two energy on contact.',delay:'Resets the target’s action gauge.',heavy:'Deals double damage.',shot:'Pierces half the target’s armour.',leech:'Restores 25 HP to the enemy.',venom:'Poisons the next two turns for 7 HP each.',guard:'Halves the next hit. Breach breaks guard.',fire:'Scorches other standing allies for 10 HP.'}
 function specialHit(p,q,big,d){
+if(big&&mission==='rootwatch'&&p===foes[1])return listen45(p,q)
 if(!big)return act(q,d,'RIP');if(p.kind.id>=80)return attack15(p,q,d);if(p.kind.id>=68&&p.kind.id<72)return miracle13(p,q,d);if(mission==='rootheart'&&p===foes[1])return recall12(p,q)
 if(mission==='erase10'&&p===foes[1]&&p.mark){p.mark=false;return act(q,0,'ERASE BLOCKED')}
 switch(wild.trait){
@@ -1094,6 +1097,7 @@ function check14(d){
   if(!f.signal29||!num(lead,7)||!Number.isFinite(x)||!Number.isFinite(y)||!floor291(Math.round(x),Math.round(y)))fail()
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
+ if(!check45(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
@@ -1392,6 +1396,7 @@ foes=list.map((m,j)=>{let hp=Math.round(m.hp*(list.length===3?.48:.64))
 let [x,y]=(list.length===2?[[66,142],[152,231]]:[[55,134],[158,176],[65,243]])[j]
 return {...enemy,x,y,n:m.n,kind:m,hp,max:hp,s:m.s*(list.length===3?.58:.72),g:j*13,slot:j}})
 if(mission.startsWith('mind')){let f=foes[1];f.hp=f.max=f.kind.hp;f.s=f.kind.s;for(let a of [foes[0],foes[2]])a.hp=a.max=mission==='mind4'?260:205}if(mission.startsWith('cat')){let f=foes[1];Object.assign(f,{hp:f.kind.hp,max:f.kind.hp,s:f.kind.s});for(let u of [foes[0],foes[2]])u.hp=u.max=205}
+if(mission==='rootwatch')build45()
 if(mission==='rootheart'){Object.assign(foes[1],{hp:1080,max:1080,s:65});for(let u of [foes[0],foes[2]])u.hp=u.max=210}
 if(mission==='gmcourt'){Object.assign(foes[1],{hp:820,max:820,s:52});for(let u of [foes[0],foes[2]])u.hp=u.max=175}
 if(mission==='erase10'){
@@ -2274,6 +2279,7 @@ const dream12=(...s)=>talk(s,walk)
 function offer12(key,msg,ids){mode='choice';ui('ORCHARD  /  '+names[zone],msg,['Engage',()=>conflict('root'+key,ids.map(i=>40+i))],['Back',walk])}
 function memory12(k,lines){flags[k+'12']=true;dream12(...lines,'GROWTH RING  /  '+scars12()+' OF 3|'+(scars12()===3?'The Black stump is breathing. Return to Ash Shore.':'Find the other memories. The shore connects all three paths.'))}
 function visit12(id){
+ if(id.startsWith('deep'))return down45()
  if(id==='exit')return jump12(0)
  if(id==='tax')return arrive12()
  if(['west','east','north'].includes(id))return jump12(['','west','east','north'].indexOf(id))
@@ -2308,6 +2314,7 @@ function chime12(seq){
  if(v!=='LHL')return dream12('BELL|Three sounds return. A fourth is trying to get out. Read the Toll stone.')
  offer12('bell','An antlered thing steps out of the echo. Its face is on the underside of its jaw.',[1,3,2])}]),['Leave',walk])}
 function win12(k){
+ if(k==='watch')return won45()
  if(k==='bell')return memory12(k,['CHILD|I am Kesh. I am seven rains old. When I grow up I will keep the garden.','VEX|Your voice was so small.','KESH|Listen to the second bell.','BURIAL REGISTER|Kesh. Seven rains. Interred under the first tree.','BIT|There is no eighth birthday.',...(flags.senn?['SENNA|Let me carry the noise.']:[])])
  if(k==='bone')return memory12(k,['BIT|I found a work order in the enamel. Six thousand two hundred and four bodies.','VEX|The passenger count.','ORDER|One cutting to be placed aboard the Peregrine. Harvest on arrival.','ATLAS|I signed for that crate. It asked me if I had eaten.','KESH|You said you had no mouth. I was so relieved.'])
  if(k==='organ')return memory12(k,['A RECORDING|If you can hear this, the fire has reached the nursery. Please send the boats.','VEX|That’s your voice.','KESH|Yes.','A RECORDING|All boats, come closer. Closer.','BIT|Forty ships answered. The roots grew through their engines before they could land.','KESH|I could feel every pilot trying to turn.'])
@@ -2333,6 +2340,7 @@ function recall12(p,q){
  let drained=0;for(let u of team)if(u.hp){let loss=Math.min(11,u.hp-1);u.hp-=loss;drained+=loss}
  p.hp=Math.min(p.max,p.hp+drained);return act(q,36,'RECALL')}
 function dread12(){
+ if(mission==='rootwatch')return iris45()
  if(mission!=='rootheart'||!foes[1]?.hp)return
  let f=foes[1],h=f.pruned||f.mark?aqua:pink
  ring(f.x,f.y-40,47,h,1)
@@ -3003,6 +3011,7 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(foe&&mission==='rootwatch'&&foes.includes(p)){let core=p===foes[1];return prop45(core?3:2,x,y,core?Math.round(w*1.35)+(reduce?0:Math.round(Math.sin(t*4)*4)):w)}
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
@@ -3106,6 +3115,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(mission==='rootwatch'){c.drawImage(below45,772,686,760,333,-margin16,0,cv.width,270);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(void29()){sky29(2);rect(-margin16,0,cv.width,270,'#050418b5');stars29(.45);return}
  if(hunt24)return skyH(hunt24.id)
  let stamp=zone+'/'+cv.width+'/'+copper15()
@@ -3873,11 +3883,11 @@ function forecast20(f){
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]
- const core=f===foes[1],root=mission==='rootheart'&&core
- const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
+ const core=f===foes[1],root=mission==='rootheart'&&core,watch=mission==='rootwatch'&&core
+ const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||(root||watch)&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
  const muted=big&&!stopped&&(f.muteD||f.reverseD&&drainD(f))
  const open=!f.recoverB&&!firstB&&big&&!stopped&&(!k||k.trait==='heavy'&&!mission)
- const splash=big&&(root||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
+ const splash=big&&(root||watch||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
@@ -5506,6 +5516,16 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
+ if(!modal&&mode==='burrow45'){
+  if(edge(1)){key45('escape');held21=down;return}
+  if(!dive45.page){
+   if(nav&&!held21[20])step45(dx?dx>0?1:3:dy>0?2:0)
+   else if(edge(0))touch45()
+   else if(edge(2))step45(4)
+   else if(edge(3))sense45()
+   held21=down;held21[20]=!!nav;return
+  }
+ }
  if(!modal&&mode==='civic44'&&!room44.page){
   if(nav&&!held21[20])key44(dx?dx>0?'d':'a':dy>0?'s':'w')
   else if(edge(0))key44('e')
@@ -9635,7 +9655,7 @@ function heartK25(danger=false){
 }
 function driftK25(w,u){
  if(reduce)return
- let col=w.d.ink
+ let col=chambersK25[w.i].ink
  c.save()
  c.globalAlpha=.48
  for(let j=0;j<9;j++){
@@ -12307,6 +12327,7 @@ function paint31(page){
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
   if(metro()||flags.notes44)cards44(card)
+  if(orchard()||flags.reels45||flags.young45)log45(card)
   if(zone>=8&&zone<=12||flags.find43)journal43(card)
   if(zone<8||flags.paper33||flags.soup33||flags.tapes33)journalCards33(card)
   if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
@@ -13592,6 +13613,353 @@ function census44(){
  ui('Night Census  /  '+count44()+' of 9',blocs44.slice(0,3).map((n,i)=>n+' '+votes44()[i]).join(' • ')+'. '+(flags.law44?laws44[flags.law44-1][0]:count44()===9?'Return to Mint of Names for the vote.':'Pick a venue to take the tram and walk there. Three seats each unlock a joint charter.'),
  ...cases44.map((a,i)=>[(liberated44(i)?'✓ ':'')+a[2],()=>{if(district()!==i)cityDock(i);go11('ward44_'+i)}]),['Close',walk])
 }
+// The Forty • six roots under the existing Orchard routes
+const below45=stage30(new Image(),'assets/undertree45.webp')
+const skins45=stage30(new Image(),'assets/shed45.webp')
+// Surface, chamber, port recording, starboard recording, lock, notes, answer, memory.
+const roots45=[
+ [25,40,'Cinder Reef',
+ 'A nameplate in volcanic glass. MERCY OF SMALL THINGS. A brass arrow points from the anchor to the flame.',
+ 'The anchor chain runs through the keel. A bell is welded to its end. Ring only after ignition.',
+ 'Rebuild the launch order.',['Flame','Bell','Anchor'],'201',
+ 'KESH  /  I know the taste of that ship. They used to let me listen to the onions hitting the pan. I thought that was the sound of people getting warm.'],
+ [23,22,'Diving Bells',
+ 'A diver scratched her descent on the inside of a lung. Begin at the surface. Sound the thin bell at two fathoms. The cracked one hangs four deeper.',
+ 'The drowned bell is eight fathoms down. Air bubbles descend in long strings. Each contains the same tiny screaming star.',
+ 'Retrace the bells from deepest to shallowest.',['Cracked','Thin','Drowned'],'201',
+ 'DIVER  /  Rescue Control, the ground is repeating our distress call. I stopped transmitting six minutes ago. The last sentence was something I was only thinking.'],
+ [50,23,'Molting Sea',
+ 'Three husks float in brine. The pilot hatched before the cook. The medic was still sealed when the cook cut the lights.',
+ 'Emergency recall packs the youngest first. The medic’s empty shell has a pulse. Bit quietly turns his own pulse off.',
+ 'Load the shells in recall order.',['Cook','Medic','Pilot'],'102',
+ 'KESH  /  The medic asked me how many bodies I could make. I asked how many she wanted. She said, “One. Mine. Please stop making the others.”'],
+ [18,22,'Larynx Array',
+ 'A rescue beacon sends LIGHT, ASH, BONE. The reflected signal comes back in reverse order.',
+ 'On the return trip light turns to bone. Bone turns to ash. Ash turns to light. The signal is older than its source by nine billion years.',
+ 'Play the reflected signal. Reverse first, then change each sign.',['Ash','Bone','Light'],'021',
+ 'CAPTAIN  /  All boats, cut engines. It is a trap. Mercy will stay on approach. There’s somebody down there trying to warn us between the words.'],
+ [50,37,'Second Cradle',
+ 'Five cup rings around an empty bed. The first cup held tea. Each following cup alternates milk and tea.',
+ 'Someone drank cups two and four. On the underside of the bed, a note. “Please set those two again, then pour the last cup.”',
+ 'Refill cups two, four and five. Repeats allowed.',['Water','Tea','Milk'],'221',
+ 'KESH  /  She came every evening. Once, she spoke to the earth beside me instead. I was so jealous I grew a little further sideways.'],
+ [23,18,'Far Palate',
+ 'The observation port shows three stars going out. White first. Then blue. Then red. The glass feels soft against your forehead.',
+ 'The pupil on the far side closes in reverse. The middle star never opens again. Touch the first survivor twice, then the other.',
+ 'Follow the closing pupil. Skip the blind star.',['Red','White','Blue'],'001',
+ 'KESH  /  I made the warning with the muscles that were trying to eat them. One pilot heard it. She flew closer so I could whisper. I swallowed the microphone.']
+]
+// Five rows. Dots are open, + and - admit opposite phases. The eater patrols row three.
+const floors45=[
+ ['..-.....+..','.#.#...#.#.','...-.+.-...','.#..#.#..#.','..-..S..+..'],
+ ['...#...#...','.#-..+..-#.','.+..#.#..+.','##.#...#.##','...-.S.+...'],
+ ['..-..+..-..','.#.#.#.#.#.','..+.....+..','#..#.-.#..#','..#..S..#..'],
+ ['.#.......#.','...##-##...','#+...+...-#','...##.##...','.#.-.S.+.#.'],
+ ['..+.....-..','#..#.#.#...','.-..#+#..+.','..##...##..','....-S+....'],
+ ['...-.+.-...','.#.#####.#.','.#..-..+.#.','..+##.##-..','.#...S...#.']
+]
+roots45.forEach(([x,y,n],i)=>{
+ points[22+i].unshift([x,y,161,'o_deep'+i])
+ labels['o_deep'+i]=n
+})
+const seals45=(i,f=flags)=>(f.reels45||0)>>(i*2)&3
+const saved45=(i,f=flags)=>!!(f.mercy45&1<<i)
+const brood45=(i,f=flags)=>!!(f.young45&1<<i)
+const spoils45=[
+ [9,'Last supper','Cinder Reef + Larynx Array','The missing cook leaves a hot pan on the step. The onions are still hissing.','3 medkits'],
+ [6,'Pressure suit','Diving Bells + Molting Sea','The diver’s suit walks down the beach. Something gets out at the waterline. The suit walks on.','2 smoke'],
+ [48,'A place at tea','Second Cradle + Far Palate','A third cup appears. The surface of the tea curves inward, as if someone in a very deep well is drinking it.','350 credits']
+]
+const choice45=[
+ ['Send the tape','The forty crews hear the warning at last. For eleven seconds the entire sky fills with reversing lights. One stays.','KESH  /  She knew. I wanted that to make it easier.','+4 crew attack'],
+ ['Keep vigil','You sit beside the receiver until its terrible breathing slows. The last voice asks if the onions are ready.','KESH  /  I tell her they need another minute. We give her as many minutes as we can.','+5 medkits and 3 smoke'],
+ ['Turn it over','Six hatchlings lift the recorder. Underneath, a window. On the other side a forest of upside-down ships is trying to put down roots.','CAPTAIN  /  Permission to come aboard? We’ve been keeping your side of the sky dark so it wouldn’t see you.','+4 crew attack and 5 medkits']
+]
+let dive45
+function check45(f){
+ if('watch45' in f&&(f.watch45!==true||f.mercy45!==63))return false
+ for(let [k,m] of [['reels45',4095],['mercy45',63],['young45',63],['wake45',3]]){
+  if(k in f&&(!Number.isInteger(f[k])||f[k]<0||f[k]>m))return false
+ }
+ for(let i=0;i<6;i++)if(saved45(i,f)&&seals45(i,f)!==3)return false
+ return !('wake45' in f)||f.wake45>0&&f.mercy45===63&&(f.wake45!==3||f.young45===63)
+}
+function log45(card){
+ card('Mercy of Small Things',flags.wake45?choice45[flags.wake45-1][1]:'Find two recordings per root and play the three signs at the altar. Return to Cinder Reef with six memories. Rescue all six young for another choice.','THE FORTY')
+ roots45.forEach(([x,y,n],i)=>card(n,dir12[i]+' • '+x+', '+y+' • '+(saved45(i)?roots45[i][8]:starsA25(seals45(i))+'/2 tapes'),brood45(i)?'RESCUED':'HATCHLING'))
+ for(let [mask,n,l,s] of spoils45)card(n,(flags.mercy45&mask)===mask?s:l,(flags.mercy45&mask)===mask?'DONE':'SALVAGE')
+}
+function sound45(a=0){
+ if(!fx||!context())return
+ if(a===3){swoop(145,23,1.2,.08);swoop(157,27,1.5,.05,.08,'triangle');return}
+ swoop(78+a*48,41+a*28,.58,.06);swoop(310+a*192,308+a*188,.39,.018,.06)
+}
+function down45(){
+ let i=grove()
+ mode='burrow45';keys={};path=[];focusTarget=null
+ dive45={i,x:5,y:4,beat:0,scan:false,seq:'',cargo:false,page:false}
+ sound45(3)
+ if(i===0&&flags.mercy45===63)return wake45()
+ den45('Tap a direction or use WASD. Find both shells and the altar above. Bring the gold grub to the gate below. Wait to switch colours. Avoid the hunter.')
+}
+const beast45=w=>1+Math.abs(8-w.beat%16)
+function cell45(i,x,y){
+ if(x===5&&y===4)return 'Gate'
+ if(x===5&&y===0)return 'Altar'
+ if(y===0&&(x===0||x===10))return x?'Right shell':'Left shell'
+ if(y===1&&x===(i%2?0:10))return 'Young'
+ return ''
+}
+function den45(msg){
+ let w=dive45,k=cell45(w.i,w.x,w.y)
+ w.page=false
+ ui(roots45[w.i][2]+'  /  '+(w.cargo?'Carrying young':starsA25(seals45(w.i))+'/2 shells')+'  •  '+(w.beat%2?'Violet':'Amber'),
+ msg||'Move one step or wait to flip the tide. Cross a gate in its shown colour. Avoid the hunter and its next red mark. Sense reveals the trail.',
+ [k||'Inspect',k?touch45:null],['Wait',()=>step45(4)],['Sense',sense45],['Records',records45],['Surface',walk])
+}
+function leaf45(n,msg,...opts){
+ dive45.page=true
+ ui(n,msg,...opts,['Back',()=>den45()])
+}
+function sense45(){
+ let w=dive45
+ w.scan=!w.scan;sound45(1)
+ den45(w.scan?'Kesh smells the next three hunter positions. It hunts through walls. A cross marks a closed tide gate. The gold bundle needs a ride home.':'The smell of hot onions fades.')
+}
+function step45(d){
+ let w=dive45,{i,x,y}=w,u=x+[0,1,0,-1,0][d],v=y+[-1,0,1,0,0][d],a=floors45[i][v]?.[u]
+ if(!a||a==='#')return den45('Solid chitin. Follow the threads between cells.')
+ if(d!==4&&(a==='+'&&w.beat%2||a==='-'&&!(w.beat%2)))return den45('Closed. Wait one beat to change the tide.')
+ let last=beast45(w)
+ w.beat++;w.x=u;w.y=v
+ if(v===2&&(u===beast45(w)||u===last)){
+  sound45(3);w.x=5;w.y=4;w.cargo=false
+  return den45('It spits you up at the gate. The young returned to its nest. Your recordings are safe.')
+ }
+ let k=cell45(i,u,v)
+ if(k)return touch45()
+ den45()
+}
+function touch45(){
+ let w=dive45,{i,x,y}=w,a=roots45[i],k=cell45(i,x,y)
+ if(k==='Gate'){
+  if(w.cargo){
+   flags.young45|=1<<i;w.cargo=false;kit++;checkpoint14(true);sound45(2)
+   return leaf45('A sixth sense • '+starsA25(flags.young45)+'/6','The hatchling climbs into Bit’s empty medkit. Bit labels it “Absolutely bloody not sterile.” +1 medkit.')
+  }
+  if(!i&&flags.mercy45===63)return wake45()
+  return den45('Gate • Surface returns to the grove. Carry a hatchling here to rescue it.')
+ }
+ if(k==='Young'){
+  if(brood45(i)||w.cargo)return den45('An empty shell. You can hear the ocean practising your name.')
+  w.cargo=true;sound45(1);return den45('A small warm weight on your back. Get it to the bottom gate without touching the hunter. Surfacing leaves it here.')
+ }
+ if(k==='Altar'){
+  if(saved45(i))return leaf45(a[2],a[8],...(flags.mercy45===63&&!i?[['Receiver',wake45]]:[]))
+  if(seals45(i)!==3)return den45('Touch the two spiral shells at the top corners first.')
+  w.seq='';return lock45()
+ }
+ if(!k)return
+ let j=x?1:0
+ if(!(seals45(i)&1<<j)){flags.reels45|=1<<(2*i+j);checkpoint14(true)}
+ sound45(j)
+ leaf45('MERCY  /  '+(j?'STARBOARD':'PORT'),a[3+j])
+}
+function records45(){
+ let {i}=dive45,a=roots45[i]
+ leaf45('Rescue log • '+starsA25(flags.mercy45||0)+'/6 roots','Retrieve both shell recordings and reach the top altar. Carry each young to the bottom gate. Six roots open the receiver at Cinder Reef.',
+ ...[0,1].map(j=>[j?'Starboard':'Port',seals45(i)&1<<j?()=>leaf45(a[2],a[3+j],[ 'Log',records45]):null]),
+ ['Memory',saved45(i)?()=>leaf45(a[2],a[8]):null],['Hollow Brood',flags.kesh?()=>{walk();openK25()}:null])
+}
+function lock45(){
+ let w=dive45,a=roots45[w.i]
+ leaf45('Altar  /  '+([...w.seq].map(k=>a[6][k]).join(' • ')||'— — —'),a[5],
+ ...a[6].map((n,j)=>[n,()=>{
+  sound45(j);w.seq+=j
+  if(w.seq.length<3)return lock45()
+  if(w.seq!==a[7]){w.seq='';sound45(3);return leaf45('A voice through your teeth','“That was how we died the first time.” Check the recordings, then try again.',['Retry',lock45])}
+  recover45()
+ }]),...[3,4].map(j=>[j===3?'Port':'Starboard',()=>leaf45(a[2],a[j],['Resume',lock45])]),['Clear',()=>{w.seq='';lock45()}])
+}
+function recover45(){
+ let i=dive45.i
+ if(saved45(i))return den45()
+ flags.mercy45|=1<<i
+ let [mask,n,,s,b]=spoils45.find(([mask])=>mask&1<<i),pair=(flags.mercy45&mask)===mask
+ if(pair){if(mask===9)kit+=3;else if(mask===6)smoke+=2;else credits+=350}
+ checkpoint14(true)
+ leaf45('Memory '+starsA25(flags.mercy45)+' / 6',roots45[i][8],...(pair?[['Salvage • '+b,()=>leaf45(n,s+' '+b)]]:[]),...(flags.mercy45===63?[['Receiver',()=>i?leaf45('Carrier found','Return to Ash Shore and enter Cinder Reef.'):wake45()]]:[]))
+}
+function wake45(){
+ let extras=[['Channel 40',answer45],...(!flags.watch45?[['Hunt',listener45]]:[])]
+ if(flags.wake45){
+  let [n,s,line,b]=choice45[flags.wake45-1]
+  return leaf45(n,s,['Last words',()=>leaf45(n,line+' '+b)],...extras,['Surface',walk])
+ }
+ leaf45('Mercy • final transmission','“I heard you tell me to turn back. But who was coming for you?” Choose once. Send grants +4 attack. Vigil grants supplies. Six young unlock both attack and kits.',
+ ...choice45.map(([n],i)=>[n,i===2&&flags.young45!==63?null:()=>{
+  if(flags.wake45)return
+  flags.wake45=i+1
+  if(i!==1)boost+=4
+  if(i)kit+=5
+  if(i===1)smoke+=3
+  checkpoint14(true);sound45(3);wake45()
+ }]),...extras)
+}
+function prop45(k,x,y,h){
+ let w=Math.round(h*.75)
+ c.drawImage(skins45,k%4*384+2,(k>>2)*512+3,380,506,Math.round(x-w/2),Math.round(y-h),w,h)
+}
+function skin45(ox,oy){
+ let i=grove(),[u,v]=roots45[i],h=tint12[i],f=reduce?0:t
+ for(let a of [-1,1]){
+  for(let j=0;j<4;j++){
+   let x=ox+(u+a*(2+j))*T,y=oy+v*T+12+Math.sin(j+f)*4
+   if(x< -70-margin16||x>550+margin16||y<0||y>345)continue
+   prop45([5,5,1,7,1,3][i],x,y,32+j*8)
+  }
+ }
+ if(!saved45(i)){
+  let dx=u-X,dy=v-Y,d=Math.hypot(dx,dy)
+  if(d>2&&(d<9||lead25()===4))for(let j=0;j<6;j++){
+   let r=19+j*6+f*9%6
+   rect(240+dx*r/d,135+dy*r/d,2,2,h)
+  }
+ }
+}
+function key45(k){
+ let w=dive45
+ if(k==='escape'){if(w.page)den45();else walk();return true}
+ if(w.page)return false
+ let d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
+ if(d>=0)step45(d%4)
+ else if(k===' ')step45(4)
+ else if(k==='q')sense45()
+ else if(k==='e'||k==='enter')touch45()
+ else return false
+ return true
+}
+function tap45(e){
+ if(dive45.page)return
+ let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height
+ let dx=Math.round((x-35)/41)-dive45.x,dy=Math.round((y-96)/37)-dive45.y
+ if(!dx&&!dy)return touch45()
+ step45(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)
+}
+function draw45(){
+ let w=dive45,{i,x,y,beat,page}=w,h=tint12[i],f=reduce?0:t
+ let ink=beat%2?'#d4a2ff':'#ffbf53'
+ rect(-margin16,0,cv.width,270,dark)
+ c.drawImage(below45,i%2*768+3,Math.floor(i/2)*1024/3+3,762,335,-margin16,0,cv.width,270)
+ for(let n=0;n<45;n++)rect((n*47+Math.sin(n+f)*5+5)%cv.width-margin16,270-(n*83+f*(9+n%8))%270,2,2,h+'b0')
+ rect(-margin16,0,cv.width,23,'#060617df')
+ txt(roots45[i][2].toUpperCase(),9,16,12,h,'left')
+ txt('MEMORY '+starsA25(flags.mercy45)+'/6   YOUNG '+starsA25(flags.young45)+'/6',470,16,10,gold,'right')
+ if(page){
+  let final=!i&&flags.mercy45===63
+  let px=final?240:376,py=230+3*Math.cos(f)
+  if(final||i===5){
+   for(let j=0;j<4;j++)ring(px,137,48+(f*18+24*j)%96,'#ff9e9855',1,.8)
+  }
+  c.save();c.globalAlpha=.94
+  prop45(final?3:[4,5,1,7,6,3][i],px,py,final?208:161);c.restore()
+  prop45(0,78,264+2*Math.sin(f*2),130)
+  rect(152,242,323,19,'#08081ad9');txt(saved45(i)?'MERCY OF SMALL THINGS   /   SIGNAL HELD':'RECORDER   /   '+dir12[i].toUpperCase(),313,255,10,h)
+  return
+ }
+ rect(-margin16,72,cv.width,198,'#05051ab0')
+ txt((beat%2?'VIOLET':'AMBER')+'  /  '+(w.cargo?'RETURN TO GATE':'SPACE • WAIT     Q • SENSE'),240,37,10,ink)
+ let grid=floors45[i]
+ for(let v=0;v<5;v++)for(let u=0;u<11;u++){
+  let a=grid[v][u],px=35+41*u,py=96+37*v
+  if(a==='#'){if(v===2)txt('·',px,py,11,pink);continue}
+  for(let [dx,dy] of [[1,0],[0,1]])if(grid[v+dy]?.[u+dx]&&grid[v+dy][u+dx]!=='#'){
+   beam(px,py,px+41*dx,py+37*dy,5,'#121127')
+   beam(px,py,px+41*dx,py+37*dy,2,h+'b0')
+  }
+  let k=cell45(i,u,v),gate=a==='+'||a==='-',col=a==='+'?'#ffbf53':a==='-'?'#d4a2ff':h
+  rect(px-12,py-9,24,18,'#0b0c20');ring(px,py,13,col,2,.72)
+  if(gate)txt(col===ink?'◆':'×',px,py+5,15,col)
+  if(k){
+   let image=k==='Young'?1:k==='Gate'?4:k==='Altar'?7:6
+   let done=image===1?brood45(i)||w.cargo:image===6?seals45(i)&(u?2:1):image===7&&saved45(i)
+   if(!done)prop45(image,px,py+(v===1?12:5),v===1?32:36)
+   else txt('✓',px,py+4,13,aqua)
+   let yy=py+(v?19:-40)
+   if(v!==1){rect(px-34,yy-10,68,13,dark);txt(k,px,yy,9,done?aqua:gold)}
+  }
+ }
+ for(let j=w.scan?3:1;j>0;j--){
+  let px=35+41*beast45({beat:beat+j})
+  ring(px,170,16,pink,2,.82);txt(j===1?'!':String(j),px,175,13,pink)
+ }
+ prop45(2,35+41*beast45(w),184+Math.sin(f*4),43)
+ let px=35+41*x,py=96+37*y
+ ring(px,py,16,'white',2,.7)
+ fieldLead25(px,py+6,37)
+ if(w.cargo)prop45(1,px+13,py-8,20)
+}
+// Optional battle. Keep the same creature IDs for combat affinity, override only this formation.
+function listener45(){
+ leaf45('The Listener • optional hunt','The silence around the tape has teeth. Every second turn the eye steals 1 energy per ally and feeds on its escorts. Breach or Rend the eye to stop it. Reward • +2 attack.',
+ ['Call it down',()=>{sound45(3);conflict('rootwatch',[41,53,46])}])
+}
+function build45(){
+ let eye=foes[1]
+ Object.assign(eye,{hp:815,max:815,s:56})
+ for(let [j,f] of foes.entries()){
+  f.n=['DEAF PILOT','LISTENER','BLIND PILOT'][j]
+  f.kind={...f.kind,n:f.n}
+  if(j===1)Object.assign(f.kind,{skill:'EAVESDROP',trait:'drain',d:44})
+ }
+}
+function listen45(p,q){
+ if(p.mark||p.pruned){p.mark=p.pruned=false;return act(q,0,'DEAD AIR')}
+ let lives=foes.filter(f=>f!==p&&f.hp).length
+ for(let u of team)if(u.hp)u.mp=Math.max(0,u.mp-1)
+ p.hp=Math.min(p.max,p.hp+35*lives)
+ sound45(3);act(q,24+9*lives,'EAVESDROP')
+}
+function iris45(){
+ let f=foes[1],u=reduce?0:t
+ if(!f.hp)return
+ let h=f.pruned||f.mark?aqua:pink
+ for(let p of foes)if(p!==f&&p.hp){
+  beam(p.x,p.y-36,f.x,f.y-36,1,h+'66')
+  for(let j=0;j<4;j++){
+   let a=(j/4+u*.6)%1
+   rect(p.x+(f.x-p.x)*a,p.y+(f.y-p.y)*a-36,2,2,h)
+  }
+ }
+ if(f.count%2){
+  rect(78,54,160,15,dark);txt(f.pruned||f.mark?'DEAD AIR':'EAVESDROP • MARK EYE',158,65,10,h)
+ }
+ if(anim?.name==='EAVESDROP')for(let j=0;j<6;j++)ring(f.x,f.y-36,30+(u*120+j*29)%176,'#ff637680',1,.63)
+}
+function won45(){
+ if(!flags.watch45){flags.watch45=true;boost+=2;checkpoint14(true)}
+ mode='burrow45'
+ leaf45('Dead air • +2 crew attack','The eye folds shut. In the dark behind it, two pilots take off their headsets. One puts the kettle on.',['Receiver',wake45])
+}
+function answer45(){
+ let lines=[
+  ['CAPTAIN','Why did you keep calling after the last ship went down?'],
+  ['KESH','For a while I thought if I said the words in exactly the same way, we might arrive at the same moment again.'],
+  ['CAPTAIN','And then?'],
+  ['KESH','I would change one word.'],
+  ['CAPTAIN','Go on. We’re listening.'],
+  ['KESH','All boats. Go further. Further.'],
+  ['BIT','The tape ran out twenty minutes ago. Who the hell are we talking to?']
+ ]
+ if(flags.ending12)lines.push(['KESH',({door:'Leave the porch light on. Someone is coming through the door with a pan.',keep:'I get up to take the night watch. For once, someone offers to take it with me.',cut:'I cannot remember her voice. I can remember what I wanted her to hear.'})[flags.ending12]])
+ let n=0
+ function next(){
+  let [who,line]=lines[n++]
+  sound45(who==='KESH'?0:1)
+  leaf45(who+'   /   Channel 40',line,n<lines.length?['Listen',next]:['Receiver',wake45])
+ }
+ next()
+}
 // Speaker-specific punctuation matching. Never borrow another character's performance.
 const clean32=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 const aliases32=new Map()
@@ -13850,7 +14218,7 @@ else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMW
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   08',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
 else if(mode==='memory')opening15();else if(mode==='cathedral')naveArt13();else if(mode==='orch')vista12();else if(mode==='transit')grid11();else if(mode==='glass')c.drawImage(cityBG,0,0,480,270);else if(mode==='choir'||mode==='preview')art10();else if(mode==='approach')c.drawImage(ark,0,0,480,270);else if(mode==='title')titleArt();else if(mode==='gallery')galleryArt();else if(mode==='end'){rect(0,0,480,270,'#06062444');psi(3,128,239,121);sprite(2,350,243,134);sprite(1,203,230,88);sprite(0,262,257,143);txt('GHOST CIRCUIT',240,76,50,pink);txt('GHOST CIRCUIT',238,73,50,'#ecffff');rect(137,84,206,18,dark);txt('T H E   L A S T   F A R E',240,97,11,aqua)}
-else if(mode==='civic44')draw44();else if(mode==='coach43')coachArt43();else if(mode==='archive43')archiveArt43();else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
+else if(mode==='burrow45')draw45();else if(mode==='civic44')draw44();else if(mode==='coach43')coachArt43();else if(mode==='archive43')archiveArt43();else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
 dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
 if(aboard291()&&t<until14){rect(130,24,220,16,dark);txt(toast14,240,35,10,aqua)}
 if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())||liberated44(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}

@@ -80,6 +80,7 @@ const dream12=(...s)=>talk(s,walk)
 function offer12(key,msg,ids){mode='choice';ui('ORCHARD  /  '+names[zone],msg,['Engage',()=>conflict('root'+key,ids.map(i=>40+i))],['Back',walk])}
 function memory12(k,lines){flags[k+'12']=true;dream12(...lines,'GROWTH RING  /  '+scars12()+' OF 3|'+(scars12()===3?'The Black stump is breathing. Return to Ash Shore.':'Find the other memories. The shore connects all three paths.'))}
 function visit12(id){
+ if(id.startsWith('deep'))return down45()
  if(id==='exit')return jump12(0)
  if(id==='tax')return arrive12()
  if(['west','east','north'].includes(id))return jump12(['','west','east','north'].indexOf(id))
@@ -114,6 +115,7 @@ function chime12(seq){
  if(v!=='LHL')return dream12('BELL|Three sounds return. A fourth is trying to get out. Read the Toll stone.')
  offer12('bell','An antlered thing steps out of the echo. Its face is on the underside of its jaw.',[1,3,2])}]),['Leave',walk])}
 function win12(k){
+ if(k==='watch')return won45()
  if(k==='bell')return memory12(k,['CHILD|I am Kesh. I am seven rains old. When I grow up I will keep the garden.','VEX|Your voice was so small.','KESH|Listen to the second bell.','BURIAL REGISTER|Kesh. Seven rains. Interred under the first tree.','BIT|There is no eighth birthday.',...(flags.senn?['SENNA|Let me carry the noise.']:[])])
  if(k==='bone')return memory12(k,['BIT|I found a work order in the enamel. Six thousand two hundred and four bodies.','VEX|The passenger count.','ORDER|One cutting to be placed aboard the Peregrine. Harvest on arrival.','ATLAS|I signed for that crate. It asked me if I had eaten.','KESH|You said you had no mouth. I was so relieved.'])
  if(k==='organ')return memory12(k,['A RECORDING|If you can hear this, the fire has reached the nursery. Please send the boats.','VEX|That’s your voice.','KESH|Yes.','A RECORDING|All boats, come closer. Closer.','BIT|Forty ships answered. The roots grew through their engines before they could land.','KESH|I could feel every pilot trying to turn.'])
@@ -139,6 +141,7 @@ function recall12(p,q){
  let drained=0;for(let u of team)if(u.hp){let loss=Math.min(11,u.hp-1);u.hp-=loss;drained+=loss}
  p.hp=Math.min(p.max,p.hp+drained);return act(q,36,'RECALL')}
 function dread12(){
+ if(mission==='rootwatch')return iris45()
  if(mission!=='rootheart'||!foes[1]?.hp)return
  let f=foes[1],h=f.pruned||f.mark?aqua:pink
  ring(f.x,f.y-40,47,h,1)

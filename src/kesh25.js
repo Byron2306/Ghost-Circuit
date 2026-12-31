@@ -426,7 +426,7 @@ function heartK25(danger=false){
 }
 function driftK25(w,u){
  if(reduce)return
- let col=w.d.ink
+ let col=chambersK25[w.i].ink
  c.save()
  c.globalAlpha=.48
  for(let j=0;j<9;j++){

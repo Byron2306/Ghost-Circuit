@@ -7,11 +7,11 @@ function forecast20(f){
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
  let q=live[(f.count+(f.slot||0))%live.length]
  if(big&&(id===69||k?.trait==='rush'&&!(id>=68&&id<=71||id>=80)))q=live.slice().sort((a,b)=>a.hp-b.hp)[0]
- const core=f===foes[1],root=mission==='rootheart'&&core
- const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||root&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
+ const core=f===foes[1],root=mission==='rootheart'&&core,watch=mission==='rootwatch'&&core
+ const stopped=f.cut20||void29()&&big&&f.mark||big&&(id>=80&&f.anchored||id===71&&f.rest||(root||watch)&&(f.mark||f.pruned)||(id===68||mission==='erase10'&&core)&&f.mark)
  const muted=big&&!stopped&&(f.muteD||f.reverseD&&drainD(f))
  const open=!f.recoverB&&!firstB&&big&&!stopped&&(!k||k.trait==='heavy'&&!mission)
- const splash=big&&(root||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
+ const splash=big&&(root||watch||[68,70,71,80,81,83].includes(id)||k?.trait==='fire')
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
