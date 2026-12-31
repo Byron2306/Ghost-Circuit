@@ -5136,11 +5136,11 @@ function live21(dt){
 }
 const peopleSheet22=new Image,feet22=[]
 peopleSheet22.pending16='assets/street22.webp'
-function slice22(){
+function slice22(src=peopleSheet22){
  for(let i=0;i<16;i++){
   let s=document.createElement('canvas');s.width=s.height=128
   let g=s.getContext('2d');g.imageSmoothingQuality='high'
-  g.drawImage(peopleSheet22,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
+  g.drawImage(src,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
   let im=g.getImageData(0,0,128,128),d=im.data,b=0
   for(let j=0;j<d.length;j+=4){
    let m=Math.max(d[j],d[j+2])
@@ -11620,30 +11620,35 @@ async function init16(){
  // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
  function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
  const queue=[
- [rawW25,()=>{iceW25=cut(rawW25,768)}],
+ [rawW25,(src=rawW25)=>{iceW25=cut(src,768)}],
  [peopleSheet22,slice22],
- ...faces17.map((im,i)=>[im,()=>prepare17(im,i)]),
- [atlas,()=>{for(let i=0;i<6;i++){let s=document.createElement('canvas');s.width=s.height=512;let g=s.getContext('2d',{willReadFrequently:true});g.drawImage(atlas,-512*(i%3),i<3?0:-512);let im=g.getImageData(0,0,512,512),d=im.data;for(let j=0;j<d.length;j+=4){let m=Math.max(d[j],d[j+2]);if(d[j+1]>m+42)d[j+3]=0;else d[j+1]=Math.min(d[j+1],m+10)}g.putImageData(im,0,0);S.push(s)}}],
- [sheet15,()=>{art15=cut(sheet15,768)}],
- [prop13,()=>{icons13=cut(prop13,768)}],
- [idol13,()=>{gods13=cut(idol13)}],
- [bark12,()=>{trees12=cut(bark12,768)}],
- [beast12,()=>{maw12=cut(beast12)}],
- [cityRaw,()=>{skyline=cut(cityRaw,768)}],
- [mobRaw,()=>{swarm=cut(mobRaw,768)}],
- [props6,()=>{art6=cut(props6,768)}],
- [duo,()=>{recruits=cut(duo)}],
- [psiSource,()=>{psiSheet=cut(psiSource,768)}],
- [poseImg,()=>{poses=cut(poseImg,768)}],
- [monsterImg,()=>{monsters=cut(monsterImg,768)}],
- [extra,()=>{atlas3=cut(extra,768)}],
- [scenery,()=>{land=cut(scenery,768)}],
- [hero,()=>{person=cut(hero,768)}]
+ ...faces17.map((im,i)=>[im,(src=im)=>prepare17(src,i)]),
+ [atlas,(src=atlas)=>{for(let i=0;i<6;i++){let s=document.createElement('canvas');s.width=s.height=512;let g=s.getContext('2d',{willReadFrequently:true});g.drawImage(src,-512*(i%3),i<3?0:-512);let im=g.getImageData(0,0,512,512),d=im.data;for(let j=0;j<d.length;j+=4){let m=Math.max(d[j],d[j+2]);if(d[j+1]>m+42)d[j+3]=0;else d[j+1]=Math.min(d[j+1],m+10)}g.putImageData(im,0,0);S.push(s)}}],
+ [sheet15,(src=sheet15)=>{art15=cut(src,768)}],
+ [prop13,(src=prop13)=>{icons13=cut(src,768)}],
+ [idol13,(src=idol13)=>{gods13=cut(src)}],
+ [bark12,(src=bark12)=>{trees12=cut(src,768)}],
+ [beast12,(src=beast12)=>{maw12=cut(src)}],
+ [cityRaw,(src=cityRaw)=>{skyline=cut(src,768)}],
+ [mobRaw,(src=mobRaw)=>{swarm=cut(src,768)}],
+ [props6,(src=props6)=>{art6=cut(src,768)}],
+ [duo,(src=duo)=>{recruits=cut(src)}],
+ [psiSource,(src=psiSource)=>{psiSheet=cut(src,768)}],
+ [poseImg,(src=poseImg)=>{poses=cut(src,768)}],
+ [monsterImg,(src=monsterImg)=>{monsters=cut(src,768)}],
+ [extra,(src=extra)=>{atlas3=cut(src,768)}],
+ [scenery,(src=scenery)=>{land=cut(src,768)}],
+ [hero,(src=hero)=>{person=cut(src,768)}]
  ]
  for(let [i,[im,prepare]] of queue.entries()){
- im.src=im.pending16
- await im.decode()
- prepare();release(im)
+ const source29=im.pending16
+ if(location.protocol==='file:'&&!source29.startsWith('blob:')){
+  im.src=source29; await im.decode();prepare();release(im)
+ }else{
+  const response=await fetch(source29)
+  const bitmap=await createImageBitmap(await response.blob())
+  try{prepare(bitmap)}finally{bitmap.close();URL.revokeObjectURL(source29)}
+ }
  $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
  if(i%3===2)await new Promise(done=>setTimeout(done,0))
  }
