@@ -49,7 +49,7 @@ function arkShot32(){
  if(name){
   const k=id17(name),side=[1,3,5,15].includes(k)?1:0
   c.save();c.translate(side?142:18,32);c.scale(.66,.76)
-  face17(name,side,true,{beat:beat32(msg),born:age29,partner:true},level)
+  face17(name,side,true,{msg,name,beat:beat32(msg),born:age29,partner:true},level)
   c.restore()
  }else if(role==='M'){
   const z=reduce?0:t
@@ -84,7 +84,7 @@ function level32(){
 function warShot32(w){
  const [n,m]=w.lines[w.n].split('|')
  const other=n==='ATLAS'?'KESH':'ATLAS',right=n==='ATLAS'?1:0
- const s={born:w.born32,beat:beat32(m),partner:other}
+ const s={msg:m,name:n,born:w.born32,beat:beat32(m),partner:other}
  c.save();c.translate(38,-1);c.scale(.84,.81)
  face17(other,1-right,false,s,0)
  face17(n,right,true,s,level32())

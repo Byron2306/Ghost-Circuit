@@ -118,9 +118,14 @@ function manual26(){
  ['Back',hub26],['Service record',()=>bench26(bay26.f,manual26)])
 }
 function scene26(lines,end,n=0){
- let w=bay26;w.page='scene';w.line=lines[n];silence();record32(...w.line,"BAY 13",playRole18(...w.line))
+ let w=bay26;w.page='scene';w.line=lines[n];silence()
+ const [name,msg]=w.line
+ const listener=lines[n-1]?.[0]||lines[n+1]?.[0]||'BRIGGS'
+ const read=!playRole18(name,msg)&&read39(name,msg)
+ w.performance39={name,msg,beat:beat32(msg),born:t,listener,reader39:read,index:n+1,total:lines.length}
+ record32(name,msg,"BAY 13",!!playing)
  ui('BAY 13   /   '+w.line[0],w.line[1],
- [n+1===lines.length?'Continue':'Next',()=>n+1===lines.length?end():scene26(lines,end,n+1)],['Back',hub26])
+ [n+1===lines.length?'Continue':'Next',()=>n+1===lines.length?end():scene26(lines,end,n+1)],['Replay',()=>scene26(lines,end,n)],['Back',hub26])
 }
 function save26(stage){
  let w=bay26;w.phase=stage;w.f.bayStage=stage
@@ -263,6 +268,7 @@ function draw26(){
  plant26()
  if(p==='hub'||p==='manual'||p==='scene'||p==='joined'||p==='oath'){
  c.drawImage(briggs25,0,0,480,320)
+ if(p==='scene')return bayShot39(w)
  let grad=c.createLinearGradient(48,0,280,0)
  grad.addColorStop(0,'#030b19');grad.addColorStop(.7,'#030b19ed');grad.addColorStop(1,'#030b1900')
  c.fillStyle=grad;c.fillRect(0,0,280,270)
@@ -270,12 +276,7 @@ function draw26(){
  txt('CROWN   /   BAY 13',14,24,11,amber26,'left')
  txt(who,14,52,18,'white','left')
  rect(14,61,184,2,amber26)
- if(p==='scene'){
- words25(w.line[1],14,86,26,'white',12)
- if(who==='BRIGGS')bustC(6,65,168,90,level32()>3?1:0)
- if(who==='KIT')faceG25(5,15,171,88)
- if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,level32()>3?1:0)
- }else if(p==='manual'){
+ if(p==='manual'){
  txt('BIT   /   MK II   •   '+keep26(w.f)+'%',14,84,12,amber26,'left')
  let tons=100
  for(let j=0;j<7;j++){

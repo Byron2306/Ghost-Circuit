@@ -1,6 +1,6 @@
 const faces17=[]
 const reels17={
- VEX:[audio20('{{assets/vex17.mp3}}'),[[0.5,3.6,"That was me. I was waiting for the next one."],[4.8,7.6,"Bit, how long did you wait outside my house?"],[8.8,12.6,"Mum hid their minds in the recorder. Where are the bodies?"],[13.7,16.7,"We need the log in the east wing of Pier Nine."],[18,20.6,"Let’s check the yellow cab where we landed."],[21.8,28,"Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button."],[29.2,32.3,"Senna, open the link. Bit, open the doors."],[33.6,35,"Give us a minute."],[36.3,38.4,"The seats were here all along."],[39.6,42.9,"East side of the hangar. The lift jack. On it."],[44.1,46.3,"What if we can make them ring again?"],[47.5,49.6,"I never told anyone about that."],[50.8,53.9,"We could use someone who can carry a little weight."],[55,60,"I’m hearing my mother sing. I don’t know the words, but I know the tune."],[61.2,63.4,"I thought I brought you home from Pier Nine."],[64.6,66.7,"Still down there. Bit, turn us around."]]],
+ VEX:[audio20('{{assets/mix39vex17.mp3}}'),[[0.5,3.6,"That was me. I was waiting for the next one."],[4.8,7.6,"Bit, how long did you wait outside my house?"],[8.8,12.6,"Mum hid their minds in the recorder. Where are the bodies?"],[13.7,16.7,"We need the log in the east wing of Pier Nine."],[18,20.6,"Let’s check the yellow cab where we landed."],[21.8,28,"Pier Nine, this is the driver of Cab Seven. If you want to go home, press the call button."],[29.2,32.3,"Senna, open the link. Bit, open the doors."],[33.6,35,"Give us a minute."],[36.3,38.4,"The seats were here all along."],[39.6,42.9,"East side of the hangar. The lift jack. On it."],[44.1,46.3,"What if we can make them ring again?"],[47.5,49.6,"I never told anyone about that."],[50.8,53.9,"We could use someone who can carry a little weight."],[55,60,"I’m hearing my mother sing. I don’t know the words, but I know the tune."],[61.2,63.4,"I thought I brought you home from Pier Nine."],[64.6,66.7,"Still down there. Bit, turn us around."]]],
  BIT:[audio20('{{assets/bit17.mp3}}'),[[0.4,5.9,"I challenge the gentleman at the ticket window to a game of chess."],[7,8.9,"I have reconsidered."],[10,14.9,"Fare 0001. One little passenger. I kept the receipt."],[16,21.9,"I found my first receipt. No driver signature. Just a little yellow star."],[23,25.7,"My shift is still in progress."],[27,29.2,"One request received."],[30.4,31.2,"Two."],[32.5,33.3,"Oh."],[34.6,41.6,"Passenger number two has entered the vehicle. Would you like me to start a new shift?"],[43,49.5,"Two crew signatures. One is breathing. The other is complaining about his back."],[51,56.8,"I would like to withdraw my complaint about the length of my shift."],[58,63.4,"Would you like me to tell the people at Pier Nine their ride is here?"],[65,69.3,"All 6,204 passengers accounted for."],[70.5,77.3,"I have a small bookkeeping question. Who pays for thirty years of parking?"],[78.5,82.4,"I was never angry. Your fare was paid in advance."],[83.7,87.3,"My insurance only covers emotional damage."],[88.5,94,"Found a medkit! I checked the expiry date and chose optimism."],[95.3,102,"Congratulations! You are now a municipal toilet. All security exemptions apply."]]]
 }
 const faceNames17=['VEX','ORRA','SENNA','BIT','KESH','ATLAS','MOTHER','DISPATCH','MARA','IRA','SOL','COPY','MAKER','KEEPER','REGISTRAR','BRIGGS','NÝR']
@@ -9,7 +9,7 @@ function id17(name){return faceNames17.indexOf(({'OTHER SENNA':'SENNA','ELEVEN':
 let shot17=null,auto17=false
 function perform17(){
  const s=shot17
- silence();s.start=t;s.last=t;s.beat=beat32(s.msg);s.hadAudio=false
+ silence();s.live39=null;s.reader39=false;s.direction39=score39(s);s.start=t;s.last=t;s.beat=beat32(s.msg);s.hadAudio=false
  setStatus23(s,voices?'TEXT':'MUTED')
  if(!voices)return
 
@@ -19,7 +19,7 @@ function perform17(){
  let [reel,lines]=reels17[speaker]||[null,[]],row=lines.find(a=>a[2]===s.msg)
 
  if(row)clip7(reel,row[0]-.23,row[1]+.25)
- else voiceLine(speaker,s.msg)
+ else {voiceLine(speaker,s.msg);if(!playing)read39(speaker,s.msg)}
 }
 function talk(lines,next,screen=false){
  let lines17=lines.map(l=>{let j=l.indexOf("|");return j<0?["TRANSMISSION",l]:[l.slice(0,j),l.slice(j+1)]}),idx=0,previous=null
@@ -64,7 +64,7 @@ function face17(name,side,lead,s,level){
  let x=Math.round(240+d*(offset+entry*11)),w=Math.round((lead?255:213)*(k===3?.86:1))
  let bob=reduce?0:Math.sin(time*2.5+k)*(k===3?4:1.45)
  let y=Math.round(252+bob+nod+(lead?entry*6:0))
- c.save();c.translate(x,y);focus38(s,lead,d);pose32(s,k,lead,d,level);blocking32(s,k,lead,d)
+ c.save();c.translate(x,y);focus38(s,lead,d);pose32(s,k,lead,d,level);blocking32(s,k,lead,d);act39(k,s,lead,d)
  if((k===0)!==!!side)c.scale(-1,1)
  if(!lead)c.globalAlpha=reduce?.72:.68+.19*Math.sin(Math.min(Math.PI,Math.max(0,t-s.born-.35)*3))
  if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return x}
@@ -115,6 +115,7 @@ function scene(){
   if(k===2||k===1)for(let j=0;j<3;j++)ring(focus,144,82+((time*8+23*j)%69),col+'55',1)
   let otherX=s.partner?face17(s.partner,1-s.side,false,s,0):0
   let x=face17(speaker,s.side,true,s,level)
+  token39(s)
   if(s.chess)meter32(s)
   rect(-margin16,240,cv.width,30,'#070b20')
   if(!reduce&&s.msg===partsD[12][0].slice(4))panicD(x,level,time)
@@ -131,7 +132,7 @@ function scene(){
  }
  rect(-margin16,0,cv.width,16,'#070b20eb')
  txt((aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
- txt((s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
+ txt((s.reader39&&s.status==='VOICE'?'SHIP READER':s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
  stage32(s,col)
  if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.chess&&s.index===10?1.12:s.hadAudio?.34:.53)&&s.index<s.total)s.advance()
 }

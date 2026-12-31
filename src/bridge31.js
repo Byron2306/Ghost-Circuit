@@ -184,7 +184,7 @@ function paint31(page){
   tip(flags.mother29?'MOTHER  /  Awake':'Onboard assist',guide31())
   title(mode==='title'?'Simulation library':'Flight controls')
   if(mode==='title'){
-   title('Director’s Cut','Watch crew scenes with Auto enabled. Contains story spoilers. Exit reel returns here.')
+   title('Director’s Cut','Watch crew scenes with Auto enabled. The ship reads selected logs and transcripts. Toggle Ship reader in Mix. Contains story spoilers. Exit reel returns here.')
    for(const [label,room,lines] of reels32)launch(label,()=>screen32(room,lines))
    title('Training')
    for(const id of ['open25','open24','open22','open21','openE','openD','openC','practice20']){

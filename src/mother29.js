@@ -298,7 +298,7 @@ function draw29(){
   txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
  }
  if(art29!==3)stars29(.32)
- if(page29==='story')arkShot32()
+ if(page29==='story'){arkMemory39();arkShot32()}
  if(page29==='map'){
   rect(0,0,480,270,'#020824b5')
   trails29.forEach((row,i)=>row.forEach(j=>{

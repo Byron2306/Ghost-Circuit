@@ -1,4 +1,6 @@
-# Ghost Circuit • Phase I • Director’s Cut R32
+# Ghost Circuit • Phase I • Director’s Cut R32C + R32D
+
+R32C + D adds 259 optional ship readings for logs, transcripts, nine Glass Meridian jobs and changing puzzle hints, and remasters 247 legacy cues. Use Mix to switch the reader off. Bay 13 now stages both participants, with Replay available. Try A Cup for Nobody, The Fourth Beat and Soft Landing in Simulations. The original cast remains audible wherever available. Several NPCs share the ship narrator. Earlier takes can still differ in timbre. See qa/coverage39.json for subtitle-only lines and dynamic prefixes outside the literal dialogue audit.
 
 Choose **Simulations → The Sovereign Tide** to see Nýr aboard the Peregrine. The auction rehearsal is under Crown. R32 adds 230 more voice cues and per-line levels for older direct calls. Some performances remain from previous sessions.
 Extract the entire offline ZIP and open index.html in a browser. Keep assets beside the HTML. The web game and local files use different storage. To move a campaign, export a JSON copy from Saves, import it here and save after loading. Keep the exported file.
@@ -7,7 +9,7 @@ Extract the entire offline ZIP and open index.html in a browser. Keep assets bes
 * **?** opens contextual assistance. On the title screen it opens the simulation library. Choose Illegal Opening to watch the chess scene or Peregrine to investigate it.
 * Choose a teammate in Crew to inspect or change your lead. Swap position selects a second teammate to exchange places. The first four enter combat.
 * Equipment and Skills link to the existing forge and skill tree. Inventory handles mist. Quests shows field evidence and chapter guidance. Bonds opens cabin stories and pair scenes. Archive filters the bestiary. System holds saves and sound settings.
-* Seven spoiler reels use the actual dialogue and never award progress. They start on Auto and hold on the last line. Replay restarts the performance. Exit reel returns to Simulations.
+* Ten spoiler reels use the actual dialogue and never award progress. They start on Auto and hold on the last line. Replay restarts the performance. Exit reel returns to Simulations.
 * Four additional banks replace 137 performances across ATLAS (53), Bit (32), Senna (29) and Kesh (23), including some of the initial 99 cues. Older performances can still differ. Some NPC and generated lines remain text only.
 * Run `python qa/screening.py` with GAME_URL and CHROME set to exercise each reel and verify storage isolation.
 * Run `python qa/phase1.py` with Playwright and a local server on port 8731. Set GAME_URL to override the test address.
@@ -38,7 +40,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R32-Sovereign-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R32CD-Performance-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 
@@ -296,3 +298,7 @@ Chapter VI lives in src/memories.js. Zones 35–40 and enemies 72–83 are appen
 ## Display checks
 
 Run tests/display.py to check screen sizes, fullscreen and sample battles. Run tests/frames.py to check enemy and crew sprite frames, mouse targeting and voice playback. Screenshots are written to the working directory. The tests require Playwright with Chromium. Each script launches a fresh browser.
+
+## R32E • Cast audit
+
+The 12 remaining voice18 banks have revised levels and lip movement. 88 recorded ship readings have individual character processing across 26 roles. These share source performers. The Mix reader toggle now applies to the remaining ship readings. qa/coverage40.json separates direct routes, processed readings and narration. Its 16 missing lines and auction lines 6, 20 and 21 (zero-based) remain subtitled. Dynamic prefixes are outside those counts.

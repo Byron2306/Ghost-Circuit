@@ -1,0 +1,34 @@
+{
+  "spoken": 582,
+  "channels": 82,
+  "reader": 114,
+  "missing": [
+    "CHEF|Ion broth. One bowl gives everyone +4 attack. Do not microwave.",
+    "CANTOR|The authorised version ends after power.",
+    "CANTOR|I remember your first sound, Orra. Would you like to hear it through a million mouths?",
+    "CANTOR|The machine obeys. Nothing wakes. Read the Score to the west.",
+    "CANTOR|What shall I do with the silence?",
+    "CHILD|Because I planted a door. We can dig it up together.",
+    "A RECORDING|If you can hear this, the fire has reached the nursery. Please send the boats.",
+    "A RECORDING|All boats, come closer. Closer.",
+    "CHILD|Do I have to stay?",
+    "CAPTAIN|I refused to leave without the passengers. They disconnected the bridge. If anyone finds this, tell them I waited.",
+    "CHEF|Next time, try the noodles. They’re less violent. Two kits on the house.",
+    "CALLER|I’m on my break. If I hang up they’ll know I can hear them. Will you stay on the line?",
+    "CALLER|I forgot his favourite song. Could you hum the noise the meter makes?",
+    "CALLER|There are two mugs by the sink. Do you think it means he was going to come back?",
+    "CLOCK|657. 658. 659.",
+    "BAILIFF ZERO|Everything behind you belongs to Crown."
+  ],
+  "fragment": [
+    "BIT|Recovered ",
+    "LOCK|Three gods must speak your name. ",
+    "LOCK|Bring the shadows of three black candles. You have ",
+    "CRADLE|Three verses open the nursery. ",
+    "BIT|Already collected. ",
+    "BIT|Return to ",
+    "WITNESS|I’ll testify. ",
+    "STAFF ONLY|Someone is ringing the payphone in each of the three memories. Answer all three. ",
+    "NO SIGNAL|Shift to "
+  ]
+}

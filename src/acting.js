@@ -126,6 +126,9 @@ function meter32(s){
 const reels32=[
  ['Illegal Opening',-2,dispute32],
  ['The Sovereign Tide',7,[...arcs22[7][3],arcs22[7][8],arcs22[7][11][0]]],
+ ['A Cup for Nobody',1,[...arcs22[1][3],arcs22[1][8],arcs22[1][11][0]]],
+ ['The Fourth Beat',2,pair22[1][2]],
+ ['Soft Landing',4,pair22[2][2]],
  ['Blue Autumn',3,pair22[5][2]],
  ['Cold Start',5,opsA25[0].lines],
  ['Fault Current',2,pair22[3][2]],

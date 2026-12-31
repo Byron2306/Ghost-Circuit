@@ -1,6 +1,6 @@
 const cover=new Image
 stage30(cover,'data:image/png;base64,{{assets/full26.webp}}')
-const dispatch7=audio20('data:audio/mpeg;base64,{{assets/23-media.mp3}}'),market7=audio20('data:audio/mpeg;base64,{{assets/24-media.mp3}}');const vex=audio20('data:audio/mpeg;base64,{{assets/vex16.mp3}}')
+const dispatch7=audio20('data:audio/mpeg;base64,{{assets/23-media.mp3}}'),market7=audio20('data:audio/mpeg;base64,{{assets/24-media.mp3}}');const vex=audio20('data:audio/mpeg;base64,{{assets/mix39vex16.mp3}}')
 let gallery=0
 // Audio playback is scoped to one cue. A rejected play promise from an older
 // line must never stop a newer line on the same HTMLAudioElement.
@@ -46,7 +46,7 @@ function clip7(a,s,e){
  ready.then(begin).then(()=>{
   if(ticket!==ticket18||bridge31.open||mix23.open)return
   clearTimeout(stopTimer18)
-  if(shot)setStatus23(shot,'VOICE')
+  if(shot){shot.live39=t;setStatus23(shot,shot.reader39?'SHIP READER':'VOICE')}
   watch()
  }).catch(()=>{if(!mix23.open&&!bridge31.open)fail()})
 }

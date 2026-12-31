@@ -133,7 +133,7 @@ function sceneT(n){
  let [name,msg,,id]=auctionT[n];if(n===9&&!w.sim&&!flags.senn){name='BIT';msg='His new job title is fish.'}
  if([0,1,3,5].includes(n)){let j=[0,1,3,5].indexOf(n);clip7(directorT,[0,7,13,16][j],[6.9,12.9,15.9,23.95][j])}
  else if(id!=null)voiceT(id)
- else playRole18(name,msg)
+ else if(!playRole18(name,msg))read39(name,msg)
  record32(name,msg,'Glass Meridian • Auction',!!playing)
  if(n===15)bellT()
  if(n===13)beep(1450,.19,470)

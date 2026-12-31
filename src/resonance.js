@@ -1,6 +1,6 @@
 // R23 • retain dialogue only for the current session, never in a campaign record.
 const mix23=$('#mix23'),history23=[]
-const opts23={music:.78,calls:.86,duck:.19,size:1,pace:1,voices:true,fx:true,enabled:true}
+const opts23={reader:true,music:.78,calls:.86,duck:.19,size:1,pace:1,voices:true,fx:true,enabled:true}
 try{
  let saved=JSON.parse(localStorage.getItem('gc-mix23')||'{}')
  for(let k in opts23)if(typeof saved[k]===typeof opts23[k]){
@@ -58,6 +58,7 @@ function controls23(){
   }
   box.append(label,bar,v);g.append(box)
  }
+ shipReader39()
  $('#example23').style.fontSize=opts23.size+'em'
 }
 function logMix23(){
