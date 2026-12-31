@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R30A + R30B • Foundation & Continuity</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • Phase I • The Living Interface</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -248,7 +248,74 @@ body[data-screen=walk] #open25{bottom:1.6%;left:1%}
 body[data-mother=yes] section{border-color:#ffd780;box-shadow:inset 0 1px #efb64b,0 0 18px #efad4724}
 body[data-mother=yes] nav button:focus-visible,body[data-mother=yes] nav button:hover{outline:2px solid #ffdc88}
 nav button.home29{background:linear-gradient(120deg,#663569,#245372);color:#fff2ad;border:1px solid #ffd564}
-</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ SEVEN SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
+/* Phase I • Peregrine flight console */
+:root{--glow:#78f9e0;--ice:#b4c4e4;--ink31:#090f21;--voice:var(--glow)}
+body:not([data-screen=opening]) main>section{background:linear-gradient(115deg,#12213c,#0c1227 56%,#101831);border:0;border-top:1px solid #3f617a;box-shadow:inset 4px 0 var(--glow)}
+body[data-mother=yes]{--glow:#ffdc8a}
+body[data-screen=title] #stage button:not(#cinema19),body[data-screen=walk] #open25{display:none}
+#deck31{display:none}body[data-screen=walk] #deck31{display:block}
+#assist31,#deck31,body[data-screen=title] #cinema19{color:var(--glow);background:#0c1f32;border:1px solid #39637a;font-weight:bold}
+body[data-screen=title] #cinema19{left:1.5%;top:3%;box-shadow:0 2px 16px #04051988}
+body:not([data-screen=opening]) main>section b{color:var(--glow);font-weight:800}
+body:not([data-screen=opening]) nav button{border:1px solid #364769;background:#192643;box-shadow:inset 0 -2px #0c142c;border-radius:4px;font-weight:600;transition:background .14s,border-color .14s}
+body:not([data-screen=opening]) nav button:first-child:enabled{color:#071629;background:var(--glow);box-shadow:none;border-color:transparent}
+body:not([data-screen=opening]) nav button:hover:enabled,main>footer button:hover:enabled{background:#293f61;color:#fff;border-color:var(--glow)}
+body[data-screen=talk] main>section{box-shadow:inset 4px 0 var(--actor,var(--glow));background:linear-gradient(110deg,#17203a,#090f22)}
+body[data-screen=talk] main>section p{font-family:system-ui,sans-serif;line-height:1.38;letter-spacing:.01em}
+body[data-screen=title] main>section p{color:#b3c4df}
+main>footer{background:#070d1c;gap:.4em}
+#keys{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+dialog::backdrop{background:#020616c9}
+#bridge31{width:min(1060px,96vw);height:min(750px,94dvh);max-height:96dvh;max-width:98vw;color:#edf3ff;background:linear-gradient(130deg,#182641,#0c1227 55%,#0d192c);padding:0;border:1px solid #527590;border-radius:9px;font:clamp(13px,1.13vw,17px)/1.44 ui-monospace,monospace;box-shadow:0 28px 120px #000b}
+#bridge31[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#bridge31 button{color:#dfeaff;background:#182543;border:1px solid #344b6e;border-radius:4px;padding:.6em .85em;min-height:38px;font:inherit;line-height:1.23}
+#bridge31 button:hover:enabled,#bridge31 button:focus-visible{background:#243d59;border-color:var(--glow);color:white}
+#bridge31 button[aria-pressed=true]{background:var(--voice);color:#081627;border-color:transparent;font-weight:bold}
+.head31,.tabs31,.foot31{display:flex;align-items:center;gap:.5em;padding:.8em 1.25em}
+.head31,.foot31{justify-content:space-between;background:#071023;color:var(--ice)}
+.head31 strong{color:var(--glow);letter-spacing:.14em}
+.head31 button{flex:none}
+.tabs31{background:#0d162d;border-block:1px solid #2d425e;flex-wrap:wrap}
+#bridge31 .tabs31 button{padding:.52em .4em;font-size:.94em}
+.grid31{display:grid;grid-template-columns:24% minmax(0,1fr);min-height:0;grid-row:3}
+.rail31,.body31{overflow:auto;scrollbar-color:#43567d #101933;overscroll-behavior:contain}
+.rail31{padding:1.1em;display:flex;flex-direction:column;gap:.5em;border-right:1px solid #2c405f;background:#09132688}
+#bridge31 .rail31 button{text-align:left;flex:none;border-left:3px solid var(--voice)}
+.rail31 strong,.rail31 small{letter-spacing:.08em;color:var(--glow)}
+.body31{padding:1.5em 2em}
+.body31 h2{color:var(--voice);margin:0 0 .28em;font-size:1.55em;line-height:1.16}
+.body31 h2:not(:first-child){margin-top:1em}
+.body31 article{padding:.85em 1em;margin:.7em 0;background:#182644aa;border:1px solid #2f4262;border-left:3px solid var(--voice);border-radius:4px;clear:both}
+.body31 article div,.hint31{font-family:system-ui,sans-serif;color:#bacbe3;line-height:1.5}
+.body31 article small{float:right;color:#ffda84;font-size:.82em;margin-left:.6em}
+.body31 button{margin:.5em .45em 0 0}
+.body31 input{font:inherit;background:#070f22;padding:.7em;width:100%;border:1px solid #588499;color:#fff}
+#bridge31 .portrait31{float:right;width:min(30%,170px);margin:-.5em 0 .7em .6em;background:radial-gradient(ellipse at 50% 68%,#294566,transparent 70%);image-rendering:pixelated}
+.metrics31{display:flex;gap:.6em;flex-wrap:wrap;margin:1em 0;font-weight:bold}
+.metrics31 span{padding:.4em;background:#071327;color:#ffdf95}
+.body31 progress{width:55%;height:7px;accent-color:var(--voice)}
+.foot31{font-size:.83em;letter-spacing:.06em;border-top:1px solid #29405f}
+@media(max-width:939px){
+ main>footer{flex-wrap:wrap}#keys{display:none}
+ main>footer button{min-height:32px}
+ #bridge31{height:96dvh;width:96vw}
+ .head31,.tabs31,.foot31{padding:.5em;gap:.3em}
+ .grid31{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .rail31{padding:.55em;flex-direction:row;align-items:center;max-height:24dvh}
+ .rail31>*{flex:none;max-width:75vw}
+ .body31{padding:1em}
+ .head31 span,.foot31 span+span{display:none}
+ #bridge31 .tabs31{display:grid;grid-template-columns:repeat(4,1fr)}
+ #bridge31 .tabs31 button{min-width:0;padding:.35em .1em;font-size:clamp(11px,3.1vw,15px)}
+ .body31 article small{float:none;display:block;margin:0}
+}
+@media(max-height:510px){.foot31,.head31 span{display:none}.head31,.rail31,.tabs31{padding:.3em}#bridge31 .tabs31{display:flex;flex-wrap:nowrap;overflow:auto}#bridge31 button{min-height:30px;padding:.35em .55em}}
+@media(min-width:940px) and (max-width:1200px){main>footer button{font-size:11px;padding:.24em .38em}#keys{display:none}}
+#deck31[hidden]{display:none!important}
+#bridge31 progress{margin-bottom:1em}
+body[data-screen=talk] main>section p{font-size:calc(1.12em * var(--scale23,1))}
+body[data-screen=walk] main>section nav{overflow:auto;align-content:safe center}
+</style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ EIGHT SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><button id=assist31>Assist · ?</button><button id=deck31>Deck · C</button><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
 <div id=sliders23></div>
@@ -259,13 +326,14 @@ nav button.home29{background:linear-gradient(120deg,#663569,#245372);color:#fff2
 <dialog id=notes21 class=panelC aria-labelledby=logTitle21><strong id=logTitle21>NIGHT POST</strong> <button id=close21>Back</button><div id=station21></div><div id=routes21></div><div id=letters21></div><div id=end21></div></dialog>
 <dialog id=bossLab class=panelC aria-labelledby=gauntletE><strong id=gauntletE>BOSS PRACTICE</strong><div>Chapters I–VI • Story spoilers ahead. Fixed crews and equipment. No rewards or save changes.</div><div id=rosterE></div><button id=backE>Back</button> <button class=speedC></button></dialog>
 <dialog id=linksD class=panelC aria-labelledby=headingD><strong id=headingD></strong><div id=noteD></div><div id=listD></div><footer><div id=infoD></div><button id=goD hidden>Launch ↵</button> <button id=backD>Back</button> <button class=speedC></button></footer></dialog>
-<dialog id=sigLab class=panelC aria-labelledby=rosterTitle><strong id=rosterTitle>SEVEN SIGNATURES</strong>
+<dialog id=sigLab class=panelC aria-labelledby=rosterTitle><strong id=rosterTitle>EIGHT SIGNATURES</strong>
 <div>Choose a crew member for a live demonstration. Campaign saves stay untouched.</div>
 <div id=choicesC></div><button class=speedC></button> <button id=leaveC>Back</button></dialog>
 <dialog id=sigPanel class=panelC aria-labelledby=sigName><strong id=sigName></strong>
 <div id=sigDesc></div><div id=sigCost></div>
 <button id=sigFire>Unleash ↵</button> <button id=sigBack>Back</button> <button class=speedC></button></dialog>
 
+<dialog id=bridge31 aria-label="Peregrine Command Deck"></dialog>
 <script>
 // Materialize each media element on its first actual playback or seek.
 // Pausing a whole bank and reading idle status must not allocate decoders.
@@ -287,22 +355,49 @@ function trim30(limit=8){
  }
 }
 function audio20(url){
- let media=null,cursor=0
+ let media=null,cursor=0,blob32=null,fetch32=null,loading32=null
+ // A server without byte ranges can silently reset a nonzero voice seek to zero.
+ // Only dialogue banks use this path. Release their URLs with the audio LRU.
+ async function cue32(s){
+  // A released bank can retain a later playhead while its new URL loads.
+  cursor=s
+  if(s>0&&url.startsWith('assets/')&&location.protocol!=='file:'&&!blob32){
+   fetch32=new AbortController()
+   const signal=fetch32.signal
+   const r=await fetch(url,{signal})
+   if(!r.ok)throw Error('Voice unavailable')
+   const data=await r.blob()
+   if(signal.aborted)return
+   blob32=URL.createObjectURL(data)
+   cursor=0
+   if(media)media.src=blob32
+   fetch32=null
+  }
+  open().currentTime=s
+ }
  function release(){
   cursor=media.ended?0:media.currentTime
   media.removeAttribute('src');media.load();media=null
+  if(blob32){URL.revokeObjectURL(blob32);blob32=null}
  }
  const settings={loop:false,volume:1,muted:false,playbackRate:1,preservesPitch:true}
  function open(){
   if(!media){
-   media=new Audio();media.preload='none';Object.assign(media,settings);media.src=url
+   media=new Audio();media.preload='none';Object.assign(media,settings);media.src=blob32||url
    if(cursor)media.currentTime=cursor
   }
   pool30.delete(track);trim30(7);pool30.set(track,release)
   return media
  }
  const track={
-  play(){return open().play()},pause(){media?.pause()},
+  cue32(s){return loading32=cue32(s)},
+  async play(){
+   const pending=loading32
+   if(pending){await pending;if(pending!==loading32)return;loading32=null}
+   return open().play()
+  },
+  pause(){media?.pause()},
+  cancel32(){fetch32?.abort();fetch32=null;loading32=null;media?.pause()},
   get paused(){return !media||media.paused},get error(){return media?.error},
   get ended(){return media?.ended||false},get duration(){return media?.duration||0},
   get currentTime(){return media?.currentTime??cursor},
@@ -322,6 +417,9 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
+ $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'?'Q Lead   M Map   V Field   K Skills':'GHOST CIRCUIT   /   07'
+ $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(aboard291()&&steer291(e))return
@@ -419,7 +517,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R30A + R30B  •  FOUNDATION & CONTINUITY','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R32  •  DIRECTOR’S CUT','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -455,7 +553,7 @@ spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site]
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
-ui(names[zone].toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Menu',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
+ui(names[zone].toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
 function showMap(){if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
 function change(z){effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
@@ -650,6 +748,7 @@ function blendNight(dt){
  if((!music||!inTitle())&&night.volume===0){quietNight();night.currentTime=0}
 }
 function themeBar(){
+ c.save();c.translate(109,56);c.scale(.76,.76)
  const running=!night.paused&&music,f=night.currentTime/(night.duration||180)
  rect(12,219,202,39,'#06091cef');rect(12,219,3,39,aqua)
  if(running){rect(25,229,3,13,aqua);rect(31,229,3,13,aqua)}else for(let j=0;j<7;j++)rect(25+j,229+j,1,13-2*j,aqua)
@@ -660,6 +759,7 @@ function themeBar(){
  let amplitude=running&&!reduce?levels13[Math.floor(night.currentTime*10)%levels13.length]:.24
  let h=running?2+Math.abs(Math.sin((reduce?0:night.currentTime*7)+j*1.7))*18*amplitude:2
  rect(176+j*4,239-h,2,h,j>4?pink:aqua)}
+ c.restore()
 }
 const levels13=[0.53, 0.72, 0.68, 0.65, 0.63, 0.64, 0.63, 0.64, 0.62, 0.72, 0.64, 0.64, 0.6, 0.59, 0.64, 0.59, 0.62, 0.63, 0.54, 0.57, 0.55, 0.51, 0.55, 0.51, 0.51, 0.48, 0.48, 0.49, 0.55, 0.55, 0.62, 0.52, 0.53, 0.5, 0.49, 0.48, 0.47, 0.55, 0.62, 0.55, 0.66, 0.52, 0.6, 0.49, 0.54, 0.55, 0.49, 0.53, 0.52, 0.7, 0.98, 0.8, 0.82, 0.71, 0.74, 0.65, 0.61, 0.6, 0.56, 0.56, 0.59, 0.57, 0.53, 0.52, 0.5, 0.47, 0.46, 0.45, 0.43, 0.44, 0.44, 0.44, 0.43, 0.44, 0.42, 0.41, 0.39, 0.4, 0.39, 0.38, 0.39, 0.38, 0.37, 0.37, 0.38, 0.37, 0.36, 0.36, 0.36, 0.34, 0.35, 0.37, 0.36, 0.36, 0.37, 0.37, 0.37, 0.38, 0.38, 0.55, 0.88, 0.76, 0.71, 0.67, 0.66, 0.64, 0.59, 0.61, 0.59, 0.68, 0.6, 0.56, 0.54, 0.53, 0.54, 0.54, 0.6, 0.57, 0.5, 0.52, 0.56, 0.6, 0.49, 0.53, 0.46, 0.52, 0.47, 0.46, 0.48, 0.44, 0.41, 0.43, 0.47, 0.46, 0.43, 0.43, 0.44, 0.44, 0.42, 0.46, 0.44, 0.41, 0.52, 0.43, 0.47, 0.49, 0.45, 0.43, 0.47, 0.54, 0.82, 0.67, 0.62, 0.61, 0.61, 0.6, 0.59, 0.61, 0.57, 0.57, 0.55, 0.53, 0.52, 0.5, 0.51, 0.5, 0.49, 0.5, 0.5, 0.51, 0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.47, 0.47, 0.46, 0.46, 0.45, 0.46, 0.45, 0.46, 0.45, 0.43, 0.44, 0.44, 0.54, 0.58, 0.75, 0.67, 0.47, 0.56, 0.58, 0.52, 0.55, 0.59, 0.69, 0.77, 0.99, 0.79, 0.78, 0.83, 0.77, 0.74, 0.8, 0.74, 0.7, 0.75, 0.74, 0.66, 0.77, 0.63, 0.68, 0.65, 0.6, 0.62, 0.68, 0.64, 0.71, 0.67, 0.69, 0.72, 0.77, 0.69, 0.61, 0.64, 0.65, 0.63, 0.64, 0.66, 0.63, 0.66, 0.65, 0.71, 0.71, 0.78, 0.62, 0.71, 0.64, 0.63, 0.69, 0.63, 0.61, 0.73, 0.7, 0.61, 0.69, 0.8, 1.0, 0.97, 0.91, 0.86, 0.84, 0.86, 0.88, 0.89, 0.82, 0.77, 0.78, 0.83, 0.87, 0.78, 0.71, 0.77, 0.81, 0.84, 0.78, 0.76, 0.73, 0.74, 0.85, 0.8, 0.75, 0.88, 0.82, 0.76, 0.75, 0.82, 0.85, 0.77, 0.77, 0.69, 0.68, 0.68, 0.68, 0.82, 0.83, 0.75, 0.72, 0.75, 0.8, 0.76, 0.73, 0.76, 0.75, 0.81, 0.8, 0.79, 0.95, 0.99, 0.89, 0.92, 0.94, 0.89, 0.91, 0.87, 0.88, 0.79, 0.72, 0.72, 0.87, 0.72, 0.79, 0.68, 0.72, 0.79, 0.76, 0.66, 0.79, 0.75, 0.77, 0.71, 0.78, 0.76, 0.73, 0.73, 0.69, 0.73, 0.75, 0.76, 0.76, 0.74, 0.64, 0.73, 0.74, 0.89, 0.73, 0.78, 0.67, 0.7, 0.71, 0.72, 0.7, 0.79, 0.69, 0.73, 0.72, 0.81, 1.0, 0.88, 0.81, 0.87, 0.85, 0.84, 0.84, 0.84, 0.82, 0.78, 0.8, 0.76, 0.87, 0.77, 0.77, 0.68, 0.63, 0.61, 0.68, 0.7, 0.75, 0.72, 0.69, 0.74, 0.82, 0.75, 0.7, 0.7, 0.64, 0.61, 0.63, 0.69, 0.68, 0.7, 0.69, 0.7, 0.72, 0.8, 0.67, 0.67, 0.64, 0.68, 0.63, 0.65, 0.65, 0.7, 0.73, 0.66, 0.7, 0.84, 1.0, 0.91, 0.9, 0.95, 0.99, 0.96, 0.94, 1.0, 1.0, 1.0, 0.99, 0.97, 0.97, 0.83, 0.92, 0.92, 0.81, 0.69, 0.88, 1.0, 1.0, 0.96, 0.95, 0.89, 0.9, 0.81, 0.82, 0.81, 0.81, 0.74, 0.71, 0.75, 0.72, 0.74, 0.8, 0.89, 0.83, 0.93, 0.84, 0.79, 0.77, 0.82, 0.78, 0.73, 0.8, 0.86, 0.78, 0.75, 0.81, 0.86, 1.0, 1.0, 1.0, 0.99, 0.99, 0.97, 0.97, 0.97, 0.89, 0.84, 0.87, 0.87, 0.98, 0.96, 0.84, 0.83, 0.84, 0.81, 0.83, 0.92, 0.86, 0.76, 0.83, 0.89, 0.86, 1.0, 0.99, 0.84, 0.78, 0.96, 1.0, 0.97, 0.84, 0.74, 0.83, 0.95, 0.96, 1.0, 0.99, 0.86, 0.75, 0.79, 0.79, 0.79, 0.9, 0.92, 0.87, 0.83, 0.82, 0.92, 1.0, 1.0, 0.95, 0.91, 0.97, 0.89, 0.88, 0.89, 0.9, 0.92, 0.9, 0.87, 0.95, 0.8, 0.9, 0.8, 0.76, 0.83, 0.8, 0.75, 0.85, 0.82, 0.84, 0.81, 0.82, 0.83, 0.81, 0.78, 0.78, 0.82, 0.82, 0.84, 0.82, 0.83, 0.69, 0.76, 0.79, 0.93, 0.82, 0.9, 0.78, 0.81, 0.81, 0.77, 0.83, 0.82, 0.72, 0.79, 0.83, 0.86, 1.0, 0.95, 0.91, 0.91, 0.89, 0.91, 0.87, 0.86, 0.9, 0.88, 0.85, 0.81, 0.92, 0.87, 0.8, 0.75, 0.7, 0.69, 0.77, 0.72, 0.71, 0.73, 0.73, 0.79, 0.9, 0.77, 0.77, 0.76, 0.71, 0.76, 0.7, 0.74, 0.73, 0.75, 0.72, 0.74, 0.8, 0.89, 0.78, 0.75, 0.71, 0.75, 0.69, 0.72, 0.7, 0.74, 0.76, 0.71, 0.75, 0.88, 1.0, 1.0, 1.0, 0.96, 0.93, 0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 0.86, 0.82, 0.83, 0.97, 0.98, 1.0, 0.93, 0.87, 0.74, 0.84, 0.78, 0.87, 0.81, 0.76, 0.86, 0.76, 0.8, 0.72, 0.77, 0.87, 0.81, 0.89, 0.95, 0.87, 0.79, 0.74, 0.79, 0.85, 0.87, 0.88, 0.88, 0.76, 0.79, 0.78, 0.89, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 0.94, 0.88, 0.78, 0.86, 0.87, 0.99, 0.82, 0.8, 0.8, 0.76, 0.8, 0.95, 1.0, 0.86, 0.78, 0.68, 0.69, 0.84, 1.0, 0.97, 0.96, 0.91, 0.91, 0.85, 1.0, 0.85, 0.7, 0.69, 0.8, 0.82, 1.0, 0.96, 0.94, 0.77, 0.75, 0.7, 0.76, 0.84, 0.85, 0.84, 0.87, 0.81, 0.92, 1.0, 1.0, 0.96, 0.96, 0.91, 0.92, 0.95, 0.86, 0.9, 0.77, 0.79, 0.83, 1.0, 0.89, 0.96, 0.87, 0.88, 0.87, 0.86, 0.87, 0.87, 0.81, 0.84, 0.76, 0.87, 0.94, 0.93, 0.89, 0.77, 0.86, 0.82, 0.81, 0.83, 0.94, 0.8, 0.81, 0.8, 0.95, 0.81, 0.9, 0.78, 0.81, 0.8, 0.77, 0.82, 0.82, 0.73, 0.78, 0.75, 0.82, 1.0, 0.99, 0.87, 0.91, 1.0, 0.89, 0.97, 0.9, 0.87, 0.87, 0.85, 0.86, 0.94, 0.88, 0.82, 0.74, 0.77, 0.8, 0.77, 0.78, 0.79, 0.72, 0.76, 0.81, 0.88, 0.92, 0.79, 0.79, 0.74, 0.79, 0.7, 0.8, 0.78, 0.79, 0.75, 0.76, 0.83, 0.88, 0.81, 0.76, 0.76, 0.73, 0.85, 0.77, 0.86, 0.81, 0.85, 0.89, 0.86, 0.88]
 cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
@@ -792,7 +892,7 @@ let tab='Crew',sel=0
 const tabs=['Crew','Gear','Items','Bestiary','Log','Spells'],jobs=['NETRUNNER','CAB AI','TECHNOMANCER','PSIONIC','HIVE WARRIOR','SIEGE MECH','RECOVERY RIG','GENETIC ARCHITECT'],clr=[pink,gold,'#c0a0ff','#fa96fa','#72ffb3','#ff8469','#ffbf58','#55eeff']
 const maxLife=i=>party[i].max+(flags.end13==="chair"?24:0)+(flags.ending12==="keep"?20:0)+(flags.life11?12:0)+8*gain14()+[0,-16,24,0][mod14(i)]+(flags.verdict==='silence'?16:0),power=i=>boost+2*gain14()+equip[i][0]*8-(mod14(i)===3?4:0)
 const gearName=(i,k)=>wares[k][i][equip[i][k]-1]||['Service weapon','Basic shell'][k]
-function crew(){openMenu('Crew',0)}
+function crew(){if(tour21)return openMenu('Crew',0);bridgeOpen31()}
 function openMenu(page,index=0){
 mode='crew';tab=page
 let count=page==='Spells'?spells.length:page==='Bestiary'?roster.length:page==='Log'?5:page==='Items'?3:members().length
@@ -1185,6 +1285,7 @@ let atlas3
 const cast=['assets/14-cast.mp3','assets/15-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg.mp3','assets/16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3'].map(a=>audio20(a))
 function say(n,j){
  if(j<0){silence();return}
+ if(n==='BIT'&&cues37[j]?.[0]==='BIT')return playRole18(n,cues37[j][1])
  const a=cast[n==='BIT'?0:1],cuts=[0,4.85,11.82,17.85,20.86,23.09,25.34,27.81,30]
  clip7(a,cuts[j],cuts[j+1]-.015)
 }
@@ -1310,7 +1411,8 @@ let count=zone===0&&level()===1?2:Math.random()<.45?3:2
 let pool=regions[zone].filter(i=>i!==wild.id);pending=[wild]
 while(pending.length<count)pending.push(roster[pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
 const bit6=audio20('assets/18-media.mp3')
-function callout(j){let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
+const medic38=["Multiple fares detected.", "Please form an orderly queue.", "Medical assistance arriving.", "Everyone back on your feet!", "My battery is not a charity.", "No extra charge."]
+function callout(j){if(playRole18('BIT',medic38[j]))return;let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
 const stage6=new Image;stage30(stage6,'assets/19-media.webp');const floor6=new Image
 stage30(floor6,'assets/20-media.webp')
 
@@ -1375,33 +1477,40 @@ gain18.oninput=()=>{
 }
 function silence(){
  ++ticket18;clearTimeout(stopTimer18)
- if(playing){playing.pause();playing=null}
+ if(playing){if(playing.cancel32)playing.cancel32();else playing.pause();playing=null}
  watch23=null
 }
 function clip7(a,s,e){
  silence()
  if(!audible16()||!a)return
  const ticket=ticket18
- playing=a;a.volume=volume23();a.playbackRate=1;a.preservesPitch=true
- a.stopAt=e;a.currentTime=Math.max(0,s)
+ playing=a;mixGain32=gain32(a,s);a.volume=volume23();a.playbackRate=1;a.preservesPitch=true
+ a.stopAt=e
  let shot=mode==='talk'?shot17:mode==='introD'?shotD:null
- if(shot){shot.hadAudio=true;setStatus23(shot,'LOADING')}
+ if(shot){shot.cueStart32=s;shot.hadAudio=true;setStatus23(shot,'LOADING')}
  balance23(1)
  const fail=()=>{if(ticket===ticket18){if(shot){shot.hadAudio=false;setStatus23(shot,'TEXT • RETRY')}silence()}}
  stopTimer18=setTimeout(fail,5500)
  function watch(){
-  if(ticket!==ticket18||mix23.open)return
+  if(ticket!==ticket18||mix23.open||bridge31.open)return
   let left=e-a.currentTime
   if(a.ended||left<=.006){silence();return}
   stopTimer18=setTimeout(watch,Math.max(12,Math.min(250,left*1000)))
  }
  watch23=watch
- a.play().then(()=>{
+ const begin=()=>{
   if(ticket!==ticket18)return
+  if(!a.cue32)a.currentTime=Math.max(0,s)
+  if(bridge31.open||mix23.open)return
+  return a.play()
+ }
+ const ready=a.cue32?a.cue32(Math.max(0,s)):Promise.resolve()
+ ready.then(begin).then(()=>{
+  if(ticket!==ticket18||bridge31.open||mix23.open)return
   clearTimeout(stopTimer18)
   if(shot)setStatus23(shot,'VOICE')
   watch()
- }).catch(()=>{if(!mix23.open)fail()})
+ }).catch(()=>{if(!mix23.open&&!bridge31.open)fail()})
 }
 function linkTone(){
 if(!voices||!context())return
@@ -1516,7 +1625,7 @@ stage30(ark,'assets/26-media.webp')
 let recruits,mission='',introVoice
 const shipRoles=['KESH','ATLAS'],shipLines=[['You speak the language of my hive.','I am Kesh, keeper of the garden.','These flowers carry our memories.','Take one with you.','My claws are yours.','We grow together.'],['Cargo unit Atlas reporting for duty.','I have been holding this ceiling up for thirty years.','Would you mind pressing the button?','Oh, that feels better.','Cannons ready.','I love this job.']]
 const arrivals=['assets/29-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3'].map(src=>audio20(src))
-function voice8(i,j){let cuts=[0,4.78,10.83,15.28,19.32,22.75,26.32];if(j<0)return silence();if(!i)return playRole18('KESH',shipLines[0][j]);clip7(arrivals[0],cuts[j],cuts[j+1]-.015)}
+function voice8(i,j){if(j<0)return silence();playRole18(shipRoles[i],shipLines[i][j])}
 function quote(i,j){return shipRoles[i]+'|'+shipLines[i][j]}
 function draw8(i,x,y,w,k=0){
 if(i===7)return bowlT(x,y,w,k)
@@ -2406,7 +2515,7 @@ function miracleArt13(){
 const sen14=audio20('assets/41-media.mp3')
 const speech14=[[0.4,1.9,"Let me carry the noise."],[2.9,5.7,"He can hear us. Let him speak first."],[6.8,10.8,"For the first time, they’re dreaming different dreams."],[12,16.4,"Give the voices a sound they’ve never heard. See which one notices."],[17.6,21.4,"I hear a garden growing inside the hull. Two voices are keeping it alive."],[22.6,25.6,"Those bells are still ringing, even here."],[26.8,28,"Behind me!"],[29.2,30.4,"Mind spike!"],[31.6,33,"Veil is up."],[34.2,35.9,"I saw that coming."],[37,40,"Three moves ahead, Bit. Try to keep up."]]
 
-function speak14(j){let [s,e]=speech14[j];clip7(sen14,s-.14,e+.18)}
+function speak14(j){playRole18('SENNA',speech14[j][2])}
 function reel14(j=10){
  gallery=3;mode='gallery';speak14(j)
  ui('SENNA  /  PSIONIC    ◆    '+(j+1)+' OF 11','“'+speech14[j][2]+'”',['◀',()=>reel14((j+10)%11)],['Replay',()=>reel14(j)],['▶',()=>reel14((j+1)%11)],['Crew',()=>selectHero(3)],['Title',title])
@@ -3037,21 +3146,21 @@ function id17(name){return faceNames17.indexOf(({'OTHER SENNA':'SENNA','ELEVEN':
 let shot17=null,auto17=false
 function perform17(){
  const s=shot17
- silence();s.start=t;s.last=t;s.hadAudio=false
+ silence();s.start=t;s.last=t;s.beat=beat32(s.msg);s.hadAudio=false
  setStatus23(s,voices?'TEXT':'MUTED')
  if(!voices)return
- if(speaker==='SENNA'&&introVoice&&s.msg.startsWith('I’m Senna'))return intro()
 
- if(playRole18(speaker,s.msg)||aboard22)return
+ if(speaker==='SENNA'&&introVoice&&s.msg.startsWith('I’m Senna'))return intro()
+ if(playRole18(speaker,s.msg))return
  if(speaker==='KIO'&&s.msg.startsWith('The spell shop'))return clip7(market7,9.38,11.82)
  let [reel,lines]=reels17[speaker]||[null,[]],row=lines.find(a=>a[2]===s.msg)
 
  if(row)clip7(reel,row[0]-.23,row[1]+.25)
  else voiceLine(speaker,s.msg)
 }
-function talk(lines,next){
+function talk(lines,next,screen=false){
  let lines17=lines.map(l=>{let j=l.indexOf("|");return j<0?["TRANSMISSION",l]:[l.slice(0,j),l.slice(j+1)]}),idx=0,previous=null
- auto17=false
+ auto17=screen
  function advance(){
   silence()
   if(idx===lines17.length){shot17=null;auto17=false;next();return}
@@ -3062,11 +3171,11 @@ function talk(lines,next){
   let partner=previous&&known(previous.name)?previous.name:[previous?.partner,...lines17.slice(idx).map(l=>l[0])].find(known)
   if(!partner&&id17(n)>0&&n!=='OTHER SENNA'&&!pier15()&&lines17.some(l=>l[0]==='VEX'))partner='VEX'
   let side=previous?.name===n?previous.side:previous?.partner===n?1-previous.side:previous?1-previous.side:0
-  const s=shot17=previous={name:n,msg,side,partner,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
-  startLine23(s);perform17()
-  ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17)perform17()}],['Auto '+(auto17?'ON':'OFF'),()=>{
-   auto17=!auto17;s.last=t;$('nav').lastChild.textContent='3 Auto '+(auto17?'ON':'OFF')
-  }])
+  const s=shot17=previous={name:n,msg,side,partner,screen,reverse:previous?.partner===n&&previous.name===partner,cut:previous&&previous.name!==n&&previous.partner!==n,chess:lines===dispute32,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
+  document.body.style.setProperty("--actor",tones17[id17(n)]||aqua);startLine23(s);perform17()
+  ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17){s.born=t;s.reverse=s.cut=false;perform17()}}],['Auto '+(auto17?'ON':'OFF'),()=>{
+   auto17=!auto17;s.last=t;$('nav').children[2].textContent='3 Auto '+(auto17?'ON':'OFF')
+  }],...(screen?[["Exit reel",exitReel32]]:[]))
   $('b').style.color=tones17[id17(n)]||aqua
  }
  advance()
@@ -3082,6 +3191,7 @@ function signal17(s){
 function face17(name,side,lead,s,level){
  const k=id17(name),col=tones17[k],time=reduce?0:t
  let blink=!reduce&&(time+k*.71+side*1.2)%(3.35+k*.08)<.135
+ if(!reduce&&lead&&s.beat==='quiet'&&t-s.born>.36&&t-s.born<.74)blink=true
  let open=lead&&level>=(k===3?1:4)&&!reduce
  let pose=blink?2:open?1:0
  let entry=reduce?0:Math.pow(Math.max(0,1-(t-s.born)*4.7),3)
@@ -3091,11 +3201,11 @@ function face17(name,side,lead,s,level){
  let x=Math.round(240+d*(offset+entry*11)),w=Math.round((lead?255:213)*(k===3?.86:1))
  let bob=reduce?0:Math.sin(time*2.5+k)*(k===3?4:1.45)
  let y=Math.round(252+bob+nod+(lead?entry*6:0))
- c.save();c.translate(x,y)
+ c.save();c.translate(x,y);focus38(s,lead,d);pose32(s,k,lead,d,level);blocking32(s,k,lead,d)
  if((k===0)!==!!side)c.scale(-1,1)
- if(!lead)c.globalAlpha=.62
- if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return}
- if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);c.restore();return}
+ if(!lead)c.globalAlpha=reduce?.72:.68+.19*Math.sin(Math.min(Math.PI,Math.max(0,t-s.born-.35)*3))
+ if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return x}
+ if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);act32(k,w,w,s,lead,level,blink);c.restore();return x}
  if(name==='OTHER SENNA'||name==='RIGHT EAR')c.filter='hue-rotate(104deg)'
  let sheet=faces17[k<3?0:k<6?1:2],row=k<6?k%3:Math.floor((k-6)/3),column=k<6?pose:(k-6)%3
  let top=[14,431,850,26,431,863][k]??row*418+2,bottom=[395,815,1232,384,801,1219][k]??row*418+418
@@ -3107,6 +3217,7 @@ function face17(name,side,lead,s,level){
   let a=k===14?52:39,b=k===14?41:26
   c.drawImage(faces17[3],(column*418+cx-a)*2/3,(row*418+cy-b)*2/3,4*a/3,4*b/3,Math.round(-w/2+(cx-a-2)*w/414),Math.round(-h+(cy-b-2)*w/414),Math.ceil(2*a*w/414),Math.ceil(2*b*w/414))
  }
+ act32(k,w,h,s,lead,level,blink)
  if(k>=6){
   // Relay traffic has a scan raster and animated carrier.
   let start=Math.round(-h+(time*50)%h)
@@ -3141,9 +3252,9 @@ function scene(){
   if(k===2||k===1)for(let j=0;j<3;j++)ring(focus,144,82+((time*8+23*j)%69),col+'55',1)
   let otherX=s.partner?face17(s.partner,1-s.side,false,s,0):0
   let x=face17(speaker,s.side,true,s,level)
-  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
+  if(s.chess)meter32(s)
   rect(-margin16,240,cv.width,30,'#070b20')
-  if(s.msg===partsD[12][0].slice(4))panicD(x,level,time)
+  if(!reduce&&s.msg===partsD[12][0].slice(4))panicD(x,level,time)
   rect(-margin16,240,cv.width,1,'#394364')
   rect(x-58,239,116,2,col)
   txt(speaker,x,260,13,col)
@@ -3158,7 +3269,8 @@ function scene(){
  rect(-margin16,0,cv.width,16,'#070b20eb')
  txt((aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
  txt((s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
- if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.hadAudio?.29:.53)&&s.index<s.total)s.advance()
+ stage32(s,col)
+ if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.chess&&s.index===10?1.12:s.hadAudio?.34:.53)&&s.index<s.total)s.advance()
 }
 
 // All alternate Senna labels route to the same performance. Match text within each role only.
@@ -3552,7 +3664,7 @@ for(const [key,rows] of Object.entries(roleCues18)){
 function playRole18(n,msg){
  if(n==="NÝR")glubT()
  if(['OTHER SENNA','ELEVEN','LEFT EAR','RIGHT EAR'].includes(n))n='SENNA'
- let cue=cueIndex18.get(key18(n,msg))
+ let cue=cueIndex18.get(key18(n,msg))||repliesD.get(n+"|"+msg)||match32(n,msg)
  if(!cue)return false
  clip7(...cue)
  return true
@@ -5412,6 +5524,7 @@ function poll21(pad){
  if(!modal&&back&&mode==="introD")return endD(false)
  if(!modal&&back&&['lairH','briefH','hunts','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
  if(!modal&&back&&['deck22','chess22'].includes(mode))return mode==='deck22'&&room22===-1?leave22():deck22()
+ if(modal===bridge31&&mode==='walk'&&!tour21&&(left||right))return paint31((page31+(right?1:7))%8)
  if(modal){
   if(back)modal.close()
   else if(fire)(opts.includes(document.activeElement)?document.activeElement:opts[cursor21])?.click()
@@ -5622,8 +5735,9 @@ function accuse22(){
  let wrong=()=>ui('OBJECTION DENIED','The pawn is still there. Look at the passenger on the receipt.',['Retry',accuse22],['Board',()=>chess22(false)])
  ui('ATLAS   /   PRESENT YOUR EVIDENCE','How did the rook get past A2?',['Clock hack',wrong],['Took a cab',reveal22],['Pawn swap',wrong],['Board',()=>chess22(false)])
 }
+const dispute32=['ATLAS|You put your rook in a taxi.','BIT|You said I couldn’t move it through the pawn.','ATLAS|You left the board.','BIT|The rook was a passenger. I was working.','ATLAS|You charged me two credits.','BIT|Well, you did ask for the check.','ATLAS|Again. This time I am playing as the city.','BIT|Why is there a parking inspector on B6?',"INSPECTOR|White rook, illegally parked on B6. I’m impounding the taxi.","BIT|WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!","ATLAS|You charged me two credits."]
 function reveal22(listen=false){
- talk(['ATLAS|You put your rook in a taxi.','BIT|You said I couldn’t move it through the pawn.','ATLAS|You left the board.','BIT|The rook was a passenger. I was working.','ATLAS|You charged me two credits.','BIT|Well, you did ask for the check.','ATLAS|Again. This time I am playing as the city.','BIT|Why is there a parking inspector on B6?',"INSPECTOR|White rook, illegally parked on B6. I’m impounding the taxi.","BIT|WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!","ATLAS|You charged me two credits."],()=>{
+ talk(dispute32,()=>{
   if(listen===true)return chess22(false)
   if(!flags.bond22_4)set22('bond22_4',true)
   pairMenu22(4)
@@ -6324,7 +6438,7 @@ try{
 }catch{}
 function save23(){try{localStorage.setItem('gc-mix23',JSON.stringify(opts23))}catch{}}
 function volume23(){
- return mode==='battle'||mode==='win'?opts23.calls:volume18
+ return Math.min(1,(mode==='battle'||mode==='win'?opts23.calls:volume18)*mixGain32)
 }
 function applyMix23(){
  document.documentElement.style.setProperty('--scale23',opts23.size)
@@ -7337,7 +7451,7 @@ for(const [key,a,levels] of [
  levels17.set(a,levels)
 }
 function cueD(key){
- return repliesD.get(key)||cueIndex18.get(key18(...key.split('|')))
+ return cueIndex18.get(key18(...key.split('|')))||repliesD.get(key)
 }
 let shotD=null
 function introD(preview=false){
@@ -7358,7 +7472,7 @@ function takeD(index,preview){
  const lines=duetsD[entryH],key=lines[index]
  if(!key)return endD(true)
  const [name,msg]=key.split('|'),cue=cueD(key)
- const s=shotD={index,preview,name,msg,cue,start:t,born:t,last:t,read:Math.max(2.4,msg.length/15+.8)}
+ const s=shotD={index,preview,name,msg,beat:beat32(msg),cue,start:t,born:t,last:t,read:Math.max(2.4,msg.length/15+.8)}
  startLine23(s);s.entry.location=dossiers24[entryH][1]
  setStatus23(s,voices?'TEXT':'MUTED')
  if(voices&&cue)clip7(...cue)
@@ -7464,8 +7578,10 @@ function drawIntroD(){
  if(crew){
   rect(240,0,240+margin16,270,'#060b20bd');beam(240,0,240,270,2,h)
   let z=360+q*115
-  bustC(['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS'].indexOf(s.name),z,41+Math.sin(u*3)*2,216,!reduce&&age%3.1<.09?2:v>3?1:0)
-  if(i===10&&s.name==='BIT')panicD(z,v,u)
+  c.save();c.translate(z-240*.84,19);c.scale(.84,.84)
+  face17(s.name,1,true,s,v)
+  c.restore()
+  if(!reduce&&i===10&&s.name==='BIT')panicD(z,v,u)
  }
  rect(-margin16,0,cv.width,23,dark);rect(-margin16,22,cv.width,1,h)
  txt('HUNT  '+String(i+1).padStart(2,'0')+'   /   '+place.toUpperCase(),12,15,11,h,'left')
@@ -8666,8 +8782,9 @@ function storyA25(i,after){
  lineA25()
 }
 function lineA25(){
- let w=siege25;w.page='story';silence()
+ let w=siege25;w.page='story';w.born32=t;silence()
  let [who,line]=w.lines[w.n].split('|')
+ if(w.record32!==w.op.name+line){w.record32=w.op.name+line;record32(who,line,w.op.name,true)}
  w.actor=who==='KESH'?4:who==='ATLAS'?5:0
  if(!playRole18(who,line)&&w.actor===5&&shipLines[1].includes(line))voice8(1,shipLines[1].indexOf(line))
  let proceed=w.after?reportA25:deployA25
@@ -8875,11 +8992,7 @@ function drawA25(){
  if(w.page==='story'){
  let k=w.actor,side=k===5?1:-1,x=240+side*125
  rect(0,0,480,270,'#060c1966')
- if(!k)bustC(0,x,26,185,playing&&!reduce?Math.floor(u*9)%3:0)
- else{
- c.save();c.translate(x,0);c.scale(side,1)
- body16({i:k,x:0},0,213+Math.sin(u*2)*2,178,playing&&!reduce?1:0);c.restore()
- }
+ warShot32(w)
  paneW25(9,188,462,77,k===4?aqua:steelA25)
  let [name,msg]=w.lines[w.n].split('|')
  txt(name+'   /   '+(w.after?'DEBRIEF':'RECORDER')+'    '+(w.n+1)+' OF '+w.lines.length,20,206,11,k===4?aqua:steelA25,'left')
@@ -10268,7 +10381,7 @@ function manual26(){
  ['Back',hub26],['Service record',()=>bench26(bay26.f,manual26)])
 }
 function scene26(lines,end,n=0){
- let w=bay26;w.page='scene';w.line=lines[n];silence();if(w.line[0]==="BRIGGS")playRole18("BRIGGS",w.line[1])
+ let w=bay26;w.page='scene';w.line=lines[n];silence();record32(...w.line,"BAY 13",playRole18(...w.line))
  ui('BAY 13   /   '+w.line[0],w.line[1],
  [n+1===lines.length?'Continue':'Next',()=>n+1===lines.length?end():scene26(lines,end,n+1)],['Back',hub26])
 }
@@ -10422,9 +10535,9 @@ function draw26(){
  rect(14,61,184,2,amber26)
  if(p==='scene'){
  words25(w.line[1],14,86,26,'white',12)
- if(who==='BRIGGS')bustC(6,65,168,90,playing&&!reduce?Math.floor(t*9)%3:0)
+ if(who==='BRIGGS')bustC(6,65,168,90,level32()>3?1:0)
  if(who==='KIT')faceG25(5,15,171,88)
- if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,reduce?0:Math.floor(u*6)%3)
+ if(who==='BIT'||who==='VEX')bustC(who==='BIT'?1:0,72,165,108,level32()>3?1:0)
  }else if(p==='manual'){
  txt('BIT   /   MK II   •   '+keep26(w.f)+'%',14,84,12,amber26,'left')
  let tons=100
@@ -11088,7 +11201,49 @@ function panelT(i,x,y,w,h){
  const a=artT.width/2,b=artT.height/3
  if(a&&b)c.drawImage(artT,i%2*a+3,Math.floor(i/2)*b+3,a-6,b-6,x,y,w,h)
 }
+const sovereign38=stage30(new Image(),'assets/sovereign.webp')
 function bowlT(x,y,w,k=0,stage=3){
+ if(stage<3)return fitting38(x,y,w,k,stage)
+ const u=reduce?0:t,voice=reduce?0:k===2?Math.max(.4,level32()/9):0
+ c.save()
+ c.translate(Math.round(x),Math.round(y))
+ c.scale(w/380,w/380);c.translate(-190,-379)
+ // Wheel hubs stay planted while the suspension absorbs the tank's motion.
+ const bob=reduce?0:Math.round((2+4*voice)*Math.sin(u*4))
+ c.drawImage(sovereign38,0,314,380,65,0,314,380,65)
+ c.drawImage(sovereign38,0,0,380,314,0,bob,380,314)
+ if(bob<0)c.drawImage(sovereign38,0,313,380,1,0,314+bob,380,-bob)
+ if(!reduce&&w>38){
+  for(let x of [99,265]){
+   for(let j=0;j<5;j++){
+    const a=u*1.4+j*1.257
+    beam(x,347,x+16*Math.cos(a),347+16*Math.sin(a),1.7,'#c2faff88')
+   }
+  }
+  c.translate(0,bob)
+  for(let j=0;j<14;j++){
+   const a=(u*(.18+voice*.07)+j*.381)%1
+   let x=188+Math.cos(j*5+u)*32+(j%2?1:-1)*75,y=264-a*193
+   if(y<191&&y>83)continue
+   ring(x,y,2+j%4,'#8fffffd9',1.8)
+  }
+  for(let j=0;j<3;j++){
+   const a=u*1.4+2.094*j,x=186+29*Math.cos(a),y=132+13*Math.sin(a)-10*Math.cos(a)
+   rect(x-5,y,11,2,'#adffff');rect(x,y-5,2,11,'#fff')
+  }
+  // Floating pupils lag behind each other. Preserve the asymmetric taped rims.
+  for(let [x,y,dx,dy] of [[111,140,-15,16],[256,121,0,-16]]){
+   const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,6.284);c.fillStyle=col;c.fill()}
+   dot(x,y,33,'#efe4ff')
+   const g=Math.sin(u*3+x)*voice*6+Math.sin(u*1.8)*3
+   x+=dx*.73+g;y+=dy*.8+Math.cos(u*4+x)*voice*5
+   dot(x,y,15+voice*1.8,'#100e20');dot(x-6,y-7,4,'#fff')
+  }
+  if(voice)ring(307,272,16+8*Math.sin(u*8),gold+'ac',2)
+ }
+ c.restore()
+}
+function fitting38(x,y,w,k=0,stage=3){
  const u=reduce?0:t,bob=Math.sin(u*4),tilt=k===2?4:1
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(w/80,w/80)
  function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
@@ -11164,7 +11319,8 @@ function sceneT(n){
  let [name,msg,,id]=auctionT[n];if(n===9&&!w.sim&&!flags.senn){name='BIT';msg='His new job title is fish.'}
  if([0,1,3,5].includes(n)){let j=[0,1,3,5].indexOf(n);clip7(directorT,[0,7,13,16][j],[6.9,12.9,15.9,23.95][j])}
  else if(id!=null)voiceT(id)
- else if(name==='NÝR')glubT()
+ else playRole18(name,msg)
+ record32(name,msg,'Glass Meridian • Auction',!!playing)
  if(n===15)bellT()
  if(n===13)beep(1450,.19,470)
  if(n===5||n===9){glubT();beep(900,.55,68)}
@@ -11188,10 +11344,15 @@ function drawT(){
   const talk=name==='NÝR'
   if(talk)glowC(240,115,115,aqua,.24)
   bowlT(240,196,talk?172:147,talk?2:0,stage)
-  if(n===15||n===13||n===18||n===20)bustC(n===20?6:1,80,61,131,1)
+
   if(n===15)txt('♪ DING DING',365,104,13,gold)
   if(talk)txt('° glub glub',363,148,12,aqua)
- }else if(n===6||n===7||n===8||n===10||n===12)bustC(n===6?6:n===8?3:1,75,68,126,1)
+ }
+ if(['SENNA','BRIGGS','BIT'].includes(name)){
+  const s={name,msg,born:at,beat:beat32(msg),partner:false}
+  c.save();c.translate(76-240*.51,65);c.scale(.51,.51)
+  face17(name,0,true,s,level32());c.restore()
+ }
  rect(0,198,480,72,'#070e22f5');rect(0,198,480,2,aqua)
  txt('CROWN MERIDIAN   /   HOSTILE TAKEOVER',12,16,10,aqua,'left')
  txt(sim?'REHEARSAL':'LOT 08',467,16,10,gold,'right')
@@ -11534,6 +11695,7 @@ function room29(page,img,head,text,...buttons){
 function story29(rows,after,i=0){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
+ record32(who,line,'PEREGRINE  /  VII',!!lines291[line])
  room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
 }
 function rehearsal29(){
@@ -11812,6 +11974,7 @@ function draw29(){
   txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
  }
  if(art29!==3)stars29(.32)
+ if(page29==='story')arkShot32()
  if(page29==='map'){
   rect(0,0,480,270,'#020824b5')
   trails29.forEach((row,i)=>row.forEach(j=>{
@@ -11923,8 +12086,567 @@ function cinema29(){
  }
  if(r>=1)resolve29()
 }
+const cabins31=audio20('assets/cabins31.mp3')
+const lines31=[["ORRA", "The smallest pipe in this organ is made from a child’s breathing tube.", 0.29, 5.61], ["ORRA", "I did. We were told to turn every breath into worship.", 5.99, 10.71], ["ORRA", "All these years I made her sing through the part where she could have stopped.", 11.09, 17.31], ["ORRA", "Now she sings when the door opens. Only then.", 17.69, 21.76], ["ORRA", "A clinic on Selene still uses this fitting. I asked.", 22.14, 26.51], ["ORRA", "I can hear the prayer even with the pipes out.", 26.89, 31.11], ["ORRA", "Please.", 31.49, 34.61], ["ORRA", "Then count with me. And on four, neither of us sings.", 34.99, 39.51], ["ORRA", "The gods would have condemned this wiring.", 39.89, 43.16], ["ORRA", "The loop that lets a dying machine change its mind.", 43.54, 47.91], ["ORRA", "Run another one. I want it to have a second chance.", 48.29, 53.01], ["ORRA", "I asked your left hand what it wanted.", 53.39, 57.01], ["SENNA", "There’s a memory in my head of watching two suns set. I miss the second one so much it hurts.", 57.39, 65.41], ["SENNA", "That’s the trick. I’ve never seen a sunset.", 65.79, 69.31], ["SENNA", "It belongs to a dying navigator. She wants someone to remember the colour, just in case.", 69.69, 76.21], ["SENNA", "I put it over the breakfast table. Now we can all complain about the glare.", 76.59, 82.76], ["SENNA", "She can stay. We agreed on visiting hours.", 83.14, 86.71], ["SENNA", "May I listen?", 87.09, 88.96], ["SENNA", "That’s your own voice, Orra. It’s counting you in.", 89.34, 93.21], ["SENNA", "Sorry. I can move it.", 93.59, 95.96], ["SENNA", "What do you see?", 96.34, 98.16], ["SENNA", "I can make the sound of that press go away.", 98.54, 102.71], ["BRIGGS", "Kit sent the knee back. There’s a note. “He likes to dance.”", 103.09, 107.86], ["BRIGGS", "Best one I ever got.", 108.24, 110.51], ["BRIGGS", "Nine minutes. Now the rest of my life waiting for him to say if it fits.", 110.89, 117.36], ["BRIGGS", "Take him somewhere with a wooden floor. He likes the noise.", 117.74, 122.36], ["BRIGGS", "I’ll wait by the door. He gets to decide if I come in.", 122.74, 127.96], ["BRIGGS", "I didn’t want anyone else getting my bonus. Now it means they know where to find me.", 128.34, 134.96], ["BRIGGS", "No. Put the money in the parts box.", 135.34, 138.86], ["BRIGGS", "If it said a holiday, there are two of us.", 139.24, 143.01], ["BRIGGS", "Leave it. Sit with me till it stops.", 143.39, 146.76], ["BRIGGS", "Got room for half a tonne of brass?", 147.14, 150.51], ["VEX", "Bit. They’ve put a light on.", 150.89, 153.76], ["VEX", "There’s a plaque on the gate. It’s got the names of every sea they lost.", 154.14, 160.31], ["VEX", "First embassy on the Peregrine. Bit’s knitting a flag.", 160.69, 164.81], ["VEX", "You signed your full name on every order.", 165.19, 168.81], ["BIT", "Is that a specification?", 169.19, 171.41], ["BIT", "Oh shit. There’s algae in your castle.", 171.79, 175.16], ["BIT", "That little green patch?", 175.54, 177.61], ["BIT", "There. Now you have an island.", 177.99, 180.91], ["BIT", "Do you want a receipt for the elbow?", 181.29, 183.36], ["KESH", "We bury the shells we outgrow.", 183.74, 186.86], ["ATLAS", "I have classified you as a guided projectile.", 187.24, 191.46]]
+levels17.set(cabins31,'0000000019898799999944111499520010699799551099631222236400000000996799999721899613699999833349998453313244221110000000000016688722232100000000000001104999915999985273299987304862299518953111100000376276598522341000000000000069999999969999746998643222100000000049999999993289964439997532341012299999584169854101000000002999637911957232187310011000000000000049999974996439987775459999829999970496103432212100000000000068766984885423210000000000001295269999199978931999644351799966997466233853305823655300000000000000089999999634210000000000011199919971199999939101299732210000000000299956422211007931931177420002331046431000000000000000000000000000000000001389999997643334423321100000000000000000000000005982119995227312321110000000029999998711399754323100000389999935532323433332663222111000000000000015992299997333248669541199873899999846723994423467655322211000000000000004999999730011572159960237832189999887777733399889877510359998886268302367754322211000000000000018999997159688996894354211000000000001899979996374002983799937445497117443102488752102211000000000000117999259999411123999976995101159986565320045613442100499852022111210000000000000114999549999999999993999999994699995121079565999623997126767233997653445840010000000000000000000059999993224623995198668864233999667992132146111299510131100000000000000299533191219992010000000000000000999956999698344998753399985213200000000000000395599999997227993899999877888361686455311000000000004799899972347999998625876699985946502299986310000002893435962115741122110000000000000079910199999000899989939219941137212167642431000000000000000000002699999992287400399999314741179999762998104136876431100000000000001377199733399985210000000000113899943999979996995955876888755322200000000000000145799999987999999669933257443200000000000000099613399999998873999921267865321000000001302212999429998788204999753211000000000000013599999421000000000000000299089998513201100000000000003999601210001998899634554998421000000000000003301599899950111000322344689999985920999100119961332100000005999999879995321100000000000003991035479920054566552489940000000000000199955755999970110000000002657999502441352699986411000000000001499643125998211000000005899999244135894101000000000001499997334946410221000000029999999973464994329723999954999851110000002899663129838823213633336999866666554136300003950022321000000000000028999114964344994499999994582543498233211499999963111000000014449994022206535897422101110000000000001799984249997110009999963622668644452111000000002556211579132103345322899999842520179996129974754211100000000000285325992455579997429987889994999993332497874479931379753564221000000014999998920122765534222695347788526941341115643110011112100000000000001999999410000000000000069200194599948777337201999811203883000222110000000000011641343599627993399979972899989797310000000000000139999999999100122121000000000000029999584001100000000000013993019934599999205999713433995001322210000000000029970124689933321118997644999711520013999525731116999999992211100000000000029993013100000000000000000001992129999899999999998710000000000000079493132899910578760699961042000000000000000000000000006544199921999999999839300004996499923466999966999899997422311100000000000001159964221999998879998742379994266555100000000000000899163999899971179999831000000000000002999233999999987410199999999999874000000059983059922996138999466531000000000000018886548999999735430694433712899347974100000000000001999423899994113100000000000000014998999999987643146987694441000000000000001598514689899963569999943467455025310000000000000169999985310000000000000000013579998899999999996421100000000000000145445799999989868811286655454465530000000000000019974369999988976599987421111000008999997312049997644211000000000000010000000000009999962228999586167532444210000000007949813999926410662894004532111000000000000')
+for(let [n,msg,a,b] of lines31)cueIndex18.set(key18(n,msg),[cabins31,a,b])
+const war32=audio20('assets/war32.mp3')
+const lines32=[["SENNA", "I can hold that sound for you.", 0.35, 3.6], ["SENNA", "I’m Senna. I used to take tickets on Pier Nine.", 4.1, 8.45], ["BRIGGS", "Fair. How long have I got on this arm?", 8.95, 12.75], ["BRIGGS", "Darius Briggs. I used to sign those. I need a cab at Bay 13.", 13.25, 19.05], ["BRIGGS", "Take the three of them. I can walk.", 19.55, 23.25], ["BRIGGS", "Hear the little click before it says your name? That’s when it decides what you’re worth.", 23.75, 30.0], ["VEX", "You get a bunk, Darius. Kit gets the key to the evidence locker.", 30.5, 35.9], ["VEX", "Right. Back to the receiver. Somebody still wants us to pay that bill.", 36.4, 42.25], ["VEX", "That bill is a work order. It says to scrap the whole bay.", 42.75, 48.15], ["VEX", "And if I say no?", 48.65, 51.4], ["VEX", "Your cargo serial is a sticker. Underneath it says Crown Meridian. Assault frame 09.", 51.9, 57.75], ["VEX", "The recorder lets you change the route. The black box keeps the original.", 58.25, 63.6], ["VEX", "Your clock says thirty years under a ceiling. This battle was eleven years ago.", 64.1, 69.9], ["VEX", "Crown backdated the order. Their report says ATLAS started the bombardment.", 70.4, 75.05], ["BIT", "His left knee just sent a second opinion. I’m turning us around.", 75.55, 81.3], ["BIT", "Wait. Someone’s tapping on the line. Three short, three long. Bay 13.", 81.8, 87.5], ["KESH", "That is a hatching rhythm. Where did you hear it?", 88.0, 92.5], ["KESH", "I remember what it sounded like when you came through ours.", 93.0, 97.8], ["KESH", "Those amber shapes on your rangefinder were nurseries.", 98.3, 102.05], ["KESH", "You have just carried two to safety. Now let us see what you did the first time.", 102.55, 109.45], ["KESH", "I remember the road. We called it the lid.", 109.95, 113.95], ["KESH", "We thought you knew. We put our ears to the stone and heard you walking.", 114.45, 120.75], ["KESH", "On the other side my people were pushing with all their hands.", 121.25, 126.6], ["KESH", "I was the one who welded the gate shut behind your forward companies.", 127.1, 132.55], ["KESH", "I know. I stayed until the knocking stopped.", 133.05, 136.8], ["KESH", "Twelve thousand heartbeats. We wore the dead against our chests so the river would remember them.", 137.3, 143.9], ["KESH", "Your officers spoke our language long before we spoke theirs.", 144.4, 148.85], ["KESH", "And charged us storage for the bodies.", 149.35, 152.75], ["KESH", "I watched the first shells come down. From your side.", 153.25, 157.7], ["KESH", "I was across the street. She tapped our distress rhythm into your knee.", 158.2, 163.65], ["KESH", "And for eleven years she has told us about the mountain that moved.", 164.15, 169.65], ["KESH", "You lifted your foot. Then you put it down on the gun that was aiming at her.", 170.15, 177.1], ["KESH", "Because I needed you to remember the gate as well.", 177.6, 182.0], ["ATLAS", "I was built to hold roofs. That is what I remember.", 182.5, 187.25], ["ATLAS", "My training manual called them ammunition stores.", 187.75, 190.8], ["ATLAS", "I used the stone around them to lay a road for my column.", 191.3, 196.55], ["ATLAS", "Under the bridge there are claw marks. All on the underside.", 197.05, 201.55], ["ATLAS", "A Crown gate. It required two officers to open.", 202.05, 206.1], ["ATLAS", "The company deducted the dents from their wages.", 206.6, 210.0], ["ATLAS", "My platoon never came back.", 210.5, 212.85], ["ATLAS", "My ground radar counted twelve thousand soldiers.", 213.35, 216.7], ["ATLAS", "My targeting log is full of names. Someone translated the pulses.", 217.2, 221.85], ["ATLAS", "They clocked every hour of combat as warehouse duty.", 222.35, 226.35], ["ATLAS", "The smoke was already above the towers. Then the fire order arrived.", 226.85, 231.8], ["ATLAS", "The telemetry marks every hive shelter as a battery. The actual guns carry our hospital code.", 232.3, 238.75], ["ATLAS", "I did fire. Two salvos into the west gate. Do not take those off my record.", 239.25, 245.7], ["ATLAS", "The command was to hold the intersection.", 246.2, 249.55], ["ATLAS", "In my log the next line is blank.", 250.05, 253.55], ["ATLAS", "Why did you never tell me?", 254.05, 256.8], ["VEX", "The plant’s still running. You said they closed it.", 257.3, 261.65], ["VEX", "What does that do?", 262.15, 264.9], ["VEX", "And you want us to tell them you’ve changed?", 265.4, 270.55], ["BIT", "Three patients, one press. I’d like to speak to whoever designed this waiting room.", 271.05, 277.25], ["BIT", "Darius, your elbows have just accepted a meeting on your behalf.", 277.75, 282.35], ["BIT", "I’ve allocated you a bunk. It used to be a tool cupboard.", 282.85, 288.05], ["BIT", "Yes. I’ve moved the tools to your bunk.", 288.55, 292.35]]
+levels17.set(war32,'0000000000288259773102999999932899213327999986411000000007964999743100000000000000000699999999995210000000000000002999968529910338055003210000000099711199999999653210000000000000000023543211000000000000000000015999989999499399941299999944851169998641100000000000000000266544442110002443200000100000000235554121222339996213553211000000000000138969989517999999109999109991148741110000000000000000599300099305999997299931100000000000000000000049991178456999841001000000000000000000599989898950139910074099999122996259995999974210000000000000000001588202431565510123447875431020125201124689962144321110000000000000001599799993199961129866555321200000000000000012999130000000499010095122677761396999993948532149971156520000000000000000089995054110010000000000199920269495954497336630000000000000023899989997725509999948999537523223887999008988631000000000000000002599990119998764210000007986992799503896344321000000000005970323999821774421999610992199999399999644100000000000000000000058865527510099995221139996669999999987610000000000000000000009961259969943699999962422239314420000000199699980941298321119999986574424322000004559991049999947999766665433200000000000000000969803999799699905892539999962894687411400000000000057096179995112999501210000114502147985872224554200000000000000000349994010999222699732009996977999326747883223647554321000000000000000399822099999999646558626656664351455542000000000000000001499961999107856155699735431000000000001999990169912851089945994217865282688799942443210000000000000000310000000000002996999229999610000000000299999993889993299903595443100000000000000000099976999995474555455411000000000000000000575320000000000000000369999532699389999763588754200000000002899569996200000018999999942000004995199223999510000000000000000149995217100000019799338920465866765799165332110000000000039999597399962799952420041000000000000000008999999999999959975965419979999595245531012100003998777520338877621238865119876543421332000000000000000000999998999958676699403945678997599665432787738764866799487432211267400000000000000000099999825997913122899999844005299994499999831204411000000000000699899999799954999996986442104950259951798511100034125983670355332220000000000000000008999999999999798499699997543110000000000037823699997898321000089899743121000000000000000009981099791218999999964311100000000000000009960999389996189999954203869650999975554300100587547999994269977899611186311000000000000000000999999989877599866422100000000999999205995048975995048974397432210005967999999788974488754453331553000000000000000000999989975798799743210158669999749721942896103554992002000000895699998679972329998686211498266643221422000000000000000009999998532100000000000039999874299997999449949999921477434419831001100000000000000000399999520599996476335993001321017750000000000000059989999949449969829998509997133972554431245994977982996896799987644212211100000000000000000099999994685486651099317999986787445312227986433204712999857984404992105644432224200000000000000000049999259999952159968871999999651034100000137747317732422213310000000000000000099999994252592149995433999997440299975875443321000000000001998999999756376332321110000000000000000099999899129997908771126641021000000000167930499501079999405975603784561477465544100478626999888677553110000000000000000897329999999999869998699875542343000000013499979861399997455334217995100766899752354356115778534311102000000000000000000999999992159949999221694103310000000000014599987773028959500199754332221000000189877103996544331000000019636545897776532453222443221000000000000000009906999999999998998999952399997999999889589205995410022100000001576433465433322100000000000000000199989920499920011000265149999721499631111111100000000000000003999157432668999999999852211000000000000000089425999998999664443200429995474236767788844443323542100000000000000000699725999988621113935419999865531599999974312100000000000169999997553532599766510114679986023873221100000000000000099979939521999510121000046752011499743332110011110000000000005999999778996433342321110000000000000004065999997519994100000000000000014255138999961046989997159225521995995023100000000000000001810499819777339312991079511821099730012210017765999939984132111000000000000000999911991599963210000038749426999949752100000000000000000599429999954999927665401574142112999721799963564549974122101100000000000000008990399952266579995264212998269994321100000000000000299899973259973357615417117962222100000000000000000960149910110099499779999998103996366410100000673239999847995231026740223110000000000000000433169961011025259964996999399932952389754421110000000000000265631399999989995864888799753210000000000000000094399999622876899921320994599689999246972137784760996223321000000000000000049992113893699655530269999999819720144631698421000000000000000008993993119999863100000000000001499455999738854321222464227599321039631001000000000000069999100399403999549810799799311332100000000000000000531879999997744983059611999854344121000058676424338700222221000000000000000005799999999974100000000000000157992141059999654421001572009984200000000000000000059999953200000000000000002723899999790349996443200000000000000000912399994532299984999886652000000000000000000000000369945499559902199995429840210000000000000000001123489940000099962099999100099999975421000000000000000000000000000002699996799998999982079992314813899996999898300000000000000000025699941489999999973342000000000000000000000005994367985644214210000000000277622269642342000000000000000000000000596992243079913599699999957559999999438999984985520000000000000000079999742331000000000000000001699999699766322631299314144990275799957554567733212786310000000000000000089899999211886642699943299865110000000000000000000000009708997529749999841000000096032998143954310000000000000000059994642000000000000000002999999993991389764352000000002499982995212110000000000000')
+for(let [n,msg,a,b] of lines32)cueIndex18.set(key18(n,msg),[war32,a,b])
+const mixWar32=[[0.35, 0.718], [4.1, 0.653], [8.95, 0.665], [13.25, 0.645], [19.55, 0.585], [23.75, 0.68], [30.5, 0.666], [36.4, 0.685], [42.75, 0.699], [48.65, 0.678], [51.9, 0.742], [58.25, 0.7], [64.1, 0.739], [70.4, 0.699], [75.55, 0.637], [81.8, 0.671], [88.0, 0.685], [93.0, 0.754], [98.3, 0.788], [102.55, 0.73], [109.95, 0.715], [114.45, 0.701], [121.25, 0.747], [127.1, 0.752], [133.05, 0.691], [137.3, 0.728], [144.4, 0.782], [149.35, 0.725], [153.25, 0.726], [158.2, 0.725], [164.15, 0.738], [170.15, 0.699], [177.6, 0.743], [182.5, 0.638], [187.75, 0.8], [191.3, 0.728], [197.05, 0.617], [202.05, 0.688], [206.6, 0.689], [210.5, 0.706], [213.35, 0.773], [217.2, 0.713], [222.35, 0.722], [226.85, 0.713], [232.3, 0.738], [239.25, 0.657], [246.2, 0.738], [250.05, 0.647], [254.05, 0.666], [257.3, 0.666], [262.15, 0.607], [265.4, 0.657], [271.05, 0.695], [277.75, 0.715], [282.85, 0.644], [288.55, 0.654]]
+// One modal shell, sharing live campaign values with the field and combat.
+const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System']
+let page31=0,who31=0,pick31=-1,savedFocus31,paused31
+function guide31(){
+ if(mode==='title')return 'New shift begins the campaign. Chapter shortcuts run separately. Use Continue to keep your crew and rewards.'
+ if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
+ if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
+ if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
+ if(mode!=='walk')return $('p').textContent||'Select an action below the scene.'
+ if(flags.end15)return flags.home29?'CALL HOME unlocked. Revisit the far side from Chapter VII.':'Choose Chapter VII to follow the Peregrine’s signal.'
+ if(zone>=8)return guide8()
+ if(zone===0)return !flags.orra?'Meet Orra at the Temple of Static, northeast at 38, 11.':!flags.relay?'Reach Relay Station at 11, 26. Decide how to handle security.':'Follow the east road to Pier Nine at 47, 20.'
+ return ['','Find Kio at the market or visit the clinic.','Approach the security relay.','Meet Orra inside the temple.','Track the hound in the Hollow.','Find the recorder and investigate the pier.','Visit the chef.','Speak to the medic.'][zone]+' Use the south exit to return.'
+}
+function node31(parent,tag,str='',cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=str;parent.append(el);return el
+}
+function button31(parent,label,fn,active=false){
+ const b=node31(parent,'button',label)
+ b.disabled=!fn;b.onclick=fn
+ if(active)b.setAttribute('aria-pressed','true')
+ return b
+}
+function go31(fn){bridge31.close();fn()}
+// Nested equipment and skill screens should return to the selected dossier.
+function detail31(dialog,fn){
+ const origin=page31,crew=who31
+ go31(fn)
+ if(dialog.open)dialog.addEventListener('close',()=>{
+  if(mode!=='walk'||document.querySelector('dialog[open]'))return
+  bridgeOpen31(origin);who31=crew;paint31(origin)
+ },{once:true})
+}
+function bridgeOpen31(page=0){
+ if(document.querySelector('dialog[open]')||!$('nav').children.length)return
+ savedFocus31=document.activeElement
+ keys={};axis21=[0,0];pressed=false
+ if(mode==='walk'){path=[];focusTarget=null}
+ paused31=playing
+ if(paused31){paused31.pause();clearTimeout(stopTimer18)}
+ who31=mode==='walk'?lead25():0;pick31=-1
+ bridge31.showModal();paint31(mode==='walk'&&!tour21?page:7)
+}
+bridge31.onclose=()=>{
+ keys={};last=performance.now()
+ if(paused31&&paused31===playing&&!mix23.open){
+  const ticket=ticket18
+  playing.play().then(()=>{if(ticket===ticket18){if(mode==='talk')setStatus23(shot17,'VOICE');watch23?.()}}).catch(()=>{if(ticket===ticket18)silence()})
+ }
+ paused31=null
+ if(!document.querySelector('dialog[open]'))savedFocus31?.focus({preventScroll:true})
+}
+function paint31(page){
+ if(page!==page31){pick31=-1}
+ page31=page
+ const field=mode==='walk'&&!tour21
+ const list=field?squad():[],i=who31
+ bridge31.replaceChildren()
+ let head=node31(bridge31,'div','','head31')
+ node31(head,'strong',flags.mother29?'◈  MOTHER':'◈  PEREGRINE')
+ node31(head,'span',field?names[zone]+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
+ button31(head,'Close  ×',()=>bridge31.close())
+ if(field){
+  const tabs=node31(bridge31,'div','','tabs31')
+  pages31.forEach((n,j)=>button31(tabs,n,()=>paint31(j),j===page))
+ }
+ const grid=node31(bridge31,'div','','grid31'),rail=node31(grid,'div','','rail31'),body=node31(grid,'div','','body31')
+ const title=(label,hint='')=>{node31(body,'h2',label);if(hint)node31(body,'div',hint,'hint31')}
+ function card(name,detail,tag=''){
+  let box=node31(body,'article')
+  if(tag)node31(box,'small',tag)
+  node31(box,'strong',name);node31(box,'div',detail);return box
+ }
+ const act=(name,fn)=>button31(body,name,fn)
+ const launch=(name,fn)=>act(name,()=>go31(fn))
+ const tip=(n,d)=>{node31(rail,'strong',n);node31(rail,'div',d,'hint31')}
+ if(field&&page===7)tip("Navigation","Q / E or controller shoulders change tabs. Select a crew member from the roster.")
+ const redraw=()=>paint31(page)
+ const save=()=>{checkpoint14();redraw()}
+ if([0,1,3].includes(page)){
+  list.forEach((p,j)=>{
+   if(!j||j===4)node31(rail,'small',j?'RESERVE':'FIELD TEAM')
+   const b=button31(rail,(lead25()===p.i?'◆ ':'')+p.n,()=>{
+    if(pick31>=0){
+     const order=list.map(x=>x.i),from=order.indexOf(pick31)
+     ;[order[from],order[j]]=[order[j],order[from]]
+     flags.order=order;pick31=-1;checkpoint14()
+    }
+    who31=p.i;redraw()
+   },i===p.i)
+   b.style.setProperty('--voice',clr[p.i])
+  })
+  body.style.setProperty('--voice',clr[i])
+  const m=mask24(i),spec=m?paths24[2*i+(m>>6)][0]:'Undeclared'
+  if(page===0){
+   const pic=node31(body,'canvas','','portrait31')
+   pic.width=pic.height=164
+   const ctx=c
+   try{c=pic.getContext('2d');c.imageSmoothingEnabled=false
+    if(i>=4)draw8(i,82,155,145);else if(i===3)psi(0,82,155,142);else sprite(i,82,155,146)
+   }finally{c=ctx}
+   title(names24[i],jobs[i]+'   /   '+spec)
+   const metrics=node31(body,'div','','metrics31')
+   for(let [k,v] of [['HP',maxLife(i)],['SPD',speed14(i)],['ATK',[29,21,23,20,32,36,34,24][i]+power(i)+(i===3&&flags.end15==='rain'?12:0)],['DEF',equip[i][1]*4]])node31(metrics,'span',k+' '+v)
+   node31(body,'div',xp%100+' / 100 XP   •   '+(100-xp%100)+' to next level','hint31')
+   const bar=node31(body,'progress');bar.max=100;bar.value=xp%100
+   card(skills25[i][0]+'   /   '+skills25[i][1],skills25[i][2],lead25()===i?'FIELD LEAD':'FIELD SKILL')
+   card(sigNames[i],sigInfo[i],'SIGNATURE')
+   if(i===6)card('Mechanical augments',rating26(flags))
+   act('Lead in field',lead25()===i?null:()=>{changeLead25(i);redraw()})
+   act(pick31<0?'Swap position':'Cancel swap',()=>{pick31=pick31<0?i:-1;redraw()})
+   if(pick31>=0)node31(body,'div','Select a teammate to swap with '+names24[i]+'. The first four fight.','hint31')
+   launch('Field skills',open25)
+   if(flags.nyr)launch('Gene lab',()=>{mode='crew';tab='Crew';sel=members().findIndex(p=>p.i===7);geneT()})
+  }else if(page===1){
+   title(names24[i]+'  /  Loadout',spec+'  •  Shop purchases equip automatically.')
+   for(let k=0;k<2;k++){
+    const tier=equip[i][k]
+    card(gearName(i,k),'+'+tier*(k?4:8)+(k?' DEF':' ATK')+(tier===3?'   •   Max tier':'   →   '+wares[k][i][tier]+'   /   '+[75,175,340][tier]+' CR'),(k?'ARMOUR':'WEAPON')+'  '+tier+'/3')
+   }
+   const g=gearB24(i)
+   card(setName26(i,g),[0,1,2,3].filter(j=>fittedB24(g,j)).map(j=>itemB24(i,j)).join('  ·  ')||'No relics fitted.',(g&12)===12?'SET ACTIVE':'LEGENDARY')
+   act('Fit legendary gear',()=>detail31(forge24,()=>armory24(i)))
+   card('Module  /  '+mods14[mod14(i)],'Reflex +6 SPD, −16 HP. Bulwark +24 HP, −3 SPD. Grounded resists poison and drain, −4 ATK.')
+   mods14.forEach((n,j)=>button31(body,n,()=>{flags['mod14'+i]=j;save()},mod14(i)===j))
+  }else{
+   title('Specialisations',names24[i]+'   /   '+(points24(xp)-spent24(m))+' points available')
+   act('Open skill tree',()=>detail31(tree24,()=>open24(i)))
+   for(let side=0;side<2;side++){
+    const row=paths24[i*2+side],active=m&&(m>>6)===side
+    card(row[0],row.slice(2).map((s,j)=>(active&&(m>>j&1)?'◆ ':'◇ ')+s.split('|')[0]).join('   '),active?'ACTIVE':'PATH '+(side+1))
+   }
+   title('Party spells')
+   spells.forEach(([n],j)=>card(n,spellInfo(j).slice(n.length+3),knows(j)?'READY':'LOCKED'))
+  }
+ }else if(page===2){
+  tip('Supplies',credits+' CR  •  '+Math.ceil(ward)+' tiles of mist left')
+  title('Inventory','Medkits are used in battle. Mist takes effect immediately.')
+  items.forEach(([n,price,d],j)=>card(n,d+'  /  '+price+' CR',[kit+' HELD',smoke+' HELD',(flags.drive14||0)+'/8 INSTALLED'][j]))
+  act('Use mist capsule',smoke?()=>{smoke--;ward+=100;save()}:null)
+  title('Relics')
+  list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
+ }else if(page===4){
+  const ch=chapter25(),f=file25()
+  tip('Signal '+roman25[ch],names[zone]+'   /   '+round().join(' · '))
+  button31(rail,'Local map',()=>go31(showMap))
+  button31(rail,'Field files',()=>go31(open25))
+  button31(rail,'Night Post',()=>go31(log21))
+  button31(rail,'Legendary hunts',()=>go31(huntsH))
+  if(metro())button31(rail,'City jobs',()=>go31(journal11))
+  if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
+  title('Mission log')
+  card('Main signal',guide31(),'CAMPAIGN')
+  card(f.title,closed25(ch)?outcome25(closed25(ch)):f.brief+'   '+f.sites.map(([x,y,n],j)=>(study25()>>j&1?'◆ ':'◇ ')+n+' '+x+', '+y).join('  •  '),closed25(ch)?'CLOSED':names[f.z])
+  card('Night Post',mail21.map((r,j)=>(read21(j)?'◆ ':'◇ ')+r[5]).join('   '),total21()+' / 6')
+  card('Weapon awakenings',dossiers24.map((r,j)=>(awakeH(j)?'◆ ':'◇ ')+r[0]).join('   '),dossiers24.filter((_,j)=>awakeH(j)).length+' / '+dossiers24.length)
+  if(flags.signal29)card('The Things Between Galaxies',['Cradle','Orchard','Voiceprint'].map((v,j)=>(bit29(j)?'◆ ':'◇ ')+v).join('   '),flags.home29?'COMPLETE':'VII')
+ }else if(page===5){
+  tip('Personal stories','Finish both cabin stories to open a bond. Bit and Atlas only need a chessboard.')
+  list.forEach(({n,i})=>button31(rail,(done22(i)?'◆ ':'◇ ')+n,()=>go31(()=>{open22();cabin22(i)})))
+  title('Crew bonds','Open a cabin from the roster to continue a personal story.')
+  for(const k of order22){
+   const link=linksD[k],pair=pair22[k]
+   if(!pair||!link||!link.ids.every(present22))continue
+   const got=flags['bond22_'+k],ready=ready22(k)
+   let box=card(pair[0]+'   /   '+link.crew,link.name+'   •   '+pair[1],got?flags['off22_'+k]?'OFF':'ACTIVE':ready?'READY':'LOCKED')
+   button31(box,k===4?'Play chess':got?'Replay or toggle':'View bond',()=>go31(()=>{open22();k===4&&!got?chess22():pairMenu22(k)}))
+  }
+ }else if(page===6){
+  tip('Bestiary','Search by threat or trait. Combat records are taken from this save.')
+  title('Field archive')
+  const input=node31(body,'input');input.placeholder='Search hostiles';input.setAttribute('aria-label',input.placeholder)
+  const results=node31(body,'div')
+  input.oninput=()=>{
+   results.replaceChildren()
+   roster.forEach((r,j)=>{
+    if(!(r.n+' '+r.trait).toLowerCase().includes(input.value.toLowerCase()))return
+    const box=node31(results,'article');node31(box,'small',(flags['kill'+j]||0)+' DEFEATED')
+    node31(box,'strong',r.n+'   /   '+r.trait);node31(box,'div',r.skill+'   •   HP '+r.hp+'   ATK '+r.d+'   SPD '+r.s)
+   })
+   if(!results.children.length)node31(results,'div','No matching threats.')
+  };input.oninput()
+ }else{
+  tip(flags.mother29?'MOTHER  /  Awake':'Onboard assist',guide31())
+  title(mode==='title'?'Simulation library':'Flight controls')
+  if(mode==='title'){
+   title('Director’s Cut','Watch crew scenes with Auto enabled. Contains story spoilers. Exit reel returns here.')
+   for(const [label,room,lines] of reels32)launch(label,()=>screen32(room,lines))
+   title('Training')
+   for(const id of ['open25','open24','open22','open21','openE','openD','openC','practice20']){
+    let b=$('#'+id);launch(b.textContent,()=>b.click())
+   }
+   card('Practice freely','Simulation rewards stay separate from the campaign. Chapter shortcuts have their own save banks.')
+  }
+  if(field){
+   launch('Save now',saveGame);launch('Saves & export',()=>vault14())
+   launch('Crew quarters',open22)
+   card('Continuity','Exploration autosaves when progress changes. The previous manual and automatic records are kept in Saves.')
+  }
+  if(mode!=='opening')launch('Audio & dialogue history',openMix23)
+  card('Shortcuts','?  Assistance   •   Esc  Close   •   F  Fullscreen   •   I  Audio'+(field?'   •   C  Command Deck   •   Q  Switch lead   •   V  Field skills   •   M  Map':''))
+  if(field)card('Formation','Choose Crew → Swap position, then select a teammate. Reserves support the first four in combat.')
+ }
+ const foot=node31(bridge31,'div','','foot31')
+ node31(foot,'span',field?'Q / E   Change tab    ·    Esc   Return':'Esc   Return')
+ node31(foot,'span',field?names24[lead25()]+'   /   '+skills25[lead25()][0]:'PEREGRINE   /   07')
+ const selected=rail.querySelector('[aria-pressed=true]')
+ selected?.scrollIntoView({block:'nearest',inline:'nearest'})
+ bridge31.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
+$('#assist31').onclick=()=>bridgeOpen31(7)
+$('#deck31').onclick=()=>bridgeOpen31()
+addEventListener('keydown',e=>{
+ if(bridge31.open){
+  e.stopImmediatePropagation()
+  if(e.key==='Escape'||e.key==='?'&&e.target.tagName!=='INPUT'){e.preventDefault();bridge31.close();return}
+  if(e.target.tagName!=='INPUT'&&mode==='walk'&&!tour21&&['q','e'].includes(e.key.toLowerCase())){
+   e.preventDefault();paint31((page31+(e.key.toLowerCase()==='q'?7:1))%8)
+  }
+ }else if(e.key==='?'&&!document.querySelector('dialog[open]')&&mode!=='opening'){
+  e.preventDefault();e.stopImmediatePropagation();bridgeOpen31(7)
+ }
+},true)
+const cast33=audio20('assets/cast33.mp3')
+const cues33=[["ATLAS", "We have landed on a roof. Something below is knocking.", 0.29, 4.31], ["ATLAS", "This stag has thirty-two radio aerials.", 4.69, 7.51], ["ATLAS", "These ribs are moving.", 7.89, 9.96], ["ATLAS", "I will stop it.", 10.34, 12.41], ["ATLAS", "Something is sitting there.", 12.79, 14.81], ["ATLAS", "I signed for that crate. It asked me if I had eaten.", 15.19, 20.01], ["ATLAS", "Our names are gone. The east maintenance line is still drawing power. We can follow it.", 20.39, 26.66], ["ATLAS", "The door is opening.", 27.04, 29.06], ["ATLAS", "I have made room in the hangar. There is a window.", 29.44, 34.01], ["ATLAS", "Did you build this hand?", 34.39, 36.76], ["ATLAS", "Will it work on steel?", 37.14, 39.56], ["ATLAS", "I have been trying to sit down.", 39.94, 42.96], ["ATLAS", "I keep getting up to check the ceiling.", 43.34, 46.91], ["ATLAS", "There are six handprints on the inside of the windscreen.", 47.29, 51.36], ["ATLAS", "I can take the third.", 51.74, 54.11], ["ATLAS", "I would like to carry something that is going somewhere.", 54.49, 58.66], ["ATLAS", "All decks secure. I can feel the engines turning beneath my feet.", 59.04, 64.06], ["ATLAS", "One passenger is asking whether the roof is safe.", 64.44, 68.11], ["ATLAS", "You put your rook in a taxi.", 68.49, 71.51], ["ATLAS", "You left the board.", 71.89, 74.01], ["ATLAS", "You charged me two credits.", 74.39, 76.96], ["ATLAS", "Again. This time I am playing as the city.", 77.34, 81.11], ["ATLAS", "I recovered a distress pulse inside my left knee.", 81.49, 85.16], ["ATLAS", "Eleven years. I thought it was the sound of walking.", 85.54, 89.76], ["ATLAS", "A rescue beacon. The last engineer under my foot lived. She left her call sign in the tread.", 90.14, 97.21], ["ATLAS", "She replied. “I know. You lifted your foot.”", 97.59, 101.11], ["ATLAS", "She sent back coordinates. There is a dance hall there. I will need a stronger floor.", 101.49, 107.76], ["ATLAS", "The roots have reached my feet.", 108.14, 111.01], ["ATLAS", "Will it hurt them when I leave?", 111.39, 114.46], ["ATLAS", "Then give me a pot. A mountain can travel.", 114.84, 119.91], ["BIT", "You said I couldn't move it through the pawn.", 120.29, 123.91], ["BIT", "The rook was a passenger. I was working.", 124.29, 127.66], ["BIT", "Well, you did ask for the check.", 128.04, 131.06], ["BIT", "Why is there a parking inspector on B6?", 131.44, 134.61], ["BIT", "Driver log says she picked up a little boy under the floodwall.", 134.99, 139.71], ["BIT", "Someone orders tea every night at 03:14. Nobody drinks it.", 140.09, 144.31], ["BIT", "I tried. At 03:15 I asked myself why nobody came.", 144.69, 148.91], ["BIT", "I scheduled a visitor. I appear to have forgotten the visitor part.", 149.29, 154.21], ["BIT", "I warmed the handle on your side. See? I know which side that is now.", 154.59, 160.61], ["BIT", "I have cancelled the tea. Please remain seated for the next twelve minutes.", 160.99, 165.96], ["BIT", "I bought a small share of the taxi.", 166.34, 169.51], ["BIT", "The passenger seat. I would like to sit up front with you.", 169.89, 174.81], ["BIT", "WHAT?! You can’t impound my taxi! That’s my HOUSE! Atlas, I’m calling a lawyer!", 175.19, 180.96], ["SENNA", "At the pier I used to draw a star on every child's hand.", 181.34, 187.06], ["SENNA", "So if I lost one of you in the crowd, I could find you with my eyes closed.", 187.44, 194.31], ["SENNA", "Vex, I remember sitting on that floor too. In my memory, your mother never came in.", 194.69, 201.06], ["SENNA", "You have my ticket. I think I have yours.", 201.44, 204.91], ["SENNA", "Will you come in with me? You can leave whenever you like.", 205.29, 210.11], ["SENNA", "Of course.", 210.49, 211.91], ["KESH", "I planted a door. If he wants it, we can give him somewhere to go.", 212.29, 218.41], ["KESH", "There is room in the garden. I know how to carry a second voice.", 218.79, 224.41], ["KESH", "I cut the roots. I can still hear every pilot when I close my eyes.", 224.79, 230.96], ["KESH", "They bloomed every time a passenger dreamed. Then the bells stopped.", 231.34, 236.11], ["KESH", "The Root Bell lies northwest. Something has nested in it.", 236.49, 240.71], ["KESH", "Tell her who is standing beneath it.", 241.09, 243.96]]
+levels17.set(cast33,'0000000028999699998969978744997410000000000000000001239991044322765998642014214574010000000000001987761699992366230099959224987439973567315655433211100000000000139998336999211111000000487669983321100000000000059999847996432100000000012220199402100000000000012599921753210000007578894397645643211000000000007999887999986532113959971112785201000000000000000000089204999442125531000222996567411451022100000000000019999999984895149986422100000000000000029839994015999716643257764443344519995299986512699753100000000000027429952289863210000000000001992199997531100000001654437512322110000000000001999999999329999934579997533211016664655366544311000000000000000000179999559758964332110000000000001994479999741199997521100000139846256653211000000000000249999422399994101000000000785446602575532110000000000005999999999214999961259997653221000012536656400008976431110000000000029990449920100009979991797101000000002761255421110000000176998984321000000000002898499979999167249999611554433210000178683039997769975524511653676535124431110000000000019999998100229998112998100000015511298643111000000000001999997994999981000145016999974556410332221000000016726432189998644377543322110000000000000199993299916768221999963210000000007952799921699987910599984555358239986643224455200455311112200100000000000199999714997867975999277410799946114544456165166323783113747887486310100000000000267999930239910015999999339971011000003999910355302532110000000000001489997799995110100000129942999965420000000000000014999169999934541289740052999502299934200343210000000000000199999843221000000000000003997914878741039999992249888778842459966022110000000000001999799126999992996969219987401454248624477599924797657621021345321110000000000003699999999359985321342100000000000007971399925537985165759998524411329996012211000000000000049999996259519950132210000000000059999999126994999999825747569851118800245995110100000000000000134999993221891229995976764344534112354301000000000000146999981899997523289888998531000000000006999996204813798111641110000000000000138799995009960028699963421002222100000000000019999998399998473365420211111000000000000089979879994999169995682218985321100000000000019989997003665310000000000972699528401159993337821110000000000000199999349993001321110000000000000000000069999999999732210000000000000199939995899992026951210000000000000000000006999999668877613995369993532000000000000000000000000010000000000038956787999842100000000693034559995499999672010499753000003248899721100000000000269799500069767102499987475232110000000000000099895459992399421100000000000169999000000001000001599530299989999964011384413659996101000000000003599999993999303569912798555059500353210366510797525643552100000000000114999989999999941000000000000000239545910371059159979995339999852102576875521299545777531000000000000014497999999952239999958899876334468731471155124765300000000000289999999459622320000000000000342453999995310000000000000007921498099107999999972199434996128999995541128775200000000000001744522994779989539965945432100000000000000000000069998036992399921852799588633674333311375311100000000000299957999989649999879999773338999732100000000000000000023899993000000000000000000000299999986233599529978963567642100000000000004999620013999922332321234332100000000000029999399999972338967311655899952213399942567533100221100000000000123202999854435999995655447899632210000016533302249990333211000000000000270676997649777567431011000001000000000000000000000000389896999902543343599902211997461033332000000000000002348994010000000012011589797112999559940159991123321997119992689995111100000019992653227202599999945999997310000000000000049900181011599999852100000000000199968994427225999954433019999999865775000999942335730124999977731222575422111100000000000123999972999999954321299989822699999977522399987532100000000000000007991971119998763333211000000039913798617996543221115887753211110000000000000002599102399997998992335319778588200259999111555554321000000111099999997779888899765100000699977998998999999513999789765320000000000000029999579934899312831642110000000000000099400999389945962347773111100000000000199695024665247665122310344430000000000001102991599999999974421000001999999699479999998001100000000000003994106775765432122221000000000000001997407999957983973899743213100000000001999339999799981454754212000000000599279983993698533767999846976334513986521110000000000000039999999951499987533243333498774443222000000000000000899999999997999256159995965443577773158544798533543110000000000000399917993009977963115543210000000000006992998943999765669965599339972389983454141000000999877149999537994249964453664100000000000003999599999963316966985499767625796677486479866554021000000000019999975999885998179740004200000000000000199999910999866599987559975338974655021000000000000299992664376479965647555543011000000000003699998999854310000009978588259976675648866522473012000000000000')
+for(let [n,msg,a,b] of cues33)cueIndex18.set(key18(n,msg),[cast33,a,b])
+// Mastered from decoded active speech in 50 ms windows.
+const mix33=[[0.29, 0.714], [4.69, 0.826], [7.89, 0.692], [10.34, 0.69], [12.79, 0.776], [15.19, 0.697], [20.39, 0.748], [27.04, 0.677], [29.44, 0.739], [34.39, 0.736], [37.14, 0.684], [39.94, 0.767], [43.34, 0.657], [47.29, 0.809], [51.74, 0.712], [54.49, 0.77], [59.04, 0.752], [64.44, 0.83], [68.49, 0.729], [71.89, 0.706], [74.39, 0.789], [77.34, 0.74], [81.49, 0.816], [85.54, 0.727], [90.14, 0.714], [97.59, 0.744], [101.49, 0.71], [108.14, 0.67], [111.39, 0.629], [114.84, 0.63], [120.29, 0.748], [124.29, 0.738], [128.04, 0.689], [131.44, 0.823], [134.99, 0.768], [140.09, 0.777], [144.69, 0.73], [149.29, 0.751], [154.59, 0.69], [160.99, 0.771], [166.34, 0.788], [169.89, 0.677], [175.19, 0.699], [181.34, 0.757], [187.44, 0.729], [194.69, 0.776], [201.44, 0.729], [205.29, 0.718], [210.49, 0.768], [212.29, 0.755], [218.79, 0.786], [224.79, 0.759], [231.34, 0.771], [236.49, 0.772], [241.09, 0.784]]
+const cast34=audio20('assets/cast34.mp3')
+const cues34=[["ATLAS", "I have classified you as a guided projectile.", 0.29, 3.86], ["ATLAS", "I was built to hold roofs. That is what I remember.", 4.24, 8.81], ["ATLAS", "My training manual called them ammunition stores.", 9.19, 12.41], ["ATLAS", "I used the stone around them to lay a road for my column.", 12.79, 18.16], ["ATLAS", "Under the bridge there are claw marks. All on the underside.", 18.54, 23.11], ["ATLAS", "A Crown gate. It required two officers to open.", 23.49, 27.56], ["ATLAS", "The company deducted the dents from their wages.", 27.94, 31.51], ["ATLAS", "My platoon never came back.", 31.89, 34.36], ["ATLAS", "My ground radar counted twelve thousand soldiers.", 34.74, 37.96], ["ATLAS", "My targeting log is full of names. Someone translated the pulses.", 38.34, 43.01], ["ATLAS", "They clocked every hour of combat as warehouse duty.", 43.39, 47.31], ["ATLAS", "The smoke was already above the towers. Then the fire order arrived.", 47.69, 52.66], ["ATLAS", "The telemetry marks every hive shelter as a battery. The actual guns carry our hospital code.", 53.04, 59.46], ["ATLAS", "I did fire. Two salvos into the west gate. Do not take those off my record.", 59.84, 66.26], ["ATLAS", "The command was to hold the intersection.", 66.64, 69.81], ["ATLAS", "In my log the next line is blank.", 70.19, 73.71], ["ATLAS", "Why did you never tell me?", 74.09, 76.86], ["BIT", "Is that a specification?", 77.24, 79.41], ["BIT", "Oh shit. There’s algae in your castle.", 79.79, 82.81], ["BIT", "That little green patch?", 83.19, 85.31], ["BIT", "There. Now you have an island.", 85.69, 88.21], ["BIT", "Do you want a receipt for the elbow?", 88.59, 92.06], ["BIT", "His left knee just sent a second opinion. I’m turning us around.", 92.44, 97.11], ["BIT", "Wait. Someone’s tapping on the line. Three short, three long. Bay 13.", 97.49, 102.66], ["BIT", "Three patients, one press. I’d like to speak to whoever designed this waiting room.", 103.04, 108.56], ["BIT", "Darius, your elbows have just accepted a meeting on your behalf.", 108.94, 113.46], ["BIT", "I’ve allocated you a bunk. It used to be a tool cupboard.", 113.84, 118.76], ["BIT", "Yes. I’ve moved the tools to your bunk.", 119.14, 122.66], ["SENNA", "There’s a memory in my head of watching two suns set. I miss the second one so much it hurts.", 123.04, 130.76], ["SENNA", "That’s the trick. I’ve never seen a sunset.", 131.14, 134.61], ["SENNA", "It belongs to a dying navigator. She wants someone to remember the colour, just in case.", 134.99, 141.11], ["SENNA", "I put it over the breakfast table. Now we can all complain about the glare.", 141.49, 147.36], ["SENNA", "She can stay. We agreed on visiting hours.", 147.74, 151.31], ["SENNA", "May I listen?", 151.69, 153.41], ["SENNA", "That’s your own voice, Orra. It’s counting you in.", 153.79, 157.66], ["SENNA", "Sorry. I can move it.", 158.04, 160.51], ["SENNA", "What do you see?", 160.89, 162.96], ["SENNA", "I can make the sound of that press go away.", 163.34, 167.66], ["SENNA", "I can hold that sound for you.", 168.04, 171.21], ["SENNA", "I’m Senna. I used to take tickets on Pier Nine.", 171.59, 175.91], ["KESH", "Do not let it learn your name.", 176.29, 179.66], ["KESH", "It is my mother's last tooth. It has begun asking for supper.", 180.04, 185.11], ["KESH", "It says tomorrow I will feed it my hand. It has always confused prediction with permission.", 185.49, 191.86], ["KESH", "It tried to bite me with my own childhood. I think I have an aunt now.", 192.24, 198.71], ["KESH", "It is dreaming of autumn. We never had that season.", 199.09, 203.36], ["KESH", "They believe you are a mountain.", 203.74, 206.71], ["KESH", "For a moment.", 207.09, 208.96], ["KESH", "Your blue sun has put my garden to sleep.", 209.34, 213.26], ["KESH", "Wait. I have never seen what my people dream when they are not hungry.", 213.64, 219.36], ["KESH", "A table. There are six places. Nothing on it. Nobody is afraid.", 219.74, 224.91], ["KESH", "We bury the shells we outgrow.", 225.29, 228.21]]
+levels17.set(cast34,'0000000019998133999556199994499853210000000496772899935110273286202654332100000000000001999999326999113029739998413689511111110000000000000000000017997134215424577775543123211000000000001999469999888886667641023999349661578877973354331665542121000000000000002999999815933179999862699999642442100000000000000000000000000002999999996899853211001599687611388432110000000000000199999992999621319999711169984455310112100000000000000999975311000166467655343223321110000000000000392579998642586310110000000000019359412999999302318657941433454232535521431110000000000001928994944321000000000000009799713935929994214427749996875235324210000000000000199912990499964221100003899793258653576310100000000000000179924999984999499951279468101199961059993254346864122211210000000000000269639999999999999369421699943887543211310000000000000049999973399832794621204871323212200000000000001990229991110498499859999998102498545320000000000003733787436623035312211000000000000015774999910117839999949993399318324785432121000000000000000000299994119998654972455545664321110000000000000233699998399999980232399999599952389523445636229952233210000000000000000000499962499719864442311699973884189321525302896311000000000000019981996118999643210000000000000299966999929993267389969943118532010000000000000000019999991035991049873499204998577212211000000000000001617999999732110000000000465185129999931966733534461133321000000000000016899999999953110000000000000037999132899986553100000032204984220100000000000013499999632100000000000019625999999288134886332221000000000000019831999996665108975641712299465986520000000000000079996577558510000000000009952399993589999232999845484210000000000000143999800389989752599999122995620332000000000000011998642100000000001248999999999959889999753110000000000000179999989976799999239844575454444531000000078884468999954999994200000000000000784434499911599999724874447981633991378213764322100000000000000999825999989349799864211100000000000004543010000000001227569531239992859989999998321000000000169444998200269699997310099991399212776211000000000000013683289633432110000123379961259752111000000000000495499049781197139989999993773399999554138995874343221000000000000001899854311121000000000045005986899545732599733813558980398999999999999999736532558520000000000000019916999991269999449996202998421011000000000000000000000000000029414762263499223698511797222100000000000001248521111000000000000000099934899973094054999998412598831039831001000000000001699935999999928999946999999984599941119933799941499990048999654697664332886000110000000000016665699441185344992176537865233899999911262113786300232100000000000003759993133119142995101311000000000006999599993299882359754224762010000000000016139799997631569419999876667992851999713643100000017979982299969862979968976997990139979985100000000252110322012422110000000000001799810999921089983997910399100531101157724654310000000000279999896197710899995046300379985542873043024665532221000000000000113320133211104432100000000000269999245999799974795491698899999941110000000000001467899999999664579677587663000000000000001571248999999985534999953449999987530000000002425023997726789888986666510000000000000145599999867651000000001562566779999599920210000000000000259991000059999999976755478987654441000000000000013894129756779961003945553233999886659911999600000498945422998996499999944422233000000000000001699501675895897778614999403445999966510399999876986654320000000000000019995454499958997410000000000039999999512412994003961792359762059996689998544442100000000000001419999998554126100000000000697753789999875446999898887544422100000000000007969999999999738755478866623135485211110000000000026449709600899986610897991245531488999825963200000000000000193999999699999986554208977941169959549976577643333310000000001889890999999691699119998672197199259696543169245988699544420000000000000593999999995419919998163654334100007938997089999546666533438732300000000000000009992111999742210098799697309986273876555432000000000000005949991499999854321119420996182655110000000000000029999969898998206612998867653210000000000001699999994109887978764112000077719998999887633564444310000000000000199997289998730009999998642105510000000000000299999939999999457599854321000135530149934155530687753433321455425311023000000000000001998420520000000000000001114956966999999999999867637931787403498089934677976533320001643765654576323675542221000000000000012829999255311000000099999999199019967644357200000002999299999632051000016998989959795227977652410000000000000049996499999975487996998753367200019846973406887532220000000000000')
+for(let [n,msg,a,b] of cues34)cueIndex18.set(key18(n,msg),[cast34,a,b])
+// Mastered from decoded active speech in 50 ms windows.
+const mix34=[[0.29, 0.775], [4.24, 0.711], [9.19, 0.836], [12.79, 0.703], [18.54, 0.704], [23.49, 0.757], [27.94, 0.767], [31.89, 0.792], [34.74, 0.813], [38.34, 0.777], [43.39, 0.716], [47.69, 0.715], [53.04, 0.76], [59.84, 0.712], [66.64, 0.74], [70.19, 0.682], [74.09, 0.742], [77.24, 0.811], [79.79, 0.751], [83.19, 0.789], [85.69, 0.719], [88.59, 0.803], [92.44, 0.775], [97.49, 0.701], [103.04, 0.755], [108.94, 0.754], [113.84, 0.653], [119.14, 0.703], [123.04, 0.767], [131.14, 0.778], [134.99, 0.756], [141.49, 0.749], [147.74, 0.737], [151.69, 0.808], [153.79, 0.773], [158.04, 0.726], [160.89, 0.775], [163.34, 0.793], [168.04, 0.802], [171.59, 0.761], [176.29, 0.751], [180.04, 0.755], [185.49, 0.804], [192.24, 0.764], [199.09, 0.748], [203.74, 0.781], [207.09, 0.761], [209.34, 0.769], [213.64, 0.752], [219.74, 0.74], [225.29, 0.802]]
+const cast36=audio20('assets/cast36.mp3')
+const cues36=[["SENNA", "Let me carry the noise.", 0.29, 2.06], ["SENNA", "He can hear us. Let him speak first.", 2.44, 5.46], ["SENNA", "For the first time, they’re dreaming different dreams.", 5.84, 10.01], ["SENNA", "Give the voices a sound they’ve never heard. See which one notices.", 10.39, 14.66], ["SENNA", "I hear a garden growing inside the hull. Two voices are keeping it alive.", 15.04, 19.11], ["SENNA", "Those bells are still ringing, even here.", 19.49, 22.61], ["SENNA", "Behind me!", 22.99, 24.26], ["SENNA", "Mind spike!", 24.64, 25.86], ["SENNA", "Veil is up.", 26.24, 27.36], ["SENNA", "I saw that coming.", 27.74, 29.41], ["SENNA", "Three moves ahead, Bit. Try to keep up.", 29.79, 32.66]]
+levels17.set(cast36,'00000000299459813999985878999976335420000000000000009739979999992442000000000069989995308951109999733310100000000000000398892259997523999975544200000004999435899999997207932337950014587544432225631000000000000019954974999489486649999998982566376457664211000000000013596421312269555662121111010000000000019974999954999677759997776259953837987631110039996999355571581566444464222100000000000000199955999999549932199898676532200000000000489699799853210000000000000002984699995344999841000000000000016999997311999700000000000000000299999998499900100000000000000178992119999699900399899632000000000000001589999999864299999211799010000000016999143147615740000000000000')
+for(let [n,msg,a,b] of cues36)cueIndex18.set(key18(n,msg),[cast36,a,b])
+// Mastered from decoded active speech in 50 ms windows.
+const mix36=[[0.29, 0.83], [2.44, 0.712], [5.84, 0.811], [10.39, 0.755], [15.04, 0.831], [19.49, 0.755], [22.99, 0.796], [24.64, 0.683], [26.24, 0.683], [27.74, 0.775], [29.79, 0.732]]
+const cast37=audio20('assets/cast37.mp3')
+const cues37=[["BIT", "Good evening, passenger! Please fasten your organs.", 0.29, 3.56], ["BIT", "A fare came in from Pier Nine. They paid in advance.", 3.94, 8.61], ["BIT", "New passenger detected. Please keep all six hands inside the vehicle.", 8.99, 13.66], ["BIT", "Then we have a problem.", 14.04, 16.31], ["BIT", "Incoming!", 16.69, 17.91], ["BIT", "Repairs online!", 18.29, 19.91], ["BIT", "Safety first!", 20.29, 21.61], ["BIT", "Fare collected!", 21.99, 23.26], ["ATLAS", "Cargo unit Atlas reporting for duty.", 23.64, 26.56], ["ATLAS", "I have been holding this ceiling up for thirty years.", 26.94, 31.21], ["ATLAS", "Would you mind pressing the button?", 31.59, 34.46], ["ATLAS", "Oh, that feels better.", 34.84, 36.76], ["ATLAS", "Cannons ready.", 37.14, 38.41], ["ATLAS", "I love this job.", 38.79, 40.86], ["KESH", "You speak the language of my hive.", 41.24, 44.56], ["KESH", "I am Kesh, keeper of the garden.", 44.94, 48.21], ["KESH", "These flowers carry our memories.", 48.59, 51.16], ["KESH", "Take one with you.", 51.54, 53.71], ["KESH", "My claws are yours.", 54.09, 56.26], ["KESH", "We grow together.", 56.64, 58.61]]
+levels17.set(cast37,'00000000148699977985258943333631000012966409997537899999739999421320000000000000025212999998100000001399889854100001541389979999962110000000000297136996996842999962023200000000000000149961899943336254149401331000000000012986412750999946493226999843157433999343266501321000000000000002449999755431013445999848202214899992122110000000000014552299949977643100000000000000023019999279983358998742210000000000000012894003610079999921000000000000001999015499960034699110000000000001299948996699794220894244312212510599376418515652121100000000000001799999577339974399984765431994443399999767520110000005721114999268879987532112100000000000001399925425886468999743322111100129976687749499915421000000000000019996210149911139999421199713332110000000000001299987444323999533110000000000001799899998411122963441001999543211210000000000000199999554099920044710098999999575112322121454344698544332113100000000000002999999992599984545431000000014991587443211131174598863534210000000000000168994939999864233124786445679999999654332231000000000000004999500520000599974322110397359964222100000000000001797404499997533431310556537997653233100000000000002998109999999631000000494799567541000000000000')
+for(let [n,msg,a,b] of cues37)cueIndex18.set(key18(n,msg),[cast37,a,b])
+// Mastered from decoded active speech in 50 ms windows.
+const mix37=[[0.29, 0.798], [3.94, 0.674], [8.99, 0.764], [14.04, 0.799], [16.69, 0.774], [18.29, 0.774], [20.29, 0.708], [21.99, 0.717], [23.64, 0.8], [26.94, 0.769], [31.59, 0.816], [34.84, 0.76], [37.14, 0.81], [38.79, 0.74], [41.24, 0.783], [44.94, 0.763], [48.59, 0.815], [51.54, 0.716], [54.09, 0.824], [56.64, 0.743]]
+// Resolve one performance per actor and line before constructing punctuation aliases.
+const finalCues38=[],masters38=new Map()
+function register38(bank,rows,gains,levels){
+ masters38.set(bank,gains)
+ levels17.set(bank,levels)
+ for(const [n,m,a,b] of rows){
+  cueIndex18.set(key18(n,m),[bank,a,b])
+  finalCues38.push([n,m,a,b])
+ }
+}
+function sceneLight38(s,col){
+ if(reduce)return
+ const age=Math.max(0,t-s.born),quiet=s.beat==='quiet'
+ if(quiet){
+  let u=Math.min(1,age/1.65)
+  const h=9*u*u*(3-2*u)
+  rect(-margin16,17,cv.width,h,'#050818')
+  rect(-margin16,240-h,cv.width,h,'#050818')
+ }
+ // Shutter on a change of partner, never between lines from the same face.
+ if(!s.cut||age>.32)return
+ const r=(1-age/.32)**3
+ for(let j=0;j<14;j++){
+  let w=Math.ceil((cv.width+22)*r-j%3*5)
+  if(w<1)continue
+  const x=s.side?480+margin16-w:-margin16
+  rect(x,17+j*16,w,16,'#080f24')
+  rect(s.side?x:x+w-1,17+j*16,1,16,col)
+ }
+}
+function focus38(s,lead,d){
+ if(reduce||!s.partner)return
+ const age=Math.max(0,t-s.born),r=Math.max(0,1-age/.46)**3
+ // Hand the focus across the two-shot without swapping on-screen positions.
+ if(s.reverse){
+  let from=lead?213/255:255/213
+  let zoom=1+(from-1)*r
+  c.scale(zoom,zoom)
+ }
+ if(s.beat==='quiet'&&lead)c.translate(-d*Math.min(1,age/2)*7,0)
+}
+// Legacy gains for direct calls outside the indexed dialogue banks.
+masters38.set(cast[1],[[0, 0.739], [4.85, 0.729], [11.82, 0.752], [17.85, 0.728], [20.86, 0.736], [23.09, 0.841], [25.34, 0.742], [27.81, 0.628]])
+masters38.set(cast[2],[[0, 0.67], [4.8, 0.677], [9.85, 0.699], [15.78, 0.702], [20.78, 0.832], [24.8, 0.705], [27.2, 0.667]])
+masters38.set(directorT,[[0, 0.491], [7, 0.703], [13, 0.555], [16, 0.419]])
+masters38.set(dispatch7,[[1.19, 0.636], [8, 0.655], [11.89, 0.635]])
+masters38.set(market7,[[9.38, 0.763]])
+masters38.set(reels17.VEX[0],[[0.27, 0.708], [4.57, 0.734], [8.57, 0.723], [13.47, 0.706], [17.77, 0.721], [21.57, 0.703], [28.97, 0.631], [33.37, 0.692], [36.07, 0.732], [39.37, 0.679], [43.87, 0.706], [47.27, 0.73], [50.57, 0.721], [54.77, 0.719], [60.97, 0.744], [64.37, 0.72]])
+masters38.set(reels17.BIT[0],[[0.17, 0.824], [6.77, 0.947], [9.77, 0.726], [15.77, 0.745], [22.77, 0.668], [26.77, 0.704], [30.17, 0.644], [32.27, 0.786], [34.37, 0.736], [42.77, 0.719], [50.77, 0.732], [57.77, 0.793], [64.77, 0.747], [70.27, 0.726], [78.27, 0.789], [83.47, 0.786], [88.27, 0.718], [95.07, 0.785]])
+register38(audio20('assets/cast38a.mp3'),
+[["KESH", "If you hear me asking to come aboard, please count how many of me are already there.", 0.29, 6.76], ["KESH", "It remembers being a dog.", 7.14, 9.56], ["KESH", "The Orchard grows a body for every voice it hears.", 9.94, 14.11], ["KESH", "It keeps growing.", 14.49, 16.21], ["KESH", "Look in the Egg field first. West of the path.", 16.59, 20.81], ["KESH", "Stay in the spaces where the lungs used to be.", 21.19, 25.46], ["KESH", "She lost a tooth here. I grew a whole new sister around it.", 25.84, 31.16], ["KESH", "Neither one would speak to me after that.", 31.54, 35.16], ["KESH", "Those are my teeth.", 35.54, 37.81], ["KESH", "Listen to the second bell.", 38.19, 40.76], ["KESH", "You said you had no mouth. I was so relieved.", 41.14, 45.36], ["KESH", "Yes.", 45.74, 47.31], ["KESH", "I could feel every pilot trying to turn.", 47.69, 51.16], ["KESH", "You're standing on my tongue.", 51.54, 53.91], ["KESH", "His mother put him under my roots. She came back every evening to tell him about her day.", 54.29, 61.26], ["KESH", "One evening I answered. She dropped her basket.", 61.64, 65.36], ["KESH", "She came back with two cups.", 65.74, 68.56], ["KESH", "All of it. This body is a cutting. I grew it small enough to get through an airlock.", 68.94, 75.91], ["KESH", "I called them. The fire hurt. I knew what would happen to them.", 76.29, 81.56], ["KESH", "I used his voice because nobody comes when a forest screams.", 81.94, 86.46], ["KESH", "I planted a root beneath every berth on the ark. Tonight they open. Every passenger will wake up inside me.", 86.84, 94.51], ["KESH", "I want to stop myself.", 94.89, 97.26], ["KESH", "It is the first time I have ever heard the wind from outside.", 97.64, 102.76], ["KESH", "I've brought you a knife.", 103.14, 105.56], ["KESH", "I dig a hole the size of a child's fist. For the first time, I leave something on the other side of my skin.", 105.94, 114.96], ["KESH", "No. You can come and go. All of you can.", 115.34, 119.66], ["KESH", "Then I will ask them.", 120.04, 122.46], ["KESH", "Some wanted to go. The others are here. I'll take the night watch.", 122.84, 128.06], ["KESH", "I have held his mother's last morning for ten thousand years. She was going to the market.", 128.44, 135.01], ["KESH", "I think I will let her get there.", 135.39, 138.86], ["KESH", "I remember a basket. Was there something in it?", 139.24, 143.11], ["KESH", "Kesh. I would like to be eight.", 143.49, 147.71], ["KESH", "One of the voices is growing roots in my garden.", 148.09, 152.71], ["KESH", "There is a new flower in the garden. It opens once a week.", 153.09, 158.36], ["KESH", "These trees all grew from the same seed. The roots spell out a set of coordinates.", 158.74, 165.16], ["KESH", "The Black Orchard. I thought we burned it all.", 165.54, 169.36], ["KESH", "Vex. The trees in Bell Gardens are calling me by my childhood name.", 169.74, 175.06], ["KESH", "Home. The Black Orchard.", 175.44, 177.81], ["KESH", "Put your hand here. Gently.", 178.19, 180.51], ["KESH", "Yes. Your hand is the second half of the song.", 180.89, 185.06], ["KESH", "The flowers are closing. It is taking their names.", 185.44, 189.36], ["KESH", "How will their families find them?", 189.74, 192.56], ["KESH", "Someone on the other side of my little door is kneeling.", 192.94, 197.31], ["KESH", "Every voice I carry just held its breath.", 197.69, 201.21], ["KESH", "The silence I made in the Orchard is singing.", 201.59, 205.31], ["KESH", "And the gods?", 205.69, 207.41], ["KESH", "What happened when he reached the last number?", 207.79, 211.26], ["SENNA", "The operator left her last trip in the buttons. I can take us along.", 211.64, 217.26], ["SENNA", "A little yellow star. I remember. I hear every passenger dreaming the same dream.", 217.64, 223.71], ["SENNA", "There's a little girl on the platform, counting yellow cabs. She never gets past one.", 224.09, 229.96], ["SENNA", "I can take you into that memory. But I need your permission.", 230.34, 234.91], ["SENNA", "Find the cab at our landing site, then the log inside Pier Nine. Either memory can come first.", 235.29, 242.06], ["SENNA", "The cold berths. Every single one still drawing power. The loader thinks we're here to repossess them.", 242.44, 249.06], ["SENNA", "I have both ends of the link. When the loader falls, I can wake them. Ask them first.", 249.44, 256.41], ["SENNA", "Six thousand two hundred and four little lights.", 256.79, 260.16], ["SENNA", "That's an old trick. It's counting you now.", 260.54, 263.96], ["SENNA", "I made the ink waterproof so you could find your way back.", 264.34, 269.01], ["SENNA", "He even put it upside down. I hate finding dust in my tea.", 269.39, 274.51], ["SENNA", "I remembered how you take it. I forgot that you get thirsty.", 274.89, 279.76], ["SENNA", "My replacement used to knock on the glass with a coin. I could hear it in my sleep.", 280.14, 287.06], ["SENNA", "I never turned around.", 287.44, 289.51], ["SENNA", "I came back to the window. There was nobody there.", 289.89, 294.11], ["SENNA", "All the passengers are home.", 294.49, 296.86], ["SENNA", "Only when it rains.", 297.24, 299.36], ["SENNA", "We could keep both memories. You get to say no.", 299.74, 303.91], ["SENNA", "I told him it would only be eleven minutes.", 304.29, 308.06], ["SENNA", "He spent thirty years counting to six hundred and sixty.", 308.44, 312.76], ["SENNA", "My turn. You can let go now.", 313.14, 316.31], ["SENNA", "I don't want forgiveness. I want to take the next shift.", 316.69, 321.41], ["SENNA", "Two cups, please. He takes sugar.", 321.79, 324.61], ["SENNA", "For the first time in years, I can hear the rain.", 324.99, 329.31], ["SENNA", "Tell me when you're ready. I'll wait.", 329.69, 332.81], ["SENNA", "Nobody gets left on the platform.", 333.19, 335.91]],
+[[0.29, 0.777], [7.14, 0.82], [9.94, 0.831], [14.49, 0.742], [16.59, 0.747], [21.19, 0.773], [25.84, 0.789], [31.54, 0.766], [35.54, 0.814], [38.19, 0.771], [41.14, 0.776], [45.74, 0.804], [47.69, 0.801], [51.54, 0.818], [54.29, 0.77], [61.64, 0.706], [65.74, 0.695], [68.94, 0.727], [76.29, 0.728], [81.94, 0.814], [86.84, 0.766], [94.89, 0.751], [97.64, 0.78], [103.14, 0.746], [105.94, 0.795], [115.34, 0.718], [120.04, 0.715], [122.84, 0.72], [128.44, 0.798], [135.39, 0.69], [139.24, 0.727], [143.49, 0.627], [148.09, 0.745], [153.09, 0.702], [158.74, 0.764], [165.54, 0.723], [169.74, 0.79], [175.44, 0.727], [178.19, 0.759], [180.89, 0.775], [185.44, 0.773], [189.74, 0.779], [192.94, 0.81], [197.69, 0.768], [201.59, 0.784], [205.69, 0.763], [207.79, 0.742], [211.64, 0.749], [217.64, 0.764], [224.09, 0.73], [230.34, 0.726], [235.29, 0.765], [242.44, 0.722], [249.44, 0.683], [256.79, 0.759], [260.54, 0.742], [264.34, 0.753], [269.39, 0.73], [274.89, 0.681], [280.14, 0.734], [287.44, 0.811], [289.89, 0.774], [294.49, 0.82], [297.24, 0.832], [299.74, 0.781], [304.29, 0.754], [308.44, 0.796], [313.14, 0.658], [316.69, 0.719], [321.79, 0.752], [324.99, 0.763], [329.69, 0.719], [333.19, 0.773]],
+'0000000019002476673269999999811898556016665243269973498765410000000000015978750229973122588899988864588865331003788787774475177432210000000000000082159999999985742279864432113213787321122100000000000000993497117652102889854448432148623331135304995349995259978991514225654321269610000000000000063301399404994001478855533210000000000000059991299999706984243399654212276433774000000000000002479599705411310256531122100000000000000695599999410001243359904997993226810000001444234568864433451001454790221565321000000000000000337888975864273094962343215443210000000000026611699999555799999899998757997897134333345432322200351000000000000001247999934985599985332000023599109700008343332227831211441279410170000000000000004999985444747778620017996187997211211100000000000000099999966322100000242339996201443310465433211000000000000000799969997873378733674124554347886421111100000045554899988865435555765421111021000000000000013457888887885213889877541000000000000005893057333965593498324750199985331400374997544242256997642111100000000000000099899956997753332234445764206589843332110000000000000009989679821620971766676645568644697200499620000000000000789146997759951113952389943997213444221000000656799665651397426166306996553210000000000000008999999325656874798638853211100000000047815991004262099646400100031000000000000000599402499763189420031019502109496400559910009995310000000000000089999741351008100000000000001999803995454559412698174322110000000000004830699897399946799987544621211731278100026975566776446720001210000000000000049940269998312433211000000000000374349999743225997200982000000004998999965522343489205311831332111000000000000000698989978263896129974786024057775578715434125995424444431239864286078527774321166530000000000000005950399973763765995200677751239524730199722156434699992102200000000007999961005789950044321000000019942771059576332464774599503970055499799711232100000000000000099997998417100469970792002644876422111110000000000000009777881443389969705379985433200000007944952009923622199773110000174498554223566996198789974320200000000000000079821003999920641000024887667998541333211000000000000000698625992873329999753798879975447531082997552641258657640300000000001986423399785027996333321000000059534599985677893112444100000059763771982459776899653441699627751365433210000000000000006799975200000000000000399258517598455518998531000000000199998823662046996544321000000000000000279966752000000000029765897999765016553210000000000000006898956699355106508999830000000035599478868523898995200000000000000005973278712598998610799104642000000000000000575488213798862467269943866149998630479887666425505696742599866576367764433655200000000000000477567159976743426789993037204100000000000000089873443999302000000000000000000017964999899555783399101986643100000000000000597767778787557672099938114201000000000000079757859879831155679975200100000000000000049984586410000000000000000006999993699942044388999961042000000000000000000000011000000000000100000000259976754195498778777543431000375519999999867983001897201479866530665432333210000000000000037999999999999995330011777531122100104884515653212211100000000016413992142111122256653504537520001000000000000000289954163654326626642168874111000066624999976539995421112000000000001786899500496791997875203999963531046766513331003754200000000000000147399840021399414354120000000000000019922991178307999963535237754321110000000000000021653100698530000000049388999988999399985299873233222343403699975544431444444222455431142123332221100000000000000135985312321000000009599982150399414342320000000000000007927999688656432475422100000189761122211100000000000008853124454210000000000899778999754321124571599999168834587652145212586699753110000000000000941999999998741399989544421100000000001545470489324332444454444311255320000000000000003489999993997118999743222133101575432211114333211000000000000000466889975321110254367557699999997542231354437416995119976543211001545498875443541110000000000008966799949997245541379523876543210000000026423266642341470065311000000000000005999867899993569999999654311034555676314232210000000134776775432221100000000000000688764431000754999962035543100000000000000583579702434221110000000399898799401650040395688649519999624321000000000000002448803679712884498000199995359997011001580078334931993276334311110000000000109931341159317115689996321110000000000000199995201100026589686999996113999864000003989866489733520000029911659642991003200785113314312773332321198844313333210000000000000003661475486521798769463027930006765310000000001994245559968401499872011110000000000239789967299110999310149995310000000000000063033124831156467622261799204796555675100000000000000000000199999994998159997223976311000000000000089986450139996588879998353116863100000000387656645999962643139961126996567875431000000000000015994675579644445302433114442003453111000000000000100288652000477630011100000007943741572885999743107974399998410299968750000000000595999698079311689489954649806618961104964210000000000000004679410599850799634716858983111000000000557769998995069999983211000000000000284047439981012954200000000000199811003984102998622201110000000000000012400110889985234201375536963677630059998975835776699520012321000000000000006821384799983001397011000000004922017997201346788766999999864100000000000000366225998731266887301279966301599750010100000298787118941006999752797894899730899883011000000000000004799992652059796999011699818999975200000000000000013411048851103999376410799311043478720145554410000000000000068796698569729998993049990199611000000000000000000000383007001963000411431363002644111022210000000000000033239401799621254211000000000395117569996196671699999922155550039999999731000000000000000000000123013411388645139644999522127881001100000000000000587338998377302885477888777776332100000000000000044106997215887101536558944388887872000000000027677522359883796981799989889961000000000000000599855511899413434874399998667877653443100000000000000025765558745867843447999998873432121000000000000000131163102992014998332899679689998622100000000276329950122226999636898976653100000000000000099611279996314432110001039327931004999754775135886797324444321100011100000000000001111994309962000699625459996422311126977258357222691321399745963543223440231152110000000000000059999411121211110000000000111897137568910008999568888741000000000000000102995100899841499510372129945787522100000000028975799500350279200675596121023349410011000000000000000499911499111103895543221001101995029921222497998300000000000000063861001999831022699867876633567887632112100000009981117431149997437647854433220000000000000002399746669976999999983742100000000000004897519988320121000000000000000234889927774137610235897109947810398610296785420000000000000')
+register38(audio20('assets/cast38b.mp3'),
+[["BIT", "Return to Courier in Central Exchange.", 0.29, 3.16], ["BIT", "Already collected. Return to Courier in Central Exchange.", 3.54, 7.06], ["BIT", "Return to Player 2 in Jade Arcade.", 7.44, 10.61], ["BIT", "Already collected. Return to Player 2 in Jade Arcade.", 10.99, 14.81], ["BIT", "Return to Ferryman in Undertow.", 15.19, 17.66], ["BIT", "Already collected. Return to Ferryman in Undertow.", 18.04, 21.21], ["BIT", "Return to Dispatcher in Cab Terminal.", 21.59, 24.36], ["BIT", "Already collected. Return to Dispatcher in Cab Terminal.", 24.74, 28.31], ["BIT", "Return to Soup seller in Night Market.", 28.69, 31.51], ["BIT", "Already collected. Return to Soup seller in Night Market.", 31.89, 35.71], ["BIT", "Last Post complete • Chorus learned.", 36.09, 39.06], ["BIT", "Meet Ira east of the item shop in Sable City.", 39.44, 43.71], ["BIT", "Search the Hollow for the post office at 26, 30.", 44.09, 48.56], ["BIT", "Ring the Bell at 42, 23 in the temple.", 48.94, 52.81], ["BIT", "Restore the Uplink at 36, 29 in Relay Station.", 53.19, 57.11], ["BIT", "Return to Ira at 42, 39 in Sable City.", 57.49, 61.46], ["BIT", "Recovered 30 credits.", 61.84, 63.61], ["BIT", "Recovered 35 credits.", 63.99, 65.81], ["BIT", "Recovered 40 credits.", 66.19, 67.96], ["BIT", "Recovered 45 credits.", 68.34, 70.16], ["BIT", "Recovered 50 credits.", 70.54, 72.31], ["BIT", "Recovered 55 credits.", 72.69, 74.46], ["BIT", "Recovered 60 credits.", 74.84, 76.61], ["BIT", "Recovered 65 credits.", 76.99, 78.81], ["BIT", "Campaign saved. The previous manual save is kept in Saves.", 79.19, 83.46], ["BIT", "They're all tuned to our emergency frequency.", 83.84, 86.81], ["BIT", "Mara Vale. We left her on Glass Meridian.", 87.19, 90.71], ["BIT", "One of these teeth is loose.", 91.09, 93.91], ["BIT", "I would love to. It is following us.", 94.29, 97.71], ["BIT", "My service manual has the missing note. It's the factory reset tone.", 98.09, 102.96], ["BIT", "The Conductor is southeast.", 103.34, 105.31], ["BIT", "I have a teaspoon in the glove box.", 105.69, 108.91], ["BIT", "The other cab has my registration.", 109.29, 112.16], ["BIT", "There is no eighth birthday.", 112.54, 114.86], ["BIT", "I found a work order in the enamel. Six thousand two hundred and four bodies.", 115.24, 121.11], ["BIT", "Forty ships answered. The roots grew through their engines before they could land.", 121.49, 126.56], ["BIT", "Why did you ask us to bring you home?", 126.94, 130.71], ["BIT", "Someone left two cups beside the door.", 131.09, 134.16], ["BIT", "All passengers awake. No new roots.", 134.54, 137.36], ["BIT", "An incoming signal. The Machine Cathedral is requesting a confession.", 137.74, 141.96], ["BIT", "I received that message twice. Once from Glass Meridian. Once from a room below our feet.", 142.34, 148.51], ["BIT", "I have labelled the remaining items “possibly somebody's”.", 148.89, 152.26], ["BIT", "The mustard expired twenty-nine years ago. I recommend extreme caution.", 152.64, 156.81], ["BIT", "Orra could sing this lift awake. The west gallery is open.", 157.19, 161.66], ["BIT", "Senna could read the old operator's handprint. The east gallery is open.", 162.04, 166.86], ["BIT", "The same words at precisely the same interval. The Seal is in the centre passage.", 167.24, 173.11], ["BIT", "I can see two life signs. Both have your mother's pulse.", 173.49, 178.01], ["BIT", "We could try an experiment. I still have the meter.", 178.39, 182.56], ["BIT", "Radio disconnected.", 182.94, 184.61], ["BIT", "That came from my brakes.", 184.99, 187.41], ["BIT", "The victim died before the trial.", 187.79, 190.61], ["BIT", "That explains the six hands. Oh. I wish it didn't.", 190.99, 195.26], ["BIT", "The extra hands are still connected. Somebody has been holding down the same two switches for thirty years.", 195.64, 202.61], ["BIT", "There aren't any numbers.", 202.99, 205.11], ["BIT", "Who chose?", 205.49, 206.96], ["BIT", "I started with twelve minutes.", 207.34, 209.76], ["BIT", "Put me down for the second second.", 210.14, 213.11], ["BIT", "Three gods on the passenger list. All travelling of their own accord.", 213.49, 218.31], ["BIT", "We have two recordings of the same night. In the second one, the doors never open.", 218.69, 225.06], ["BIT", "I traced the first call to the ticket window in Sable. He asked us to pick him up.", 225.44, 232.41], ["BIT", "I can hear the rain on the left. The right microphone is in somebody's mouth.", 232.79, 238.56], ["BIT", "The paper is wet on one side. It's warm on the other.", 238.94, 243.76], ["BIT", "I just saw my own wreck go past. The customer gave me five stars.", 244.14, 249.71], ["BIT", "Eleven minutes pass. My clock records eleven years.", 250.09, 253.76], ["BIT", "I was designed specifically to avoid making that noise.", 254.14, 257.86], ["BIT", "That mark is on the inside of my windscreen. I have never had an inside.", 258.24, 263.96], ["BIT", "The spoons are touching. Neither of them has to eat alone.", 264.34, 268.76], ["BIT", "The last second has thirty years of fingerprints on it.", 269.14, 273.16], ["BIT", "I made a copy of the original statements. Check Notes.", 273.54, 277.66], ["BIT", "You only rode once. Someone stayed behind and practised getting you out.", 278.04, 282.71], ["BIT", "Departure is open. There's another call waiting on Line 2.", 283.09, 287.26], ["BIT", "Someone is on Line 2. The red booth is just south of here.", 287.64, 292.81], ["BIT", "The meter is off.", 293.19, 295.11], ["BIT", "Passenger count increased by one. For once, the paperwork is immaculate.", 295.49, 300.01], ["BIT", "I set a timer for eleven minutes. I will go back myself.", 300.39, 304.96], ["BIT", "Incoming call. Caller has been on hold for thirty years.", 305.34, 309.31], ["BIT", "I have a surprising amount of professional experience with this.", 309.69, 313.86], ["BIT", "Address decoded. The uplink at Relay Station can transmit him.", 314.24, 318.41], ["BIT", "All passengers removed from the register.", 318.79, 321.56], ["BIT", "Already on it. I have requested six thousand two hundred and three additional taxis.", 321.94, 327.31], ["BIT", "Conductive claws installed. +6 attack. Please rate your journey so far.", 327.69, 332.21], ["BIT", "Four stars. Thank you!", 332.59, 334.61], ["BIT", "I am receiving a great many requests to leave the meter off.", 334.99, 339.66], ["BIT", "I have a second fare. Same name. Different address.", 340.04, 343.61]],
+[[0.29, 0.803], [3.54, 0.803], [7.44, 0.819], [10.99, 0.797], [15.19, 0.767], [18.04, 0.795], [21.59, 0.8], [24.74, 0.802], [28.69, 0.803], [31.89, 0.767], [36.09, 0.724], [39.44, 0.807], [44.09, 0.776], [48.94, 0.797], [53.19, 0.827], [57.49, 0.827], [61.84, 0.747], [63.99, 0.761], [66.19, 0.741], [68.34, 0.744], [70.54, 0.748], [72.69, 0.712], [74.84, 0.804], [76.99, 0.803], [79.19, 0.752], [83.84, 0.82], [87.19, 0.761], [91.09, 0.783], [94.29, 0.758], [98.09, 0.817], [103.34, 0.766], [105.69, 0.768], [109.29, 0.81], [112.54, 0.752], [115.24, 0.757], [121.49, 0.787], [126.94, 0.789], [131.09, 0.787], [134.54, 0.75], [137.74, 0.785], [142.34, 0.743], [148.89, 0.825], [152.64, 0.807], [157.19, 0.723], [162.04, 0.766], [167.24, 0.756], [173.49, 0.752], [178.39, 0.727], [182.94, 0.747], [184.99, 0.7], [187.79, 0.736], [190.99, 0.687], [195.64, 0.739], [202.99, 0.778], [205.49, 0.7], [207.34, 0.756], [210.14, 0.738], [213.49, 0.759], [218.69, 0.724], [225.44, 0.697], [232.79, 0.732], [238.94, 0.717], [244.14, 0.742], [250.09, 0.768], [254.14, 0.797], [258.24, 0.772], [264.34, 0.727], [269.14, 0.754], [273.54, 0.67], [278.04, 0.762], [283.09, 0.761], [287.64, 0.746], [293.19, 0.759], [295.49, 0.776], [300.39, 0.736], [305.34, 0.75], [309.69, 0.773], [314.24, 0.757], [318.79, 0.822], [321.94, 0.78], [327.69, 0.797], [332.59, 0.64], [334.99, 0.75], [340.04, 0.726]],
+'00000000035039995282339999856321024235771353626419973110111000000000000000796994167399104531043149961621499994554423567123443422995211011000000000000000331399991393119969703364533234411289975357991159764321110000000000000008974974129329900264114412998063139776022433552128864369983059966554110000000000000004403999716600999884276314437981740168765310000000000000006977944039389900331141279931630499951874417932740168743200000000000000023027992171546409999135722114520699920157536343200000000000000049759540272991023033027994271435219995135531431199991025973646420000000000000004501499931435533102559947543126424995210499701554100000000000000699597611629920352103871000124126998033553211358647684249931199920332100000000000000499956300797341584125642002000000019999548345664211000000000000000079974120089998467520003977835422411987467646699600145489843844664876242322111100000000000000087883343993987797312646119977729994044386077401418797579782048610000587305164222310000000000000003999999737999752982001597664161542110317999830045443224665142875024321000000000000000896969993764970387623840099675867515236988889755667458876435144333232320000000000000007555997548398666842185100699776266876208978778865431365567866846634432110000000000000003418919920099755201696751253000000000000000451969800997502997401296540341000000000000006619759800099955201596750353000000000000000461967810188720999501895731440000000000000006719949600095016412699771243000000000000000652997970009700661229957304500000000000000066199494466915246221996730540000000000000005529959256682453730259886134100000000000000039812995267898640000000181199618964239926574667988300000545298018527699864045410000000000000025999999820146552122369999547771232221003520241222210000000000000002799999819999876410000001332268600139872137987211342232222462111000000000000002259995999711155422001224652001473232356644223221000000000000000699556224899922024544534310000000001232432006899583434899731110000000000000028963339924431399965997498329636433233399985000000024221950399701334422463328620127769632110000000000000061152299701346445699930001654223100000000000000588799993930114533110027986431002454366213499941058975542000000000000000147914410249999914998611398618841321128932112763111000000000000004899974123999410465530002999600058664210000000000000005411996369417994011799798932356337899349853100000000000012221122189996222212123548433362107999406899945433211110000000000000058996733333113229994234995420000000595466622202544510444798317743244310540199669504415999865322000000000000002699991253113675431029999320126982201330026544455564114999998743221110000000000000122497389457995002264102496011033127998144019897498533210000000000000069991149962131153243166530000000029994454367420111000000000000007889414947832266215999300000457622442166045412899219505942141681471089922784110000000000000099595213119970197221211013999411110000000000000017951127403999421467872336411000018991104953943555318299999998201464100000000000000798991289942621636839974522697334221019972110653259526962323110000000000000646962044421119997200793569994357412216753299829912436732401134431019971134210000000000000089999950341123533342218700263299510000000000000000059389921004999692536425970034331100000000000011599495036213443169189992999036688157215653201563100000000030014521108997653345278510353210000000000000144229999228999617304621996212217432666447115935895100000000000000000055222456699892233661178217804999415875211000000000000000499213212233201132399621116998632111000000000000099951129941295289437621019999311110000000000000003510014930216997524211003499836752010000000000019992103972899511333541149962000000000000000698235981562115279600029962000000000000007999000147742005995229984100169893001121100000000000000031058500013310389999531053016897315011699997585310000000000000008994811104876411121169301235554431211000000599999521000000079757621320177566210000000000000003399911118643456774156211029720362599100297110000001499459423431036359893222189991221189431014221139501221115500399813201445999621211000000000000008971169998401563222139951187763211100000000000000039794201579999992321110000000000000007998211059833631441001299998115865840111100000000000000069500243202999996100289971461114892013101239840274110000000000000001598314999982285250399922332342352111000000000000000389961329999275472399169865402257784100000000000000027889910229627402288754224123444985543998610000000000000775633379123135985410000000002521799999942100158993881599204941100000000000000079223399321810199932027999961000000000000036361227213113762597310000025434559953352100000000000000000006649993114932241244115428867400000000000000057134411755296179876438638646974100000000000000002435997003995153019973200000055414897744649954894643379998210000000000000072259313996321259861298333553212698521000000000000000322223399999420000000000033455998141100000000000000473135943339999439810499754319960039840129999940000000000000000140229412353159633310199982221999974211110000000000000004959935439857130259975111000004931179711312999257599254445669521110000000000000007924321543498673120231221230363114862119999912588112328941499995200000000000000000999125999502319973310475522397994744994148653210395221000000000000000157735712499284289642536632222899998410000000000000004331039976325212981136310000000000000001369992368991452139622132025598369999632110000000000000006759984222239801541000000039710004895662238786339500188529611496211999332000000000000000983974960399920265248973972336521199301311010000000000000012971003799300011000000000000000268999563399943299951111100000000000019937931119971185887852531129630121108732234599520000000000000006403996023662699602321000000000049824499496113998429963426853567632111568411000000000000000129995599821105839984599996421237873110000000000000000473999921277541143103994222689921311344321000000000000000574345557432000049962110199997200000000000000029962232481279743311452107994289973120000019727995110740299205399602226328950035442000000000000000683139774025998364116865994633363420110000000000003995156115992004996001386422279995100000000000000574138945312499994210000001499959664202556964599940184001875343235567421000000000000000599999452341179992364833899611000048117411982214551120069954421115311695111100000000000000079717931141149973611000000569920278316612454674320793233216412497522479683110000000000000008999202998224326622433697731016337729913420276410000000000000008996995643699822100000000029999627311993113114352221999413210455869522232112765621463327721299412111000000000000000363594043118999422321199982001993223212202987200000011674299213325973312253116653110000000000000008778321999962000000000009983123310000000000000008998634422434627421100016612499311596554821299611111000000000029536765214558498669996200000000000000099991422396142007995311000001137963228974100000004921865996124310000000000000')
+register38(audio20('assets/cast38c.mp3'),
+[["BIT", "I have always wanted to try walking.", 0.29, 3.31], ["BIT", "I have issued ticket number one.", 3.69, 6.46], ["BIT", "I have the receipt. She paid in full.", 6.84, 10.31], ["BIT", "I know. Nobody had asked me to do anything for eleven minutes.", 10.69, 15.61], ["BIT", "I made a pot of tea.", 15.99, 18.66], ["BIT", "I should warn you. The company can hear us too.", 19.04, 23.21], ["BIT", "I was hoping you could be involved.", 23.59, 26.41], ["BIT", "I was just about to suggest we count the doorbells.", 26.79, 30.81], ["BIT", "It is a fault in the relay.", 31.19, 34.21], ["BIT", "I'll keep them with the maps.", 34.59, 37.26], ["BIT", "I've always wanted to get mail.", 37.64, 40.41], ["BIT", "May I sing the second part?", 40.79, 43.51], ["BIT", "Nine postcards! I have mailed them to the cab.", 43.89, 47.66], ["BIT", "No signal until we leave orbit. Return to Pier Nine, defeat the loader and choose Board the ark.", 48.04, 54.96], ["BIT", "Power restored. The operator scratched a warning under the fuse.", 55.34, 59.46], ["BIT", "So far it reaches the hangar.", 59.84, 62.61], ["BIT", "Take the centre passage to the Seal.", 62.99, 66.16], ["BIT", "The landing fee is calculated per heartbeat. I have entered a very reasonable zero.", 66.54, 72.11], ["BIT", "The live feed is holding. I can route her signal through our shields.", 72.49, 77.46], ["BIT", "The other channel tapped back. I have rerouted it. Please do not do that again.", 77.84, 83.81], ["BIT", "The signal comes from Glass Meridian. Population zero.", 84.19, 87.76], ["BIT", "Vex? The receiver in the southwest corner is printing something.", 88.14, 92.36], ["BIT", "I have marked the spoon as a musical instrument.", 92.74, 96.41], ["BIT", "There are sixty seconds of static.", 96.79, 99.46], ["BIT", "A thumbprint. Their first one.", 99.84, 102.36], ["BIT", "It has chosen Pip.", 102.74, 104.71], ["BIT", "The pump has yet to start counting again.", 105.09, 108.61], ["BIT", "No need. It is falling all around us.", 108.99, 112.36], ["BIT", "It is raining inside my speakers.", 112.74, 115.41], ["BIT", "Multiple fares detected.", 115.79, 117.36], ["BIT", "Please form an orderly queue.", 117.74, 120.11], ["BIT", "Medical assistance arriving.", 120.49, 122.36], ["BIT", "Everyone back on your feet!", 122.74, 124.96], ["BIT", "My battery is not a charity.", 125.34, 128.11], ["BIT", "No extra charge.", 128.49, 130.06], ["BIT", "I challenge the gentleman at the ticket window to a game of chess.", 130.44, 135.51], ["BIT", "I have reconsidered.", 135.89, 137.56], ["BIT", "Fare 0001. One little passenger. I kept the receipt.", 137.94, 141.71], ["BIT", "I found my first receipt. No driver signature. Just a little yellow star.", 142.09, 147.21], ["BIT", "My shift is still in progress.", 147.59, 150.36], ["BIT", "One request received.", 150.74, 152.31], ["BIT", "Two.", 152.69, 154.36], ["BIT", "Oh.", 154.74, 156.36], ["BIT", "Passenger number two has entered the vehicle. Would you like me to start a new shift?", 156.74, 162.81], ["BIT", "Two crew signatures. One is breathing. The other is complaining about his back.", 163.19, 168.21], ["BIT", "I would like to withdraw my complaint about the length of my shift.", 168.59, 173.36], ["BIT", "Would you like me to tell the people at Pier Nine their ride is here?", 173.74, 179.51], ["BIT", "All 6,204 passengers accounted for.", 179.89, 182.51], ["BIT", "I have a small bookkeeping question. Who pays for thirty years of parking?", 182.89, 188.06], ["BIT", "I was never angry. Your fare was paid in advance.", 188.44, 192.31], ["BIT", "My insurance only covers emotional damage.", 192.69, 195.41], ["BIT", "Found a medkit! I checked the expiry date and chose optimism.", 195.79, 200.31], ["BIT", "Congratulations! You are now a municipal toilet. All security exemptions apply.", 200.69, 205.06], ["BIT", "Find Census in Central Exchange.", 205.44, 207.66], ["BIT", "Take the three witnesses to the Tribunal in High Court.", 208.04, 212.06], ["BIT", "Already collected. Case closed.", 212.44, 214.36], ["BIT", "Return to Gardener in Bell Gardens.", 214.74, 217.31], ["BIT", "Already collected. Return to Gardener in Bell Gardens.", 217.69, 221.01], ["BIT", "Return to Clerk in High Court.", 221.39, 224.16], ["BIT", "Already collected. Return to Clerk in High Court.", 224.54, 227.81], ["BIT", "Return to Welder in Halo Foundry.", 228.19, 230.96], ["BIT", "Already collected. Return to Welder in Halo Foundry.", 231.34, 234.86], ["BIT", "Return to Diver in Tideglass.", 235.24, 237.56], ["BIT", "Already collected. Return to Diver in Tideglass.", 237.94, 240.91], ["BIT", "His employee satisfaction rating has increased.", 241.29, 244.41], ["BIT", "Can we keep him?", 244.79, 247.31], ["BIT", "You’ve got room.", 247.69, 249.91], ["BIT", "Right. Hold still. I’m giving you a face.", 250.29, 254.31], ["BIT", "There. Now you’re approachable. Try the bell.", 254.69, 258.36], ["BIT", "There’s a little green patch on the drawbridge.", 258.74, 262.61], ["BIT", "His new job title is fish.", 262.99, 266.11], ["SENNA", "I can hear every ancestor he ever had. One more turn?", 266.49, 271.66], ["SENNA", "I have witnessed the origins of his suffering.", 272.04, 275.91]],
+[[0.29, 0.811], [3.69, 0.786], [6.84, 0.689], [10.69, 0.742], [15.99, 0.704], [19.04, 0.732], [23.59, 0.718], [26.79, 0.756], [31.19, 0.751], [34.59, 0.747], [37.64, 0.815], [40.79, 0.831], [43.89, 0.744], [48.04, 0.757], [55.34, 0.766], [59.84, 0.758], [62.99, 0.744], [66.54, 0.792], [72.49, 0.762], [77.84, 0.714], [84.19, 0.784], [88.14, 0.731], [92.74, 0.743], [96.79, 0.786], [99.84, 0.638], [102.74, 0.733], [105.09, 0.707], [108.99, 0.749], [112.74, 0.797], [115.79, 0.674], [117.74, 0.799], [120.49, 0.827], [122.74, 0.771], [125.34, 0.786], [128.49, 0.736], [130.44, 0.766], [135.89, 0.819], [137.94, 0.795], [142.09, 0.761], [147.59, 0.714], [150.74, 0.798], [152.69, 0.793], [154.74, 0.808], [156.74, 0.76], [163.19, 0.783], [168.59, 0.765], [173.74, 0.781], [179.89, 0.813], [182.89, 0.704], [188.44, 0.768], [192.69, 0.828], [195.79, 0.742], [200.69, 0.813], [205.44, 0.792], [208.04, 0.757], [212.44, 0.734], [214.74, 0.777], [217.69, 0.783], [221.39, 0.759], [224.54, 0.746], [228.19, 0.79], [231.34, 0.793], [235.24, 0.789], [237.94, 0.754], [241.29, 0.809], [244.79, 0.799], [247.69, 0.801], [250.29, 0.635], [254.69, 0.702], [258.74, 0.825], [262.99, 0.802], [266.49, 0.751], [272.04, 0.81]],
+'0000000004798982104999957742159995530111127998642158983024211100000000000000059998981027522487621000001295176214763798226884110000000000000099738951864622347530110000000000000000013741279969951129999631000000000000000798559998210000000000000269993969942799933014663023158500597552034220046634763544443210121100000000000000069997556665631100000002811139967200213555544210000000000000009999433542147998544321000000000000000622599278563015541146989972201355796421000000000000000599959322799930563110000001351163147654139986422100000000000000069999849510297213459951333352139961110000001342027994003521667982367653210000000000000008995999974452000000008971103999410133446425644345422111000000000000049999998662114740001894466102954999998100011111000000000000006999934999888621114873112101321566102445544433210000000000000004699777757887542111276445455237811433029999996100000000000000025998531015633024775321000000000005999993158999912753122142114987521000000000000000799764676245545422463555565256641221000000000005603999523612699955787532100000015217620066499975641010275314476641019999611657999920000000000000003999874343511665543100000000459990274697663402981212513678654475462610254311010000000000002389840299999951000002661136311343247336765423310000000000000003899100754548986991129995443310100000146542644546786541100000000000000085499995975001756894114992124476654014961289930033100000000398992996267682799676244334576156632456745541100000000000000753899995002645495421677735421000000000000000005990266646952259333482268610265999532335697421000000000000003799494148987960389700199961000000000000000799993596359548936200000000000001268553421665799700674999981179876321000000000000000533843671139732353279720495993454200000002993155793245423799998310000000000000069992011100000000000000358545773899755437991159641248989973003961364238721531000000000000000998683128999100443320199976653210000000764433356446124565331154321000000000000000489899999710003249334022346931232332431499963100000000000000096099951145310000000000000018627995116995210000000000000005933699845201348973675300000299500000000000000054038999200000000167322999000000034454099960023998236445314532100000000000000024654444444442000000000000346531189996853299997769999632554200000000000000067995216999654334432349998416875222033311355311000000000000015910162079971021199804521000000000000003456320399986421299933433320011233324521100000000000000357313362322320232349999924931000000000000000493442997410179961899554451003334332000000000000000048510599933343332139998153022499998410222212212100000000000000024899999211012112887764210000000000000099994134999666521451299415656320000000591141124216303552486300001239610365763299101334999211111000000000000002575399962356313421146242100000000000000079944322279883379797279942100000049956885149722223477215600348233222000000000000000488306996597306972115332233200000000026881999755233142127642000000001314539644797798212989897531000000000000004999444449931110100000001111344751199933999831111100000000000003898682139932133233444410000000000000001589988888887775576566422110000000000000035878788888787766666653221000000000000009992242675993895122875669721000000000049821158315514816699315741000000000001362255899501486392216992533356753348940000000000000002987730122976333735832276211100000015996722149764955200000239968898321321774534349985421199961000000000000002799996367238961033470017999995596203102763210000023386404423764210143112665321111466432000000000000000221134289740013776520000001677201699927305961059669850029977835999887421000037977526999996764652112687444311000000000000000479423322232169605999223312522512994651049553100000000000000497917232139999418911142142117611131100000000000000002798303999551105401995331499922410599911652000000000000000156534721389529999854247731000000000375119999982472101378745535311666310000000000000019997521239653127324215954842633994112651488332100000000000000899948629910157200000000000388028800356311599745423874100003322399944995015357236410000000000000002728971469991373114896289993233651221891299458202795232169625521252112214403995310000000000000199963116951132124212961297941204975210000000000000002897210350025641990032126532101551971299513658497510000133221999611299993100000000000000597993414999302420137621139962110000000000000043012886320330299973135354210799920299972311000000000000000279484511599810242013112674213116998413757420299922999644110000000000000002820259864215301147999510003422129965012999930010000000000000004559843139998003730000015126974151129996014411177650129993100000000000000430139863128518999549957511147669950197542135410000000000000000378695421449920263000121128641143299944767311777999207985225521000000000000000251116862143059999149752111868301798531000000000000000168895602579700331012112952241199881688212999216997200000000000000056297211499955335999421299932245489745435732421255421110000000000000014999985567776101156667640035788998776543211000000000000000122334310159984024777989999998986432100000000000000014997410000000000003996121059999610000000000000155245367889930119961122210000000000000002799652100000003899984996201976113224100000000000001199994728999610000000000000003453344444674874213556544651138999711488899744552246899996148866653211100000000000000343235676542123789999610023988777876799942210179632222110000000000000067502532466640279922278613865422582106975454695586299997210000000000000000015899957998012999975400000000000000089934932334993044322212000000006730019999953453332633653334851044343320000000000000')
+// Speaker-specific punctuation matching. Never borrow another character's performance.
+const clean32=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const aliases32=new Map()
+for(const [key,cue] of cueIndex18){
+ const [n,msg]=key.split('|'),token=n+'|'+clean32(msg)
+ aliases32.set(token,aliases32.has(token)?null:cue)
+}
+function match32(n,msg){return aliases32.get(n+'|'+clean32(msg))}
+let mixGain32=1
+function gain32(a,s){
+ const bank=masters38.get(a)||banks32.get(a)
+ if(!bank)return 1
+ const hit=bank.find(([start])=>Math.abs(start-s)<.33)
+ return hit?.[1]??1
+}
+function beat32(msg){
+ if(/!|\b(stop|run|shoot|shit|die|kill)\b/i.test(msg))return 'alarm'
+ if(/\?/.test(msg))return 'ask'
+ if(/…|\b(sorry|lost|dead|afraid|alone|mum|mother|miss|died|remember)\b/i.test(msg))return 'quiet'
+ return 'tell'
+}
+function pose32(s,k,lead,d,level){
+ if(reduce)return
+ const u=Math.max(0,t-s.born),beat=s.beat
+ const arc=Math.sin(Math.min(1,u/.68)*Math.PI),ease=1-Math.exp(-u*4)
+ const pitch=beat==='ask'?.046:beat==='alarm'?-.032:beat==='quiet'?-.021:0
+ const scale=lead?1+ease*(beat==='quiet'?.05:.024):1-.014*arc
+ const recoil=beat==='alarm'?9*arc:beat==='ask'?-4*arc:0
+ c.translate(d*(lead?recoil:recoil*.55),(lead&&beat==='quiet'?5*ease:0)-(lead?level*.28:0))
+ c.rotate(d*(lead?pitch*(arc+.27):-.024*arc))
+ c.scale(scale,scale)
+}
+function stage32(s,col){
+ sceneLight38(s,col)
+ const u=t-s.born
+ rect(-margin16,16,Math.round(cv.width*s.index/s.total),1,col)
+ if(reduce||u>.28)return
+ const a=(1-u/.28)**2
+ if(s.index===1){
+  const h=Math.round(134*a)
+  rect(-margin16,0,cv.width,h,'#050817');rect(-margin16,270-h,cv.width,h,'#050817')
+ }else if(s.beat==='alarm')rect(-margin16,17,cv.width,222,'rgba(255,91,118,'+(.14*a)+')')
+}
+function arkShot32(){
+ const msg=$('p').textContent,role=lines291[msg]?.[2]
+ const name=({V:'VEX',S:'SENNA',A:'ATLAS',O:'ORRA',B:'BIT',N:'NÝR',G:'BRIGGS',K:'KESH'})[role]
+ const level=playing===speech291&&!reduce?+levels17.get(speech291)[Math.floor(speech291.currentTime*20)]||0:0
+ const u=reduce?1:Math.min(1,(t-age29)*4)
+ if(name){
+  const k=id17(name),side=[1,3,5,15].includes(k)?1:0
+  c.save();c.translate(side?142:18,32);c.scale(.66,.76)
+  face17(name,side,true,{beat:beat32(msg),born:age29,partner:true},level)
+  c.restore()
+ }else if(role==='M'){
+  const z=reduce?0:t
+  for(let j=0;j<3;j++)ring(240,115,44+level*1.5+j*8+Math.sin(z*2+j)*3,gold+'88',1,.82)
+  for(let j=-12;j<=12;j++){
+   const h=1+level*Math.abs(Math.sin(j*3.43+z*6))*(1-Math.abs(j)/13)
+   rect(240+j*4,115-h,2,h*2,gold)
+  }
+ }
+ if(u<1)rect(0,0,480,224,'rgba(6,9,27,'+(.55*(1-u))+')')
+}
+// Measured active-speech gain by bank and start time. No real-time audio graph.
+const gains32={"voice18B9":[[0.34,0.888],[4.01,0.769],[9.73,0.771],[12.99,0.697],[17.07,0.734],[21.97,0.717],[26.05,0.709],[30.95,0.755],[35.03,0.794],[39.93,0.78],[43.6,0.754],[48.09,0.813],[52.17,0.757],[57.07,0.768],[61.56,0.791],[66.87,0.751],[70.54,0.803],[75.03,0.806],[79.11,0.741],[84.01,0.717],[88.5,0.721]],"voice18B8":[[0.34,0.668],[4.01,0.721],[9.73,0.633],[15.86,0.732],[21.99,0.72],[28.12,0.699],[34.25,0.732],[37.1,0.733],[39.95,0.707],[42.8,0.663],[45.65,0.73],[48.5,0.739],[51.35,0.763],[54.2,0.841],[57.05,0.849],[62.77,0.755],[68.49,0.797],[74.21,0.753],[79.93,0.82],[85.65,0.819],[91.78,0.752]],"voice18M9":[[0.34,0.674],[4.63,0.678],[12.04,0.744],[20.33,0.675],[25.51,0.71],[34.25,0.762],[38.99,0.678],[44.61,0.67]],"voice18I9":[[0.34,0.703],[5.07,0.793],[9.37,0.727],[14.1,0.771],[18.39,0.761],[22.68,0.799],[26.08,0.744],[29.48,0.678],[35.99,0.678],[41.62,0.69],[48.58,0.685],[54.65,0.734]],"voice18K0":[[0.081,0.741],[5.022,0.723],[9.767,0.757],[13.071,0.727],[15.824,0.747],[18.554,0.705],[20.959,0.768],[30.858,0.765],[34.577,0.687],[40.88,0.674],[43.588,0.67],[49.891,0.759],[56.195,0.78],[64.071,0.691],[69.363,0.681],[72.521,0.806],[76.24,0.747],[82.543,0.789],[84.464,0.682],[89.757,0.723],[93.476,0.736],[103.936,0.689],[109.228,0.649],[113.509,0.685],[123.97,0.706],[131.847,0.713],[138.712,0.695],[150.184,0.702]],"voice18K1":[[0.34,0.759],[7.74,0.759],[11.44,0.762],[23.84,0.744],[29.84,0.778],[33.54,0.736],[40.94,0.76],[50.14,0.669],[55.24,0.773],[60.74,0.657],[65.34,0.722],[71.34,0.7],[78.74,0.712],[87.54,0.653],[93.04,0.708],[100.44,0.679],[103.64,0.649],[107.34,0.709],[113.34,0.705],[118.84,0.676],[123.04,0.689],[129.54,0.664],[134.64,0.718],[140.14,0.66],[142.94,0.647]],"voice18K2":[[0.01,0.73],[7.368,0.709],[14.261,0.72],[21.619,0.717],[27.303,0.697],[32.522,0.657]],"voice18S0":[[0.057,0.739],[9.467,0.758],[16.363,0.718],[23.696,0.7],[29.39,0.738],[35.522,0.731],[42.418,0.728],[49.751,0.709],[55.882,0.72],[64.418,0.726],[70.112,0.74],[78.647,0.721],[86.855,0.678],[95.39,0.71]],"voice18S1":[[0.019,0.714],[3.875,0.698],[9.269,0.716],[14.952,0.668],[20.346,0.737],[27.855,0.721],[30.269,0.675],[34.894,0.739],[37.692,0.721],[40.105,0.678],[44.73,0.704],[46.759,0.713],[48.5,0.757],[53.509,0.736],[59.961,0.681],[63.817,0.718],[65.557,0.708],[70.567,0.677],[75.577,0.725],[82.798,0.722],[85.981,0.721],[89.163,0.708],[93.019,0.735],[98.413,0.724],[100.827,0.662],[104.683,0.714],[108.538,0.704],[112.106,0.633],[114.519,0.668]],"voice18S2":[[0.03,0.779],[5.24,0.699],[8.95,0.778],[12.689,0.782],[18.414,0.789],[24.139,0.668],[28.985,0.716],[34.271,0.704],[39.117,0.714],[44.843,0.739],[50.128,0.742],[53.326,0.747],[60.26,0.77],[65.106,0.797],[70.392,0.728],[74.469,0.706],[80.194,0.723],[83.832,0.734],[89.557,0.724],[93.634,0.689]],"voice18V0":[[0.29,0.712],[4.04,0.723],[7.79,0.733],[11.24,0.776],[13.29,0.736],[17.04,0.77],[20.79,0.748],[23.24,0.74],[26.99,0.781],[30.14,0.723],[32.59,0.692],[35.04,0.815],[38.49,0.79],[40.94,0.755],[43.69,0.672],[47.44,0.761],[52.29,0.742],[54.74,0.772],[59.89,0.641],[62.34,0.789],[67.49,0.739],[71.94,0.721],[73.99,0.731],[78.44,0.763],[82.19,0.715],[84.94,0.797],[88.09,0.803],[90.84,0.67],[94.59,0.735],[98.04,0.808],[103.89,0.719]],"voice18V1":[[0.29,0.643],[3.44,0.672],[5.49,0.786],[9.94,0.745],[12.69,0.741],[15.84,0.724],[18.99,0.746],[24.14,0.755],[27.59,0.716],[34.74,0.743],[36.79,0.768],[39.54,0.689],[41.99,0.685],[45.14,0.695],[48.59,0.715],[51.74,0.701],[57.89,0.743],[61.34,0.735],[65.09,0.694],[67.14,0.638],[70.29,0.725],[75.14,0.783],[77.89,0.711],[83.74,0.731],[91.29,0.705],[94.44,0.677],[98.19,0.725],[101.94,0.699]],"voice18V2":[[0.29,0.717],[4.04,0.736],[9.49,0.646],[12.64,0.704]],"voice18B0":[[0.29,0.73],[5.34,0.694],[10.39,0.689],[15.44,0.784],[19.29,0.727],[23.54,0.783],[28.19,0.698],[32.04,0.734],[36.69,0.758],[43.04,0.84],[46.09,0.784],[50.74,0.87],[54.59,0.764],[58.04,0.785],[65.59,0.835],[72.34,0.814],[77.39,0.709],[81.64,0.765],[85.49,0.845],[91.04,0.745],[98.99,0.843],[103.64,0.821],[109.19,0.756],[115.14,0.785],[121.49,0.836],[129.04,0.696],[134.99,0.724]],"voice18B2":[[0.29,0.812],[2.54,0.764],[5.99,0.694],[9.84,0.853],[15.39,0.779],[24.14,0.808],[27.19,0.713],[29.44,0.753],[32.89,0.706],[37.14,0.719],[43.49,0.756],[51.44,0.724],[60.19,0.796],[67.74,0.792],[74.09,0.744],[81.24,0.752],[85.89,0.794],[90.94,0.815],[98.49,0.779],[104.44,0.794],[109.99,0.738],[115.54,0.729],[121.89,0.754],[127.44,0.725],[134.19,0.804],[137.24,0.716]],"voice18B3":[[0.29,0.73],[6.64,0.727],[12.19,0.759],[17.74,0.714]],"voice18O0":[[0.052,0.72],[8.235,0.746],[14.697,0.699],[22.88,0.713],[30.202,0.698],[36.235,0.69],[41.837,0.737],[44.751,0.716],[49.815,0.729],[59.288,0.763],[62.633,0.695],[72.536,0.721],[79.858,0.725],[87.611,0.709],[94.934,0.756],[98.278,0.69],[108.719,0.713],[112.923,0.711],[115.407,0.745],[120.041,0.707],[125.643,0.741],[130.708,0.706],[134.482,0.714],[139.117,0.756]],"voice18O1":[[0.29,0.654],[7.84,0.669],[10.89,0.699],[16.84,0.752],[23.19,0.693],[33.64,0.71],[38.69,0.697],[47.44,0.701],[54.99,0.698],[61.34,0.693],[74.59,0.669],[79.24,0.724],[90.89,0.744],[101.74,0.696],[113.79,0.723],[119.34,0.69],[124.89,0.721],[132.04,0.847],[134.09,0.714]],"voice18O2":[[0.059,0.735],[6.224,0.709],[12.828,0.72],[19.872,0.671],[28.234,0.681],[35.279,0.727],[41.883,0.706],[45.272,0.733],[51.682,0.725]],"voice18A0":[[0.29,0.835],[5.84,1.095],[9.69,0.866],[12.74,0.822],[15.79,1.35],[18.84,0.979],[25.19,0.87],[33.14,0.799],[36.19,0.817],[42.14,1.009],[45.59,0.93],[49.04,1.067],[53.29,0.998],[57.94,1.3],[63.49,0.754],[66.94,1.009],[72.49,0.962],[78.84,1.123]],"voice18S3":[[0.34,0.73],[6.64,0.714],[14.84,0.688],[22.34,0.68],[27.14,0.624],[33.14,0.737]],"take23A":[[0.285,0.965],[4.105,0.749],[6.855,0.872],[9.975,1.153],[14.575,1.093],[19.155,0.896],[24.135,0.824],[32.105,0.67],[36.355,0.847],[43.555,1.053],[46.985,0.728],[50.785,0.721]],"take23B":[[0.285,0.634],[5.485,0.698],[9.555,0.652],[13.845,0.663],[18.775,0.677],[24.305,0.759],[29.535,0.713],[34.795,0.757],[40.505,0.719],[47.215,0.717],[53.295,0.66],[57.375,0.707]],"take23V":[[0.285,0.723],[6.875,0.667],[12.675,0.721],[19.075,0.741],[25.915,0.735],[31.155,0.773],[34.215,0.744],[36.795,0.767],[39.545,1.034],[42.495,0.773],[46.015,0.78],[49.405,0.714],[51.505,0.823],[54.975,0.636],[56.805,0.63]],"take23K":[[0.285,0.735],[4.195,0.687],[9.875,0.705],[17.215,0.693],[24.355,0.711],[29.475,0.699],[33.055,0.608],[35.925,0.717],[41.085,0.696],[47.605,0.7]],"take23D":[[0.285,0.734],[3.765,0.765],[10.125,0.694],[15.995,0.741],[18.845,0.811],[24.495,0.781],[28.985,0.745],[33.075,0.771],[36.495,0.787],[40.605,0.821],[46.285,0.884],[49.675,0.738],[55.235,0.753],[59.065,0.73],[64.105,0.767],[67.925,0.717],[71.675,0.716],[75.405,0.811]],"take23E":[[0.285,0.761],[4.995,0.747],[13.355,0.745],[18.305,0.732],[21.885,0.801],[25.695,0.804]],"take23F":[[0.285,0.733],[6.385,0.766],[13.235,0.792],[17.395,0.769],[22.315,0.783]],"take23N":[[0.285,0.779],[5.025,0.905],[8.655,0.665],[11.965,0.759],[14.905,0.699],[19.315,0.755],[23.855,0.857]],"take23W":[[0.285,0.711],[6.325,0.737],[11.045,0.727],[13.845,0.715],[20.055,0.705],[24.315,0.682]],"voice26":[[0,0.597],[6,0.721],[12,0.786],[20,0.616],[25,0.64],[28,0.76],[34,0.837],[42,1.35],[45,0.963],[52,0.44],[56,0.357],[59,0.445],[64,0.871],[67,0.767],[70,0.475]],"tide":[[0,0.53],[6,0.497],[13,0.666],[18,0.455],[23,0.559],[26,0.594],[30,0.823],[33,0.722],[40,0.701],[43,0.575]],"arkSpeech":[[0.34,0.724],[3.02,0.778],[10.97,0.727],[14.11,0.715],[17.67,0.719],[20.38,0.734],[23.09,0.766],[32.75,0.729],[40.79,0.709],[46.12,0.707],[51.08,0.768],[54.32,0.636],[57.51,0.718],[65.36,0.682],[69.27,0.779],[72.35,0.741],[76.29,0.711],[80.33,0.715],[83.57,0.734],[86.43,0.693],[92.19,0.703],[95.85,0.78],[99.09,0.723],[105.86,0.712],[112.15,0.673],[115.5,0.677],[118.45,0.796],[125.25,0.7],[132.12,0.785],[135.37,0.743],[138.04,0.733],[142.13,0.776],[145.43,0.725],[149.53,0.8],[150.77,0.696],[153.07,0.732],[160.27,0.808],[165.39,0.797],[168.68,0.678],[172.3,0.816],[176.15,0.83],[178.117,0.582],[183.587,0.635],[189.387,0.602],[194.987,0.597],[198.997,0.61],[205.737,0.639],[208.977,0.797],[211.227,0.802],[214.087,0.712],[216.637,0.801],[219.677,0.737],[223.217,0.664],[225.787,0.629],[232.057,0.771],[235.757,0.753],[238.527,0.568],[244.567,0.794],[249.487,0.707],[252.437,0.791],[262.237,0.75],[268.597,0.76],[275.277,0.744],[287.187,0.759],[293.967,0.735],[303.027,0.748],[313.287,0.77],[321.437,0.765],[326.977,0.793],[332.447,0.772]],"vex16":[[0.4,0.705],[4.6,0.693],[7.2,0.647],[10.2,0.603],[12.6,0.718],[15,0.616],[17.8,0.659],[21.8,0.692],[26.75,0.713],[29.35,0.647],[35.2,0.737],[40,0.676],[44,0.642],[47.9,0.696],[51.5,0.659],[55.8,0.7],[59.2,0.703],[62.6,0.708],[65.5,0.711],[68.7,0.65],[73,0.705],[76.3,0.647],[79,0.702],[82.2,0.709],[87,0.624],[89.9,0.701],[93.7,0.7],[97.4,0.707],[102.3,0.7],[104.5,0.714],[106.7,0.69],[109.1,0.698]],"41-media":[[0.4,0.704],[2.9,0.668],[6.8,0.731],[12,0.822],[17.6,0.729],[22.6,0.681],[26.8,0.817],[29.2,0.74],[31.6,0.764],[34.2,0.839],[37,0.645]],"entrance0":[[0,0.735]],"entrance1":[[0,0.627]],"entrance2":[[0,0.618]],"entrance3":[[0,0.608]],"entrance4":[[0,0.535]],"entrance5":[[0,0.57]],"entrance6":[[0,0.614]],"entrance7":[[0,0.77]],"entrance8":[[0,0.741]],"entrance9":[[0,0.721]],"entrance10":[[0,0.825]],"entrance11":[[0,0.656]],"entrance12":[[0,0.845]],"entrance13":[[0,0.549]],"reply0":[[0,0.612]],"reply1":[[0,0.615]],"reply2":[[0,0.681]],"reply3":[[0,0.623]],"reply4":[[0,0.757]],"reply5":[[0,0.665]],"reply6":[[0,0.654]],"reply7":[[0,0.65]],"reply8":[[0,0.612]],"reply9":[[0,0.687]],"reply10":[[0,0.634]],"reply11":[[0,0.731]],"reply12":[[0,0.582]],"reply13":[[0,0.842]],"reply14":[[0,0.602]],"reply15":[[0,0.817]],"cabins31":[[0.29,0.79],[5.99,0.684],[11.09,0.755],[17.69,0.761],[22.14,0.766],[26.89,0.69],[31.49,0.513],[34.99,0.718],[39.89,0.818],[43.54,0.794],[48.29,0.735],[53.39,0.765],[57.39,0.751],[65.79,0.676],[69.69,0.774],[76.59,0.714],[83.14,0.77],[87.09,0.818],[89.34,0.724],[93.59,0.635],[96.34,0.72],[98.54,0.734],[103.09,0.7],[108.24,0.741],[110.89,0.736],[117.74,0.758],[122.74,0.722],[128.34,0.769],[135.34,0.634],[139.24,0.694],[143.39,0.64],[147.14,0.752],[150.89,0.608],[154.14,0.666],[160.69,0.694],[165.19,0.753],[169.19,0.842],[171.79,0.734],[175.54,0.799],[177.99,0.664],[181.29,0.827],[183.74,0.758],[187.24,0.711]]}
+const banks32=new Map([[vex,gains32.vex16],[sen14,gains32['41-media']],[bankT,gains32.tide],[voiceMetal,gains32.voice26],[speech291,gains32.arkSpeech],[cabins31,gains32.cabins31]])
+for(const [id,a] of Object.entries(roleAudio18))banks32.set(a,gains32['voice18'+id])
+for(const [id,a] of Object.entries(audio23))banks32.set(a,gains32['take23'+id])
+partsD.forEach(([,a],i)=>banks32.set(a,gains32['entrance'+i]))
+Array.from(repliesD.values()).forEach(([a],i)=>banks32.set(a,gains32['reply'+i]))
+levels17.set(speech291,'0000000000999999886349997664175113675432110100000000000000000001199539993111166423446311001111000000000000059998349211199985221199843333211197411119938962498652561009999753553245664443321113553455321101100000000000000000003999999776318999411136116851123211111442321100000000000000000005811077864324321000000000000599959999987536642123332000000000000000000079999962129997210100266665432214431000000000000000000019999999999866553177654212222222111000000000000000000003679987215999932441235599732100000000000000026983119997313666653113994122797210599999993211047764211110000000000000000163148995211210000000133834751579776527645344357775322210000000000000000000499992256344999999513443221000000000025999999999922451169921102344211999999725953322542233200000000000000000002699212221100004993234446999632100000000000000000006999779999976249721116998552000111000000000000038711497994111399996424434696431113221110000000000000000000199921111000000000000004999832798877415923923951574696899848965457511199821111110000000000000000000124999999834776410299876765563115974558998765210000000000000000002599986321100000000000000000999975779999974210000000000000000000486597213499999962856986234421116999744899565411199996431111000000000000000000099311139997431110000000002998221499986588455998999964221111000000000000000000029799999721059996621100000000002999436999425599721101331111000000000000000000006999998999997211117899999565567652233322100000000000000000000000971145541189921798753200000399993589999821378849999976631000000000000000000024999998337999357643200000000000599722399741241113899641110000000000000000000000003799996516999999999975332100001344331223211100000000000000000000133278999999988549657899986100699963100011000000000000001999992001169999997420000000000000000279999999896010363000897898994100003665789996255200000167688653100000000000000079999986310000000000001278769701599404776996100247999985321000000000000003678766999993479973237999630001000465336788888653200000000000000029999999410279931563353200000000000219922269956510000000000000000269999017920699910299999930654115544555555554455643311100000000000000014999211099726530000000000000493110089999628722199972798774712981259713844532110000000000000199999997199997675310000000000000037999999755555554320000000000000006761168999999721000000000000000003999921799965100000000000008999998631255764310000000000000049993499995236998998502268993664431121125555842225874100000000000000012622299971289994498401999428932299985576556785321000000000000000002377119980489995169951199997311000000000000000492734914999933210110000000000099689420995339549991038653100016325511998543110000000000000009999984359999963100004882456427866554077558986311000000000000000123499901100002777888866998779988765321100000000000000199502790163001111000000000199991211999999825500899942210061015773100000000000000149899999840105992047986525443105311089862295257642100000000000000029988989997642000000000000007950229999975211043224999995595997532100000000000000014994436311000000000000001377566999810100000039769998421100000000000000239961221000000000009944999636997399312753110000000000000000005667933489985210005999546999999525798335444320000007778899103794132110000000000000199599967997228747995110000000899962948753422300000000189659988996479814455566613431322100000000000000089410599842169624992366104499999632779994544320011100000000000000199179995279124310000000000000000003992792190379999656522210000000000000093227999995310000019309999423997301711166942699942999344223122000000000000011119999996483211111111111111100000000000671999399979929971135532100000000000000000000000000000000000000000000000000001999999199913979961000000000000001696999996321000009999959998777530000000146139999620000000000799939999910000000000000000001188209996100000000000000037996420110000000000599398994211100000000712641199505610224211243121000007999930399721211001100000000000000000004699112221113210000000037999399321100000000000199999511112211000000000000000000069833499977989993008982211100000000000899982201201121100000021129410610111794211111110000000000999511423362101997311100000000000000000069940100000000000099998106941561221765542112200000000000000000000787999998963159967764137643221000000000000002921997318912996678833699654223229878875221000000000000000999459826996545321000000049898422431000000000000000199299982437721100148812359889620751998643212100000000000000396299999543321100000000029435989999863340110273287542111000000000000010000016999741110010001999999673999973000000000000000823699221453100111000000000000000000000000000000000179910121199999959279439515622999999938999721797219974100000000000000000007822678839987367541149501389996105519999415613999825321000000000000000000059925999218943326944628722812256310110000000000000000001899999999679972100000000000000000000000000000000000000000000000000499034991099219999203999999970357124310100000000000000277999999994499982114941999502689944830426997322013611775742899510440285954999852000000000000000000399699998699996421000000001122154895336752000000000000000003229966895940011799503719979996132459985331000000000895067413621787694179981712499881156435714199973107325976548059941473239863200000000000000000000983798264441797566655698437178763100000000000000999407539835537820775237501998651211000000000696248999769911549943447530000000000000008984990139991211392699984110000000000000099114379991010047142339995699845410000000000000002329976797522499998651039300343998778303349986632100069975487696627862000000000000002993499998773089992220379964100169930225874378733999840873699997410000000000000000000001970199832960000199953971315987997799613799975425100000000000000999996100069504967899002699784009997001000000001965499965456994165643233300000000000000066995578876312200089933139992035200000086247419343999842132479955620000000005999327999752000000599841584069546217999512510000000000000059989996640000199249987501339983208599603613499441299820000019749254675657997863587999997200000000000000001499953677751199414465594452999974000000000000000003997055852000000000000001888269999511478799456764100000563432998855995229998333220387458923933167970054111999954200000000000000000898899999123663100000000096139999778775597543322300000012480199200364696035647999401300000000000000059999992892893599501279930067876200000000000499992013991124665674397138798994233210000000000000069923345433200000000068758766326994414414947865443440000000000000005999954431099973269963221000000004993138610399730022200000429996323249997121196389597111798737520000000000000019980059987632200000000069433698699615999522233000000199913325217779798564310000058135986777544100000000000000299239999998653211102621499984221567542354343222100000000000000002699999976543211255565689995422546741159999968664434210000000000000000')
+levels17.set(voiceMetal,'00014311599996630199999999984110000000001695129992000000139992775999791059974289999215410199512693174563110000000000000000000999200000000000079968999643211100000000000134446740282189944821999940112991242100572252079863210000000000000000000000028999664224421121000000000000013411996894100999996413442146436476219992053620166431110000000001399992006418991141344977546453621102553211000000000000000000000001489997366999912744148543322110000000000038689922447514999971019999542000000029999941000000000000000139999720099995218994588875301234333221111000000000000000000147722599469999942100000000000004999964289789997253113322110000000000034635996335246269789749997211000000000000000000000126845898316961212565301000039998553279960014773310000000000000000125523579986999296027999501249972200000000000047812421497012986964985299830000000000000000000001223551011110034866766763235432221111111111000000000000000000236894328546124421664210111100000000012990011259621478721799952522211343221111100000000029953112698244349954886101699521000000000000000000019999959799469998300000000014311994101999999999476699522541000000000000000000000099910199961110000000000003999999699842100000000000000000000099921999200006999959997522000000000699710000899999997337999996159984694993224741100000000000000000000000000059999999983333332103356665433222100000000000000000004992011000278899999999862222242677652110000000000000000000000136784799992001699999999999999999743211100000000000000')
+levels17.set(bankT,'00099999999963219973232223311299338999985210999954312565674111299999995499556533249399978656433976421311001100000000000000002799999997319999993201259962332227924477335999999753210011100000000299999899999739995109731199999962839988964395421149866542100000000000000039999512941993195109983111111000000000482599310951119998210951189215511117632222212100000000000000000799999976554599997992239983127323443222221000000001999643399996332694299644487622111000000000000000002893399999999831299222999999411455322221100000000000000000799931999999995424959993249948721532100198213994999963225752112221100000000000003999410011149854579731124599964333999993101100000000000000002551148999995599995115899998511001386754211013621100175210011100000000018999999821157999821233699972100011310123443221111110010000000000000059999836821259999999869921195211066210001111100000000000000017999510168521531111895311399941111697698999949999833257511002320000000000000')
+banks32.set(war32,mixWar32)
+function record32(name,msg,location,voiced){
+ history23.push({name,msg,location,status:voiced?(voices?'VOICE':'MUTED'):'TEXT'})
+ if(history23.length>80)history23.shift()
+}
+function level32(){
+ if(!playing||playing.paused||reduce)return 0
+ const v=levels17.get(playing)
+ return v?+v[Math.floor(playing.currentTime*20)]||0:4+Math.round(Math.sin(t*17)*3)
+}
+function warShot32(w){
+ const [n,m]=w.lines[w.n].split('|')
+ const other=n==='ATLAS'?'KESH':'ATLAS',right=n==='ATLAS'?1:0
+ const s={born:w.born32,beat:beat32(m),partner:other}
+ c.save();c.translate(38,-1);c.scale(.84,.81)
+ face17(other,1-right,false,s,0)
+ face17(n,right,true,s,level32())
+ c.restore()
+}
+// Portrait-space effects use the unmirrored 276px atlas coordinates.
+// Keep listening beats separate from the speaking actor's amplitude.
+function act32(k,w,h,s,lead,level,blink){
+ if(reduce||k>5&&k!==15)return
+ const age=Math.max(0,t-s.born),a=lead?level/9:0,ink=tones17[k]
+ c.save();c.translate(-w/2,-h);c.scale(w/276,w/276)
+ const pulse=(x,y,r,color)=>{
+  ring(x,y,r+2,color+'48',3);ring(x,y,r,color+'bb',1)
+  rect(x-1,y-1,3,3,'#ffffff')
+ }
+ if(k===0){
+  // Vex's implant spools up in three steps before it sweeps the room.
+  for(let j=0;j<3;j++){
+   let y=70+9*j,r=age*6-j
+   if(r>0)beam(153+j*4,y+7,153+j*4+22*Math.min(1,r),y+7-9*Math.min(1,r),2,lead?'#bbffff':'#409cae')
+  }
+  if(!blink&&lead&&age<1.25){
+   let x=134-62*age,y=121
+   beam(133,y,x,y,1,'#63faff88');rect(x,y-5,1,11,aqua)
+  }
+ }else if(k===1){
+  const x=239,y=107
+  pulse(x,y,8+4*a,gold)
+  for(let j=0;j<6;j++){
+   let u=t*.95+j*Math.PI/3,r=22+5*a
+   let X=x+r*Math.cos(u),Y=y+r*Math.sin(u)
+   beam(X,Y,X+5*Math.cos(u),Y+5*Math.sin(u),2,gold)
+   rect(X-1,Y-1,3,3,'#fffadb')
+  }
+ }else if(k===2){
+  // A constellation closes around the palm when Senna speaks.
+  let x=231,y=158,r=38+4*Math.sin(t*2)-a*6
+  for(let j=0;j<5;j++){
+   let u=t*.52+j*1.257,v=u+2.514,X=x+Math.cos(u)*r,Y=y+Math.sin(u)*r
+   beam(X,Y,x+Math.cos(v)*r,y+Math.sin(v)*r,1,'#f6caff77')
+   rect(X-2,Y-2,4,4,'#fff4ff')
+  }
+  if(!blink)pulse(177,58,6+4*a,ink)
+ }else if(k===3){
+  pulse(181,20,8+a*6,gold)
+  // The visor shutters actually occlude the eyes. Look sideways at the inspector.
+  if(!blink){
+   let shock=s.beat==='alarm'||s.name==='INSPECTOR'
+   let suspicious=s.beat==='ask'||/charged|passenger|city/i.test(s.msg)
+   if(shock||suspicious||s.beat==='quiet'){
+    c.save();c.translate(176,126);c.rotate(.20)
+    c.fillStyle='#040619';c.beginPath();c.ellipse(0,0,45,23,0,0,Math.PI*2);c.fill()
+    for(let j of [-1,1]){
+     let x=j*22
+     rect(x-14,-18,28,36,'#040619')
+     if(shock){
+      ring(x,0,13+a*3,aqua,4,1.15);rect(x-2,-3,6,7,'#fff')
+     }else{
+      let y=suspicious?j*4:5
+      beam(x-10,y-2*j,x+10,y+2*j,7,aqua)
+      beam(x-9,y-2*j,x+9,y+2*j,2,'#fff')
+     }
+    }
+    c.restore()
+   }
+  }
+ }else if(k===4){
+  for(let j=0;j<12;j++){
+   let u=(j*.373+t*.38)%1
+   rect(93+61*Math.cos(j*9+u),189-u*120,2+j%3,2+j%3,ink+(u>.8?'47':'bc'))
+  }
+  if(!blink)pulse(196,106,5+a*5,'#ffad31')
+ }else if(k===5){
+  const u=(Math.sin(t*2.6)+1)*.5
+  if(!blink)beam(164+u*41,86+u*10,171+u*41,88+u*10,4,'#ecffff')
+  pulse(108,26,6+4*a,aqua)
+  for(let j=0;j<4;j++)rect(222+j*5,197+j,3,-4-(j%3+1)*a*4,aqua)
+ }else if(k===15){
+  for(let j=0;j<9;j++){
+   let u=(age*.82+j*.11)%1
+   let x=36+Math.sin(j+u*4)*13,y=205-u*69
+   beam(x,y,x-2,y-5,2,u<.4?gold:'#a0ddff66')
+  }
+ }
+ c.restore()
+}
+function blocking32(s,k,lead,d){
+ if(reduce)return
+ const u=Math.max(0,t-s.born)
+ const beat=(delay,duration)=>Math.sin(Math.PI*Math.min(1,Math.max(0,(u-delay)/duration)))**2
+ let jump=0,tilt=0
+ if(k===3){
+  if(s.beat==='alarm'){
+   jump=13*beat(.04,.45)+8*beat(.72,.6)+13*beat(2.65,.65)
+   tilt=.09*Math.sin(u*17)*Math.min(1,jump/8)
+  }else if(/city|inspector|charged/i.test(s.msg)){
+   tilt=.11*beat(.35,1.95);jump=7*beat(.5,1.6)
+  }
+ }else if(k===5){
+  tilt=(lead?-.028:.045)*beat(.32,1.5)
+  if(!lead&&s.beat==='alarm')jump=-5*beat(.55,1.15)
+ }else if(k===16){
+  tilt=.055*Math.sin(4*u)*Math.exp(-u*.6)
+ }else if(!lead){
+  tilt=(s.beat==='quiet'?-.05:.035)*beat(.42,1.08)
+  jump=-4*beat(.49,.86)
+ }
+ c.translate(0,-jump);c.rotate(d*tilt)
+}
+// The meter is a prop, timed from actual speech when available.
+function meter32(s){
+ const u=reduce?4:playing?Math.max(0,playing.currentTime-(s.cueStart32||0)):t-s.born
+ let p=Math.min(1,Math.max(0,(u-.28)/1.35)),x=240
+ c.save();c.translate(x,32)
+ rect(-47,-1,94,32,'#04091bea');rect(-47,-1,94,1,gold)
+ if(s.index===11){
+  txt('2 CR',0,18,14,gold)
+ }else if(s.index===10){
+  txt('IMPOUNDED',0,18,11,pink)
+ }else{
+  for(let j=0;j<8;j++)rect(-40+j*10,19,10,6,j%2?'#476280':'#213353')
+  let v=-35+70*(s.index===1?p:1)
+  rect(v-9,11,18,6,gold);rect(v-6,7,12,4,gold)
+  for(let j of [-5,5])rect(v+j-2,16,4,4,'#c1faff')
+  piece22(v,6,1,true)
+  if(s.index>4)txt('2 CR',-16,13,10,gold)
+ }
+ c.restore()
+}
+
+const reels32=[
+ ['Illegal Opening',-2,dispute32],
+ ['The Sovereign Tide',7,[...arcs22[7][3],arcs22[7][8],arcs22[7][11][0]]],
+ ['Blue Autumn',3,pair22[5][2]],
+ ['Cold Start',5,opsA25[0].lines],
+ ['Fault Current',2,pair22[3][2]],
+
+ ['Briggs aboard',6,arcs22[6][3]],
+ ['The Last Passenger',0,arcs22[0][3]]
+]
+function screen32(room,lines){
+ if(mode!=='title')return
+ quietNight()
+ preview22=aboard22=true;room22=room
+ talk(lines,exitReel32,true)
+}
+function exitReel32(){
+ silence();shot17=null;auto17=false
+ preview22=aboard22=false;room22=-1
+ title();trim30(1);bridgeOpen31()
+}
+banks32.set(cast33,mix33)
+banks32.set(cast34,mix34)
+banks32.set(cast36,mix36)
+banks32.set(cast37,mix37)
 let last=0
-function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);return}auto30(ms);gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
+function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);return}auto30(ms);gamepad21();humTick28(ms);if(bridge31.open||forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||!playing.paused&&playing.currentTime>=playing.stopAt))silence();let dt=clamp((ms-last)/1000,0,.05);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 if(mode!=='title')c.drawImage(bg,-Math.round(12),-14,536,302)
 if(aboard291())move291(dt)
