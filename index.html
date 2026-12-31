@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33A • Neon Rebirth</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33B • Beyond the Atmosphere</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -422,6 +422,10 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(!document.querySelector('dialog[open]')){
+  if(mode==='coach43'&&(e.repeat||steer43(e.key.toLowerCase()))){e.preventDefault();return}
+  if(mode==='archive43'&&e.key==='Escape'){walk();return}
+ }
  if(aboard291()&&steer291(e))return
  if(mode==='call29'||mode==='ark29'){
   if(!e.repeat){
@@ -518,7 +522,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33A  •  NEON REBIRTH','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33B  •  BEYOND THE ATMOSPHERE','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -545,7 +549,7 @@ return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);return ps}
 function label(p){return names[p[3]]||labels[p[3]]}
-function reset(){annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
+function reset(){car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
@@ -555,11 +559,14 @@ let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
 ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
-function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
+function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(original43()){
+ mode='map';return ui(names[zone]+'   /   SALVAGE MAP','Choose a destination to walk there. Three brass tags open Car Seven at 41,25 in the hangar.',['Back',walk],...areas43.flatMap(([z,a,b,,name],i)=>z===zone?[[name,()=>{walk();navigate(a,b,points[z].find(p=>p[3]==='ark43_'+i))}]]:[]))
+}if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
 function change(z){if(z===1&&indoors33())return leave33();annex33=0;effect(4);if(!z||z===1&&zone>5){let p=points[z].find(q=>q[3]===zone);X=p[0];Y=p[1]+1}else if(z<=5){X=36;Y=50}else{X=10;Y=9}zone=z;face=3;walk();if(z===1)clip7(market7,2.17,3.91);if(!z&&X===19)clip7(market7,13.89,15.95)}
 function interact(){if(mode!=='walk')return
 refresh();if(spot21)return take21(spot21);if(!near)return
 let id=near[3];if(typeof id==='number')return change(id)
+if(String(id).startsWith('ark43_'))return visit43(+id.slice(6))
 if(String(id).startsWith('sx'))return inspect33(id)
 if(zone===1&&String(id).startsWith('fuse33'))return use33(Number(id.slice(-1)))
 if(['school','ira','post','chime','tower'].includes(id))return postStory(id);if(id==="ark"||inArk())return arkStory(id);if(id==='exit')return change(zone>5?1:0)
@@ -601,6 +608,7 @@ else if(focusTarget){let pick=focusTarget;focusTarget=null
  if(pick[3]==='case25'&&near25()===pick[4])return inspect25(pick[4])
  if(pick[3]==='post21'&&dist(here(),pick)<1.65)return take21(pick[4]||{kind:'box',i:index21()})
  if(indoors33()&&pick[3]==='exit'&&dist(pick,here())<=1.65)return leave33()
+ if(String(pick[3]).startsWith('ark43_')&&dist(pick,here())<=1.65)return visit43(+pick[3].slice(6))
  if(String(pick[3]).startsWith('sx')&&dist(pick,here())<=1.65)return inspect33(pick[3]);interact();return}
 let n=Math.hypot(dx,dy),v=Math.min(n,dt*5.7)/(n||1),old=here()
 if(n)face=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3
@@ -685,7 +693,7 @@ rect(-margin16,0,cv.width,270,dark)
 buildings=[];let deco=[],accent=[aqua,pink,gold,aqua,'#de74ff',gold,pink,aqua][zone]
 for(let j=Math.floor(-oy/T)-1;j<=(270-oy)/T+2;j++)for(let i=Math.floor((-margin16-ox)/T)-1;i<=(480+margin16-ox)/T+1;i++){
 let a=ox+i*T,b=oy+j*T,r=random(i,j),k=tile(i,j),u=a-12,v=b-12
-if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);continue}
+if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);if(original43())bulkhead43(a,b,i,j,k,r);continue}
 if(k===9){rect(u,v,24,24,'#11152c');rect(u+2,v+2,20,20,'#202743');rect(u+4,v+6,16,2,accent);if(zone)dungeonH(a,b,i,j,k,r);continue}
 if(zone){ground6(a,b,i,j,k,r);c.globalAlpha=.46;rect(u+1,v+1,23,23,['','#29304e','#39354a','#173948','#35233f','#353249','#46253a','#264457'][zone]);c.globalAlpha=1;rect(u+2,v+2,21,1,'#ffffff1a');if(i===8||i===12)rect(a,v,2,24,accent+'66');dungeonH(a,b,i,j,k,r);if(k===1)deco.push([zone===4?2:10,a,b+12,34]);continue}
 if(k===8){rect(u,v,24,24,'#0d3160');rect(u+2+Math.sin(t+i)*2,v+4+r*15,6+r*10,1,'#2484ad')
@@ -710,18 +718,19 @@ if(zone===1){
  }
 }
 if(zone>=2&&zone<=5)region33(ox,oy)
+if(original43())shadows43(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue
 let w=k>19?62:typeof id==='number'?62:35
-if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
+if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
 if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b-w,15,265);if(b<0||b>325)continue;if(zone===12&&Math.abs(a-240)<44&&y>84&&y<156)y=clamp(b+12,18,264);rect(a-l/2,y-10,l,13,dark);txt(s,a,y,10,near===p?gold:aqua)}
 }
 let a=ox+X*T,b=oy+Y*T
 rect(a-9,b+5,18,4,'#071523aa')
 if(mode==='walk'){streetArt27(ox,oy);marks25();trailKesh25()}
 fieldLead25(a,b+11,zone?43:36)
-if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
+if(original43())cabinLight43();if(pier15())atmos15();if(cathedral())motes13();if(orchard())pollen12();if(metro())cityWeather(ox,oy);if(large()&&!reduce&&!inArk())air6();if(large())radar(mode==="map");if(!zone){rect(386+margin16,5,89,65,dark);mini(389+margin16,8,1.48)}
 if(mode==='map'&&!large()){rect(0,0,480,270,'#070c21fa');mini(50,13,6,true)}
 }
 let mapTiles;function mini(x,y,s,full=false){mapTiles??=Array.from({length:W*H},(_,i)=>tile(i%W,Math.floor(i/W),0));for(let j=0;j<H;j++)for(let i=0;i<W;i++){let k=mapTiles[j*W+i];rect(x+i*s,y+j*s,Math.ceil(s),Math.ceil(s),k===8?'#123567':k===0?'#91a0b6':k===1?'#78529b':'#287072')}
@@ -1087,6 +1096,13 @@ function check14(d){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
  if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
+ if(k==='find43'&&!num(v,4095))fail()
+ if(k==='end43'&&(![1,2].includes(v)||(f.find43&281)!==281))fail()
+ if(k==='echo43'&&(v!==true||!f.end43||!f.verdict))fail()
+ if(['shift43','lung43','channel43','cot43'].includes(k)){
+  const required={shift43:7,lung43:112,channel43:1792,cot43:128}[k]
+  if(v!==true||(f.find43&required)!==required)fail()
+ }
  if(k==='trace33'&&!num(v,15)||k==='paper33'&&!num(v,7)||k==='tapes33'&&!num(v,15)||k==='soup33'&&![1,2].includes(v))fail()
  if(k==='radio33'&&(![1,2].includes(v)||f.tapes33!==15)||k==='fare33'&&(v!==true||f.paper33!==7))fail()
  if(k==='grid33'&&![1,2,3,4].includes(v))fail()
@@ -1674,7 +1690,7 @@ if(k===9){
 rect(u,v,24,24,'#090f24')
 if(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43){if(r>.4)rect(u+r*22,v+random(j,i)*21,1,1,'#d0e4ff');return}
 rect(u+1,v+1,22,22,'#26334c');rect(u+2,v+2,20,2,col)
-if(i%2===0&&j%2===0&&r>.33)buildings.push([zone===9?9:zone===10?5:7,a,b+15,52]);return}
+return}
 let ix=zone===9?8:zone===10?5:4
 icon(ix+(r>.87?1:0),a,b+12,24,floor6)
 rect(u,v,24,24,zone===9?'#14584955':zone===10?'#602f7055':'#12183844')
@@ -1849,7 +1865,7 @@ const public10=()=>flags.verdict==='names', side10=()=>public10()?-1:1
 names.push('The Choir')
 const communal10=[[36,47,52,'return10'],[36,11,54,'cradle10'],[36,27,54,'lock10'],[36,38,52,'hatch10']]
 points.push(communal10)
-const route10=()=>[...communal10,[36+side10()*18,40,52,'relay10'],[36+side10()*21,18,54,'trace10'],[36+side10()*10,30,52,'locker10']]
+const route10=()=>[...communal10,...(flags.end43?[[36+side10()*19,33,153,'shadow43']]:[]),[36+side10()*18,40,52,'relay10'],[36+side10()*21,18,54,'trace10'],[36+side10()*10,30,52,'locker10']]
 Object.assign(labels,{return10:'Lounge',cradle10:'Twin signals',lock10:'Seal',hatch10:'Service lift',relay10:'Anchor',trace10:'Playback',locker10:'Lost property'})
 function shortcut10(){return public10()?flags.orra:flags.senn}
 function guide10(){
@@ -1884,11 +1900,11 @@ function floor10(x,y,i,j,k,r){
  if(j===41&&(i-36)*side10()>0)rect(a,b+10,24,2,h)
 }
 function preview10(){
- mode='preview';ui('CHAPTER II  /  QUICK START','A separate save slot. Level 4. Choose a ledger outcome to skip to Deck 12, or start at the distress call.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
+ mode='preview';ui('CHAPTER II  /  QUICK START','Level 4 • separate save. Derelict Ark begins at Hangar 12. Broadcast and Go dark skip to the Choir.', ['Broadcast',()=>seed10(true)],['Go dark',()=>seed10(false)],['Resume preview',saved10()?()=>loadGame(true):null],['Back',title],['Bay 13 SOS',()=>{
  start();xp=315;kit=5;credits=760
  Object.assign(flags,{preview10:true,rescued:true,boarded:true,atlas:true,kesh:true,senn:true,orra:true})
  begin9()
- }])}
+ }],['Derelict Ark',()=>{if(saved10()){mode='preview';return ui('DERELICT ARK','A fresh start replaces the Chapter II autosave. The main campaign stays separate.',['Start fresh',preview43],['Resume',()=>loadGame(true)],['Back',preview10])}preview43()}])}
 function saved10(){return !!newest14(1)}
 function seed10(pub){
  start();xp=315;kit=5;credits=760;boost=pub?3:0
@@ -1901,7 +1917,7 @@ function enter10(){
  talk(lines,()=>{flags.visited10=true;dock(12,36,45)})}
 function board10(){silence();
  mode='choir';ui('DECK 12  /  THE CHOIR',public10()?'A family has lit the west gallery for you. Their voices carry through the walls.':'No names on file. The service gallery to the east is running on battery power.', ['Enter deck',enter10],['Back',walk])}
-function deck10(id){
+function deck10(id){if(id==='shadow43')return echo43();
  let pub=public10(),say10=(...lines)=>talk(lines,walk)
  if(id==='return10')return dock(11,10,8)
  if(id==='locker10'){
@@ -5483,6 +5499,12 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
+ if(!modal&&mode==='coach43'){
+  if(nav&&!held21[20])step43(dx?dx>0?1:3:dy>0?2:0)
+  else if(edge(0))bell43()
+  else if(edge(1))walk()
+  held21=down;held21[20]=!!nav;return
+ }
  if(!modal&&mode==='crown27'&&op27.page==='floor'&&nav&&!held21[20])step27(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='hive25'&&hiveK25.page==='walk'&&nav&&!held21[20])stepK25(dx?dx>0?1:3:dy>0?2:0)
  else if(!modal&&mode==='siege25'&&siege25.page==='field'&&nav&&!held21[20])driveA25(dx?dx>0?1:3:dy>0?2:0)
@@ -12269,6 +12291,7 @@ function paint31(page){
   if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
+  if(zone>=8&&zone<=12||flags.find43)journal43(card)
   if(zone<8||flags.paper33||flags.soup33||flags.tapes33)journalCards33(card)
   if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
   card(f.title,closed25(ch)?outcome25(closed25(ch)):f.brief+'   '+f.sites.map(([x,y,n],j)=>(study25()>>j&1?'◆ ':'◇ ')+n+' '+x+', '+y).join('  •  '),closed25(ch)?'CLOSED':names[f.z])
@@ -13024,6 +13047,332 @@ function trace33(i){
   navigate(q[0],q[1],q)
  }])
 }
+// Beyond the Atmosphere. The Ark can be investigated before and after the bridge rescue.
+labels.shadow43='Shadow'
+const decks43=stage30(new Image(),'assets/decks43.webp')
+const relics43=stage30(new Image(),'assets/hollow43.webp')
+const areas43=[
+ [8,30,44,0,'Suit 17','The suit is zipped up. A wet handprint appears inside the visor. Then a second, smaller one. A union card reads N. Vale, night welder.'],
+ [8,54,42,1,'Triage','All the straps were buckled under the mattress. The patient asked to be strapped to the underside. “It checks the beds from above.”'],
+ [8,17,15,3,'Punch clock','The night welder clocked out thirty years ago. Her suit has clocked in every night since. The register wants a trade, a shift and a locker number.'],
+ [8,41,25,4,'Car Seven','A brass tram door welded into a pressure hull. The track ends in open space. The departure board says SABLE. There is no arrival board.'],
+ [9,49,39,2,'Glass lung','A lung-shaped orchid inhales when you exhale. Inside its glass, a nurse has scratched “Draw the air out BEFORE you open the water.”'],
+ [9,15,35,5,'Lullaby','A stuffed bear plays three notes of a tune Vex knows. A fourth note answers from the soil. “No music until the roots are wet.”'],
+ [9,33,13,2,'Incubator','A forest in a bottle. Its label reads LUNG REPLACEMENT, ONE CITY. Kesh has been keeping it dormant by breathing very slowly.'],
+ [9,59,27,1,'Empty cot','The paper sheet rises and falls. The monitor registers a pulse only when you look away. A green tag is caught between the rails.'],
+ [10,16,37,3,'Flight spool','A camera points through the observation glass. One hand clings to the outside. Every time the frame advances, one finger grows another joint.'],
+ [10,56,37,0,'Vacuum lock','The pressure log shows someone knocking from vacuum. The inner door never opened. The knocking is now coming from the crew lockers.'],
+ [10,36,10,3,'Dead channel','One call from Car Seven never ended. The crew tried to jam it. The caller simply began speaking in the gaps between their words.'],
+ [10,58,18,5,'Lost property','A yellow cab key, warm from somebody’s pocket. Your cab is downstairs. The other key is in your hand.']
+]
+areas43.forEach(([z,a,b,k,name],i)=>{
+ const id='ark43_'+i
+ labels[id]=name;points[z].push([a,b,150+k,id])
+})
+const seen43=i=>!!(flags.find43&1<<i)
+const ready43=()=>[0,4,8].every(seen43)
+const original43=()=>zone>=8&&zone<=10
+const shade43=['#ff9955','#6bffd0','#c59aff','#ff636c']
+let view43=0,entered43=0,car43=null,nextSound43=0
+function preview43(){
+ start();silence();shot17=null;xp=315;kit=5;credits=760
+ Object.assign(flags,{preview10:true,chapter2:true,boarded:true,senn:true,orra:true})
+ dock(8,36,46)
+}
+function noise43(kind){
+ if(!fx||!context())return
+ if(kind===1){for(let j=0;j<3;j++)swoop(166,49,.16,.083,[0,.24,.73][j],'triangle');return}
+ if(kind===2){air(290,2700,.65,.105);swoop(96,28,1.2,.08);return}
+ if(kind===3){swoop(780,142,.27,.034);air(1700,180,.44,.045);return}
+ air(440,110,.78,.065);swoop(57,36,1.7,.052)
+}
+function journal43(card){
+ const list=ids=>ids.map(i=>(seen43(i)?'◆ ':'◇ ')+areas43[i][4]+' '+areas43[i][1]+','+areas43[i][2]).join('  /  ')
+ card('Punch Out',list([0,1,2]),flags.shift43?'OFF DUTY':'HANGAR 12')
+ card('One City of Air',list([4,5,6,7]),flags.lung43?'BLOOMING':'SEED VAULT')
+ card('Dead Air',list([8,9,10,11]),flags.channel43?'LINE CUT':'COMMAND SPIRE')
+ card('The Extra Passenger',flags.end43?['','The passenger has a seat.','The door has been welded shut.'][flags.end43]:list([0,4,8])+' → Car Seven 41,25 in Hangar 12. Find the three brass tags.',flags.end43?'CLOSED':'CAR SEVEN')
+ if(flags.end43&&flags.verdict)card('After the last stop','Read the return signal at the Choir’s shadow receiver, '+(36+side10()*19)+', 33.',flags.echo43?'RECEIVED':'THE CHOIR')
+}
+function scene43(title,msg,...opts){
+ mode='archive43';entered43=t;path=[];focusTarget=null
+ ui(title,msg,...opts,['Return',walk])
+}
+function payout43(key,cr,supplies,cover){
+ if(flags[key])return
+ flags[key]=true;credits+=cr;kit+=supplies;ward+=cover;checkpoint14(true)
+}
+function visit43(i){
+ const [z,,,k,name,desc]=areas43[i]
+ if(z!==zone)return
+ view43=i===3?3:z-8
+ const fresh=!seen43(i)
+ flags.find43=(flags.find43||0)|1<<i
+ if(fresh){checkpoint14(true);noise43(i%3)}
+ let extra='',opts=[]
+ const need=(a,b)=>[a,b].filter(j=>!seen43(j)).map(j=>areas43[j][4]+' '+areas43[j][1]+','+areas43[j][2]).join('  /  ')
+ if([0,4,8].includes(i))extra=' Brass tag '+['I','II','III'][i/4]+' • Car Seven, Hangar 41,25.'
+ if(i===0&&flags.shift43)return scene43('SUIT 17','Both handprints are gone. The suit has folded itself neatly over the back of a chair.')
+ if(i===1)extra=' Locker 17. Trade badge in the west bay.'
+ if(i===2){
+  if(flags.shift43)return scene43('PUNCH OUT','For the first time in thirty years the night rota has an empty line.')
+  if(need(0,1))extra=' Check '+need(0,1)+'.'
+  else opts=[['Clock out',()=>code43(0)]]
+ }
+ if(i===3){
+  if(flags.end43)return ending43()
+  extra=ready43()?' Three tags fit the lock.': ' Tags at Suit 17, Glass lung and Flight spool.'
+  if(ready43())opts=[['Open carriage',startCar43]]
+ }
+ if(i===6){
+  if(flags.lung43)return scene43('ONE CITY OF AIR','The first leaf grew a fingerprint. The second grew the same print. The third grew yours.')
+  if(need(4,5))extra=' Check '+need(4,5)+'.'
+  else opts=[['Wake the lung',()=>code43(1)]]
+ }
+ if(i===7&&!flags.cot43)opts=[['Turn away',()=>{payout43('cot43',0,1,0);noise43(1);scene43('UNDER THE SHEET','The bed is empty. Your hand is holding a sealed medkit. You do not remember reaching for it. +1 kit.')}]]
+ if(i===9)extra=' The genuine call began BEFORE decompression.'
+ if(i===10){
+  if(flags.channel43)return scene43('DEAD AIR','A steady carrier. Under it, the sound of somebody quietly counting your footsteps.')
+  if(need(8,9))extra=' Check '+need(8,9)+'.'
+  else opts=[['Compare calls',()=>code43(2)]]
+ }
+ if(i===11&&flags.fare33)return scene43('PAID IN ADVANCE','The stamp on the spare key matches the transfer your mother bought in Sable. On the other side somebody has written “Don’t let it learn the route.”')
+ scene43(names[z].toUpperCase()+'   /   '+name,desc+extra,...opts)
+}
+const tasks43=[
+ ['PUNCH OUT','Match Vale’s record. She worked nights. Check her trade and locker.',
+ ['Welder · day · 17','Welder · night · 17','Welder · night · 71'],[1],'shift43',125,2,0,'The roof jack drops a fraction. A woman’s voice sighs through the steel. “Tell my boy I’m coming.”'],
+ ['ONE CITY OF AIR','Remove the air before water. The song comes after rain.',
+ ['Water','Song','Vent'],[2,0,1],'lung43',100,0,190,'The walls stop panting. Somewhere in Sable a thousand people take a deep breath at once.'],
+ ['DEAD AIR','Hull breach at 03.12. The first distress call came through the glass before the breach. Cut the imitation.',
+ ['03.14 • inside','03.09 • outside'],[0],'channel43',160,1,0,'You cut the interior microphone. The hand outside the glass waves goodbye. Your reflection waves back.']
+]
+function code43(i,n=0){
+ const [title,hint,choices,key,flag,cr,kits,mist,story]=tasks43[i]
+ if(flags[flag])return walk()
+ scene43(title+'   /   '+(n+1)+' OF '+key.length,hint,...choices.map((s,j)=>[s,()=>{
+  if(flags[flag])return walk()
+  if(key[n]!==j){
+   noise43(2)
+   return scene43(title,['The clock prints your name instead. Shift length 262,800 hours.','The bottle fogs. A small mouth opens on the wrong side of the glass.','The reply is in your own voice. It gives the date of your death.'][i],['Try again',()=>code43(i)])
+  }
+  noise43(3)
+  if(n+1<key.length)return code43(i,n+1)
+  payout43(flag,cr,kits,mist)
+  scene43(title+'   /   COMPLETE',story+' +'+cr+' CR'+(kits?' and '+kits+' kits.':' and '+mist+' steps of Mist.'))
+ }]))
+}
+function ending43(){
+ view43=3
+ scene43('THE EXTRA PASSENGER   /   '+(flags.end43===1?'AISLE SEAT':'SEALED'),flags.end43===1?'The seat folds under an invisible weight. The ticket reads VEX, AGE SIX. On the back, in your mother’s handwriting, “One of you had to stay.”':'The automatic welder seals the seam. From the far side comes the sound of a little girl practising your laugh. She gets it right on the third try.')
+}
+function echo43(){
+ view43=3
+ const paid=!!flags.echo43;if(!paid)payout43('echo43',90,0,0)
+ scene43(paid?'THE CHOIR  /  REPLAY':'THE CHOIR  /  RECEIPT • 90 CR',(public10()?'The families hear it too. ':'Your private feed opens by itself. ')+(flags.end43===1?'A child asks whether the woman driving the cab will recognise her when she grows up.':'The welder calls from inside the carriage. She wants to know who sealed the door.'))
+}
+// The porter takes one step every second footfall, following the last sound.
+// Routing both actors on the same grid keeps seats solid and the steps deterministic.
+const coach43=['###############','#..A...#...B..#','#.###..#..###.#','#...L.....L...#','#.###..#..###.#','#.............#','#######X#######']
+const vectors43=[[0,-1],[1,0],[0,1],[-1,0]]
+function startCar43(){
+ if(!ready43()||!seen43(3)||flags.end43)return walk()
+ car43={x:6,y:5,hx:8,hy:1,step:0,bells:2,power:0,lure:0}
+ mode='coach43';noise43(0);tell43('Trip A and B, then reach X. The porter moves every second step. Ring to lure it here for five steps. Leave resets this chase.')
+}
+function tell43(msg){
+ ui('CAR SEVEN  /  '+(car43.power&1?'◆':'◇')+' A    '+(car43.power&2?'◆':'◇')+' B   /   BELLS '+car43.bells,msg,
+ ['North',()=>step43(0)],['East',()=>step43(1)],['South',()=>step43(2)],['West',()=>step43(3)],['Ring',bell43],['Leave',walk])
+}
+function bell43(){
+ const s=car43
+ if(mode!=='coach43'||!s.bells)return
+ s.bells--;s.lure=5;s.lx=s.x;s.ly=s.y
+ if(fx&&context()){swoop(830,800,.65,.05);swoop(1220,1210,.72,.03)}
+ tell43('The bell will hold its attention here for five footsteps. Move away.')
+}
+function chase43(s){
+ const queue=[[s.hx,s.hy]],visited=new Set()
+ const a=s.lure?s.lx:s.x,b=s.lure?s.ly:s.y
+ for(let n=0;n<queue.length;n++){
+  const [x,y,first]=queue[n],k=x+16*y
+  if(visited.has(k))continue
+  visited.add(k)
+  if(x===a&&y===b){if(first)[s.hx,s.hy]=first;return}
+  for(const [dx,dy] of vectors43){
+   const u=x+dx,v=y+dy
+   if(coach43[v]?.[u]&&coach43[v][u]!=='#')queue.push([u,v,first||[u,v]])
+  }
+ }
+}
+function step43(d){
+ if(mode!=='coach43')return
+ const s=car43,[dx,dy]=vectors43[d],x=s.x+dx,y=s.y+dy,k=coach43[y]?.[x]
+ if(!k||k==='#')return
+ if(k==='X'&&s.power!==3)return tell43('Two locks. Find A and B in the front row.')
+ s.x=x;s.y=y;s.step++
+ const hit=()=>s.x===s.hx&&s.y===s.hy
+ if(!hit()&&s.step%2===0)chase43(s)
+ if(s.lure)s.lure--
+ if(hit()){
+  noise43(2);view43=3
+  return scene43('TICKET INSPECTION','It puts two fingers into the air just above your head and pulls out a memory. You can no longer picture the front door of your childhood home.',['Retry',startCar43])
+ }
+ if(k==='X'){
+  view43=3;noise43(1)
+  return scene43('ONE SEAT LEFT','The porter is empty. Something small inside its helmet asks to ride home. It knows what your mother called you before you had a name.',...['Offer a seat • Mist','Seal the car • Kits'].map((v,j)=>[v,()=>{
+   if(!flags.end43){flags.end43=j+1;credits+=240;if(j)kit+=3;else ward+=200;checkpoint14(true)}
+   ending43()
+  }]))
+ }
+ let msg='Both breakers are in the front row. The red figure follows your footsteps.'
+ if(k==='A'||k==='B'){
+  s.power|=k==='A'?1:2;noise43(3);msg='Power restored. The seat beside you is warm.'
+ }else if(k==='L')msg='A brass bell is screwed to the floor. Your two portable chimes work anywhere.'
+ if(s.power===3)msg='The exit is open at X. Get back to the south aisle.'
+ if(Math.hypot(x-s.hx,y-s.hy)<=2)noise43(1)
+ tell43(msg)
+}
+function steer43(k){
+ if(mode!=='coach43')return false
+ const d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
+ if(d>=0)step43(d%4)
+ else if(k===' '||k==='e')bell43()
+ else if(k==='escape')walk()
+ else return false
+ return true
+}
+function prop43(k,x,y,h){
+ const w=h*.75
+ c.drawImage(relics43,k%4*384+2,Math.floor(k/4)*512+2,380,508,Math.round(x-w/2),Math.round(y-h),Math.round(w),h)
+}
+function coachArt43(){
+ const s=car43
+ rect(-margin16,0,cv.width,270,dark)
+ panel33(decks43,3,-margin16,0,cv.width,270)
+ rect(-margin16,0,cv.width,270,'#070918ac')
+ rect(21,31,438,208,'#030615')
+ for(let j=0;j<7;j++)for(let i=0;i<15;i++){
+  const x=37+i*29,y=47+j*29,k=coach43[j][i]
+  if(k==='#'){
+   rect(x-13,y-12,26,24,'#401b34');rect(x-11,y-10,22,17,'#65253a')
+   rect(x-10,y-9,20,2,'#ad565a');rect(x-12,y+6,24,3,'#260f24')
+  }else{
+   rect(x-14,y-14,28,28,'#192339');rect(x-11,y+10,22,1,'#385066')
+   if(k!=='.')txt(k==='L'?'♪':k,x,y+5,16,(k==='A'&&s.power&1||k==='B'&&s.power&2||k==='X'&&s.power===3)?aqua:gold)
+  }
+ }
+ if(s.lure)ring(37+s.lx*29,47+s.ly*29,12,aqua,2)
+ const hx=37+s.hx*29,hy=47+s.hy*29
+ glowC(hx,hy,35,pink,.65);prop43(6+(reduce?0:s.step%2),hx,hy+15,49)
+ ring(37+s.x*29,47+s.y*29,13,aqua,2)
+ fieldLead25(37+s.x*29,60+s.y*29,34)
+ txt('CAR 07   /   '+(s.step%2?'PORTER MOVES NEXT':'PORTER LISTENS')+'   /   '+(s.lure?'LURE '+s.lure:'BELLS '+s.bells),240,20,12,s.step%2?pink:aqua)
+ txt('ARROWS / WASD   •   E RING   •   ESC LEAVE',240,258,11,gold)
+}
+function archiveArt43(){
+ const u=reduce?0:t-entered43,col=shade43[view43]
+ rect(-margin16,0,cv.width,270,dark)
+ panel33(decks43,view43,-margin16,0,cv.width,270)
+ if(!reduce)for(let j=0;j<38;j++){
+  const x=(j*143+u*10)%cv.width-margin16,y=(j*87+u*8)%270
+  rect(x,y,1,2,col+'87')
+ }
+ if(view43===3&&$('b').textContent==='TICKET INSPECTION'){
+  const f=reduce?1:Math.min(1,u*1.7)
+  rect(-margin16,0,cv.width,270,'#06031599')
+  prop43(7,240,274,90+185*f)
+ }
+ rect(-margin16,0,cv.width,270,'#04031222')
+ rect(-margin16,0,cv.width,22,'#06091be8')
+ txt(['PEREGRINE  •  BAY 12','PEREGRINE  •  SEED VAULT','PEREGRINE  •  SPACEDOCK CAMERA','SERVICE LINE  •  07'][view43],240,15,11,col)
+ rect(-margin16,249,cv.width,21,'#06091be8')
+ txt('CABIN PRESSURE   /   '+(view43===2?'ZERO     •     AUDIO DETECTED':'NORMAL     •     OCCUPANCY +1'),240,263,10,'#fff0cf')
+}
+function shadows43(ox,oy){
+ const i=zone-8,col=shade43[i],u=reduce?0:t
+ for(let j=0;j<28;j++){
+  const a=10+(j*17)%52,b=12+j*13%35,x=ox+a*24,y=oy+b*24
+  if(x< -60-margin16||x>540+margin16||y<0||y>340)continue
+  if(tile(a,b)!==9||!i&&(a%2===0||tile(a,b+1)!==9))continue
+  if(!i)rect(x-1,y-74,2,35,'#738598')
+  prop43(i===1?2:i===2?3:1,x,y+8,49)
+ }
+ for(const [z,a,b,k] of areas43){
+  if(z!==zone)continue
+  const x=ox+a*T,y=oy+b*T
+  if(x< -60-margin16||x>540+margin16||y<0||y>333)continue
+  glowC(x,y-8,51,col,.21+.05*Math.sin(u*2))
+  if(i===1)for(let h=0;h<8;h++)rect(x+Math.sin(h+u)*21,y-(h*13+u*8)%54,2,2,aqua)
+ }
+ if(mode!=='walk')return
+ if(!reduce&&walking&&t>nextSound43){noise43(i===2?1:0);nextSound43=t+12}
+ // The suit at the edge of the lamp follows only while no one is looking.
+ if(flags.find43&&!flags.end43&&Math.abs(Y-30)<3.5){
+  const x=face===2?91:389
+  c.save();c.globalAlpha=.46;prop43(6+i%2,x,140,74);c.restore()
+ }
+}
+function cabinLight43(){
+ if(mode!=='walk')return
+ const g=c.createRadialGradient(240,135,66,240,135,277+margin16)
+ g.addColorStop(0,'#05081a00');g.addColorStop(.65,'#07081a33');g.addColorStop(1,'#030311aa')
+ c.fillStyle=g;c.fillRect(-margin16,0,cv.width,270)
+ const col=shade43[zone-8]
+ rect(151,245,178,18,'#030718df')
+ txt('CAR 7   '+[0,4,8].map(i=>seen43(i)?'◆':'◇').join(' ')+'   '+(flags.end43?'CLOSED':ready43()?'41,25':'TAGS'),240,258,11,col)
+}
+// Illuminated bulkheads, viewports and pressure lines follow the collision grid.
+function bulkhead43(x,y,i,j,k,r){
+ const deck=zone-8,tick=reduce?0:t,col=shade43[deck],l=x-12,v=y-12
+ if(k===9){
+  if(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43)return
+  if(deck===2){
+   rect(l,v,24,24,'#050c21')
+   rect(l+r*19,v+random(j,i)*21,1,1,'#ffffff')
+   rect(l,v+15,24,8,'#4a3867')
+   rect(l,v+14,24,2,'#ffafb3')
+   rect(l,v,2,24,'#8076a2')
+   if(j%3===0)rect(l,v,24,3,'#181d36')
+  }else if(deck===1){
+   rect(l,v,24,24,'#061c23cc')
+   for(let n=0;n<3;n++){
+    const a=x-8+n*7,b=y+Math.sin(i+j+n+tick)*3
+    rect(a,b-6,2,15,'#337365');rect(a-2,b-6,6,7,'#399982')
+    rect(a,b-5,2,3,'#9effc6')
+   }
+  }else{
+   rect(l,v,24,24,'#16111ecc')
+   rect(l,v,24,3,'#655062');rect(l,v+3,24,2,'#120d18')
+   for(let m=0;m<3;m++)rect(l+2+m*8,v+5,2,17,'#473343')
+   if(!reduce&&r>.94)rect(l+3,v+5,13,2,col)
+  }
+  if(tile(i,j+1)!==9){
+   rect(l,v+19,24,5,'#141328');rect(l,v+19,24,1,col)
+   if(i%2===0){
+    if(deck===0)rect(x-1,y-57,2,31,'#908382')
+    prop43(deck===0?0:deck===1?2:3,x,y+8,deck===2?35:51)
+   }
+  }
+  return
+ }
+ rect(l,v,24,24,['#140c1c60','#04232a68','#17093169'][deck])
+ if(i===34||i===38){
+  const off=i===34?0:20
+  rect(l+off,v,4,24,'#070818')
+  rect(l+off+1,v+1,2,18,col+'88')
+  if(!reduce)rect(l+off,v+(24-(tick*11)%24),4,2,col)
+ }
+ if(j%10===0&&i%3!==0){
+  rect(l,v+17,24,4,'#080b18')
+  for(let m=0;m<3;m++)rect(l+8*m,v+18,4,2,col+'cc')
+ }
+ if(deck===1&&r>.78)for(let m=0;m<7;m++)rect(x+5*Math.sin(i+m*.6),v+3*m,3,4,'#49ab8a77')
+ if(deck===0&&i===36&&j%10===5&&Math.hypot(i-X,j-Y)>2){
+  rect(x-35,y-8,70,17,'#080a19cc')
+  txt('BAY  12',x,y+4,12,gold)
+ }
+}
 // Speaker-specific punctuation matching. Never borrow another character's performance.
 const clean32=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 const aliases32=new Map()
@@ -13282,7 +13631,7 @@ else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMW
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   08',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
 else if(mode==='memory')opening15();else if(mode==='cathedral')naveArt13();else if(mode==='orch')vista12();else if(mode==='transit')grid11();else if(mode==='glass')c.drawImage(cityBG,0,0,480,270);else if(mode==='choir'||mode==='preview')art10();else if(mode==='approach')c.drawImage(ark,0,0,480,270);else if(mode==='title')titleArt();else if(mode==='gallery')galleryArt();else if(mode==='end'){rect(0,0,480,270,'#06062444');psi(3,128,239,121);sprite(2,350,243,134);sprite(1,203,230,88);sprite(0,262,257,143);txt('GHOST CIRCUIT',240,76,50,pink);txt('GHOST CIRCUIT',238,73,50,'#ecffff');rect(137,84,206,18,dark);txt('T H E   L A S T   F A R E',240,97,11,aqua)}
-else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
+else if(mode==='coach43')coachArt43();else if(mode==='archive43')archiveArt43();else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
 dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
 if(aboard291()&&t<until14){rect(130,24,220,16,dark);txt(toast14,240,35,10,aqua)}
 if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
