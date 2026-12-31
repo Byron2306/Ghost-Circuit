@@ -52,6 +52,7 @@ function check14(d){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
  if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
+ if(k==='grid33'&&![1,2,3,4].includes(v))fail()
  if(!valid27(k,v))fail()
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()

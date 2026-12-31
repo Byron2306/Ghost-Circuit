@@ -151,6 +151,7 @@ function paint31(page){
   if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
+  if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
   card(f.title,closed25(ch)?outcome25(closed25(ch)):f.brief+'   '+f.sites.map(([x,y,n],j)=>(study25()>>j&1?'◆ ':'◇ ')+n+' '+x+', '+y).join('  •  '),closed25(ch)?'CLOSED':names[f.z])
   card('Night Post',mail21.map((r,j)=>(read21(j)?'◆ ':'◇ ')+r[5]).join('   '),total21()+' / 6')
   card('Weapon awakenings',dossiers24.map((r,j)=>(awakeH(j)?'◆ ':'◇ ')+r[0]).join('   '),dossiers24.filter((_,j)=>awakeH(j)).length+' / '+dossiers24.length)

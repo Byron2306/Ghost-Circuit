@@ -1,4 +1,8 @@
-# Ghost Circuit • Phase I • Director’s Cut R32C + R32D
+# Ghost Circuit • R33A Neon Rebirth
+
+Begin The Light Tax at the Sable City meter (39,48). Follow the elevations in Command Deck → Quests. Use Bit’s scan to identify the clinic circuit. Six new Vex lines play during this job. See qa/coverage41.json for the current dialogue audit.
+
+## Phase I • Director’s Cut R32C + R32D
 
 R32C + D adds 259 optional ship readings for logs, transcripts, nine Glass Meridian jobs and changing puzzle hints, and remasters 247 legacy cues. Use Mix to switch the reader off. Bay 13 now stages both participants, with Replay available. Try A Cup for Nobody, The Fourth Beat and Soft Landing in Simulations. The original cast remains audible wherever available. Several NPCs share the ship narrator. Earlier takes can still differ in timbre. See qa/coverage39.json for subtitle-only lines and dynamic prefixes outside the literal dialogue audit.
 
@@ -40,7 +44,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R32CD-Performance-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33A-Neon-Rebirth-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

@@ -29,6 +29,7 @@ for(let i of [2,6,14,18])icon(props[0],ox+i*T,65,zone===1?83:59)
 rect(157,4,142,18,dark);txt(names[zone].toUpperCase(),228,17,11,accent)
 for(let h=0;h<30;h++)rect((h*137)%480,(h*31+270-t*9%270)%270,1,2,accent+'99')
 rect(206,252,44,18,dark);txt('▼ OUT',228,264,10,gold)}
+if(zone===1)street33(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue

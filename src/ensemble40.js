@@ -11,3 +11,8 @@ function register40(bank,rows,gains,levels){
   cueIndex18.set(k,[bank,a,b])
  }
 }
+function registerNeon33(bank,rows,gains,levels){
+ masters38.set(bank,gains)
+ levels17.set(bank,levels)
+ for(const [name,msg,a,b] of rows)cueIndex18.set(key18(name,msg),[bank,a,b])
+}
