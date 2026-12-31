@@ -55,11 +55,11 @@ function live21(dt){
 }
 const peopleSheet22=new Image,feet22=[]
 peopleSheet22.pending16='{{assets/street22.webp}}'
-function slice22(){
+function slice22(src=peopleSheet22){
  for(let i=0;i<16;i++){
   let s=document.createElement('canvas');s.width=s.height=128
   let g=s.getContext('2d');g.imageSmoothingQuality='high'
-  g.drawImage(peopleSheet22,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
+  g.drawImage(src,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
   let im=g.getImageData(0,0,128,128),d=im.data,b=0
   for(let j=0;j<d.length;j+=4){
    let m=Math.max(d[j],d[j+2])
