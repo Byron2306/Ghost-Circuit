@@ -154,6 +154,7 @@ function paint31(page){
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
   if(metro()||flags.notes44)cards44(card)
+  if(pier15()||flags.sync47)notes47(card)
   if(cathedral()||flags.lamps46)journal46(card)
   if(orchard()||flags.reels45||flags.young45)log45(card)
   if(zone>=8&&zone<=12||flags.find43)journal43(card)

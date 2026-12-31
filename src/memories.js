@@ -84,6 +84,8 @@ function approach15(){
 }
 function say15(...v){talk(v,walk)}
 function use15(id){
+ if(id==='stray')return find47()
+ if(id==='booth')return room47()
  let i=room15(),f=flags
  if(id==='out')return go13(0)
  if(id==='back')return jump15(0)
@@ -186,7 +188,7 @@ function powers15(p){
  let q=mission.startsWith('mind')&&foes[1].hp?foes[1]:enemy
  return [['Anchor −1',p.mp?()=>{
  choose(q);p.mp--;q.guard=false;q.mark=true;if(!q.cut20&&!q.recoverB)q.g=Math.max(0,q.g-32);if(q.kind?.id>=80)q.anchored=true
- speak14(9);act(q,42+boost,'ANCHOR')
+ speak14(9);act(q,42+boost+(pair47(0)?18:0),'ANCHOR')
  }:null]]
 }
 function attack15(p,q,d){
@@ -206,6 +208,7 @@ function split15(){
  talk(['THE PROMISE|Back in eleven minutes. Back in eleven minutes. Back in eleven minutes.','OTHER SENNA|It’s wearing my face. Please don’t let it use my voice.',S15(9),'SECOND SHIFT|The attendants return. Anchor the Promise to stop it healing.'],()=>{silence();mode='battle';choose(keep.hp?keep:p);ui('SECOND SHIFT','The clock runs faster.')})
 }
 function battleHud15(){
+ if(mission==='mindFare'&&foes[1].hp){let p=foes[1];if(p.last47&&!p.anchored&&(foes[0].hp||foes[2].hp)){rect(98,69,125,14,dark);txt('REWIND '+p.last47+' HP',160,79,10,pink)}}
  if(!mission.startsWith('mind')||!foes[1].hp)return
  let p=foes[1];rect(91,52,167,16,dark);txt(p.anchored?'◆ ANCHORED':p.kind.skill+(p.count%2?' NEXT':' IN 2'),174,64,10,p.anchored?aqua:gold)
  if(anim?.name==='ANCHOR'&&!reduce){let q=anim.q,r=(t-anim.time)/anim.len;for(let j=0;j<3;j++)ring(q.x,q.y-44,Math.max(1,55*(1-r)+j*5),hue15(),1)}

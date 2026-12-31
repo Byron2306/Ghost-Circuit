@@ -1,4 +1,16 @@
-# Ghost Circuit • R33E The Machine Cathedral
+# Ghost Circuit • R33F The War of Memories
+
+Select Chapter VI, choose Orra’s outcome and Answer. On Platform Zero use Map → Underpass. Each of the six districts has a booth. The original three witness trials open Last Departure and the three payphones open Staff Kitchen.
+
+Listen to Rain and Copper. Record a route to the white X on either side. Every successful step or wait costs one beat. Extra waits on X can give the other self more time. Choose Play and reach the second X on the final beat. Use arrows or WASD, Space to wait, E to play and Z to undo. Tap a direction on the active board or use the D-pad, A to play, X to wait, Y to undo. Recordings reset on exit. Completed synchronisations and discoveries persist.
+
+Collect the gold paper boat in each Rain maze for letters and paired rewards. After each sync check Traces. With Senna leading, follow the signal in Rain and Copper and use R on the street to shift. Find both halves of each passenger. Command Deck → Quests tracks the reunions and letters.
+
+Return to Underpass after all six syncs. Night school responds to the original chapter ending. Six boats unlock the third reply, so collect them before choosing if you want that option. The Inspector hunt is optional. Use Anchor before Punch Out or destroy the two ticket moths. New scenes use text and sound effects.
+
+Run python qa/platform47.py against the web build with GAME_URL and CHROME set. The test exercises the six paired routes, retries, all twelve passenger traces, endings, the hunt, saves and legacy loading.
+
+## Ghost Circuit • R33E The Machine Cathedral
 
 Select Chapter V, choose Kesh’s outcome and dock. From the Nave of Wires use Map → Penny Chapel → Commune. Each of the seven original districts now has a service portal. Ward Zero requires three god encounters. Collect the three black candles to reach the Reliquary, and visit First breath for the High lift.
 
@@ -92,7 +104,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33E-The-Machine-Cathedral-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33F-The-War-of-Memories-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

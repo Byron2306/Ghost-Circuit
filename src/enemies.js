@@ -24,6 +24,7 @@ const roster=[
 ].map(([n,hp,d,s,skill,trait],id)=>({id,n:n.toUpperCase(),hp,d,s,skill:skill.toUpperCase(),trait}))
 const traits={rush:'Pounces on the weakest crew member.',drain:'Burns two energy on contact.',delay:'Resets the target’s action gauge.',heavy:'Deals double damage.',shot:'Pierces half the target’s armour.',leech:'Restores 25 HP to the enemy.',venom:'Poisons the next two turns for 7 HP each.',guard:'Halves the next hit. Breach breaks guard.',fire:'Scorches other standing allies for 10 HP.'}
 function specialHit(p,q,big,d){
+if(mission==='mindFare'&&p===foes[1]){if(big)return punch47(p,q);p.last47=p.hp}
 if(big&&mission==='tithe46'&&p===foes[1])return collect46(p,q)
 if(big&&mission==='rootwatch'&&p===foes[1])return listen45(p,q)
 if(!big)return act(q,d,'RIP');if(p.kind.id>=80)return attack15(p,q,d);if(p.kind.id>=68&&p.kind.id<72)return miracle13(p,q,d);if(mission==='rootheart'&&p===foes[1])return recall12(p,q)
