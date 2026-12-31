@@ -9,6 +9,7 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
  if(foe&&mission==='rootwatch'&&foes.includes(p)){let core=p===foes[1];return prop45(core?3:2,x,y,core?Math.round(w*1.35)+(reduce?0:Math.round(Math.sin(t*4)*4)):w)}
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
@@ -113,6 +114,7 @@ function buildDeck16(){
  r(0,0,W,270,edge)
 }
 function arena16(){
+ if(mission==='tithe46'){arch46(7);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(mission==='rootwatch'){c.drawImage(below45,772,686,760,333,-margin16,0,cv.width,270);rect(-margin16,0,cv.width,270,'#08051988');return}
  if(void29()){sky29(2);rect(-margin16,0,cv.width,270,'#050418b5');stars29(.45);return}
  if(hunt24)return skyH(hunt24.id)

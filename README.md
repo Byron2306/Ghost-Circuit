@@ -1,4 +1,14 @@
-# Ghost Circuit • R33D The Black Orchard
+# Ghost Circuit • R33E The Machine Cathedral
+
+Select Chapter V, choose Kesh’s outcome and dock. From the Nave of Wires use Map → Penny Chapel → Commune. Each of the seven original districts now has a service portal. Ward Zero requires three god encounters. Collect the three black candles to reach the Reliquary, and visit First breath for the High lift.
+
+In Technomancy, rotate pipes to carry current from S to L. Do not power a red cross. Include V for optional testimony and permanent invocation upgrades from paired petitions. Tap a tile or use arrows and E to rotate, Space to test. The controller uses the D-pad, A to rotate and X to test. Reopening a chapel resets loose tiles. Completed lamps, testimony and rewards persist. Reloading returns you to the surface.
+
+Check Roll call in each lit chapel for a hidden parishioner. Lead with Orra to follow the signal and hear them from farther away. The service lift connects lit chapels. Command Deck → Quests tracks progress. Return to Penny Chapel at seven lamps for Orra’s vigil, the Tithe hunt and a decision about the missing second. Seek seven testimonies before choosing to unlock every option. The Vicar’s original ending remains independent. New scenes use text and sound effects.
+
+Run python qa/vespers46.py with GAME_URL and CHROME set to test the browser build.
+
+## Ghost Circuit • R33D The Black Orchard
 
 Select Chapter IV, choose a hearing outcome and land. On Ash Shore, open Map → Cinder Reef. Each of the six groves contains one descent. Kesh can track an unfinished root from anywhere in its grove. The existing lullabies open Still Nursery and the Black stump opens the route to the First Mouth after the three original memories.
 
@@ -82,7 +92,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33D-The-Black-Orchard-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33E-The-Machine-Cathedral-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

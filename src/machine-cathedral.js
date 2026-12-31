@@ -92,6 +92,8 @@ const laws13=['The pump takes life from the crew to repair itself. Mark Systole 
 function duel13(j){
  mode='choice';ui(saints[j]+'  /  '+['THE PULSE','THE WITNESS','THE VOICE','THE EMPTY CHAIR'][j],laws13[j],['Face the god',()=>conflict('cat'+j,[[60,68,61],[64,69,65],[62,70,63],[66,71,67]][j])],['Prepare',walk])}
 function visit13(id){
+ if(id==='pilgrim')return pilgrim46()
+ if(id==='crypt')return go46()
  let j=aisle()-1,key='c'+aisle()+'_'+id
  if(id==='home')return jump12(0)
  if(id==='back')return go13(0)
@@ -157,17 +159,17 @@ function conclude13(k){
  'CHAPTER V COMPLETE|'+({chair:'Watch • +24 crew HP.',break:'Rupture • +9 crew attack.',open:'Release • free gods cost 1 energy.'})[k]+' Save via Menu.'],()=>{mode='cathedral';ui('VI  /  THE WAR OF MEMORIES','Two incompatible distress calls arrive from Pier Nine, both signed by Senna. Follow the two calls.', ['Nave',()=>go13(0)],['Ash Shore',()=>jump12(0)],['Chapter VI',approach15])}))}
 function invokeMenu13(){
  const p=active
- ui('ORRA  /  INVOKE','Systole heals the party. Vigil marks and delays all foes. Cantor pierces all guards. Bound gods also cost 20 HP.',...[0,1,2].filter(j=>flags['god'+j]).map(j=>{
+ ui('ORRA  /  INVOKE','Systole heals '+(gift46(0)?85:65)+'. Vigil marks and delays'+(gift46(1)?', strips guard':'')+'. Cantor pierces guard'+(gift46(2)?' (+24)':'')+'. Binding costs 20 HP.',...[0,1,2].filter(j=>flags['god'+j]).map(j=>{
  let bound=flags['god'+j]==='Bound',cost=bound||flags.end13==='open'?1:2,spent=used9.has('h'+j)
  return [saints[j]+(spent?' ✓':' −'+cost+(bound?' • 20 HP':'')),spent||p.mp<cost||bound&&p.hp<=20?null:()=>invoke13(p,j,cost,bound)]}),['Back',()=>commands(p)])}
 function invoke13(p,j,cost,bound){
  used9.add('h'+j);p.mp-=cost;p.g=0;if(bound)p.hp-=20;active=null
- if(mission==='cat3')foes[1].rest=true
+ if(mission==='cat3'||mission==='tithe46')foes[1].rest=true
  let hits=(j?alive():team.filter(u=>u.hp)).map(u=>{
  let old=u.hp
- if(j===0)u.hp=Math.min(maxLife(u.i),u.hp+65)
- if(j===1){u.mark=true;u.g=0}
- if(j===2){u.guard=false;u.hp=Math.max(0,u.hp-shield9(u,98+power(2)))}
+ if(j===0)u.hp=Math.min(maxLife(u.i),u.hp+65+(gift46(0)?20:0))
+ if(j===1){if(gift46(1))u.guard=false;u.mark=true;u.g=0}
+ if(j===2){u.guard=false;u.hp=Math.max(0,u.hp-shield9(u,98+power(2)+(gift46(2)?24:0)))}
  return [u,old-u.hp]})
  anim={p,q:hits[0][0],d:hits[0][1],hits,j:[8,6,3][j],deity:j,name:saints[j],time:t,len:1.65}
  ui('INVOCATION  /  '+saints[j],gifts13[j])}
@@ -188,10 +190,11 @@ function halo13(x,y,h,r){
  ring(x,y,r,h);ring(x,y,r-7,h,1)
  for(let j=0;j<16;j++){let k=f+j*Math.PI/8;rect(x+r*Math.cos(k)-2,y+r*Math.sin(k)-2,4,4,gold)}}
 function miracleArt13(){
+ if(mission==='tithe46')wrath46()
  if(mission.startsWith('cat')&&foes[1]?.hp){let p=foes[1];if(p.count%2||p.rest){rect(92,58,137,15,dark);txt(p.rest?'PRAYER ANSWERED':p.kind.skill+' NEXT',160,69,10,gold)}}
  if(anim?.deity==null)return
  let j=anim.deity,r=clamp((t-anim.time)/anim.len,0,1),h=lights[j+1]
  c.save();c.globalAlpha=Math.min(1,Math.sin(r*Math.PI)*2)
- rect(0,48,480,222,'#040516ad');halo13(240,146,h,88);divine13(12+j,240,232,173)
+ rect(0,48,480,222,'#040516ad');halo13(240,146,h,88);saint46(j,240,232,173)
  txt(saints[j],240,254,16,h);c.restore()}
 
