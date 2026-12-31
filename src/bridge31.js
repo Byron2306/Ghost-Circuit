@@ -7,6 +7,7 @@ function guide31(){
  if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
  if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
  if(mode!=='walk')return $('p').textContent||'Select an action below the scene.'
+ if(indoors33())return ['Check the receipt and thermos.','Look for the cut bracelet at Ward 7.','Check Tape 07. The mixer accepts four field recordings.','Punch your transfer here. Visit the platform to travel.'][room33()]+' South door to Sable.'
  if(flags.end15)return flags.home29?'CALL HOME unlocked. Revisit the far side from Chapter VII.':'Choose Chapter VII to follow the Peregrine’s signal.'
  if(zone>=8)return guide8()
  if(zone===0)return !flags.orra?'Meet Orra at the Temple of Static, northeast at 38, 11.':!flags.relay?'Reach Relay Station at 11, 26. Decide how to handle security.':'Follow the east road to Pier Nine at 47, 20.'
@@ -58,7 +59,7 @@ function paint31(page){
  bridge31.replaceChildren()
  let head=node31(bridge31,'div','','head31')
  node31(head,'strong',flags.mother29?'◈  MOTHER':'◈  PEREGRINE')
- node31(head,'span',field?names[zone]+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
+ node31(head,'span',field?place33()+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
  button31(head,'Close  ×',()=>bridge31.close())
  if(field){
   const tabs=node31(bridge31,'div','','tabs31')
@@ -142,7 +143,7 @@ function paint31(page){
   list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
  }else if(page===4){
   const ch=chapter25(),f=file25()
-  tip('Signal '+roman25[ch],names[zone]+'   /   '+round().join(' · '))
+  tip('Signal '+roman25[ch],place33()+'   /   '+round().join(' · '))
   button31(rail,'Local map',()=>go31(showMap))
   button31(rail,'Field files',()=>go31(open25))
   button31(rail,'Night Post',()=>go31(log21))
@@ -151,6 +152,7 @@ function paint31(page){
   if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
+  if(zone<8||flags.paper33||flags.soup33||flags.tapes33)journalCards33(card)
   if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
   card(f.title,closed25(ch)?outcome25(closed25(ch)):f.brief+'   '+f.sites.map(([x,y,n],j)=>(study25()>>j&1?'◆ ':'◇ ')+n+' '+x+', '+y).join('  •  '),closed25(ch)?'CLOSED':names[f.z])
   card('Night Post',mail21.map((r,j)=>(read21(j)?'◆ ':'◇ ')+r[5]).join('   '),total21()+' / 6')

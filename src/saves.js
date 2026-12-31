@@ -11,7 +11,7 @@ function deck30(){
  }
 }
 function snapshot14(){
- return JSON.parse(JSON.stringify({format:'Ghost Circuit',version:16,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y,deck:deck30()}))
+ return JSON.parse(JSON.stringify({format:'Ghost Circuit',version:16,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y,annex:zone===6&&annex33?annex33:undefined,deck:deck30()}))
 }
 // Detect accidental damage to otherwise valid JSON. Legacy saves remain readable.
 function seal30(d){
@@ -41,6 +41,7 @@ function check14(d){
  if(!num(d.zone,names.length-1)||d.X<0||d.Y<0||d.X>72||d.Y>54)fail()
  if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>8||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
  while(d.equip.length<8)d.equip.push([0,0])
+ if(d.annex!==undefined&&(d.zone!==6||![2,3].includes(d.annex)))fail()
  const f=d.flags
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
  if(d.deck!==undefined){
@@ -52,6 +53,8 @@ function check14(d){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
  if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
+ if(k==='trace33'&&!num(v,15)||k==='paper33'&&!num(v,7)||k==='tapes33'&&!num(v,15)||k==='soup33'&&![1,2].includes(v))fail()
+ if(k==='radio33'&&(![1,2].includes(v)||f.tapes33!==15)||k==='fare33'&&(v!==true||f.paper33!==7))fail()
  if(k==='grid33'&&![1,2,3,4].includes(v))fail()
  if(!valid27(k,v))fail()
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
@@ -99,12 +102,12 @@ function read14(b,type=''){
 function newest14(b){return types30.map(k=>read14(b,k)).filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
 function saved(){return !!newest14(0)}
 function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(d.time!==read14(b)?.time&&d.time!==read14(b,'.auto')?.time)flash14('BACKUP RESTORED')}else vault14(true,b)}
-function stamp14(){return JSON.stringify([X,Y,ward,distance,deck30(),flags,zone,xp,credits,equip,smoke,kit,boost,route])}
+function stamp14(){return JSON.stringify([X,Y,ward,distance,zone===6?annex33:0,deck30(),flags,zone,xp,credits,equip,smoke,kit,boost,route])}
 function restore14(data){
  let d=check14(JSON.parse(JSON.stringify(data)))
  reset();flush15();party=makeParty14();stage=0;loot=false;x=dest=60
  ;({credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}=d)
- conflicts30.delete(bank14(flags))
+ annex33=d.annex||0;if(indoors33()&&Y<5)Y=5;conflicts30.delete(bank14(flags))
  keys={};silence();mode='walk'
  if(d.deck){
   embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
@@ -164,7 +167,7 @@ function vault14(home=false,b=bank14(flags),note=''){
 }
 function confirm14(d,label){
  pending14=d
- ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],names[d.zone]+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],place33(d.zone,d.annex||0)+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
  ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
 }
 function import14(){
@@ -185,9 +188,9 @@ function archiveArt14(){
  let y=38+i*52;rect(20,y,440,48,'#141f40');rect(20,y,3,48,[aqua,gold,pink,pink][i])
  txt(['MANUAL','CHECKPOINT','OLD MANUAL','OLD AUTO'][i],34,y+23,11,[aqua,gold,pink,pink][i],'left')
  if(!d)return txt(damage30[i]?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damage30[i]?pink:'#8596be')
- txt(d.deck?places29[nearest291(d.deck.x,d.deck.y)]:names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
+ txt(d.deck?places29[nearest291(d.deck.x,d.deck.y)]:place33(d.zone,d.annex||0),144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
  txt(d.time?new Date(d.time).toLocaleString():'Legacy save',144,y+43,10,'#bdd1ed','left');txt(d.credits+' CR',443,y+43,10,aqua,'right')
  })
- txt('◆   '+(pending14?'CONFIRM  /  '+names[pending14.zone]:files14[shelf14]),240,256,11,gold)
+ txt('◆   '+(pending14?'CONFIRM  /  '+place33(pending14.zone,pending14.annex||0):files14[shelf14]),240,256,11,gold)
 }
 

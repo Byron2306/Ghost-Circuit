@@ -6,7 +6,7 @@ c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.begi
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}
 let land,person
 function icon(i,x,y,w,img=land){let k=img.width/4;c.drawImage(img,i%4*k,Math.floor(i/4)*k,k,k,Math.round(x-w/2),Math.round(y-w),w,w)}
-function field(dt){if(mode==='walk'){live21(dt);move(dt)};if(zone===11)return room9()
+function field(dt){if(mode==='walk'){live21(dt);move(dt)};if(zone===11)return room9();if(indoors33())return interior33()
 let [ox,oy]=camera();ox=Math.round(ox);oy=Math.round(oy)
 rect(-margin16,0,cv.width,270,dark)
 buildings=[];let deco=[],accent=[aqua,pink,gold,aqua,'#de74ff',gold,pink,aqua][zone]
@@ -29,7 +29,14 @@ for(let i of [2,6,14,18])icon(props[0],ox+i*T,65,zone===1?83:59)
 rect(157,4,142,18,dark);txt(names[zone].toUpperCase(),228,17,11,accent)
 for(let h=0;h<30;h++)rect((h*137)%480,(h*31+270-t*9%270)%270,1,2,accent+'99')
 rect(206,252,44,18,dark);txt('▼ OUT',228,264,10,gold)}
-if(zone===1)street33(ox,oy)
+if(zone===1){
+ street33(ox,oy)
+ for(const [a,b,id] of [[12,28,0],[59,39,1]]){
+  const x=ox+a*T,y=oy+b*T
+  rect(x-37,y-48,74,15,dark);txt(destinations33[id],x,y-37,11,inks33[id+2])
+ }
+}
+if(zone>=2&&zone<=5)region33(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue

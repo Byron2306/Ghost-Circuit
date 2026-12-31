@@ -1,5 +1,15 @@
 # Ghost Circuit • R33A Neon Rebirth
 
+### Selene and the last train
+
+Explore the Noodle House (24,34), Night Clinic (49,34), Radio Zero (12,28) and Last Tram (59,39). Open Command Deck → Quests to review discovered clues.
+
+- A Seat for Mum follows a journey across midnight. The punched ticket opens a service line to four regions. Use the South lift at 36,12 to ride back.
+- Night Shift begins with a thermos at the Noodle House or a request at the clinic.
+- The Weather Band links the Dish, Votive, Nest and Manifest to the Radio Zero mixer. Order the sounds, then choose who gets the recording.
+
+Run `qa/selene33.py` with CHROME and GAME_URL set to exercise room exits, save round trips, the four tram routes and both radio decisions.
+
 Begin The Light Tax at the Sable City meter (39,48). Follow the elevations in Command Deck → Quests. Use Bit’s scan to identify the clinic circuit. Six new Vex lines play during this job. See qa/coverage41.json for the current dialogue audit.
 
 ## Phase I • Director’s Cut R32C + R32D
