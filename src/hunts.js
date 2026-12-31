@@ -70,6 +70,7 @@ let hunt24=null,practiceH=false,bookH=0,entryH=0,mazeH=null
 const awakeH=id=>!!flags['awaken24_'+id],weaponH=id=>itemB24(id>>1,id%2)
 const atlasH=[],texturesH=[]
 function prepareH(){
+ if(atlasH.length)return
  const im=cut(titans24,1024)
  for(let i=0;i<12;i++){
   const tile=document.createElement('canvas');tile.width=tile.height=256
@@ -98,6 +99,7 @@ function skyH(id){
  }
 }
 function titanH(id,x,y,w){
+ prepareH()
  c.drawImage(atlasH[id],Math.round(x-w*.5),Math.round(y-w),w,w)
 }
 function huntsH(){
@@ -198,6 +200,7 @@ function stepH(x,y){
  else if(s>a.n)lairUI('Seal dormant. Find '+(a.n+1)+' first.')
 }
 function drawLairH(){
+ prepareH()
  const a=mazeH,id=entryH,r=dossiers24[id],h=r[4],row=r[5]
  skyH(id);rect(0,0,480,270,'#0608218a')
  for(let j=1;j<10;j++)for(let i=1;i<18;i++){
@@ -342,6 +345,7 @@ function awakenH(id,p,e,hit,targets){
 // Cache navigation edges only. Preserve scripted props, alternate realities and authored terrain.
 let edgeMapH=new Map(),edgeKeyH=''
 function dungeonH(x,y,i,j,k,r){
+ prepareH()
  const row=zone>=35?5:zone>=28?4:zone>=22||zone===4?3:zone>=13||zone===1?2:zone>=8||zone===3?1:0
  const key=zone+'-'+(zone>=35?copper15():0)+'-'+(zone===12?public10():0)
  if(edgeKeyH!==key){edgeKeyH=key;edgeMapH.clear()}
@@ -375,6 +379,7 @@ function dungeonH(x,y,i,j,k,r){
  }
 }
 function huntFX(){
+ if(hunt24)prepareH()
  const {id,r,phase}=hunt24,h=r[4],a=anim
  if(!a){
   if(phase===2){rect(125,251,230,17,dark);txt(phaseH[id],240,263,11,h)}

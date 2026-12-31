@@ -10,7 +10,7 @@ with sync_playwright() as w:
  if not url:
   from tempfile import TemporaryDirectory
   from zipfile import ZipFile
-  folder=TemporaryDirectory()
+  folder=TemporaryDirectory(dir=Path.cwd())
   with ZipFile('Ghost-Circuit-R29.1-offline.zip') as z:z.extractall(folder.name)
   url=(Path(folder.name)/'index.html').as_uri()
  p.goto(url,wait_until='domcontentloaded')

@@ -70,7 +70,8 @@ async function init16(){
  await new Promise(done=>setTimeout(done,8))
  }
  // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
- for(const im of [cover,bg,metal26,titans24,tilesC24])await im.decode()
- prepareH();await preload291();title();requestAnimationFrame(frame)
+ await Promise.all([cover,bg].map(im=>im.decode()))
+ await Promise.all([metal26,titans24,tilesC24].map(im=>im.complete?Promise.resolve():new Promise((ok,fail)=>{im.onload=ok;im.onerror=fail})))
+ await preload291();title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})

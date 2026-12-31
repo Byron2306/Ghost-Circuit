@@ -1,4 +1,26 @@
-function audio20(url){const a=new Audio();a.preload="none";a.src=url;return a}
+// Materialize each media element on its first actual playback or seek.
+// Pausing a whole bank and reading idle status must not allocate decoders.
+function audio20(url){
+ let media=null
+ const settings={loop:false,volume:1,muted:false,playbackRate:1,preservesPitch:true}
+ function open(){
+  if(!media){
+   media=new Audio();media.preload='none';Object.assign(media,settings);media.src=url
+  }
+  return media
+ }
+ const track={
+  play(){return open().play()},pause(){media?.pause()},
+  get paused(){return !media||media.paused},get error(){return media?.error},
+  get ended(){return media?.ended||false},get duration(){return media?.duration||0},
+  get currentTime(){return media?.currentTime||0},
+  set currentTime(v){if(media||v)open().currentTime=v}
+ }
+ for(let key of Object.keys(settings))Object.defineProperty(track,key,{
+  get(){return settings[key]},set(v){settings[key]=v;if(media)media[key]=v}
+ })
+ return track
+}
 const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,atlas=new Image,S=[],pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
