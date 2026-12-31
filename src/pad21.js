@@ -117,7 +117,7 @@ function poll21(pad){
  if(!modal&&back&&mode==="introD")return endD(false)
  if(!modal&&back&&['lairH','briefH','hunts','lostH','wonH'].includes(mode))return mode==='hunts'?closeH():boardH()
  if(!modal&&back&&['deck22','chess22'].includes(mode))return mode==='deck22'&&room22===-1?leave22():deck22()
- if(modal===bridge31&&mode==='walk'&&!tour21&&(left||right))return paint31((page31+(right?1:7))%8)
+ if(modal===bridge31&&mode==='walk'&&!tour21&&(left||right))return paint31((page31+(right?1:pages31.length-1))%pages31.length)
  if(modal){
   if(back)modal.close()
   else if(fire)(opts.includes(document.activeElement)?document.activeElement:opts[cursor21])?.click()

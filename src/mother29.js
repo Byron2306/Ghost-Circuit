@@ -60,7 +60,7 @@ function map29(n=cell29){
  ops291=op
  let label=['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n]
  room29('deck',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
- [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29],...(flags.mother29?[['Kin',menu48]]:sim29?[['Awake preview',()=>{flags.echo29=7;awaken29()}]]:[]))
+ [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29],...(flags.mother29?[['Kin',menu48]]:sim29?[['Awake preview',()=>{flags.echo29=7;awaken29()}]]:[]),[waiting49()?'World ◆':'World',()=>openWorld49()])
 }
 function gain29(i,rows){
  flags.echo29=(flags.echo29||0)|(1<<i);store29()
@@ -117,7 +117,7 @@ function fight29(){
 }
 function start29(){
  used29=split29=answered29=false;guard29=0;cut29=null
- res29=(boon48(0)?10:0)+(flags.hull29&&!flags.brass29?15:0)+(flags.mother29===2?15:0)
+ res29=(fare49(5)===2?10:0)+(fare49(6)===2?15:0)+(boon48(0)?10:0)+(flags.hull29&&!flags.brass29?15:0)+(flags.mother29===2?15:0)
 }
 function feed29(a){
  if(!ready29()||used29||a.home29)return
@@ -175,7 +175,7 @@ function remember29(i){
  flags.bell29?'The admiralty. One bell. One answer.':'A whole ocean asking us to take the castle out of his bowl.'
  ][p.i]
  breath29=i
- room29('remember',3,'REMEMBER   /   '+p.n,line,[i+1===crew.length?'Sing back':'Remember',()=>remember29(i+1)])
+ room29('remember',3,'REMEMBER   /   '+p.n,memory49(p.i)?line+' '+memory49(p.i):line,[i+1===crew.length?'Sing back':'Remember',()=>remember29(i+1)])
  beep(294*2**([0,7,8,7,3,2,3,0][i]/12),.45)
 }
 function ask29(){
@@ -214,7 +214,7 @@ function resolve29(){
  for(let u of team){
   u.hp=maxLife(u.i);u.mp=3;u.poison=0;chargeB[u.i]=3
  }
- guard29=3+(boon48(1)?1:0)+(flags.brass29?1:0)+(flags.mother29===1?1:0)
+ guard29=3+(fare49(6)===1?1:0)+(boon48(1)?1:0)+(flags.brass29?1:0)+(flags.mother29===1?1:0)
  mode='battle';anim={home29:true,logged20:true,wind:true,sounded:true,p,q:enemy,hits,d:hits[0][1],name:'CALL HOME',time:t,len:1.1}
  record20(anim)
  ui('MOTHER   /   '+(void29()?'999,999':hits.map(h=>h[1]).join(' • ')),'All crew restored. Incoming damage blocked for '+guard29+' hits.')
@@ -233,7 +233,7 @@ function finish29(win){
 function end29(choice){
  if(flags.home29)choice=flags.home29
  if(!flags.home29){flags.home29=choice;credits+=1000;xp+=300;store29()}
- story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.']],
+ story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.'],...(fare49(6)?[[1,'MOTHER',fareEnd49()]]:[])],
  ()=>room29('end',0,'VII COMPLETE   /   THE LONG WAY HOME',sim29?'Rehearsal complete. Continue a campaign after Pier Nine to keep CALL HOME.':'CALL HOME is yours in future battles. First clear grants 1,000 credits and 300 XP.',[sim29?'Title':'Return',exit29],['Deck',()=>map29(0)]))
 }
 

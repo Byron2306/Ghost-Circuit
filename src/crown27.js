@@ -207,6 +207,7 @@ function admit27(){
  w.team|=1<<j
  if(j===5){alert27(w.f,1);save27()}
  if(j===1)w.cover+=2
+ if(!w.second&&!w.sim&&fare49(1,w.f)===2)w.guard++
  if(j===6&&heat27(w.f))w.guard++
  floor27(teams27[j][3])
 }

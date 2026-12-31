@@ -1,5 +1,5 @@
 const tabs=['Crew','Gear','Items','Bestiary','Log','Spells'],jobs=['NETRUNNER','CAB AI','TECHNOMANCER','PSIONIC','HIVE WARRIOR','SIEGE MECH','RECOVERY RIG','GENETIC ARCHITECT'],clr=[pink,gold,'#c0a0ff','#fa96fa','#72ffb3','#ff8469','#ffbf58','#55eeff']
-const maxLife=i=>party[i].max+(flags.end13==="chair"?24:0)+(flags.ending12==="keep"?20:0)+(flags.life11?12:0)+8*gain14()+[0,-16,24,0][mod14(i)]+(flags.verdict==='silence'?16:0),power=i=>boost+2*gain14()+equip[i][0]*8-(mod14(i)===3?4:0)
+const maxLife=i=>party[i].max+(fare49(2)===1?8:0)+(flags.end13==="chair"?24:0)+(flags.ending12==="keep"?20:0)+(flags.life11?12:0)+8*gain14()+[0,-16,24,0][mod14(i)]+(flags.verdict==='silence'?16:0),power=i=>boost+2*gain14()+equip[i][0]*8-(mod14(i)===3?4:0)
 const gearName=(i,k)=>wares[k][i][equip[i][k]-1]||['Service weapon','Basic shell'][k]
 function crew(){if(tour21)return openMenu('Crew',0);bridgeOpen31()}
 function openMenu(page,index=0){

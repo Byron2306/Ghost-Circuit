@@ -1,4 +1,14 @@
-# Ghost Circuit • R33G The Things Between Galaxies
+# Ghost Circuit • R34A The Persistent World
+
+The Long Fare starts three tiles west of Sable’s south entrance. Find Kio, Ada, Mara Vale and Copy at Sable City, Hangar 12, Cab Terminal, Ash Shore, Nave of Wires and Platform Zero. Look for a gold diamond. The last call reaches the Peregrine in Chapter VII.
+
+Open Command deck → World or select World on the ship. Answer missed calls in order, replay conversations, check the effects of your replies and read the crew’s memories. Existing saves start with no replies and retain the world record derived from their decisions. In Chapter VII rehearsal these replies last only until you leave. Choose Send reply to commit a decision. Replays use the current campaign history and never pay out again.
+
+The crew recalls your answers during the Interval. Completing all seven calls changes MOTHER’s closing words according to your final reply and whether you broadcast or keep watch. After the battle you can also find her message in the seventh World entry.
+
+Run qa/world49.py against a served web build with GAME_URL and CHROME set. It exercises arrival fixtures, both reply paths, campaign restore, permutations, combat effects and rehearsal isolation.
+
+## Ghost Circuit • R33G The Things Between Galaxies
 
 Choose Chapter VII → Skip scene → Awake preview for a rehearsal. Choose Shelter or Listen and open Kin. For permanent progress, continue from Chapter VI and recover the three gold memories aboard the Peregrine. Open the door in the mess. Existing awakened saves can go straight to Kin.
 
@@ -114,7 +124,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33G-The-Things-Between-Galaxies-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R34A-The-Persistent-World-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

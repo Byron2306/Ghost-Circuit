@@ -93,7 +93,7 @@ function pathG25(i,trail,flip=0,next=1){
  }
  return best
 }
-function patchG25(){return 34+starsA25(flags.savedG)}
+function patchG25(){return 34+starsA25(flags.savedG)+(fare49(0)===2?5:0)+(fare49(3)===1?3:0)}
 function openG25(){
  if(!['title','walk','field25'].includes(mode)||tour21)return
  let sim=mode==='title'||mode==='field25'&&lab25.home
