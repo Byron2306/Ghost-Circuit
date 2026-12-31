@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R29.1 • The Things Between Galaxies</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R30A + R30B • Foundation & Continuity</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -269,28 +269,51 @@ nav button.home29{background:linear-gradient(120deg,#663569,#245372);color:#fff2
 <script>
 // Materialize each media element on its first actual playback or seek.
 // Pausing a whole bank and reading idle status must not allocate decoders.
+const pool30=new Map()
+let group30,street30
+const sheets30=[]
+function stage30(im,url){
+ sheets30.push(()=>new Promise((resolve,reject)=>{
+  im.onload=()=>{im.onload=im.onerror=null;resolve()}
+  im.onerror=()=>reject(Error('Missing image '+url))
+  im.src=url
+ }))
+ return im
+}
+function trim30(limit=8){
+ for(const [track,release] of pool30){
+  if(pool30.size<=limit)break
+  if(track.paused){pool30.delete(track);release()}
+ }
+}
 function audio20(url){
- let media=null
+ let media=null,cursor=0
+ function release(){
+  cursor=media.ended?0:media.currentTime
+  media.removeAttribute('src');media.load();media=null
+ }
  const settings={loop:false,volume:1,muted:false,playbackRate:1,preservesPitch:true}
  function open(){
   if(!media){
    media=new Audio();media.preload='none';Object.assign(media,settings);media.src=url
+   if(cursor)media.currentTime=cursor
   }
+  pool30.delete(track);trim30(7);pool30.set(track,release)
   return media
  }
  const track={
   play(){return open().play()},pause(){media?.pause()},
   get paused(){return !media||media.paused},get error(){return media?.error},
   get ended(){return media?.ended||false},get duration(){return media?.duration||0},
-  get currentTime(){return media?.currentTime||0},
-  set currentTime(v){if(media||v)open().currentTime=v}
+  get currentTime(){return media?.currentTime??cursor},
+  set currentTime(v){cursor=v;if(media||v)open().currentTime=v}
  }
  for(let key of Object.keys(settings))Object.defineProperty(track,key,{
   get(){return settings[key]},set(v){settings[key]=v;if(media)media[key]=v}
  })
  return track
 }
-const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,atlas=new Image,S=[],pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
+const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
@@ -396,7 +419,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29.1  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R30A + R30B  •  FOUNDATION & CONTINUITY','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -548,7 +571,7 @@ function epilogue(all){talk(all?['BIT|I have always wanted to try walking.','VEX
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run?Math.abs(Math.sin(t*13))*5:0
-c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.beginPath();c.ellipse(0,0,w*.4,w*.065,0,0,7);c.fill();c.scale(flip?-1:1,1);c.drawImage(S[i],-Math.floor(w/2),-w-Math.round(bob+f*1.5)+Math.floor(w*.06),w,w+Math.round(f*1.5));c.restore()}
+c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.beginPath();c.ellipse(0,0,w*.4,w*.065,0,0,7);c.fill();c.scale(flip?-1:1,1);c.drawImage(group30,i%3*256,Math.floor(i/3)*256,256,256,-Math.floor(w/2),-w-Math.round(bob+f*1.5)+Math.floor(w*.06),w,w+Math.round(f*1.5));c.restore()}
 
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}
 let land,person
@@ -599,11 +622,17 @@ const night=audio20('assets/arkTitle.mp3')
 night.loop=true;night.volume=.46
 const inTitle=()=>mode==='title'||(mode==='vault'&&home14)
 let nightHold=false,playTicket=0,trying=false
+let blocked30=false
+for(const name of ['pointerdown','keydown'])addEventListener(name,e=>{
+ blocked30=false
+ if(e.target===cv||e.key?.toLowerCase()==='t'||e.target===$('#music'))return
+ if(inTitle())playNight()
+},{capture:true})
 function playNight(){
  if(inTitle()&&current!==-1){songs[current].pause();current=-1}
- if(!music||nightHold||!inTitle()||trying||!night.paused)return
+ if(blocked30||document.hidden||!music||nightHold||!inTitle()||trying||!night.paused)return
  let ticket=++playTicket;trying=true;night.volume=opts23.music*(playing?.paused===false?opts23.duck*.52:.52)
- night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket)trying=false})
+ night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket){trying=false;blocked30=true}})
 }
 function quietNight(){
  ++playTicket;trying=false;night.pause()
@@ -896,18 +925,50 @@ const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V �
 const bank14=f=>f.preview15?5:f.preview13?4:f.preview12?3:f.preview11?2:f.preview10?1:0
 const key14=(b,type='')=>slot+suffix14[b]+type
 let steps14=0,last14='',toast14='',until14=0,shelf14=0,home14=false,rows14=[],pending14=null
-function snapshot14(){return {format:'Ghost Circuit',version:15,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}}
+function deck30(){
+ if(mode==='ark29'&&flags.signal29&&helm291){
+  const {x,y,lead}=helm291
+  return {x,y,lead}
+ }
+}
+function snapshot14(){
+ return JSON.parse(JSON.stringify({format:'Ghost Circuit',version:16,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y,deck:deck30()}))
+}
+// Detect accidental damage to otherwise valid JSON. Legacy saves remain readable.
+function seal30(d){
+ const body=JSON.stringify({...d,check:undefined})
+ let h=0
+ for(let i=0;i<body.length;i++)h=(Math.imul(h,31)+body.charCodeAt(i))>>>0
+ return h
+}
+function pack30(d){
+ const out={...d,format:'Ghost Circuit',version:16,time:d.time??0}
+ out.check=seal30(out)
+ return JSON.stringify(out)
+}
+function parse30(s){
+ if(!s||s.length>262144)throw Error('Invalid record')
+ const d=JSON.parse(s)
+ if('check' in d&&d.version!==16)throw Error('Invalid version')
+ if(d.version===16&&d.check!==seal30(d))throw Error('Damaged record')
+ return check14(d)
+}
 function check14(d){
  const num=(n,m=1e7)=>Number.isInteger(n)&&n>=0&&n<=m
  const fail=()=>{throw Error('Invalid save')}
  if(!d||typeof d!=='object'||Array.isArray(d))fail()
- if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15].includes(d.version)||!num(d.time,9e14)))fail()
+ if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15,16].includes(d.version)||!num(d.time,9e14)))fail()
  if(![d.xp,d.credits,d.smoke,d.kit,d.boost].every(n=>num(n))||!['','hack','fight'].includes(d.route)||![d.ward,d.distance,d.X,d.Y].every(Number.isFinite)||d.ward<0||d.ward>1e8||Math.abs(d.distance)>1e5)fail()
  if(!num(d.zone,names.length-1)||d.X<0||d.Y<0||d.X>72||d.Y>54)fail()
  if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>8||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
  while(d.equip.length<8)d.equip.push([0,0])
  const f=d.flags
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
+ if(d.deck!==undefined){
+  const {x,y,lead}=d.deck
+  if(!f.signal29||!num(lead,7)||!Number.isFinite(x)||!Number.isFinite(y)||!floor291(Math.round(x),Math.round(y)))fail()
+  if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
+ }
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
@@ -945,35 +1006,80 @@ function check14(d){
  try{flags=f;if(![1,2,3,6].includes(tile(Math.round(d.X),Math.round(d.Y),d.zone)))fail()}finally{flags=prior}
  return d
 }
-function damaged20(i){try{return localStorage.getItem(key14(shelf14,['','.auto','.old'][i]))!==null}catch{return true}}
-function read14(b,type=''){try{let s=localStorage.getItem(key14(b,type));let d=s&&check14(JSON.parse(s));return d&&bank14(d.flags)===b?d:null}catch{return null}}
-function newest14(b){return [read14(b),read14(b,'.auto'),read14(b,'.old')].filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
+const types30=['','.auto','.old','.auto.old']
+let damage30=[],next30=0,conflicts30=new Set()
+function read14(b,type=''){
+ try{
+  const raw=localStorage.getItem(key14(b,type))
+  if(!raw)return null
+  const d=parse30(raw)
+  return bank14(d.flags)===b?d:null
+ }catch{return null}
+}
+function newest14(b){return types30.map(k=>read14(b,k)).filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
 function saved(){return !!newest14(0)}
-function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(!read14(b)&&!read14(b,'.auto'))flash14('BACKUP RESTORED')}else vault14(true,b)}
-function stamp14(){return JSON.stringify([flags,zone,xp,credits,equip,smoke,kit,boost,route])}
+function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(d.time!==read14(b)?.time&&d.time!==read14(b,'.auto')?.time)flash14('BACKUP RESTORED')}else vault14(true,b)}
+function stamp14(){return JSON.stringify([X,Y,ward,distance,deck30(),flags,zone,xp,credits,equip,smoke,kit,boost,route])}
 function restore14(data){
  let d=check14(JSON.parse(JSON.stringify(data)))
  reset();flush15();party=makeParty14();stage=0;loot=false;x=dest=60
  ;({credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}=d)
- last14=stamp14();keys={};silence();walk();flash14('RESUMED')
+ conflicts30.delete(bank14(flags))
+ keys={};silence();mode='walk'
+ if(d.deck){
+  embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
+ }else{last14=stamp14();walk()}
+ last14=stamp14();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(sim29||tour21||lab24||practiceH)return
- let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
- if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
- localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
+function preview30(){return sim29||tour21||lab24||practiceH||preview22||drill20||demoD>=0||demoC>=0||runE>=0}
+function write14(type=''){
+ if(preview30())return false
+ const d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
+ if(conflicts30.has(b))throw Error('Other tab')
+ const old=localStorage.getItem(key)
+ // Make successive saves sortable even when clocks drift or two events share a tick.
+ d.time=Math.max(d.time,(newest14(b)?.time||0)+1)
+ const raw=pack30(d)
+ parse30(raw)
+ if(old&&read14(b,type)&&old!==localStorage.getItem(key+'.old')){
+  localStorage.setItem(key+'.old',old)
+  if(localStorage.getItem(key+'.old')!==old)throw Error('Backup failed')
+ }
+ localStorage.setItem(key,raw)
+ if(localStorage.getItem(key)!==raw)throw Error('Save failed')
+ last14=stamp14()
+ return true
 }
-function checkpoint14(force=false){if(tour21||lab24||practiceH)return
+function checkpoint14(force=false){
+ if(preview30())return
  let tag=stamp14()
  if(!force&&(!last14||last14===tag)){last14=tag;return}
- try{write14('.auto');flash14('CHECKPOINT  ◆')}catch{flash14('SAVE FAILED • EXPORT FILE')}
+ try{if(write14('.auto'))flash14('CHECKPOINT  ◆')}
+ catch{flash14(conflicts30.has(bank14(flags))?'OTHER TAB • RELOAD SAVE':'SAVE FAILED • EXPORT FILE')}
 }
-function saveGame(){let msg;try{write14();msg=files14[bank14(flags)]+' saved. The previous manual save is kept in Saves.'}catch{msg='Storage unavailable. Use Saves → Export to keep a copy.'}talk(['BIT|'+msg],walk)}
+function safe30(){
+ if(last14&&(mode==='walk'||aboard291()))checkpoint14()
+}
+function auto30(ms){
+ if(ms>=next30){next30=ms+15000;safe30()}
+}
+addEventListener('storage',e=>{
+ for(let b=0;b<files14.length;b++)if(!e.key||types30.some(k=>e.key===key14(b,k)))conflicts30.add(b)
+})
+addEventListener('pagehide',safe30)
+document.addEventListener('visibilitychange',()=>{
+ keys={}
+ if(document.hidden){safe30();trim30(2);clearFrames30();if(inTitle())quietNight()}
+ else if(inTitle())playNight()
+})
+function saveGame(){let msg;try{if(!write14())throw Error();msg=files14[bank14(flags)]+' saved. The previous manual save is kept in Saves.'}catch{msg=conflicts30.has(bank14(flags))?'Another tab changed this slot. Export this run or reload the latest save.':'Storage unavailable. Use Saves → Export to keep a copy.'}talk(['BIT|'+msg],walk)}
 function vault14(home=false,b=bank14(flags),note=''){
  silence();home14=home;shelf14=(b+6)%6;mode='vault';keys={};pending14=null
- rows14=['','.auto','.old'].map(k=>read14(shelf14,k))
+ damage30=types30.map(k=>{try{return localStorage.getItem(key14(shelf14,k))!==null}catch{return true}})
+ rows14=types30.map(k=>read14(shelf14,k))
  ui('SAVE FILES  /  '+files14[shelf14],note||'Select a record to load or export. Keep a JSON copy when changing browsers or game files.',
- ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
+ ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Manual backup','Auto backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
  ...(!home?[['Save now',shelf14===bank14(flags)?saveGame:null],['Export run',()=>export14(snapshot14())]]:[]),['Import',import14],['Back',home?title:walk],...(!home?[['Title',()=>ui('RETURN TO TITLE','Unsaved changes will be lost.',['Cancel',()=>vault14(false,shelf14)],['Title',title])]]:[]))
 }
 function confirm14(d,label){
@@ -984,22 +1090,22 @@ function confirm14(d,label){
 function import14(){
  let input=document.createElement('input');input.type='file';input.accept='.json,application/json'
  input.onchange=async()=>{let file=input.files[0];if(!file)return
- try{if(file.size>262144)throw Error();let d=check14(JSON.parse(await file.text()));if(mode==='vault')confirm14(d,'Import')}
+ try{if(file.size>262144)throw Error();let d=parse30(await file.text());if(mode==='vault')confirm14(d,'Import')}
  catch{if(mode==='vault')vault14(home14,shelf14,'Invalid or incompatible save. Nothing was changed.')}}
  input.click()
 }
 function export14(d){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(check14(d))],{type:'application/json'}))
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack30(check14(d))],{type:'application/json'}))
  a.download='Ghost-Circuit-'+(bank14(d.flags)+1)+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function archiveArt14(){
  rect(0,0,480,270,'#070b20');txt('GHOST CIRCUIT   /   SAVE FILES',23,28,13,aqua,'left')
  txt('0'+(shelf14+1)+' / 06',456,28,12,gold,'right')
  rows14.forEach((d,i)=>{
- let y=44+i*65;rect(20,y,440,58,'#141f40');rect(20,y,3,58,[aqua,gold,pink][i])
- txt(['MANUAL','CHECKPOINT','BACKUP'][i],34,y+23,11,[aqua,gold,pink][i],'left')
- if(!d)return txt(damaged20(i)?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damaged20(i)?pink:'#8596be')
- txt(names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
+ let y=38+i*52;rect(20,y,440,48,'#141f40');rect(20,y,3,48,[aqua,gold,pink,pink][i])
+ txt(['MANUAL','CHECKPOINT','OLD MANUAL','OLD AUTO'][i],34,y+23,11,[aqua,gold,pink,pink][i],'left')
+ if(!d)return txt(damage30[i]?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damage30[i]?pink:'#8596be')
+ txt(d.deck?places29[nearest291(d.deck.x,d.deck.y)]:names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
  txt(d.time?new Date(d.time).toLocaleString():'Legacy save',144,y+43,10,'#bdd1ed','left');txt(d.credits+' CR',443,y+43,10,aqua,'right')
  })
  txt('◆   '+(pending14?'CONFIRM  /  '+names[pending14.zone]:files14[shelf14]),240,256,11,gold)
@@ -1205,8 +1311,8 @@ let pool=regions[zone].filter(i=>i!==wild.id);pending=[wild]
 while(pending.length<count)pending.push(roster[pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
 const bit6=audio20('assets/18-media.mp3')
 function callout(j){let at=[1.72,5.57,9.56,13.7,17.6,21.7][j];clip7(bit6,at,at+1.94)}
-const stage6=new Image;stage6.src='assets/19-media.webp';const floor6=new Image
-floor6.src='assets/20-media.webp'
+const stage6=new Image;stage30(stage6,'assets/19-media.webp');const floor6=new Image
+stage30(floor6,'assets/20-media.webp')
 
 let art6
 function ground6(a,b,i,j,k,r){
@@ -1253,7 +1359,7 @@ function postEnd(market){flags.spell8=true;flags.market=market;credits+=125;talk
 let postal=false
 
 const cover=new Image
-cover.src='assets/full26.webp'
+stage30(cover,'assets/full26.webp')
 const dispatch7=audio20('assets/23-media.mp3'),market7=audio20('assets/24-media.mp3');const vex=audio20('assets/vex16.mp3')
 let gallery=0
 // Audio playback is scoped to one cue. A rejected play promise from an older
@@ -1405,7 +1511,7 @@ if(a.p.i===2){air(470,3490,.31,.28);swoop(810,57,.39,.18);swoop(1630,345,.31,.07
 if(a.p.i===3){for(let f of [225,231,452])swoop(f,66,.51,.107);swoop(230,2170,.36,.052,.02,'triangle')}}
 
 const ark=new Image
-ark.src='assets/26-media.webp'
+stage30(ark,'assets/26-media.webp')
 
 let recruits,mission='',introVoice
 const shipRoles=['KESH','ATLAS'],shipLines=[['You speak the language of my hive.','I am Kesh, keeper of the garden.','These flowers carry our memories.','Take one with you.','My claws are yours.','We grow together.'],['Cargo unit Atlas reporting for duty.','I have been holding this ceiling up for thirty years.','Would you mind pressing the button?','Oh, that feels better.','Cannons ready.','I love this job.']]
@@ -1492,7 +1598,7 @@ let hits=alive().map(q=>{if(armB24(p)===1)q.guard=false;if(has24(p,11,16))advanc
 anim={p,q:enemy,d:31,name:'SALVO',hits,j:3,time:t,len:1.02};ui('ATLAS  /  SALVO','Twin cannons hit every target.')}
 
 const lounge=new Image
-lounge.src='assets/30-media.webp'
+stage30(lounge,'assets/30-media.webp')
 names.push('Starboard Lounge')
 points[8].push([36,39,52,'lounge'])
 points[10].push([36,26,52,'lounge'])
@@ -1612,7 +1718,7 @@ if(mission==='audit'&&shield9(foes[1],100)<100){ring(158,137,44,gold);txt('LIEN'
 }
 
 const choir10=new Image
-choir10.src='assets/31-media.webp'
+stage30(choir10,'assets/31-media.webp')
 const public10=()=>flags.verdict==='names', side10=()=>public10()?-1:1
 names.push('The Choir')
 const communal10=[[36,47,52,'return10'],[36,11,54,'cradle10'],[36,27,54,'lock10'],[36,38,52,'hatch10']]
@@ -1728,7 +1834,7 @@ function art10(){
  for(let j=0;j<30;j++)rect(j*79%480,235-(j*33+t*9)%226,1,2,j%2?aqua:gold)}
 
 const cityBG=new Image
-cityBG.src='assets/32-media.webp'
+stage30(cityBG,'assets/32-media.webp')
 
 
 let skyline,swarm
@@ -1939,7 +2045,7 @@ function cityWeather(ox,oy){
 
 const orchard=()=>zone>=22&&zone<28, grove=()=>zone-22
 const black12=new Image
-black12.src='assets/35-media.webp'
+stage30(black12,'assets/35-media.webp')
 
 
 let trees12,maw12
@@ -2102,7 +2208,7 @@ function echoArt12(){
 
 const cathedral=()=>zone>=28&&zone<35,aisle=()=>zone-28
 const rose13=new Image
-rose13.src='assets/38-media.webp'
+stage30(rose13,'assets/38-media.webp')
 
 
 let icons13,gods13
@@ -2348,7 +2454,7 @@ function weather14(){if(pier15())return;
 
 // VI — Two recollections share the same coordinates. Only the geometry and testimony change.
 const station15=new Image
-station15.src='assets/station.webp'
+stage30(station15,'assets/station.webp')
 
 let art15,ripple15=-1
 const lines15=[[0.5,3.8,"Bit, play both calls. Put one in each ear."],[5,8.8,"That little cough before I speak? I still do that."],[10,13,"There were two of us on the night shift."],[14,17.8,"I remember the rain. He remembers the smell of hot pennies."],[19,22.7,"We used to leave each other notes inside the clock."],[24,27,"I wrote this one tomorrow."],[28.2,32.9,"I made a copy of myself to stay with the people behind the doors."],[34,37.5,"I told him it would only be eleven minutes."],[39,43,"He spent thirty years counting to six hundred and sixty."],[44.5,47.5,"I know what you did. I was there."],[49,52,"My turn. You can let go now."],[53.2,57,"I don't want forgiveness. I want to take the next shift."],[58.2,61,"Two cups, please. He takes sugar."],[62.2,65.8,"For the first time in years, I can hear the rain."],[67,70,"Tell me when you're ready. I'll wait."],[71.3,74,"Nobody gets left on the platform."]]
@@ -2740,6 +2846,13 @@ labelCalls16()
 // Battle frames are keyed once and measured at the actual pixel scale.
 // The last substantial opaque row is the point of contact, regardless of atlas padding.
 const frames16=new Map()
+let pixels30=0
+function clearFrames30(limit=0){
+ while(frames16.size&&(frames16.size>96||pixels30>limit)){
+  const [key,{s}]=frames16.entries().next().value
+  pixels30-=s.width*s.height;frames16.delete(key);s.width=0
+ }
+}
 function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
@@ -2747,7 +2860,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
  let f=frames16.get(key)
- if(!f){
+ if(f){frames16.delete(key);frames16.set(key,f)}else{
  let s=document.createElement('canvas'),base=w+26
  s.width=w+8;s.height=w+36
  let ctx=s.getContext('2d',{willReadFrequently:true}),center=Math.floor(s.width/2),main=c
@@ -2758,7 +2871,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  else if(!foe&&p.i>=4)draw8(p.i,center,base,w,Math.max(0,pose))
  else if(!foe&&p.i===3)psi(Math.max(0,pose),center,base,w)
  else if(!foe&&pose>=0)icon(p.i*4+pose,center,base,w,poses)
- else c.drawImage(S[p.i],center-Math.floor(w/2),base-w,w,w)
+ else c.drawImage(group30,p.i%3*256,Math.floor(p.i/3)*256,256,256,center-Math.floor(w/2),base-w,w,w)
  }finally{c=main}
  let data=ctx.getImageData(0,0,s.width,s.height).data,top=s.height,bottom=0
  for(let j=0;j<s.height;j++){
@@ -2767,7 +2880,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(n>=Math.max(2,w*.032)){bottom=j+1;top=Math.min(top,j)}
  }
  if(bottom<=top){top=0;bottom=s.height}
- f={s,center,top,bottom};frames16.set(key,f)
+ f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
  let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+p.x
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0
@@ -3480,8 +3593,8 @@ const levels17=new Map([
 ])
 // Thirty years of silence. Music time drives the edit, even while muted.
 const art19=new Image,mark19=new Image,theme19=audio20('assets/score19.mp3')
-art19.src='assets/film19.webp'
-mark19.src='assets/logo19.webp'
+stage30(art19,'assets/film19.webp')
+stage30(mark19,'assets/logo19.webp')
 const cuts19=[0,6.9,13.85,20.8,28.35,29.72,36]
 const captions19=[
  ['SELENE    /    THIRTY YEARS AGO','The last ship left Pier Nine.'],
@@ -5135,37 +5248,13 @@ function live21(dt){
   a.x=a.x0+(at+step)*a.dx;a.y=a.y0+(at+step)*a.dy
  }
 }
-const peopleSheet22=new Image,feet22=[]
-peopleSheet22.pending16='assets/street22.webp'
-function slice22(src=peopleSheet22){
- for(let i=0;i<16;i++){
-  let s=document.createElement('canvas');s.width=s.height=128
-  let g=s.getContext('2d');g.imageSmoothingQuality='high'
-  g.drawImage(src,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
-  let im=g.getImageData(0,0,128,128),d=im.data,b=0
-  for(let j=0;j<d.length;j+=4){
-   let m=Math.max(d[j],d[j+2])
-   if(d[j+1]>m+32)d[j+3]=0
-   else{d[j+1]=Math.min(m+8,d[j+1]);b=j>>9}
-  }
-  for(let v=0;v<3;v++){
-   let a=document.createElement('canvas');a.width=a.height=128
-   let pix=new ImageData(d.slice(),128),p=pix.data
-   if(v)for(let j=0;j<p.length;j+=4){
-    let [r,h,l]=p.subarray(j,j+3)
-    if(Math.max(r,h,l)-Math.min(r,h,l)>65&&!(i<4&&r>215&&l>115))p.set(v===1?[l,r,h]:[h,l,r],j)
-   }
-   a.getContext('2d').putImageData(pix,0,0);feet22[i+v*16]=[a,b]
-  }
- }
-}
+const feet22=[121,122,122,122,120,121,121,121,103,102,103,102,123,123,123,123]
 function walker21(a,x,y){
- let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=feet22[row*4+f+16*(Math.floor(a.id/4)%3)]
- if(!img)return
+ let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(a.flip,1)
  c.fillStyle='#05081d99';c.beginPath();c.ellipse(0,0,11,3,0,0,Math.PI*2);c.fill()
  let w=row===2?36:40,lift=row===2?5+(reduce?0:Math.round(Math.sin(clock21*3+a.id)*2)):0
- c.imageSmoothingEnabled=false;c.drawImage(img[0],-w/2,-Math.round(img[1]*w/128)-lift,w,w);c.restore()
+ c.imageSmoothingEnabled=false;c.drawImage(street30,img%8*96,Math.floor(img/8)*96,96,96,-w/2,-Math.round(feet22[img%16]*w/128)-lift,w,w);c.restore()
 }
 function cab21(x,y,flip,col,tram){
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(flip,1)
@@ -5345,7 +5434,7 @@ function gamepad21(){
 }
 // R22 • Ship visits leave the field position and formation intact.
 const berths22=new Image
-berths22.src='assets/berths22.webp'
+stage30(berths22,'assets/berths22.webp')
 points[11].push([10,6,11,'quarters22']);labels.quarters22='Quarters'
 let aboard22=false,preview22=false,room22=-1
 const arcs22=[
@@ -6533,7 +6622,7 @@ function exit24(){
 }
 // R24B. These are overlays on ordinary gear, so a shop upgrade never destroys a relic.
 const relicArt=new Image()
-relicArt.src='assets/relics.webp'
+stage30(relicArt,'assets/relics.webp')
 const relics=[
  {set:'Afterimage',helm:'Blindspot',body:'Night Courier',tag:'A cab camera caught Vex in two districts in the same second.',
   pair:'Start with a Time Shield against one direct hit.',
@@ -6744,9 +6833,9 @@ function glintB24(a){
 }
 // Title hunts use a disposable crew. Field hunts never replace the campaign map.
 const titans24=new Image(),lairs24=new Image(),tilesC24=new Image()
-titans24.src='assets/titans.webp'
-lairs24.src='assets/lairs.webp'
-tilesC24.src='assets/tilesC.webp'
+stage30(titans24,'assets/titans.webp')
+stage30(lairs24,'assets/lairs.webp')
+stage30(tilesC24,'assets/tilesC.webp')
 const dossiers24=[
 // name, location, power, affinity, colour, tiles, story, counter, aftermath, awakening
  ['Vesper','Red Rain Roofs','Last Cut','BIO','#ff6477',0,
@@ -7394,7 +7483,7 @@ function drawIntroD(){
 // Field leadership is independent of the four combat slots.
 // Each site offers two independent readings. The two permanent crew can cover all sites.
 const briggs25=new Image()
-briggs25.src='assets/briggs25.webp'
+stage30(briggs25,'assets/briggs25.webp')
 const skills25=[
  ['NETRUN','Tap dispatch','Mark the first hostile in the next random encounter.'],
  ['TRIAGE','Salvage kit','Build one medkit from local supplies.'],
@@ -7808,7 +7897,7 @@ function inspect25(j){
 }
 // Ghost in the Wire. Only fitted hardware, recovered archives and cleared roots persist.
 const skyW25=new Image
-skyW25.src='assets/gridB.webp'
+stage30(skyW25,'assets/gridB.webp')
 
 let iceW25,w25
 const sectorsW25=[
@@ -8108,7 +8197,7 @@ function panelW25(w,col){
 }
 // The Third Voice. One body, two moving memories. Only the final suggestion writes to a save.
 const dreamP25=new Image
-dreamP25.src='assets/dreamC.webp'
+stage30(dreamP25,'assets/dreamC.webp')
 let psy25=null
 const dreamsP25=[
  ['Ward Zero','Nurse Vale','#...##.#2E.SB.#A...#..1...#.#......','Mirrors left and right.',
@@ -8496,7 +8585,7 @@ function suggestP25(){
 }
 // Weight of Orders. Each valid command is one simulation tick. Menus and aim cost nothing.
 const warA25=new Image
-warA25.src='assets/warA.webp'
+stage30(warA25,'assets/warA.webp')
 let siege25=null
 const starsA25=mask=>mask?mask.toString(2).split('1').length-1:0
 const opsA25=[
@@ -8953,7 +9042,7 @@ function hydraulicA25(w,u){
 }
 // The Hollow Brood. The Hive follows scent, never a real-time clock.
 const broodK25=new Image
-broodK25.src='assets/hiveK.webp'
+stage30(broodK25,'assets/hiveK.webp')
 let hiveK25
 const chambersK25=[
  {name:'The moult',ink:'#75ffac',beast:3,voice:'Do not let it learn your name.',
@@ -9399,7 +9488,7 @@ function driftK25(w,u){
 }
 // R25F • The Last Amen
 const godsF25=new Image()
-godsF25.src='assets/godsF.webp'
+stage30(godsF25,'assets/godsF.webp')
 let riteF25=null
 const litanyF25=[
  ['Portress','#ffda89','I taught a door to be frightened of the people on the other side.',
@@ -9692,7 +9781,7 @@ function tapF25(e){
 }
 // R25G • No Charge. All equipment and vital clocks belong to the fictional Crown rigs.
 const wardG25=new Image()
-wardG25.src='assets/wardG.webp'
+stage30(wardG25,'assets/wardG.webp')
 let medG25=null
 const callsG25=[
  ['Last fare','Nia','Sol','Pip','Found a medkit! I checked the expiry date and chose optimism.',
@@ -10105,8 +10194,8 @@ function bench26(f,back){
  }]),['Back',back])
 }
 const bayArt26=new Image(),rigArt26=new Image()
-bayArt26.src='assets/bay26.webp'
-rigArt26.src='assets/rig26.webp'
+stage30(bayArt26,'assets/bay26.webp')
+stage30(rigArt26,'assets/rig26.webp')
 let bay26=null,post26=null
 const amber26='#ffc05c'
 const story26=[
@@ -10427,8 +10516,8 @@ function supportFX26(a){
 }
 // R26B • Full Metal
 const metal26=new Image(),gearArt26=new Image()
-metal26.src='assets/metal.webp'
-gearArt26.src='assets/gear26.webp'
+stage30(metal26,'assets/metal.webp')
+stage30(gearArt26,'assets/gear26.webp')
 const voiceMetal=audio20('assets/voice26.mp3')
 const scriptMetal=["They closed payroll. Look up. Every one of those hands is still clocking in.","Kit. I know you. You used to turn the brass bushes for these arms.","I remember. He put his trousers over the back of a chair. Asked if I could leave him the screws.","Old rack and pinion. See that little brass pin? Pull it.","Cancels the meeting.","Those were mine. Voluntary overtime. I wanted the better hands.","I want a seat on that cab. I know where the parts went. I can put some of them back.","It still is.","Leave the little vice. Kit sent me a bag of screws. I’m sorting them by thread.","Governors off. Industrial revolution!","Atlas. Throw me.","I said throw me, not file me as ammunition!","Stand clear.","Get behind me.","Bring it down!"]
 const timesMetal=[0,6,12,20,25,28,34,42,45,52,56,59,64,67,70,73]
@@ -10549,7 +10638,7 @@ function metalFX26(a){
 }
 // R27 • Crown Meridian. Campaign saves hold district consequences, never rehearsal state.
 const art27=new Image()
-art27.src='assets/crown27.webp'
+stage30(art27,'assets/crown27.webp')
 const red27='#ff6862',mint27='#68ffce',navy27='#07101d'
 const sites27=[
  ['Bell Gardens',0,'The Seed Register','Silt','Crown owns every seed that takes root here. My son sprouted on a public bench. They sent me a harvest date.','Release the nursery','Hide the roots','My son has a name now. I picked one the wind can carry.','The gardeners left a gap in the hedge. Every night another family crawls through.','Silt’s map • fewer cameras'],
@@ -10984,7 +11073,7 @@ function tap27(e){
 }
 // R27T • The Sovereign Tide
 const artT=new Image(),bankT=audio20('assets/tide.mp3')
-artT.src='assets/tide.webp'
+stage30(artT,'assets/tide.webp')
 const scriptT=["How unfortunate that your authority is so evolutionarily recent.","I have held ten trillion lives. I will not be sold by the litre.","I possess a face. It is the surface of the sea.","I shall accompany you. On one condition.","Remove the castle.","Behold, the magnificence of creation.","Absolutely not.","Before your gods learned to speak, I taught life to breathe.","I require assistance.","That is a sentient civilisation!"],cutsT=[0,6,13,18,23,26,30,33,40,43,47]
 scriptT.forEach((msg,i)=>cueIndex18.set(key18('NÝR',msg),[bankT,cutsT[i],cutsT[i+1]-.05]))
 function voiceT(i){playRole18('NÝR',scriptT[i])}
@@ -11222,7 +11311,7 @@ function limitT(a){
 }
 // The Peregrine. Coordinates are floor tiles. The actor's origin is at her feet.
 const mural291=new Image()
-mural291.src='assets/rooms291.webp'
+stage30(mural291,'assets/rooms291.webp')
 const deck291=[[13,26],[13,9],[41,26],[13,43],[41,9],[69,26],[41,43]]
 const hues291=['#ffc171','#53efff','#fe83ca','#ff925a','#c691ff','#ff4869','#59eaff']
 const sample291=['I am afraid.','They woke in shifts. I had four suns and seven hundred thousand mornings to arrange.','All of you.','I have forgotten how.','She taught it to me. She said you hated the last verse. It meant she was leaving the room.','I thought I had lost you.','It does. I always answer.']
@@ -11233,7 +11322,9 @@ function embark291(n=0){
  helm291={x,y:y+2,face:3,step:0,lead:0}
  route291=[];target291=null
 }
-function floor291(x,y){
+const tiles30=Uint8Array.from({length:80*49},(_,i)=>+tile291(i%80,Math.floor(i/80)))
+function floor291(x,y){return x>=0&&x<80&&y>=0&&y<49&&!!tiles30[y*80+x]}
+function tile291(x,y){
  for(let [u,v] of deck291){
   let a=Math.abs(x-u),b=y-v
   if(a<=10&&b>=-3&&b<=5)return !(a===7&&(b===-2||b===3))&&!(a===0&&b===-2)
@@ -11404,6 +11495,7 @@ function drawShip291(){
 
 const calls291=['Peregrine. We need you.','Please.','Ancient mother. Awaken.','You’re not alone.','We remember.','REQUESTING ORBITAL SUPPORT.','Give ’em hell, sweetheart.','Glub. Demonstrate our superiority.']
 const url291='assets/arkSpeech.mp3',speech291=new Audio()
+let voiceReady30
 async function preload291(){
  let src=url291
  if(src.startsWith('assets/')&&location.protocol!=='file:'){
@@ -11415,11 +11507,15 @@ const lines291={"I am afraid.": [0.34, 2.64, "M"], "They woke in shifts. I had f
 function narrate291(text){
  const [a,b,role]=lines291[text]
  if(role==='N'&&voices)glubT()
- clip7(speech291,a,b)
+ if(speech291.src)return clip7(speech291,a,b)
+ silence()
+ const ticket=ticket18
+ voiceReady30??=preload291()
+ voiceReady30.then(()=>{if(ticket===ticket18)clip7(speech291,a,b)})
 }
 // VII • Keep free play outside the save banks. Campaign anchors live in flags.
 const panels29=new Image()
-panels29.src='assets/ark29.webp'
+stage30(panels29,'assets/ark29.webp')
 let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
 let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
 const void29=()=>mission==='void29'
@@ -11447,7 +11543,7 @@ function rehearsal29(){
 }
 function exit29(){
  silence();mission='';wild=anim=active=null;pending=[];cut29=null
- if(sim29){reset();title()}else walk()
+ if(sim29){reset();title()}else{mode='walk';walk()}
 }
 function enter29(){
  if(!flags.end15)return
@@ -11828,9 +11924,9 @@ function cinema29(){
  if(r>=1)resolve29()
 }
 let last=0
-function frame(ms){gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
+function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);return}auto30(ms);gamepad21();humTick28(ms);if(forge24.open||tree24.open||mix23.open||notes21.open||ringE.open||screenD.open||log20.open||farePanel.open||sigPanel.open||sigLab.open){last=ms;requestAnimationFrame(frame);return}if(playing&&(playing.ended||playing.currentTime>=playing.stopAt))silence();let dt=Math.min(.05,(ms-last)/1000);last=ms;t+=dt;blendNight(dt);balance23(dt);display16();c.imageSmoothingEnabled=false
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
-c.drawImage(bg,-Math.round(12),-14,536,302)
+if(mode!=='title')c.drawImage(bg,-Math.round(12),-14,536,302)
 if(aboard291())move291(dt)
 if(mode==='battle')tick(dt)
 if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
@@ -11842,24 +11938,14 @@ else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(
 else if(mode==='memory')opening15();else if(mode==='cathedral')naveArt13();else if(mode==='orch')vista12();else if(mode==='transit')grid11();else if(mode==='glass')c.drawImage(cityBG,0,0,480,270);else if(mode==='choir'||mode==='preview')art10();else if(mode==='approach')c.drawImage(ark,0,0,480,270);else if(mode==='title')titleArt();else if(mode==='gallery')galleryArt();else if(mode==='end'){rect(0,0,480,270,'#06062444');psi(3,128,239,121);sprite(2,350,243,134);sprite(1,203,230,88);sprite(0,262,257,143);txt('GHOST CIRCUIT',240,76,50,pink);txt('GHOST CIRCUIT',238,73,50,'#ecffff');rect(137,84,206,18,dark);txt('T H E   L A S T   F A R E',240,97,11,aqua)}
 else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
 dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
+if(aboard291()&&t<until14){rect(130,24,220,16,dark);txt(toast14,240,35,10,aqua)}
 if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
 if(!reduce&&(['title','end'].includes(mode)||mode==='battle'&&zone===5))for(let j=0;j<115;j++){let y=(j*73+t*(136+j%5*32))%272;rect((j*119-y/6+cv.width)%cv.width-margin16,y,1,5,'#bcecff55')}
 requestAnimationFrame(frame)}
-bg.src='assets/42-media.webp';atlas.pending16='assets/43-media.webp'
+stage30(bg,'assets/42-media.webp')
 
 async function init16(){
- // Let the parser and initial media requests settle before decoding the atlases.
- await new Promise(done=>setTimeout(done,350))
- // Read each atlas only once. Drop its unkeyed source as soon as the battle or field texture is ready.
- function release(im){URL.revokeObjectURL(im.src);im.removeAttribute('src')}
- // Keyed sprite textures are generated once, then decoded by the browser as needed.
- function texture(url){
-  const im=new Image()
-  sheets.push(new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject}))
-  im.src=url
-  return im
- }
- const sheets=[]
+ const texture=url=>stage30(new Image(),url)
  iceW25=texture('assets/tex291-0.webp')
  faces17[0]=texture('assets/tex291-1.webp')
  faces17[1]=texture('assets/tex291-2.webp')
@@ -11881,27 +11967,13 @@ async function init16(){
  atlas3=texture('assets/tex291-18.webp')
  land=texture('assets/tex291-19.webp')
  person=texture('assets/tex291-20.webp')
- await Promise.all(sheets)
- const queue=[
- [peopleSheet22,slice22],
- [atlas,(src=atlas)=>{for(let i=0;i<6;i++){let s=document.createElement('canvas');s.width=s.height=512;let g=s.getContext('2d',{willReadFrequently:true});g.drawImage(src,-512*(i%3),i<3?0:-512);let im=g.getImageData(0,0,512,512),d=im.data;for(let j=0;j<d.length;j+=4){let m=Math.max(d[j],d[j+2]);if(d[j+1]>m+42)d[j+3]=0;else d[j+1]=Math.min(d[j+1],m+10)}g.putImageData(im,0,0);S.push(s)}}],
- ]
- for(let [i,[im,prepare]] of queue.entries()){
- const source29=im.pending16
- if(location.protocol==='file:'&&!source29.startsWith('blob:')){
-  im.src=source29; await im.decode();prepare();release(im)
- }else{
-  const response=await fetch(source29)
-  const bitmap=await createImageBitmap(await response.blob())
-  try{prepare(bitmap)}finally{bitmap.close();URL.revokeObjectURL(source29)}
- }
- $('b').textContent='GHOST CIRCUIT   /   SPRITES   '+(i+1)+' OF '+queue.length
- await new Promise(done=>setTimeout(done,8))
- }
+ group30=texture('assets/group30-0.webp')
+ street30=texture('assets/group30-1.webp')
+ async function worker(){while(sheets30.length)await sheets30.shift()()}
+ await Promise.all(Array.from({length:4},worker))
  // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
  await Promise.all([cover,bg].map(im=>im.decode()))
- await Promise.all([metal26,titans24,tilesC24].map(im=>im.complete?Promise.resolve():new Promise((ok,fail)=>{im.onload=ok;im.onerror=fail})))
- await preload291();title();requestAnimationFrame(frame)
+ title();requestAnimationFrame(frame)
 }
 init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
 </script></html>
