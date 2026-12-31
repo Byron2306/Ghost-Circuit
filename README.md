@@ -1,6 +1,18 @@
-# Ghost Circuit R29.1 • The Things Between Galaxies
+# Ghost Circuit R30A + R30B • Foundation & Continuity
 
 [Play Chapter VII](https://byron2306.github.io/Ghost-Circuit/)
+
+## Foundation and Continuity
+
+The sprite sheets are prepared ahead of launch. The battle cache keeps up to 96 frames and 2,097,152 pixels. Audio tracks release idle decoders under pressure. The Chapter VII speech bank loads on its first cue.
+
+Save files keep their existing browser keys. Version 16 adds integrity checks. Older records migrate on the next write. Each campaign or preview bank keeps a manual save, a checkpoint and one previous copy of each. Continue picks the newest readable record. Use **Saves** to choose another or export a JSON file before changing browsers, clearing storage or switching between web and offline editions. Backups share the same browser storage. Import loads a run after confirmation. Save it to keep it.
+
+Changed exploration state checkpoints every 15 seconds and when the page goes into the background. A deck checkpoint resumes at your feet with the selected crew member. Disembarking returns to the field. Combat and unfinished puzzles resume from the previous checkpoint. Avoid playing the same bank in multiple tabs. When another tab writes to that bank, export your run or reload the save.
+
+With Playwright installed, run `python -m http.server 8729` and `python qa/foundation30.py` from the repository root. The test uses fresh browser contexts and isolated storage.
+
+## The Things Between Galaxies
 
 Choose **Chapter VII** on the title screen to rehearse with all eight recruits. That session never writes a save. To keep your rewards, use Chapter VII at the Chapter VI epilogue or load a completed VI save and choose Chapter VII while exploring. The autosave records solved memories and the awakening. Disembark to change formation or make a manual save.
 
@@ -12,7 +24,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R29.1-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R30AB-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

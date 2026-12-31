@@ -1,5 +1,5 @@
 const ark=new Image
-ark.src='data:image/png;base64,{{assets/26-media.webp}}'
+stage30(ark,'data:image/png;base64,{{assets/26-media.webp}}')
 
 let recruits,mission='',introVoice
 const shipRoles=['KESH','ATLAS'],shipLines=[['You speak the language of my hive.','I am Kesh, keeper of the garden.','These flowers carry our memories.','Take one with you.','My claws are yours.','We grow together.'],['Cargo unit Atlas reporting for duty.','I have been holding this ceiling up for thirty years.','Would you mind pressing the button?','Oh, that feels better.','Cannons ready.','I love this job.']]

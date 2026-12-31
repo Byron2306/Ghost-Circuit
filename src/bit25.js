@@ -1,6 +1,6 @@
 // R25G • No Charge. All equipment and vital clocks belong to the fictional Crown rigs.
 const wardG25=new Image()
-wardG25.src='{{assets/wardG.webp}}'
+stage30(wardG25,'{{assets/wardG.webp}}')
 let medG25=null
 const callsG25=[
  ['Last fare','Nia','Sol','Pip','Found a medkit! I checked the expiry date and chose optimism.',

@@ -1,6 +1,6 @@
 const orchard=()=>zone>=22&&zone<28, grove=()=>zone-22
 const black12=new Image
-black12.src='data:image/png;base64,{{assets/35-media.webp}}'
+stage30(black12,'data:image/png;base64,{{assets/35-media.webp}}')
 
 
 let trees12,maw12

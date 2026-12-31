@@ -1,7 +1,7 @@
 // R26B • Full Metal
 const metal26=new Image(),gearArt26=new Image()
-metal26.src='{{assets/metal.webp}}'
-gearArt26.src='{{assets/gear26.webp}}'
+stage30(metal26,'{{assets/metal.webp}}')
+stage30(gearArt26,'{{assets/gear26.webp}}')
 const voiceMetal=audio20('{{assets/voice26.mp3}}')
 const scriptMetal=["They closed payroll. Look up. Every one of those hands is still clocking in.","Kit. I know you. You used to turn the brass bushes for these arms.","I remember. He put his trousers over the back of a chair. Asked if I could leave him the screws.","Old rack and pinion. See that little brass pin? Pull it.","Cancels the meeting.","Those were mine. Voluntary overtime. I wanted the better hands.","I want a seat on that cab. I know where the parts went. I can put some of them back.","It still is.","Leave the little vice. Kit sent me a bag of screws. I’m sorting them by thread.","Governors off. Industrial revolution!","Atlas. Throw me.","I said throw me, not file me as ammunition!","Stand clear.","Get behind me.","Bring it down!"]
 const timesMetal=[0,6,12,20,25,28,34,42,45,52,56,59,64,67,70,73]

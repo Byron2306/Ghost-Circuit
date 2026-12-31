@@ -1,6 +1,6 @@
 // The Third Voice. One body, two moving memories. Only the final suggestion writes to a save.
 const dreamP25=new Image
-dreamP25.src='{{assets/dreamC.webp}}'
+stage30(dreamP25,'{{assets/dreamC.webp}}')
 let psy25=null
 const dreamsP25=[
  ['Ward Zero','Nurse Vale','#...##.#2E.SB.#A...#..1...#.#......','Mirrors left and right.',

@@ -1,6 +1,6 @@
 const cathedral=()=>zone>=28&&zone<35,aisle=()=>zone-28
 const rose13=new Image
-rose13.src='data:image/png;base64,{{assets/38-media.webp}}'
+stage30(rose13,'data:image/png;base64,{{assets/38-media.webp}}')
 
 
 let icons13,gods13

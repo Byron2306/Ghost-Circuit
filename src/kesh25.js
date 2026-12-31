@@ -1,6 +1,6 @@
 // The Hollow Brood. The Hive follows scent, never a real-time clock.
 const broodK25=new Image
-broodK25.src='{{assets/hiveK.webp}}'
+stage30(broodK25,'{{assets/hiveK.webp}}')
 let hiveK25
 const chambersK25=[
  {name:'The moult',ink:'#75ffac',beast:3,voice:'Do not let it learn your name.',

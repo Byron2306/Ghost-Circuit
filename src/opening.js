@@ -1,7 +1,7 @@
 // Thirty years of silence. Music time drives the edit, even while muted.
 const art19=new Image,mark19=new Image,theme19=audio20('{{assets/score19.mp3}}')
-art19.src='{{assets/film19.webp}}'
-mark19.src='{{assets/logo19.webp}}'
+stage30(art19,'{{assets/film19.webp}}')
+stage30(mark19,'{{assets/logo19.webp}}')
 const cuts19=[0,6.9,13.85,20.8,28.35,29.72,36]
 const captions19=[
  ['SELENE    /    THIRTY YEARS AGO','The last ship left Pier Nine.'],

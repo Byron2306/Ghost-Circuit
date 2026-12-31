@@ -44,8 +44,8 @@ function bench26(f,back){
  }]),['Back',back])
 }
 const bayArt26=new Image(),rigArt26=new Image()
-bayArt26.src='{{assets/bay26.webp}}'
-rigArt26.src='{{assets/rig26.webp}}'
+stage30(bayArt26,'{{assets/bay26.webp}}')
+stage30(rigArt26,'{{assets/rig26.webp}}')
 let bay26=null,post26=null
 const amber26='#ffc05c'
 const story26=[

@@ -1,6 +1,6 @@
 // Ghost in the Wire. Only fitted hardware, recovered archives and cleared roots persist.
 const skyW25=new Image
-skyW25.src='{{assets/gridB.webp}}'
+stage30(skyW25,'{{assets/gridB.webp}}')
 
 let iceW25,w25
 const sectorsW25=[

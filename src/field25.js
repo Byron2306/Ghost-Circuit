@@ -1,7 +1,7 @@
 // Field leadership is independent of the four combat slots.
 // Each site offers two independent readings. The two permanent crew can cover all sites.
 const briggs25=new Image()
-briggs25.src='{{assets/briggs25.webp}}'
+stage30(briggs25,'{{assets/briggs25.webp}}')
 const skills25=[
  ['NETRUN','Tap dispatch','Mark the first hostile in the next random encounter.'],
  ['TRIAGE','Salvage kit','Build one medkit from local supplies.'],

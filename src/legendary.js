@@ -1,6 +1,6 @@
 // R24B. These are overlays on ordinary gear, so a shop upgrade never destroys a relic.
 const relicArt=new Image()
-relicArt.src='{{assets/relics.webp}}'
+stage30(relicArt,'{{assets/relics.webp}}')
 const relics=[
  {set:'Afterimage',helm:'Blindspot',body:'Night Courier',tag:'A cab camera caught Vex in two districts in the same second.',
   pair:'Start with a Time Shield against one direct hit.',

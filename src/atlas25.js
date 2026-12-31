@@ -1,6 +1,6 @@
 // Weight of Orders. Each valid command is one simulation tick. Menus and aim cost nothing.
 const warA25=new Image
-warA25.src='{{assets/warA.webp}}'
+stage30(warA25,'{{assets/warA.webp}}')
 let siege25=null
 const starsA25=mask=>mask?mask.toString(2).split('1').length-1:0
 const opsA25=[

@@ -1,6 +1,6 @@
 // R27 • Crown Meridian. Campaign saves hold district consequences, never rehearsal state.
 const art27=new Image()
-art27.src='{{assets/crown27.webp}}'
+stage30(art27,'{{assets/crown27.webp}}')
 const red27='#ff6862',mint27='#68ffce',navy27='#07101d'
 const sites27=[
  ['Bell Gardens',0,'The Seed Register','Silt','Crown owns every seed that takes root here. My son sprouted on a public bench. They sent me a harvest date.','Release the nursery','Hide the roots','My son has a name now. I picked one the wind can carry.','The gardeners left a gap in the hedge. Every night another family crawls through.','Silt’s map • fewer cameras'],

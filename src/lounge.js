@@ -1,5 +1,5 @@
 const lounge=new Image
-lounge.src='data:image/png;base64,{{assets/30-media.webp}}'
+stage30(lounge,'data:image/png;base64,{{assets/30-media.webp}}')
 names.push('Starboard Lounge')
 points[8].push([36,39,52,'lounge'])
 points[10].push([36,26,52,'lounge'])

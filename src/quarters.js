@@ -1,6 +1,6 @@
 // R22 • Ship visits leave the field position and formation intact.
 const berths22=new Image
-berths22.src='{{assets/berths22.webp}}'
+stage30(berths22,'{{assets/berths22.webp}}')
 points[11].push([10,6,11,'quarters22']);labels.quarters22='Quarters'
 let aboard22=false,preview22=false,room22=-1
 const arcs22=[

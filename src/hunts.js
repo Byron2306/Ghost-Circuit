@@ -1,8 +1,8 @@
 // Title hunts use a disposable crew. Field hunts never replace the campaign map.
 const titans24=new Image(),lairs24=new Image(),tilesC24=new Image()
-titans24.src='{{assets/titans.webp}}'
-lairs24.src='{{assets/lairs.webp}}'
-tilesC24.src='{{assets/tilesC.webp}}'
+stage30(titans24,'{{assets/titans.webp}}')
+stage30(lairs24,'{{assets/lairs.webp}}')
+stage30(tilesC24,'{{assets/tilesC.webp}}')
 const dossiers24=[
 // name, location, power, affinity, colour, tiles, story, counter, aftermath, awakening
  ['Vesper','Red Rain Roofs','Last Cut','BIO','#ff6477',0,

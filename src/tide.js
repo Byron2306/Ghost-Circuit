@@ -1,6 +1,6 @@
 // R27T • The Sovereign Tide
 const artT=new Image(),bankT=audio20('{{assets/tide.mp3}}')
-artT.src='{{assets/tide.webp}}'
+stage30(artT,'{{assets/tide.webp}}')
 const scriptT=["How unfortunate that your authority is so evolutionarily recent.","I have held ten trillion lives. I will not be sold by the litre.","I possess a face. It is the surface of the sea.","I shall accompany you. On one condition.","Remove the castle.","Behold, the magnificence of creation.","Absolutely not.","Before your gods learned to speak, I taught life to breathe.","I require assistance.","That is a sentient civilisation!"],cutsT=[0,6,13,18,23,26,30,33,40,43,47]
 scriptT.forEach((msg,i)=>cueIndex18.set(key18('NÝR',msg),[bankT,cutsT[i],cutsT[i+1]-.05]))
 function voiceT(i){playRole18('NÝR',scriptT[i])}

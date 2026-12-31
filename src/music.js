@@ -4,11 +4,17 @@ const night=audio20('data:audio/mpeg;base64,{{assets/arkTitle.mp3}}')
 night.loop=true;night.volume=.46
 const inTitle=()=>mode==='title'||(mode==='vault'&&home14)
 let nightHold=false,playTicket=0,trying=false
+let blocked30=false
+for(const name of ['pointerdown','keydown'])addEventListener(name,e=>{
+ blocked30=false
+ if(e.target===cv||e.key?.toLowerCase()==='t'||e.target===$('#music'))return
+ if(inTitle())playNight()
+},{capture:true})
 function playNight(){
  if(inTitle()&&current!==-1){songs[current].pause();current=-1}
- if(!music||nightHold||!inTitle()||trying||!night.paused)return
+ if(blocked30||document.hidden||!music||nightHold||!inTitle()||trying||!night.paused)return
  let ticket=++playTicket;trying=true;night.volume=opts23.music*(playing?.paused===false?opts23.duck*.52:.52)
- night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket)trying=false})
+ night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket){trying=false;blocked30=true}})
 }
 function quietNight(){
  ++playTicket;trying=false;night.pause()

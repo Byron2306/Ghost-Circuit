@@ -1,6 +1,6 @@
 // R25F • The Last Amen
 const godsF25=new Image()
-godsF25.src='{{assets/godsF.webp}}'
+stage30(godsF25,'{{assets/godsF.webp}}')
 let riteF25=null
 const litanyF25=[
  ['Portress','#ffda89','I taught a door to be frightened of the people on the other side.',

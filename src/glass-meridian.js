@@ -1,5 +1,5 @@
 const cityBG=new Image
-cityBG.src='data:image/png;base64,{{assets/32-media.webp}}'
+stage30(cityBG,'data:image/png;base64,{{assets/32-media.webp}}')
 
 
 let skyline,swarm

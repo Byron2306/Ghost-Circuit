@@ -1,5 +1,5 @@
 const cover=new Image
-cover.src='data:image/png;base64,{{assets/full26.webp}}'
+stage30(cover,'data:image/png;base64,{{assets/full26.webp}}')
 const dispatch7=audio20('data:audio/mpeg;base64,{{assets/23-media.mp3}}'),market7=audio20('data:audio/mpeg;base64,{{assets/24-media.mp3}}');const vex=audio20('data:audio/mpeg;base64,{{assets/vex16.mp3}}')
 let gallery=0
 // Audio playback is scoped to one cue. A rejected play promise from an older

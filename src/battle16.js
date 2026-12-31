@@ -1,6 +1,13 @@
 // Battle frames are keyed once and measured at the actual pixel scale.
 // The last substantial opaque row is the point of contact, regardless of atlas padding.
 const frames16=new Map()
+let pixels30=0
+function clearFrames30(limit=0){
+ while(frames16.size&&(frames16.size>96||pixels30>limit)){
+  const [key,{s}]=frames16.entries().next().value
+  pixels30-=s.width*s.height;frames16.delete(key);s.width=0
+ }
+}
 function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
@@ -8,7 +15,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
  let f=frames16.get(key)
- if(!f){
+ if(f){frames16.delete(key);frames16.set(key,f)}else{
  let s=document.createElement('canvas'),base=w+26
  s.width=w+8;s.height=w+36
  let ctx=s.getContext('2d',{willReadFrequently:true}),center=Math.floor(s.width/2),main=c
@@ -19,7 +26,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  else if(!foe&&p.i>=4)draw8(p.i,center,base,w,Math.max(0,pose))
  else if(!foe&&p.i===3)psi(Math.max(0,pose),center,base,w)
  else if(!foe&&pose>=0)icon(p.i*4+pose,center,base,w,poses)
- else c.drawImage(S[p.i],center-Math.floor(w/2),base-w,w,w)
+ else c.drawImage(group30,p.i%3*256,Math.floor(p.i/3)*256,256,256,center-Math.floor(w/2),base-w,w,w)
  }finally{c=main}
  let data=ctx.getImageData(0,0,s.width,s.height).data,top=s.height,bottom=0
  for(let j=0;j<s.height;j++){
@@ -28,7 +35,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(n>=Math.max(2,w*.032)){bottom=j+1;top=Math.min(top,j)}
  }
  if(bottom<=top){top=0;bottom=s.height}
- f={s,center,top,bottom};frames16.set(key,f)
+ f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
  let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+p.x
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0

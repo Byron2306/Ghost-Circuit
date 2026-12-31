@@ -1,6 +1,6 @@
 // VII • Keep free play outside the save banks. Campaign anchors live in flags.
 const panels29=new Image()
-panels29.src='{{assets/ark29.webp}}'
+stage30(panels29,'{{assets/ark29.webp}}')
 let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
 let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
 const void29=()=>mission==='void29'
@@ -28,7 +28,7 @@ function rehearsal29(){
 }
 function exit29(){
  silence();mission='';wild=anim=active=null;pending=[];cut29=null
- if(sim29){reset();title()}else walk()
+ if(sim29){reset();title()}else{mode='walk';walk()}
 }
 function enter29(){
  if(!flags.end15)return

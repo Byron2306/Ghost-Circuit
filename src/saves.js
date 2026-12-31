@@ -4,18 +4,50 @@ const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V �
 const bank14=f=>f.preview15?5:f.preview13?4:f.preview12?3:f.preview11?2:f.preview10?1:0
 const key14=(b,type='')=>slot+suffix14[b]+type
 let steps14=0,last14='',toast14='',until14=0,shelf14=0,home14=false,rows14=[],pending14=null
-function snapshot14(){return {format:'Ghost Circuit',version:15,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}}
+function deck30(){
+ if(mode==='ark29'&&flags.signal29&&helm291){
+  const {x,y,lead}=helm291
+  return {x,y,lead}
+ }
+}
+function snapshot14(){
+ return JSON.parse(JSON.stringify({format:'Ghost Circuit',version:16,time:Date.now(),credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y,deck:deck30()}))
+}
+// Detect accidental damage to otherwise valid JSON. Legacy saves remain readable.
+function seal30(d){
+ const body=JSON.stringify({...d,check:undefined})
+ let h=0
+ for(let i=0;i<body.length;i++)h=(Math.imul(h,31)+body.charCodeAt(i))>>>0
+ return h
+}
+function pack30(d){
+ const out={...d,format:'Ghost Circuit',version:16,time:d.time??0}
+ out.check=seal30(out)
+ return JSON.stringify(out)
+}
+function parse30(s){
+ if(!s||s.length>262144)throw Error('Invalid record')
+ const d=JSON.parse(s)
+ if('check' in d&&d.version!==16)throw Error('Invalid version')
+ if(d.version===16&&d.check!==seal30(d))throw Error('Damaged record')
+ return check14(d)
+}
 function check14(d){
  const num=(n,m=1e7)=>Number.isInteger(n)&&n>=0&&n<=m
  const fail=()=>{throw Error('Invalid save')}
  if(!d||typeof d!=='object'||Array.isArray(d))fail()
- if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15].includes(d.version)||!num(d.time,9e14)))fail()
+ if(('version'in d||'format'in d)&&(d.format!=='Ghost Circuit'||![14,15,16].includes(d.version)||!num(d.time,9e14)))fail()
  if(![d.xp,d.credits,d.smoke,d.kit,d.boost].every(n=>num(n))||!['','hack','fight'].includes(d.route)||![d.ward,d.distance,d.X,d.Y].every(Number.isFinite)||d.ward<0||d.ward>1e8||Math.abs(d.distance)>1e5)fail()
  if(!num(d.zone,names.length-1)||d.X<0||d.Y<0||d.X>72||d.Y>54)fail()
  if(!Array.isArray(d.equip)||d.equip.length<3||d.equip.length>8||!d.equip.every(a=>Array.isArray(a)&&a.length===2&&a.every(i=>num(i,3))))fail()
  while(d.equip.length<8)d.equip.push([0,0])
  const f=d.flags
  if(!f||typeof f!=='object'||Array.isArray(f))fail()
+ if(d.deck!==undefined){
+  const {x,y,lead}=d.deck
+  if(!f.signal29||!num(lead,7)||!Number.isFinite(x)||!Number.isFinite(y)||!floor291(Math.round(x),Math.round(y)))fail()
+  if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
+ }
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
@@ -53,35 +85,80 @@ function check14(d){
  try{flags=f;if(![1,2,3,6].includes(tile(Math.round(d.X),Math.round(d.Y),d.zone)))fail()}finally{flags=prior}
  return d
 }
-function damaged20(i){try{return localStorage.getItem(key14(shelf14,['','.auto','.old'][i]))!==null}catch{return true}}
-function read14(b,type=''){try{let s=localStorage.getItem(key14(b,type));let d=s&&check14(JSON.parse(s));return d&&bank14(d.flags)===b?d:null}catch{return null}}
-function newest14(b){return [read14(b),read14(b,'.auto'),read14(b,'.old')].filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
+const types30=['','.auto','.old','.auto.old']
+let damage30=[],next30=0,conflicts30=new Set()
+function read14(b,type=''){
+ try{
+  const raw=localStorage.getItem(key14(b,type))
+  if(!raw)return null
+  const d=parse30(raw)
+  return bank14(d.flags)===b?d:null
+ }catch{return null}
+}
+function newest14(b){return types30.map(k=>read14(b,k)).filter(Boolean).sort((a,b)=>(b.time||0)-(a.time||0))[0]}
 function saved(){return !!newest14(0)}
-function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(!read14(b)&&!read14(b,'.auto'))flash14('BACKUP RESTORED')}else vault14(true,b)}
-function stamp14(){return JSON.stringify([flags,zone,xp,credits,equip,smoke,kit,boost,route])}
+function loadGame(preview=false){let b=preview===true?1:preview?preview-1:0;let d=newest14(b);if(d){restore14(d);if(d.time!==read14(b)?.time&&d.time!==read14(b,'.auto')?.time)flash14('BACKUP RESTORED')}else vault14(true,b)}
+function stamp14(){return JSON.stringify([X,Y,ward,distance,deck30(),flags,zone,xp,credits,equip,smoke,kit,boost,route])}
 function restore14(data){
  let d=check14(JSON.parse(JSON.stringify(data)))
  reset();flush15();party=makeParty14();stage=0;loot=false;x=dest=60
  ;({credits,xp,equip,smoke,ward,distance,boost,route,kit,flags,zone,X,Y}=d)
- last14=stamp14();keys={};silence();walk();flash14('RESUMED')
+ conflicts30.delete(bank14(flags))
+ keys={};silence();mode='walk'
+ if(d.deck){
+  embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
+ }else{last14=stamp14();walk()}
+ last14=stamp14();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
-function write14(type=''){if(sim29||tour21||lab24||practiceH)return
- let d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
- if(!type&&read14(b))localStorage.setItem(key+'.old',localStorage.getItem(key))
- localStorage.setItem(key,JSON.stringify(d));last14=stamp14()
+function preview30(){return sim29||tour21||lab24||practiceH||preview22||drill20||demoD>=0||demoC>=0||runE>=0}
+function write14(type=''){
+ if(preview30())return false
+ const d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
+ if(conflicts30.has(b))throw Error('Other tab')
+ const old=localStorage.getItem(key)
+ // Make successive saves sortable even when clocks drift or two events share a tick.
+ d.time=Math.max(d.time,(newest14(b)?.time||0)+1)
+ const raw=pack30(d)
+ parse30(raw)
+ if(old&&read14(b,type)&&old!==localStorage.getItem(key+'.old')){
+  localStorage.setItem(key+'.old',old)
+  if(localStorage.getItem(key+'.old')!==old)throw Error('Backup failed')
+ }
+ localStorage.setItem(key,raw)
+ if(localStorage.getItem(key)!==raw)throw Error('Save failed')
+ last14=stamp14()
+ return true
 }
-function checkpoint14(force=false){if(tour21||lab24||practiceH)return
+function checkpoint14(force=false){
+ if(preview30())return
  let tag=stamp14()
  if(!force&&(!last14||last14===tag)){last14=tag;return}
- try{write14('.auto');flash14('CHECKPOINT  ◆')}catch{flash14('SAVE FAILED • EXPORT FILE')}
+ try{if(write14('.auto'))flash14('CHECKPOINT  ◆')}
+ catch{flash14(conflicts30.has(bank14(flags))?'OTHER TAB • RELOAD SAVE':'SAVE FAILED • EXPORT FILE')}
 }
-function saveGame(){let msg;try{write14();msg=files14[bank14(flags)]+' saved. The previous manual save is kept in Saves.'}catch{msg='Storage unavailable. Use Saves → Export to keep a copy.'}talk(['BIT|'+msg],walk)}
+function safe30(){
+ if(last14&&(mode==='walk'||aboard291()))checkpoint14()
+}
+function auto30(ms){
+ if(ms>=next30){next30=ms+15000;safe30()}
+}
+addEventListener('storage',e=>{
+ for(let b=0;b<files14.length;b++)if(!e.key||types30.some(k=>e.key===key14(b,k)))conflicts30.add(b)
+})
+addEventListener('pagehide',safe30)
+document.addEventListener('visibilitychange',()=>{
+ keys={}
+ if(document.hidden){safe30();trim30(2);clearFrames30();if(inTitle())quietNight()}
+ else if(inTitle())playNight()
+})
+function saveGame(){let msg;try{if(!write14())throw Error();msg=files14[bank14(flags)]+' saved. The previous manual save is kept in Saves.'}catch{msg=conflicts30.has(bank14(flags))?'Another tab changed this slot. Export this run or reload the latest save.':'Storage unavailable. Use Saves → Export to keep a copy.'}talk(['BIT|'+msg],walk)}
 function vault14(home=false,b=bank14(flags),note=''){
  silence();home14=home;shelf14=(b+6)%6;mode='vault';keys={};pending14=null
- rows14=['','.auto','.old'].map(k=>read14(shelf14,k))
+ damage30=types30.map(k=>{try{return localStorage.getItem(key14(shelf14,k))!==null}catch{return true}})
+ rows14=types30.map(k=>read14(shelf14,k))
  ui('SAVE FILES  /  '+files14[shelf14],note||'Select a record to load or export. Keep a JSON copy when changing browsers or game files.',
- ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
+ ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Manual backup','Auto backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
  ...(!home?[['Save now',shelf14===bank14(flags)?saveGame:null],['Export run',()=>export14(snapshot14())]]:[]),['Import',import14],['Back',home?title:walk],...(!home?[['Title',()=>ui('RETURN TO TITLE','Unsaved changes will be lost.',['Cancel',()=>vault14(false,shelf14)],['Title',title])]]:[]))
 }
 function confirm14(d,label){
@@ -92,22 +169,22 @@ function confirm14(d,label){
 function import14(){
  let input=document.createElement('input');input.type='file';input.accept='.json,application/json'
  input.onchange=async()=>{let file=input.files[0];if(!file)return
- try{if(file.size>262144)throw Error();let d=check14(JSON.parse(await file.text()));if(mode==='vault')confirm14(d,'Import')}
+ try{if(file.size>262144)throw Error();let d=parse30(await file.text());if(mode==='vault')confirm14(d,'Import')}
  catch{if(mode==='vault')vault14(home14,shelf14,'Invalid or incompatible save. Nothing was changed.')}}
  input.click()
 }
 function export14(d){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(check14(d))],{type:'application/json'}))
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack30(check14(d))],{type:'application/json'}))
  a.download='Ghost-Circuit-'+(bank14(d.flags)+1)+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function archiveArt14(){
  rect(0,0,480,270,'#070b20');txt('GHOST CIRCUIT   /   SAVE FILES',23,28,13,aqua,'left')
  txt('0'+(shelf14+1)+' / 06',456,28,12,gold,'right')
  rows14.forEach((d,i)=>{
- let y=44+i*65;rect(20,y,440,58,'#141f40');rect(20,y,3,58,[aqua,gold,pink][i])
- txt(['MANUAL','CHECKPOINT','BACKUP'][i],34,y+23,11,[aqua,gold,pink][i],'left')
- if(!d)return txt(damaged20(i)?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damaged20(i)?pink:'#8596be')
- txt(names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
+ let y=38+i*52;rect(20,y,440,48,'#141f40');rect(20,y,3,48,[aqua,gold,pink,pink][i])
+ txt(['MANUAL','CHECKPOINT','OLD MANUAL','OLD AUTO'][i],34,y+23,11,[aqua,gold,pink,pink][i],'left')
+ if(!d)return txt(damage30[i]?'UNREADABLE • TRY ANOTHER SLOT':'—  EMPTY  —',285,y+34,12,damage30[i]?pink:'#8596be')
+ txt(d.deck?places29[nearest291(d.deck.x,d.deck.y)]:names[d.zone],144,y+23,13,'white','left');txt('LV '+(1+Math.floor(d.xp/100)),443,y+23,12,gold,'right')
  txt(d.time?new Date(d.time).toLocaleString():'Legacy save',144,y+43,10,'#bdd1ed','left');txt(d.credits+' CR',443,y+43,10,aqua,'right')
  })
  txt('◆   '+(pending14?'CONFIRM  /  '+names[pending14.zone]:files14[shelf14]),240,256,11,gold)

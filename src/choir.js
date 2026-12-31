@@ -1,5 +1,5 @@
 const choir10=new Image
-choir10.src='data:image/png;base64,{{assets/31-media.webp}}'
+stage30(choir10,'data:image/png;base64,{{assets/31-media.webp}}')
 const public10=()=>flags.verdict==='names', side10=()=>public10()?-1:1
 names.push('The Choir')
 const communal10=[[36,47,52,'return10'],[36,11,54,'cradle10'],[36,27,54,'lock10'],[36,38,52,'hatch10']]

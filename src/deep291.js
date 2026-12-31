@@ -1,6 +1,6 @@
 // The Peregrine. Coordinates are floor tiles. The actor's origin is at her feet.
 const mural291=new Image()
-mural291.src='{{assets/rooms291.webp}}'
+stage30(mural291,'{{assets/rooms291.webp}}')
 const deck291=[[13,26],[13,9],[41,26],[13,43],[41,9],[69,26],[41,43]]
 const hues291=['#ffc171','#53efff','#fe83ca','#ff925a','#c691ff','#ff4869','#59eaff']
 const sample291=['I am afraid.','They woke in shifts. I had four suns and seven hundred thousand mornings to arrange.','All of you.','I have forgotten how.','She taught it to me. She said you hated the last verse. It meant she was leaving the room.','I thought I had lost you.','It does. I always answer.']
@@ -11,7 +11,9 @@ function embark291(n=0){
  helm291={x,y:y+2,face:3,step:0,lead:0}
  route291=[];target291=null
 }
-function floor291(x,y){
+const tiles30=Uint8Array.from({length:80*49},(_,i)=>+tile291(i%80,Math.floor(i/80)))
+function floor291(x,y){return x>=0&&x<80&&y>=0&&y<49&&!!tiles30[y*80+x]}
+function tile291(x,y){
  for(let [u,v] of deck291){
   let a=Math.abs(x-u),b=y-v
   if(a<=10&&b>=-3&&b<=5)return !(a===7&&(b===-2||b===3))&&!(a===0&&b===-2)
@@ -182,6 +184,7 @@ function drawShip291(){
 
 const calls291=['Peregrine. We need you.','Please.','Ancient mother. Awaken.','You’re not alone.','We remember.','REQUESTING ORBITAL SUPPORT.','Give ’em hell, sweetheart.','Glub. Demonstrate our superiority.']
 const url291='{{assets/arkSpeech.mp3}}',speech291=new Audio()
+let voiceReady30
 async function preload291(){
  let src=url291
  if(src.startsWith('assets/')&&location.protocol!=='file:'){
@@ -193,5 +196,9 @@ const lines291={"I am afraid.": [0.34, 2.64, "M"], "They woke in shifts. I had f
 function narrate291(text){
  const [a,b,role]=lines291[text]
  if(role==='N'&&voices)glubT()
- clip7(speech291,a,b)
+ if(speech291.src)return clip7(speech291,a,b)
+ silence()
+ const ticket=ticket18
+ voiceReady30??=preload291()
+ voiceReady30.then(()=>{if(ticket===ticket18)clip7(speech291,a,b)})
 }

@@ -1,27 +1,50 @@
 // Materialize each media element on its first actual playback or seek.
 // Pausing a whole bank and reading idle status must not allocate decoders.
+const pool30=new Map()
+let group30,street30
+const sheets30=[]
+function stage30(im,url){
+ sheets30.push(()=>new Promise((resolve,reject)=>{
+  im.onload=()=>{im.onload=im.onerror=null;resolve()}
+  im.onerror=()=>reject(Error('Missing image '+url))
+  im.src=url
+ }))
+ return im
+}
+function trim30(limit=8){
+ for(const [track,release] of pool30){
+  if(pool30.size<=limit)break
+  if(track.paused){pool30.delete(track);release()}
+ }
+}
 function audio20(url){
- let media=null
+ let media=null,cursor=0
+ function release(){
+  cursor=media.ended?0:media.currentTime
+  media.removeAttribute('src');media.load();media=null
+ }
  const settings={loop:false,volume:1,muted:false,playbackRate:1,preservesPitch:true}
  function open(){
   if(!media){
    media=new Audio();media.preload='none';Object.assign(media,settings);media.src=url
+   if(cursor)media.currentTime=cursor
   }
+  pool30.delete(track);trim30(7);pool30.set(track,release)
   return media
  }
  const track={
   play(){return open().play()},pause(){media?.pause()},
   get paused(){return !media||media.paused},get error(){return media?.error},
   get ended(){return media?.ended||false},get duration(){return media?.duration||0},
-  get currentTime(){return media?.currentTime||0},
-  set currentTime(v){if(media||v)open().currentTime=v}
+  get currentTime(){return media?.currentTime??cursor},
+  set currentTime(v){cursor=v;if(media||v)open().currentTime=v}
  }
  for(let key of Object.keys(settings))Object.defineProperty(track,key,{
   get(){return settings[key]},set(v){settings[key]=v;if(media)media[key]=v}
  })
  return track
 }
-const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,atlas=new Image,S=[],pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
+const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
@@ -127,4 +150,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R29.1  •  THE THINGS BETWEEN GALAXIES','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R30A + R30B  •  FOUNDATION & CONTINUITY','R • Crown → Nýr   /   Shift+B • Briggs   /   Shift+M • Clinic   /   Shift+R • Rites   /   O • Hive   /   X • Siege   /   Z • Mindwalk   /   B • Netrun', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}

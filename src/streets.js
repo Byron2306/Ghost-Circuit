@@ -53,37 +53,13 @@ function live21(dt){
   a.x=a.x0+(at+step)*a.dx;a.y=a.y0+(at+step)*a.dy
  }
 }
-const peopleSheet22=new Image,feet22=[]
-peopleSheet22.pending16='{{assets/street22.webp}}'
-function slice22(src=peopleSheet22){
- for(let i=0;i<16;i++){
-  let s=document.createElement('canvas');s.width=s.height=128
-  let g=s.getContext('2d');g.imageSmoothingQuality='high'
-  g.drawImage(src,i%4*313.5,(i>>2)*313.5,313.5,313.5,0,0,128,128)
-  let im=g.getImageData(0,0,128,128),d=im.data,b=0
-  for(let j=0;j<d.length;j+=4){
-   let m=Math.max(d[j],d[j+2])
-   if(d[j+1]>m+32)d[j+3]=0
-   else{d[j+1]=Math.min(m+8,d[j+1]);b=j>>9}
-  }
-  for(let v=0;v<3;v++){
-   let a=document.createElement('canvas');a.width=a.height=128
-   let pix=new ImageData(d.slice(),128),p=pix.data
-   if(v)for(let j=0;j<p.length;j+=4){
-    let [r,h,l]=p.subarray(j,j+3)
-    if(Math.max(r,h,l)-Math.min(r,h,l)>65&&!(i<4&&r>215&&l>115))p.set(v===1?[l,r,h]:[h,l,r],j)
-   }
-   a.getContext('2d').putImageData(pix,0,0);feet22[i+v*16]=[a,b]
-  }
- }
-}
+const feet22=[121,122,122,122,120,121,121,121,103,102,103,102,123,123,123,123]
 function walker21(a,x,y){
- let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=feet22[row*4+f+16*(Math.floor(a.id/4)%3)]
- if(!img)return
+ let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(a.flip,1)
  c.fillStyle='#05081d99';c.beginPath();c.ellipse(0,0,11,3,0,0,Math.PI*2);c.fill()
  let w=row===2?36:40,lift=row===2?5+(reduce?0:Math.round(Math.sin(clock21*3+a.id)*2)):0
- c.imageSmoothingEnabled=false;c.drawImage(img[0],-w/2,-Math.round(img[1]*w/128)-lift,w,w);c.restore()
+ c.imageSmoothingEnabled=false;c.drawImage(street30,img%8*96,Math.floor(img/8)*96,96,96,-w/2,-Math.round(feet22[img%16]*w/128)-lift,w,w);c.restore()
 }
 function cab21(x,y,flip,col,tram){
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(flip,1)
