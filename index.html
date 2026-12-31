@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33B • Beyond the Atmosphere</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R33C • Glass Meridian</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -423,6 +423,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
  if(!document.querySelector('dialog[open]')){
+  if(mode==='civic44'&& (e.repeat||key44(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='coach43'&&(e.repeat||steer43(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='archive43'&&e.key==='Escape'){walk();return}
  }
@@ -522,7 +523,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33B  •  BEYOND THE ATMOSPHERE','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R33C  •  GLASS MERIDIAN','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -588,7 +589,7 @@ function navigate(a,b,target){let queue=[[...round(),[]]],seen=new Set()
 for(let k=0;k<queue.length;k++){let [i,j,r]=queue[k],id=i+','+j;if(seen.has(id))continue;seen.add(id)
 if(i===a&&j===b){if(target&&r.length>1)r.pop();path=r;focusTarget=target;return}
 for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]])if(pass(i+dx,j+dy))queue.push([i+dx,j+dy,[...r,[i+dx,j+dy]]])}}
-cv.onpointerdown=e=>{if(mode==='crown27')return tap27(e);if(mode==='bay26')return tap26(e);if(mode==='med25')return tapG25(e);if(mode==='rite25')return tapF25(e);if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width)-(bookH===3?1:0),0,bookH===3?1:3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
+cv.onpointerdown=e=>{if(mode==='civic44')return tap44(e);if(mode==='crown27')return tap27(e);if(mode==='bay26')return tap26(e);if(mode==='med25')return tapG25(e);if(mode==='rite25')return tapF25(e);if(mode==="hive25")return tapK25(e);if(mode==="siege25")return tapA25(e);if(mode==="psy25")return tapP25(e);if(mode==='wire25')return tapW25(e);if(mode==='lairH')return travelH(e);if(mode==='hunts'){const b=cv.getBoundingClientRect();return briefH(bookH*4+clamp(Math.floor((e.clientX-b.left)*4/b.width)-(bookH===3?1:0),0,bookH===3?1:3))}if(mode==='battle'&&active){let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height;switchTo(alive().find(p=>Math.abs(p.x-x)<45&&Math.abs(p.y-36-y)<48));return}if(mode!=='walk')return
 let box=cv.getBoundingClientRect(),[cx,cy]=camera(),a=((e.clientX-box.left)*cv.width/box.width-margin16-cx)/T,b=((e.clientY-box.top)*270/box.height-cy)/T
 if(!tour21&&zone===file25().z){
  let j=file25().sites.findIndex(([x,y])=>Math.abs(a-x)<.7&&b>=y-1.55&&b<=y+.5)
@@ -720,10 +721,11 @@ if(zone===1){
 if(zone>=2&&zone<=5)region33(ox,oy)
 if(original43())shadows43(ox,oy)
 if(mode==='walk')lifeArt21(ox,oy)
+if(metro()&&!tour21)street44(ox,oy)
 for(let [a,b] of path)rect(ox+a*T-1,oy+b*T-1,3,3,gold)
 for(let p of visible()){let [i,j,k,id]=p,a=ox+i*T,b=oy+j*T+10;if(k===41&&flags.market)icon(13,a+32,b,36);if(k===44&&flags.spell8&&!flags.market)ring(a,b-28,22+7*Math.sin(t*4),aqua);if(k<0&&large()){rect(a-26,b-14,52,18,dark);txt("▼ EXIT",a,b,11,gold)}if(k<0||a< -60-margin16||a>540+margin16)continue
 let w=k>19?62:typeof id==='number'?62:35
-if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
+if(k===160)prop44(4,a,b,62);else if(k>=150)prop43(k-150,a,b,57);else if(k>=120)prop15(k-120,a,b,59);else if(k>=100)icon(k-100,a,b,66,icons13);else if(k>=80)icon(k-80,a,b,65,trees12);else if(k>=60)icon(k-60,a,b,62,skyline);else if(k===50)icon(15,a,b,59,land);else if(k===51||k===53)draw8(k===51?5:4,a,b,68);else if(k===52||k===54)icon(k===52?10:5,a,b,55,art6);else if(k>=40)icon([3,13,15,10,5,11][k-40],a,b,61,k===41?land:art6);else if(k===29)psi(0,a,b,68);else if(k>=30)icon(k-30,a,b,74,atlas3);else if(k>=20)sprite(k-20,a,b,w);else icon(k,a,b,w)
 if(typeof id==='number'||near===p||k>19){let s=label(p),l=s.length*6+8,y=clamp(b-w,15,265);if(b<0||b>325)continue;if(zone===12&&Math.abs(a-240)<44&&y>84&&y<156)y=clamp(b+12,18,264);rect(a-l/2,y-10,l,13,dark);txt(s,a,y,10,near===p?gold:aqua)}
 }
 let a=ox+X*T,b=oy+Y*T
@@ -1096,6 +1098,9 @@ function check14(d){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
  if(['signal29','hull29','bell29','brass29','seen29'].includes(k)&&(v!==true||!f.end15))fail()
+ if(k==='notes44'&&!num(v,134217727))fail()
+ if(k.startsWith('seat44_')&&(!/^seat44_[0-8]$/.test(k)||![1,2,3].includes(v)||evidence44(+k.slice(-1),f)!==7))fail()
+ if(k==='law44'){let a=votes44(f);if(![1,2,3,4].includes(v)||a.reduce((s,n)=>s+n)!==9||(v===4?Math.min(...a)!==3:a[v-1]!==Math.max(...a)))fail()}
  if(k==='find43'&&!num(v,4095))fail()
  if(k==='end43'&&(![1,2].includes(v)||(f.find43&281)!==281))fail()
  if(k==='echo43'&&(v!==true||!f.end43||!f.verdict))fail()
@@ -1245,6 +1250,7 @@ function archiveArt14(){
 }
 
 function danger(delta){
+if(metro()&&liberated44(district()))return
 if(tour21||!delta||city()||zone>5&&(pier15()?[0,4,5].includes(room15()):cathedral()?[0,4,5].includes(aisle()):orchard()?[0,4].includes(grove()):!metro()||safe11(district())))return
 if(ward>0){ward=Math.max(0,ward-delta);return}
 distance-=delta
@@ -1312,7 +1318,7 @@ if(!plans[zone]){let a=document.createElement('canvas');a.width=73;a.height=55;l
 if(full)rect(0,0,480,270,dark)
 c.drawImage(plans[zone],x,y,s*73,s*55)
 for(let p of visible()){let a=x+p[0]*s,b=y+p[1]*s;rect(a-2,b-2,4,4,p[2]===10?aqua:pink)
-if(full&&p[2]!==10){let l=label(p).length*6+4;let dy=metro()&&(p[3].startsWith('way')||p[3]==='rail')?13:0;rect(a-l/2,b-10+dy,l,11,dark);txt(label(p),a,b-2+dy,10,dy?gold:'white')}}
+if(full&&p[2]===160){rect(1,3,104,28,dark);txt(label(p),53,14,10,gold);txt(p[0]+', '+p[1],53,26,9,aqua);ring(a,b,5,gold,1)}else if(full&&p[2]!==10){let l=label(p).length*6+4;let dy=metro()&&(p[3].startsWith('way')||p[3]==='rail')?13:0;rect(a-l/2,b-10+dy,l,11,dark);txt(label(p),a,b-2+dy,10,dy?gold:'white')}}
 radar21(x,y,s);rect(x+X*s-2,y+Y*s-2,5,5,gold)}
 let atlas3
 const cast=['assets/14-cast.mp3','assets/15-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg.mp3','assets/16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3'].map(a=>audio20(a))
@@ -2050,7 +2056,7 @@ function ground11(x,y,i,j,k,r){
 const safe11=z=>[4,7,8].includes(z)
 function cityDock(z,x=36,y=33){flags['been'+z]=true;distance=42+Math.random()*22;dock(z+13,x,y)}
 function hub11(){
- mode='transit';ui('GLASS MERIDIAN   /   FREE TRAM','Select any stop. ◆ marks visited districts. Central Exchange, Cab Terminal and Night Market are safe.',...wards.map((n,i)=>[(flags['been'+i]?'◆ ':'')+n,()=>cityDock(i)]),['Back',walk])}
+ mode='transit';ui('GLASS MERIDIAN   /   FREE TRAM','◆ visited • Select a stop. Open Map and follow the first door to contest a seat in the Night Census.',...wards.map((n,i)=>[(flags['been'+i]?'◆ ':'')+n,()=>cityDock(i)]),['Back',walk])}
 function cityTitle(){
  mode='glass';let has=!!newest14(2)
  ui('CHAPTER III  /  THE CITY WITHOUT BODIES','Quick start • level 5, six crew, separate save. Choose your Chapter II ledger outcome.', ['Broadcast',()=>seed11(true)],['Go dark',()=>seed11(false)],['Resume city',has?()=>loadGame(3):null],['Back',title])}
@@ -2067,24 +2073,25 @@ function track11(){
  if(!flags.cho11||!flags.lamp11||!flags.fire11)return 'Witnesses • '+[!flags.cho11?'Stage in Jade Arcade':'',!flags.lamp11?'Lighthouse in Tideglass':'',!flags.fire11?'Furnace in Halo Foundry':''].filter(Boolean).join(' / ')
  return 'Take the three witnesses to the Tribunal in High Court.'}
 function journal11(){
- mode='transit';ui('CITY JOURNAL  /  '+count11()+' OF 9 POSTCARDS',track11(),...jobs11.map(([n],i)=>[(flags['q'+i]===3?'✓ ':flags['q'+i]?'◆ ':'')+n,()=>jobInfo11(i)]),['Close',walk])}
+ mode='transit';ui('CITY JOURNAL  /  '+count11()+' OF 9 POSTCARDS',track11(),...jobs11.map(([n],i)=>[(flags['q'+i]===3?'✓ ':flags['q'+i]?'◆ ':'')+n,()=>jobInfo11(i)]),['Night Census',census44],['Close',walk])}
 function jobInfo11(i){
  let r=jobs11[i],s=flags['q'+i]||0,j=s===1?r[3]:i,id=s===1?'task'+i:'job'+i
- ui(r[0],s===3?r[6]:(s===1?'Find '+r[2]:s===2?'Return to '+r[1]:'Meet '+r[1])+' in '+wards[j]+'. '+r[4],...(s===3?[]:[[district()===j?'Walk there':'Tram + walk',()=>{if(district()!==j)cityDock(j);go11(id)}]]),['Jobs',journal11],['Close',walk])}
+ ui(r[0],s===3?r[6]:(s===1?'Find '+r[2]:s===2?'Return to '+r[1]:'Meet '+r[1])+' in '+wards[j]+'. '+r[4],...(s===3?[]:[[district()===j?'Walk there':'Tram + walk',()=>{if(district()!==j)cityDock(j);go11(id)}]]),['Jobs',journal11],['Night Census',census44],['Close',walk])}
 function go11(id){walk();let p=visible().find(q=>q[3]===id);if(p)navigate(p[0],p[1],p)}
 function map11(offset=0){
  mode='map';let ps=visible()
- ui(names[zone]+'  /  '+(safe11(district())?'SAFE':'PATROLS'),'Choose a landmark to walk there. '+track11(),...ps.slice(offset,offset+7).map(p=>[label(p),()=>go11(p[3])]),...(ps.length>7?[[offset?'Previous':'More',()=>map11(offset?0:7)]]:[]),['Back',walk])}
+ ui(names[zone]+'  /  '+(liberated44(district())?blocs44[owner44(district())]:safe11(district())?'SAFE':'PATROLS'),'Choose a landmark to walk there. '+track11(),...ps.slice(offset,offset+7).map(p=>[label(p),()=>go11(p[3])]),...(ps.length>7?[[offset?'Previous':'More',()=>map11(offset?0:7)]]:[]),['Back',walk])}
 function grid11(){
  rect(0,0,480,270,'#060c21');txt('G L A S S   M E R I D I A N',240,22,14,aqua)
  for(let i=0;i<9;i++){let x=91+149*(i%3),y=62+72*Math.floor(i/3)
  if(i%3<2)rect(x,y,149,2,'#7697ab');if(i<6)rect(x,y,2,72,'#7697ab')}
- wards.forEach((n,i)=>{let x=91+149*(i%3),y=62+72*Math.floor(i/3),h=hues[i];rect(x-66,y-28,132,60,i===district()?h:'#344567');rect(x-64,y-26,128,56,'#101632');icon(towers[i],x-43,y+15,40,skyline);txt(n,x+18,y,n.length>12?9:10,h);txt(i===district()?'YOU ARE HERE':safe11(i)?'SAFE':'PATROLS',x+17,y+16,9,'white')})
+ wards.forEach((n,i)=>{let x=91+149*(i%3),y=62+72*Math.floor(i/3),h=hues[i];rect(x-66,y-28,132,60,i===district()?h:'#344567');rect(x-64,y-26,128,56,'#101632');icon(towers[i],x-43,y+15,40,skyline);txt(n,x+18,y,n.length>12?9:10,h);txt(blocs44[owner44(i)],x+17,y+16,9,'white')})
  txt('◆   '+track11().slice(0,66),240,258,10,gold)}
 const count11=()=>wards.filter((n,i)=>flags['stamp'+i]).length
 const windows11=['The tree leaves have the fingerprints of all the people who watered them.','A judge practises saying “I was wrong” to her reflection.','A pair of new knees runs laps without an owner.','Fish gather at the glass to watch a woman pretending to drown.','A queue of umbrellas waits outside the weather office. It has been sunny for twelve years.','An eight-year-old beats his grandfather at a game they wrote together. The grandfather is eight too.','The last train is still underwater. A little light moves from seat to seat.','A sign reads “Please retrieve your shadow before leaving the platform.”','Someone has set a place for every person who used to eat here.']
 function do11(id){
  let i=Number(id.slice(-1)),z=district()
+ if(id.startsWith('ward44_'))return enter44()
  if(id==='rail')return hub11()
  if(id.startsWith('way'))return cityDock(i,i===z+1?5:i===z-1?67:36,i===z+3?5:i===z-3?49:30)
  if(id.startsWith('store'))return buy11(z)
@@ -5499,6 +5506,12 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
+ if(!modal&&mode==='civic44'&&!room44.page){
+  if(nav&&!held21[20])key44(dx?dx>0?'d':'a':dy>0?'s':'w')
+  else if(edge(0))key44('e')
+  else if(edge(1))walk()
+  held21=down;held21[20]=!!nav;return
+ }
  if(!modal&&mode==='coach43'){
   if(nav&&!held21[20])step43(dx?dx>0?1:3:dy>0?2:0)
   else if(edge(0))bell43()
@@ -10843,7 +10856,7 @@ function local27(){
 }
 function streetArt27(ox,oy){
  if(!metro()||tour21)return
- const z=district(),h=heat27(flags),safe=safe11(z)||sites27.some((a,i)=>a[1]===z&&done27(flags,i))
+ const z=district(),h=heat27(flags),safe=safe11(z)||liberated44(z)||sites27.some((a,i)=>a[1]===z&&done27(flags,i))
  const now=here().map(Math.round),last=street27
  if(!last||last.z!==zone||last.f!==flags)street27={z:zone,f:flags,pos:now,steps:0,cool:0}
  const s=street27,moved=now.join()!==s.pos.join()
@@ -10858,6 +10871,7 @@ function streetArt27(ox,oy){
  let lit=false
  for(const [x,y] of [[30,30],[42,30],[36,22],[36,39],[19,20],[54,40]]){
   let a=ox+x*T,b=oy+y*T
+  if(liberated44(z))continue
   if(a< -160-margin16||a>640+margin16||b< -150||b>420)continue
   const dir=x===36?(y===22?1:3):x<36?0:2,dx=[1,0,-1,0][dir],dy=[0,1,0,-1][dir]
   const range=safe?0:2+(h>=2?1:0)+(h>=4?1:0)
@@ -10888,7 +10902,7 @@ function streetArt27(ox,oy){
  const x=4-margin16
  rect(x,41,119,17,navy27);txt('♛ '+heatText27(flags)+' · R',x+59,53,10,h?red27:gold)
  if(Math.floor(clock21)%14<4){
-  rect(64,248,352,17,'#090e1bf5');txt('CROWN   /   '+(safe?'PASSIVE SCAN   ◆   ':'')+news27[z],240,260,10,gold)
+  rect(64,248,352,17,'#090e1bf5');txt(liberated44(z)?broadcast44(z):'CROWN   /   '+(safe?'PASSIVE SCAN   ◆   ':'')+news27[z],240,260,10,gold)
  }
 }
 function open27(){
@@ -12288,9 +12302,11 @@ function paint31(page){
   button31(rail,'Night Post',()=>go31(log21))
   button31(rail,'Legendary hunts',()=>go31(huntsH))
   if(metro())button31(rail,'City jobs',()=>go31(journal11))
+  if(metro())button31(rail,'Night Census',()=>go31(census44))
   if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
   title('Mission log')
   card('Main signal',guide31(),'CAMPAIGN')
+  if(metro()||flags.notes44)cards44(card)
   if(zone>=8&&zone<=12||flags.find43)journal43(card)
   if(zone<8||flags.paper33||flags.soup33||flags.tapes33)journalCards33(card)
   if(zone===1||flags.grid33)card('The Light Tax',brief33(),state33()===4?'RESTORED':'SABLE')
@@ -13373,6 +13389,209 @@ function bulkhead43(x,y,i,j,k,r){
   txt('BAY  12',x,y+4,12,gold)
  }
 }
+// Glass Meridian • The Night Census
+const venues44=stage30(new Image(),'assets/venues44.webp')
+const civic44=stage30(new Image(),'assets/civic44.webp')
+const blocs44=['Root Choir','Iron Union','Free Echoes','Crown'],inks44=['#88ffc0','#ffbf67','#c6acff','#ff677b']
+// Door, house, case, witness, two exhibits, console, responses, solution, aftermath.
+const cases44=[
+ [30,40,'Bellhouse','A little dirt','Ilex • Root Choir','Crown charges rent per living thing. They counted the soil. At midnight the beds go into the furnace.',
+ 'Seed ledger','Every bulb has a lease except the last three, marked DECEASED. One of them just sneezed.',
+ 'Brass chimes','Nursery rhyme scratched into the bell. “One for the fire, two for the rain, three for the cart to take us away.”',
+ 'Which bell sends the bulbs off the premises alive?',['One','Two','Three'],2,'A hearse rolls out full of soil. A little green hand waves through the back window.'],
+ [48,30,'Court Nine','The absent jury','Nell • Free Echoes','I was twelve when I went into the jury box. My body died at eighty. They keep extending deliberations.',
+ 'Bailiff log','The first juror signed in at 09. Then the judge. Then the last juror at noon. Nobody signed out.',
+ 'Bench seal','Court time advances one hour per signature. Only the judge may skip an hour. His watch has stopped at eleven.',
+ 'Strike the skipped hour from the record.',['10','11','12'],0,'Sixty-eight years of back pay hit Nell’s account. She spends the first six seconds in absolute silence.'],
+ [36,15,'Hand Mill','Second shift','Dara • Iron Union','The mill casts replacement hands. Crown bought the moulds. Now the hands walk back here while the owners sleep.',
+ 'Punch cards','Five moulds numbered 1 to 5. Release the odd mould beside the cracked one. The first mould is empty.',
+ 'Casting line','Number 2 has a hairline split. Number 4 has a tiny wedding band stuck in the cooling jacket.',
+ 'Which mould holds the return command?',['5','1','3'],2,'Across Halo, a thousand fists unclench. Dara picks up her cup with both hands for the first time in years.'],
+ [24,40,'Deep Gauge','Salt in the wires','Tern • Iron Union','They lease the air above the floodline. Three families are wedged under the ceiling of a sinking lift.',
+ 'Diver slate','Lift depth 18 metres. Drain below 8 to open. Below 5 the counterweight falls through the roof.',
+ 'Pump panel','Each stroke drops the water four metres. The little red handprint on the gauge is on the inside.',
+ 'Set the number of pump strokes.',['Two','Three','Four'],1,'The doors peel apart. A wet dog comes out first. Then a second. Apparently all three families have dogs.'],
+ [36,25,'Mint of Names','Bearer bonds','Scrip • Free Echoes','Every night Crown auctions the citizens who missed a payment. I got my own left eye back yesterday.',
+ 'Mint plate','A person is listed twice. Once as a debt and once as an asset. Two entries with equal value cancel.',
+ 'Sale sheet','Eyes 70. Voice 90. Skin 30. A clerk has pencilled “Debt of citizen Scrip, 100” beneath the lots.',
+ 'Recover the two lots that wipe the debt.',['Voice + skin','Eyes + skin','Eyes + voice'],1,'An iris blossoms on a blank wall. Scrip blinks in stereo. The mint unlocks its public gallery.'],
+ [12,30,'Life Arcade','Insert childhood','Pip • Free Echoes','My brother put a coin in a cabinet. A grown man came out. His childhood is still in the high scores.',
+ 'Prize wheel','Four lights clockwise from the top. Moon, fish, star, crown. The fish has little milk teeth.',
+ 'Service note','Start at the star. Turn three clicks clockwise and one back. Do not let him see his adult face.',
+ 'Where does the wheel stop?',['Moon','Fish','Crown'],0,'A boy tears out of the coin slot and runs straight into his older self. Both of them have grass stains.'],
+ [36,44,'Radio Below','The drowned hour','Reed • Root Choir','We read the missing names over the water. Crown repeats them a beat late with the word FOUND. Families stop looking.',
+ 'Tape deck','Direct signal at 6. Echo at 9. The jamming frequency is exactly twice the delay.',
+ 'Flood chart','Frequency labels are reversed. Dial 2 sends 8. Dial 3 sends 7. Each pair adds to ten.',
+ 'Which dial silences the false returns?',['Three','Six','Four'],2,'Under the last false echo, a woman gives her address. Reed sends a boat before she finishes speaking.'],
+ [32,30,'Last Dispatch','Dead mileage','Rue • Iron Union','Cabs take paying fares all the way home. Unregistered ghosts get driven round the block until they wear out.',
+ 'Fare clock','First trip starts at 22. Each lap takes two hours. No cab stops at midnight.',
+ 'Rear-view mirror','On lap three a woman mouths HELP in the condensation. The emergency latch works at the END of that lap.',
+ 'When do you throw the latch?',['02:00','04:00','06:00'],1,'Seventeen fares climb out of a two-seater. The meter keeps ticking. Rue gives it a thoroughly professional kick.'],
+ [48,30,'Red Lantern','Table for none','An • Root Choir','My kitchen feeds bodies and projections. One Crown inspector is posing as a hungry ghost. Help me serve him his warrant.',
+ 'Steam glass','A living breath fogs the glass. Only seats one and three have misted over.',
+ 'Order slips','One guest brought a service animal. Seat one ordered broth for a dog. Crown officers have to leave pets at the gate.',
+ 'Which guest gets the warrant?',['Seat three','Seat two','Seat one'],0,'The inspector bolts. His noodles keep eating themselves. An sets out another bowl, just in case.']
+]
+cases44.forEach(([x,y,n],z)=>{points[13+z].unshift([x,y,160,'ward44_'+z]);labels['ward44_'+z]=n})
+const owner44=z=>(flags['seat44_'+z]||4)-1,liberated44=z=>owner44(z)<3
+const votes44=(f=flags)=>[1,2,3].map(n=>wards.filter((_,i)=>f['seat44_'+i]===n).length)
+const tally44=()=>votes44().join(' / '),count44=()=>votes44().reduce((a,b)=>a+b,0)
+const charters44=['Caretaker','Common Ground','Open Circuit','Nine Voices']
+let room44
+function cards44(card){
+ card('The Night Census • '+count44()+'/9',blocs44.slice(0,3).map((n,i)=>n+' '+votes44()[i]).join(' • ')+'. '+(flags.law44?charters44[flags.law44-1]:'Resolve all nine, then visit the Mint of Names. Three seats each unlock Nine Voices.'),'MERIDIAN')
+ cases44.forEach((a,i)=>card(wards[i]+' • '+a[3],a[2]+' / '+(liberated44(i)?a[13]:'Interview the witness and examine both exhibits. '+[0,1,2].filter(j=>flags.notes44&1<<(3*i+j)).length+'/3'),blocs44[owner44(i)]))
+}
+function prop44(i,x,y,h){
+ if(!civic44.naturalWidth)return
+ let w=civic44.width/4,d=civic44.height/2,r=Math.round(h*w/d)
+ c.drawImage(civic44,i%4*w,Math.floor(i/4)*d,w,d,Math.round(x-r/2),Math.round(y-h),r,h)
+}
+function street44(ox,oy){
+ let z=district(),n=owner44(z),col=inks44[n],[u,v]=cases44[z],phase=reduce?0:t
+ for(let [i,j] of [[u,v],[36,30],[12,40],[48,10],[60,20],[24,30]]){
+  let x=ox+i*T,y=oy+j*T
+  if(x< -150-margin16||x>630+margin16||y< -40||y>390)continue
+  let s=Math.sin(phase*1.3+i)
+  rect(x-80,y-69,55,13,'#080b20');rect(x-80,y-70,55,2,col)
+  txt(['GROW','STRIKE','ON AIR','CURFEW'][n],x-52,y-59,8,col)
+  prop44(n,x-65+s*8,y+9,41)
+  if(n===3){
+   prop44(6,x+68,y+13,51)
+   let b=x+62+s*32
+   c.fillStyle='#ff344618';c.beginPath();c.moveTo(b,y-51);c.lineTo(b-19,y+9);c.lineTo(b+19,y+9);c.fill()
+   prop44(5,b,y-35+4*s,37)
+  }else{
+   prop44(n,x+70,y+10,37);prop44(7,x+46,y+11,36)
+   for(let l=0;l<7;l++)rect(x+45+Math.sin(phase+l)*14,y-20-(phase*18+l*9)%48,2,2,col)
+  }
+ }
+}
+function enter44(){
+ room44={z:district(),x:4,y:3,page:false}
+ mode='civic44';path=[];floor44()
+}
+const offset44=i=>[102,54,102,54,-11][i]
+const pos44=[[1,1],[4,0],[7,1],[4,2],[4,3]]
+const near44=()=>pos44.findIndex(([x,y])=>room44.x===x&&room44.y===y)
+function draw44(){
+ let {z,x,y}=room44,a=cases44[z],n=owner44(z),w=venues44.width/3,h=venues44.height/3
+ rect(-margin16,0,480+2*margin16,270,'#050922')
+ if(venues44.naturalWidth)c.drawImage(venues44,z%3*w,Math.floor(z/3)*h,w,h,0,0,480,270)
+ rect(0,0,480,24,'#080d24ed');txt(a[2],10,16,12,hues[z],'left');txt(blocs44[n]+'  /  '+heatText27(flags),470,16,10,inks44[n],'right')
+ let phase=reduce?0:t
+ for(let i=0;i<27;i++)rect((i*83+Math.sin(phase+i)*8+8)%480,242-(i*37+phase*(7+i%5))%212,2,1,hues[z])
+ prop44([0,2,1,1,2,2,0,1,0][z],59,164,80)
+ prop44(7,438,166,63)
+ if(n===3)prop44(5,360+Math.sin(phase)*48,85,55)
+ pos44.forEach(([u,v],i)=>{
+  let px=40+u*50,py=139+v*36,active=i===near44(),s=['Witness',a[6],a[8],z===4&&count44()===9?'Assembly':'Relay','Street'][i]
+  let col=active?gold:i<3&&flags.notes44&1<<(3*z+i)?aqua:'white'
+  ring(px,py-1,active?11:6,col,1)
+  let yy=py-offset44(i)
+  rect(px-49,yy-10,98,14,'#060b20ed');txt(s,px,yy,10,col)
+ })
+ fieldLead25(40+x*50,139+y*36,43)
+}
+function floor44(){
+ let r=room44,a=cases44[r.z],k=near44()
+ r.page=false
+ ui(a[3], 'Tap a labelled spot to visit it, or move with arrows / WASD and inspect with E. '+(liberated44(r.z)?'Held by '+blocs44[owner44(r.z)]: 'Gather three accounts, then use the relay.'),
+ ['Inspect',k<0?null:()=>read44(k)],['Witness',()=>visit44(0)],[a[6],()=>visit44(1)],[a[8],()=>visit44(2)],['Relay',()=>visit44(3)],['Street',walk])
+}
+function visit44(i){[room44.x,room44.y]=pos44[i];read44(i)}
+function key44(k){
+ if(room44.page){if(k==='escape'){floor44();return true}return false}
+ let r=room44
+ if(k==='escape')walk()
+ else if(['e','enter',' '].includes(k)){if(near44()>=0)read44(near44())}
+ else{
+  let d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
+  if(d<0)return false
+  r.x=clamp(r.x+[0,1,0,-1][d%4],0,8);r.y=clamp(r.y+[-1,0,1,0][d%4],0,3);floor44()
+ }
+ return true
+}
+function tap44(e){
+ let r=room44,b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height
+ if(r.page)return
+ let i=pos44.findIndex(([u,v],j)=>Math.abs(x-40-50*u)<49&&Math.abs(y-139-36*v+offset44(j))<10)
+ if(i>=0)return visit44(i)
+ r.x=clamp(Math.round((x-40)/50),0,8);r.y=clamp(Math.round((y-139)/36),0,3)
+ if(near44()>=0)read44(near44());else floor44()
+}
+function page44(title,msg,...buttons){
+ room44.page=true
+ ui(title,msg,...buttons,['Back',floor44])
+}
+const evidence44=(z,f=flags)=>((f.notes44||0)>>(3*z))&7
+function read44(k){
+ let z=room44.z,a=cases44[z]
+ if(k===4)return walk()
+ if(k<3){
+  let bit=1<<(3*z+k)
+  if(!(flags.notes44&bit)){flags.notes44|=bit;checkpoint14(true)}
+  return page44(a[4+2*k],k===0&&liberated44(z)?a[13]:a[5+2*k],['Relay',()=>visit44(3)])
+ }
+ if(liberated44(z)){
+  if(z===4&&count44()===9)return assembly44()
+  return page44(blocs44[owner44(z)]+' • '+wards[z],a[13]+' '+(count44()===9?'Return to the Mint of Names.':'Patrols dispersed.'))
+ }
+ if(evidence44(z)!==7)return page44('Crown • sealed testimony','Find the missing records before you challenge the night census.',...[0,1,2].filter(i=>!(evidence44(z)&1<<i)).map(i=>[a[4+i*2],()=>visit44(i)]))
+ let clear=sites27.some((s,i)=>s[1]===z&&done27(flags,i))
+ page44(a[3],a[10]+(clear?' Stolen clearance masks errors.':' Errors add 1 heat.'),...a[11].map((s,i)=>[s,()=>{
+  if(i===a[12])return elect44()
+  if(!clear){alert27(flags,1);checkpoint14(true)}
+  page44('Claim denied',clear?'Crown accepted your cover ID.':'Crown recorded your face. '+heatText27(flags),['Retry',()=>read44(3)])
+ }]))
+}
+function elect44(){
+ page44('Who holds '+wards[room44.z]+'?', 'Permanent seat • patrols leave. Choir sends 2 kits. Union pays 180 credits and raises heat by 1. Echoes cut heat by 2. Three each opens a joint charter.',
+ ...votes44().map((v,i)=>[blocs44[i]+' · '+v,()=>{
+  let z=room44.z
+  if(liberated44(z))return
+  flags['seat44_'+z]=i+1
+  if(i===0)kit+=2
+  if(i===1)credits+=180
+  if(i)alert27(flags,i===1?1:-2)
+  checkpoint14(true)
+  page44('Seat '+count44()+' / 9 • '+blocs44[i],cases44[z][13]+(count44()===9?' Call the assembly at the Mint.':''),['Street',walk])
+ }]))
+}
+const laws44=[
+ ['Free beds','No eviction for want of flesh. A row of empty beds is laid out under the bells. One by one the pillows dent.','+6 kits'],
+ ['Worker title','The workers buy the mint for a single stolen hand. Its first act as owner is to give everyone Sunday off.','+600 credits'],
+ ['Right to vanish','The cameras go blind for a minute. When they wake, the city has forgotten how to spell your name.','Clear heat + 3 smoke'],
+ ['Nine Voices','The city holds a minute of silence for the missing. Halfway through, someone on the other side asks for a minute too.','All three rewards']
+]
+function assembly44(){
+ let v=votes44(),j=flags.law44-1
+ if(j>=0)return page44(charters44[j]+' • '+laws44[j][0],laws44[j][1]+' '+laws44[j][2])
+ page44('Assembly • '+tally44(),'Largest bloc proposes the charter. Break ties yourself. With three seats each the whole city can sign. Choose once.',
+ ...laws44.map(([s,_,b],i)=>[s+' · '+b,(i===3?Math.min(...v)===3:v[i]===Math.max(...v))?()=>{
+  if(flags.law44)return
+  flags.law44=i+1
+  if(i===0||i===3)kit+=6
+  if(i===1||i===3)credits+=600
+  if(i>=2){smoke+=3;alert27(flags,-5)}
+  checkpoint14(true);assembly44()
+ }:null]))
+}
+function broadcast44(z){
+ let n=owner44(z)
+ return blocs44[n]+'  /  '+(flags.law44?laws44[flags.law44-1][0]:[
+  'The hearses are blooming. Bring a spade.','The jury is out. Please keep the door open.',
+  'Night shift cancelled. Go hold somebody.','Lift clear. Three dogs need towels.',
+  'The mint is open. Bring your own name.','Lost childhoods at the prize counter.',
+  'The boat is back. She made it.','Meter broken. Everybody rides free.',
+  'Tonight we serve the inspectors first.'
+ ][z])
+}
+function census44(){
+ mode='transit'
+ ui('Night Census  /  '+count44()+' of 9',blocs44.slice(0,3).map((n,i)=>n+' '+votes44()[i]).join(' • ')+'. '+(flags.law44?laws44[flags.law44-1][0]:count44()===9?'Return to Mint of Names for the vote.':'Pick a venue to take the tram and walk there. Three seats each unlock a joint charter.'),
+ ...cases44.map((a,i)=>[(liberated44(i)?'✓ ':'')+a[2],()=>{if(district()!==i)cityDock(i);go11('ward44_'+i)}]),['Close',walk])
+}
 // Speaker-specific punctuation matching. Never borrow another character's performance.
 const clean32=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 const aliases32=new Map()
@@ -13631,10 +13850,10 @@ else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMW
 else if(mode==='dead'&&demoC>=0){arena16();bannerC({p:team[0]},.18);txt('SIGNATURE   /   0'+(demoC+1)+'   OF   08',240,25,12,swatches[demoC]);txt('DAMAGE   '+foes.reduce((n,f)=>n+f.max-f.hp,0)+'     /     '+team[0].n,240,257,12,'#ffffff')}
 else if(mode==='dead'){arena16();drawE({loss:true,time:t-1,len:1});if(coreE)txt(briefE?'Try a different formation.':finaleE[indexE][4],240,211,11,gold)}
 else if(mode==='memory')opening15();else if(mode==='cathedral')naveArt13();else if(mode==='orch')vista12();else if(mode==='transit')grid11();else if(mode==='glass')c.drawImage(cityBG,0,0,480,270);else if(mode==='choir'||mode==='preview')art10();else if(mode==='approach')c.drawImage(ark,0,0,480,270);else if(mode==='title')titleArt();else if(mode==='gallery')galleryArt();else if(mode==='end'){rect(0,0,480,270,'#06062444');psi(3,128,239,121);sprite(2,350,243,134);sprite(1,203,230,88);sprite(0,262,257,143);txt('GHOST CIRCUIT',240,76,50,pink);txt('GHOST CIRCUIT',238,73,50,'#ecffff');rect(137,84,206,18,dark);txt('T H E   L A S T   F A R E',240,97,11,aqua)}
-else if(mode==='coach43')coachArt43();else if(mode==='archive43')archiveArt43();else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
+else if(mode==='civic44')draw44();else if(mode==='coach43')coachArt43();else if(mode==='archive43')archiveArt43();else if(mode==='vista33')vista33();else if(mode==='vault')archiveArt14();else if(mode==='formation')roster9();else if(mode==='crew'||mode==='module')menuDraw();else if(mode==='talk')scene();else field(dt)
 dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags.ledger&&zone===5){rect(104,250,275,19,dark);txt('MEMORY  /  East terminal  •  52, 35',241,263,10,gold)}
 if(aboard291()&&t<until14){rect(130,24,220,16,dark);txt(toast14,240,35,10,aqua)}
-if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
+if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())||liberated44(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
 if(!reduce&&(['title','end'].includes(mode)||mode==='battle'&&zone===5))for(let j=0;j<115;j++){let y=(j*73+t*(136+j%5*32))%272;rect((j*119-y/6+cv.width)%cv.width-margin16,y,1,5,'#bcecff55')}
 requestAnimationFrame(frame)}
 stage30(bg,'assets/42-media.webp')

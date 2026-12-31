@@ -1,4 +1,12 @@
-# Ghost Circuit • R33B Beyond the Atmosphere
+# Ghost Circuit • R33C Glass Meridian
+
+Choose Chapter III → Broadcast or Go dark → Land, or continue the campaign. At Cab Terminal open Map → Last Dispatch. Jobs → Night Census routes you to any of nine venues. Check Command Deck → Quests for evidence and district ownership.
+
+Move with arrows, WASD or the D-pad. Use E to inspect a marker, or tap a label or its matching button. Evidence saves immediately. Reloading places you on the street. Errors increase Crown heat unless an earlier infiltration covers you. Each permanent vote changes local broadcasts, removes patrols, scans and random encounters, and earns a faction reward. At nine seats return to the Mint of Names relay. The largest faction proposes a charter. A three-way tie also offers Nine Voices. The original Tribunal story remains independent.
+
+Run qa/civic44.py against the web build with CHROME and GAME_URL set to test all nine routes, the election and save continuity.
+
+## R33B Beyond the Atmosphere
 
 Select Chapter II → Derelict Ark to enter Hangar 12 at level four in the Chapter II preview slot. Or visit the Peregrine in the existing campaign. Atlas and Kesh still have their original recruitment encounters. Visit the lounge receiver for Bay 13 after departure. Existing ledger shortcuts skip ahead to the Choir.
 
@@ -64,7 +72,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R33B-Beyond-the-Atmosphere-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R33C-Glass-Meridian-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

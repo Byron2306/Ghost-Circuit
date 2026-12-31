@@ -50,7 +50,7 @@ function local27(){
 }
 function streetArt27(ox,oy){
  if(!metro()||tour21)return
- const z=district(),h=heat27(flags),safe=safe11(z)||sites27.some((a,i)=>a[1]===z&&done27(flags,i))
+ const z=district(),h=heat27(flags),safe=safe11(z)||liberated44(z)||sites27.some((a,i)=>a[1]===z&&done27(flags,i))
  const now=here().map(Math.round),last=street27
  if(!last||last.z!==zone||last.f!==flags)street27={z:zone,f:flags,pos:now,steps:0,cool:0}
  const s=street27,moved=now.join()!==s.pos.join()
@@ -65,6 +65,7 @@ function streetArt27(ox,oy){
  let lit=false
  for(const [x,y] of [[30,30],[42,30],[36,22],[36,39],[19,20],[54,40]]){
   let a=ox+x*T,b=oy+y*T
+  if(liberated44(z))continue
   if(a< -160-margin16||a>640+margin16||b< -150||b>420)continue
   const dir=x===36?(y===22?1:3):x<36?0:2,dx=[1,0,-1,0][dir],dy=[0,1,0,-1][dir]
   const range=safe?0:2+(h>=2?1:0)+(h>=4?1:0)
@@ -95,7 +96,7 @@ function streetArt27(ox,oy){
  const x=4-margin16
  rect(x,41,119,17,navy27);txt('♛ '+heatText27(flags)+' · R',x+59,53,10,h?red27:gold)
  if(Math.floor(clock21)%14<4){
-  rect(64,248,352,17,'#090e1bf5');txt('CROWN   /   '+(safe?'PASSIVE SCAN   ◆   ':'')+news27[z],240,260,10,gold)
+  rect(64,248,352,17,'#090e1bf5');txt(liberated44(z)?broadcast44(z):'CROWN   /   '+(safe?'PASSIVE SCAN   ◆   ':'')+news27[z],240,260,10,gold)
  }
 }
 function open27(){

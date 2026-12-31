@@ -10,6 +10,12 @@ function poll21(pad){
  let box=modal||$('nav'),opts=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length)
  if(old21!==opts[0]){cursor21=0;old21=opts[0]}
  let nav=dy||dx
+ if(!modal&&mode==='civic44'&&!room44.page){
+  if(nav&&!held21[20])key44(dx?dx>0?'d':'a':dy>0?'s':'w')
+  else if(edge(0))key44('e')
+  else if(edge(1))walk()
+  held21=down;held21[20]=!!nav;return
+ }
  if(!modal&&mode==='coach43'){
   if(nav&&!held21[20])step43(dx?dx>0?1:3:dy>0?2:0)
   else if(edge(0))bell43()

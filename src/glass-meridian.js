@@ -73,7 +73,7 @@ function ground11(x,y,i,j,k,r){
 const safe11=z=>[4,7,8].includes(z)
 function cityDock(z,x=36,y=33){flags['been'+z]=true;distance=42+Math.random()*22;dock(z+13,x,y)}
 function hub11(){
- mode='transit';ui('GLASS MERIDIAN   /   FREE TRAM','Select any stop. ◆ marks visited districts. Central Exchange, Cab Terminal and Night Market are safe.',...wards.map((n,i)=>[(flags['been'+i]?'◆ ':'')+n,()=>cityDock(i)]),['Back',walk])}
+ mode='transit';ui('GLASS MERIDIAN   /   FREE TRAM','◆ visited • Select a stop. Open Map and follow the first door to contest a seat in the Night Census.',...wards.map((n,i)=>[(flags['been'+i]?'◆ ':'')+n,()=>cityDock(i)]),['Back',walk])}
 function cityTitle(){
  mode='glass';let has=!!newest14(2)
  ui('CHAPTER III  /  THE CITY WITHOUT BODIES','Quick start • level 5, six crew, separate save. Choose your Chapter II ledger outcome.', ['Broadcast',()=>seed11(true)],['Go dark',()=>seed11(false)],['Resume city',has?()=>loadGame(3):null],['Back',title])}
@@ -90,24 +90,25 @@ function track11(){
  if(!flags.cho11||!flags.lamp11||!flags.fire11)return 'Witnesses • '+[!flags.cho11?'Stage in Jade Arcade':'',!flags.lamp11?'Lighthouse in Tideglass':'',!flags.fire11?'Furnace in Halo Foundry':''].filter(Boolean).join(' / ')
  return 'Take the three witnesses to the Tribunal in High Court.'}
 function journal11(){
- mode='transit';ui('CITY JOURNAL  /  '+count11()+' OF 9 POSTCARDS',track11(),...jobs11.map(([n],i)=>[(flags['q'+i]===3?'✓ ':flags['q'+i]?'◆ ':'')+n,()=>jobInfo11(i)]),['Close',walk])}
+ mode='transit';ui('CITY JOURNAL  /  '+count11()+' OF 9 POSTCARDS',track11(),...jobs11.map(([n],i)=>[(flags['q'+i]===3?'✓ ':flags['q'+i]?'◆ ':'')+n,()=>jobInfo11(i)]),['Night Census',census44],['Close',walk])}
 function jobInfo11(i){
  let r=jobs11[i],s=flags['q'+i]||0,j=s===1?r[3]:i,id=s===1?'task'+i:'job'+i
- ui(r[0],s===3?r[6]:(s===1?'Find '+r[2]:s===2?'Return to '+r[1]:'Meet '+r[1])+' in '+wards[j]+'. '+r[4],...(s===3?[]:[[district()===j?'Walk there':'Tram + walk',()=>{if(district()!==j)cityDock(j);go11(id)}]]),['Jobs',journal11],['Close',walk])}
+ ui(r[0],s===3?r[6]:(s===1?'Find '+r[2]:s===2?'Return to '+r[1]:'Meet '+r[1])+' in '+wards[j]+'. '+r[4],...(s===3?[]:[[district()===j?'Walk there':'Tram + walk',()=>{if(district()!==j)cityDock(j);go11(id)}]]),['Jobs',journal11],['Night Census',census44],['Close',walk])}
 function go11(id){walk();let p=visible().find(q=>q[3]===id);if(p)navigate(p[0],p[1],p)}
 function map11(offset=0){
  mode='map';let ps=visible()
- ui(names[zone]+'  /  '+(safe11(district())?'SAFE':'PATROLS'),'Choose a landmark to walk there. '+track11(),...ps.slice(offset,offset+7).map(p=>[label(p),()=>go11(p[3])]),...(ps.length>7?[[offset?'Previous':'More',()=>map11(offset?0:7)]]:[]),['Back',walk])}
+ ui(names[zone]+'  /  '+(liberated44(district())?blocs44[owner44(district())]:safe11(district())?'SAFE':'PATROLS'),'Choose a landmark to walk there. '+track11(),...ps.slice(offset,offset+7).map(p=>[label(p),()=>go11(p[3])]),...(ps.length>7?[[offset?'Previous':'More',()=>map11(offset?0:7)]]:[]),['Back',walk])}
 function grid11(){
  rect(0,0,480,270,'#060c21');txt('G L A S S   M E R I D I A N',240,22,14,aqua)
  for(let i=0;i<9;i++){let x=91+149*(i%3),y=62+72*Math.floor(i/3)
  if(i%3<2)rect(x,y,149,2,'#7697ab');if(i<6)rect(x,y,2,72,'#7697ab')}
- wards.forEach((n,i)=>{let x=91+149*(i%3),y=62+72*Math.floor(i/3),h=hues[i];rect(x-66,y-28,132,60,i===district()?h:'#344567');rect(x-64,y-26,128,56,'#101632');icon(towers[i],x-43,y+15,40,skyline);txt(n,x+18,y,n.length>12?9:10,h);txt(i===district()?'YOU ARE HERE':safe11(i)?'SAFE':'PATROLS',x+17,y+16,9,'white')})
+ wards.forEach((n,i)=>{let x=91+149*(i%3),y=62+72*Math.floor(i/3),h=hues[i];rect(x-66,y-28,132,60,i===district()?h:'#344567');rect(x-64,y-26,128,56,'#101632');icon(towers[i],x-43,y+15,40,skyline);txt(n,x+18,y,n.length>12?9:10,h);txt(blocs44[owner44(i)],x+17,y+16,9,'white')})
  txt('◆   '+track11().slice(0,66),240,258,10,gold)}
 const count11=()=>wards.filter((n,i)=>flags['stamp'+i]).length
 const windows11=['The tree leaves have the fingerprints of all the people who watered them.','A judge practises saying “I was wrong” to her reflection.','A pair of new knees runs laps without an owner.','Fish gather at the glass to watch a woman pretending to drown.','A queue of umbrellas waits outside the weather office. It has been sunny for twelve years.','An eight-year-old beats his grandfather at a game they wrote together. The grandfather is eight too.','The last train is still underwater. A little light moves from seat to seat.','A sign reads “Please retrieve your shadow before leaving the platform.”','Someone has set a place for every person who used to eat here.']
 function do11(id){
  let i=Number(id.slice(-1)),z=district()
+ if(id.startsWith('ward44_'))return enter44()
  if(id==='rail')return hub11()
  if(id.startsWith('way'))return cityDock(i,i===z+1?5:i===z-1?67:36,i===z+3?5:i===z-3?49:30)
  if(id.startsWith('store'))return buy11(z)

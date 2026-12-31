@@ -1,4 +1,5 @@
 function danger(delta){
+if(metro()&&liberated44(district()))return
 if(tour21||!delta||city()||zone>5&&(pier15()?[0,4,5].includes(room15()):cathedral()?[0,4,5].includes(aisle()):orchard()?[0,4].includes(grove()):!metro()||safe11(district())))return
 if(ward>0){ward=Math.max(0,ward-delta);return}
 distance-=delta
@@ -66,6 +67,6 @@ if(!plans[zone]){let a=document.createElement('canvas');a.width=73;a.height=55;l
 if(full)rect(0,0,480,270,dark)
 c.drawImage(plans[zone],x,y,s*73,s*55)
 for(let p of visible()){let a=x+p[0]*s,b=y+p[1]*s;rect(a-2,b-2,4,4,p[2]===10?aqua:pink)
-if(full&&p[2]!==10){let l=label(p).length*6+4;let dy=metro()&&(p[3].startsWith('way')||p[3]==='rail')?13:0;rect(a-l/2,b-10+dy,l,11,dark);txt(label(p),a,b-2+dy,10,dy?gold:'white')}}
+if(full&&p[2]===160){rect(1,3,104,28,dark);txt(label(p),53,14,10,gold);txt(p[0]+', '+p[1],53,26,9,aqua);ring(a,b,5,gold,1)}else if(full&&p[2]!==10){let l=label(p).length*6+4;let dy=metro()&&(p[3].startsWith('way')||p[3]==='rail')?13:0;rect(a-l/2,b-10+dy,l,11,dark);txt(label(p),a,b-2+dy,10,dy?gold:'white')}}
 radar21(x,y,s);rect(x+X*s-2,y+Y*s-2,5,5,gold)}
 let atlas3
