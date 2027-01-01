@@ -15,9 +15,9 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&mission==='mindFare'&&foes.includes(p)){let core=p===foes[1];return prop47(core?2:3,x,y+(reduce||core?0:Math.sin(t*5)*5),core?Math.round(w*1.45):w)}
  if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
  if(foe&&mission==='rootwatch'&&foes.includes(p)){let core=p===foes[1];return prop45(core?3:2,x,y,core?Math.round(w*1.35)+(reduce?0:Math.round(Math.sin(t*4)*4)):w)}
- if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
+ if(foe&&hostile60(p,x,y,w,action))return
  if(foe&&enemy59(p,x,y,w,action))return
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
@@ -44,7 +44,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(bottom<=top){top=0;bottom=s.height}
  f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
- let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
+ let hover=foe&&!kind&&p.i===5||!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0
  let h=f.bottom-f.top,breath=pose<0&&!reduce?Math.sin(phase)*h*.013:0
  let height=Math.round(h+breath)

@@ -1,4 +1,10 @@
-# Ghost Circuit • R37B In Motion
+# Ghost Circuit • R37C Hostile Design
+
+The remaining 76 bestiary slots have new illustrations. Wingbeats, undulation, hover and attack motions use the battle clock. The eight R37B enemies keep their own pose strips. The seven chapter bosses use new ready, anticipation, contact and recoil frames, including a second form for the Interval. All 14 hunts and both early encounters have attack art. The Picker and Bailiff Zero now use transparent cutouts in the hunt gallery, on the map and in combat.
+
+Run qa/hostiles60.py against the web build with CHROME and GAME_URL set. This checks 128 atlas cells, roster coverage, boss phases, hunt renders and reduced motion. Campaign and rules regression tests are in qa/marathon57.py, qa/boss54.py and qa/crucible55.py.
+
+## R37B In Motion
 
 All eight leads have four-frame field cycles. Vex retains her front and back views. Pier Nine mirrors Senna’s gait, the awakened ship uses the same crew sheets and the four Ark maps animate each step. Street crowds gain a squid merchant, an augmented worker, a projected commuter and a cargo bot.
 

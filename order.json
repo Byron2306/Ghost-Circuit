@@ -3,7 +3,7 @@
   "src/controls.js",
   "src/selene.js",
   "src/opposition52.js","src/war53.js","src/campaign54.js","src/boss54.js","src/crucible55.js","src/journey56.js","src/combat.js",
-  "src/world58.js", "src/cast59.js", "src/render.js",
+  "src/world58.js", "src/cast59.js", "src/hostiles60.js", "src/render.js",
   "src/music.js",
   "src/enemies.js",
   "src/crew.js",

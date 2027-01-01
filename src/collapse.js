@@ -203,6 +203,7 @@ function drawE(a){
   if(a.negatedE){
    for(let k of [-1,1])surgeC(x-44,y-44*k,x+44,y+44*k,aqua,2)
   }else if(!reduce)volleyE(i,r,x,y,a.q,A,B)
+  contactFX60(a)
   if(reduce||r>.45){
    let u=a.q
    rect(u.x-23,u.y-78,46,21,dark);txt(a.d?String(a.d):'SAFE',u.x,u.y-62,15,a.d?'#fff':aqua)

@@ -79,7 +79,7 @@ function prepareH(){
  }
  for(let i=0;i<2;i++){
   let tile=document.createElement('canvas');tile.width=tile.height=256
-  tile.getContext('2d').drawImage(metal26,i*384,384,384,384,0,0,256,256);atlasH.push(tile)
+  tile.getContext('2d').drawImage(hunters60,i*160,480,160,160,0,0,256,256);atlasH.push(tile)
  }
  for(let i=0;i<36;i++){
   const s=document.createElement('canvas'),g=s.getContext('2d'),w=tilesC24.width/6
@@ -424,6 +424,8 @@ function huntFX(){
      case 9:beam(x+dx*50,250,x+dx*(1-z)*55,y+dy*40,2,h);break
      case 10:if((j+Math.floor(z*6))%2)rect(x-60+j%4*30,y-60+Math.floor(j/4)*30,29,29,h+'6a');break
      case 11:if(j<4)beam(100,134,team[j%team.length].x,team[j%team.length].y-20,2+f*7,h);break
+     case 12:beam(x+dx*m,y+dy*m,x+dx*(m+13)-dy*10,y+dy*(m+13)+dx*10,2,h);break
+     case 13:if(j<7)rect(x-38+12*j,y-36,3+j%3,12+52*f,h);break
     }
    }
   }
