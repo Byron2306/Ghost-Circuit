@@ -52,7 +52,7 @@ function check14(d){
  if(!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()
- if(!valid49(f)||!valid48(f)||!valid50(f))fail()
+ if(!valid51(f)||!valid49(f)||!valid48(f)||!valid50(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
@@ -127,12 +127,13 @@ function restore14(data){
  if(d.deck){
   embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
  }else{last14=stamp14();walk()}
- last14=stamp14();flash14('RESUMED')
+ steps14=(flags.miles51||0)/100;last14=stamp14();flash14('RESUMED')
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
 function preview30(){return sim29||tour21||lab24||practiceH||preview22||drill20||demoD>=0||demoC>=0||runE>=0}
 function write14(type=''){
  if(preview30())return false
+ if(steps14>0)flags.miles51=Math.floor(steps14*100);else delete flags.miles51
  advance50()
  const d=check14(snapshot14()),b=bank14(flags),key=key14(b,type)
  if(conflicts30.has(b))throw Error('Other tab')

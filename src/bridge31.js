@@ -52,7 +52,7 @@ bridge31.onclose=()=>{
  if(!document.querySelector('dialog[open]'))savedFocus31?.focus({preventScroll:true})
 }
 function paint31(page){
- if(page!==page31){pick31=-1;if(page!==8)slot49=-1}
+ if(page!==page31){pick31=-1;if(page!==8){slot49=-1;file51=-1}}
  page31=page
  const field=mode==='walk'&&!tour21
  const list=field?squad():[],i=who31
@@ -63,7 +63,7 @@ function paint31(page){
  button31(head,'Close  ×',()=>bridge31.close())
  if(field){
   const tabs=node31(bridge31,'div','','tabs31')
-  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':n,()=>{if(j===8)slot49=-1;paint31(j)},j===page))
+  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':n,()=>{if(j===8){slot49=-1;file51=-1};paint31(j)},j===page))
  }
  const grid=node31(bridge31,'div','','grid31'),rail=node31(grid,'div','','rail31'),body=node31(grid,'div','','body31')
  const title=(label,hint='')=>{node31(body,'h2',label);if(hint)node31(body,'div',hint,'hint31')}
@@ -78,7 +78,8 @@ function paint31(page){
  if(field&&page===7)tip("Navigation","Q / E or controller shoulders change tabs. Select a crew member from the roster.")
  const redraw=()=>paint31(page)
  const save=()=>{checkpoint14();redraw()}
- if(page===8)world49(rail,title,card,launch,redraw)
+ if(page===8&&file51>=0)casebook51(rail,title,card,launch,redraw)
+ else if(page===8)world49(rail,title,card,launch,redraw)
  else if([0,1,3].includes(page)){
   list.forEach((p,j)=>{
    if(!j||j===4)node31(rail,'small',j?'RESERVE':'FIELD TEAM')
@@ -119,7 +120,7 @@ function paint31(page){
    title(names24[i]+'  /  Loadout',spec+'  •  Shop purchases equip automatically.')
    for(let k=0;k<2;k++){
     const tier=equip[i][k]
-    card(gearName(i,k),'+'+tier*(k?4:8)+(k?' DEF':' ATK')+(tier===3?'   •   Max tier':'   →   '+wares[k][i][tier]+'   /   '+[75,175,340][tier]+' CR'),(k?'ARMOUR':'WEAPON')+'  '+tier+'/3')
+    card(gearName(i,k),'+'+tier*(k?4:8)+(k?' DEF':' ATK')+(tier===3?'   •   Max tier':'   →   '+wares[k][i][tier]+'   /   '+gearPrice51(tier)+' CR'),(k?'ARMOUR':'WEAPON')+'  '+tier+'/3')
    }
    const g=gearB24(i)
    card(setName26(i,g),[0,1,2,3].filter(j=>fittedB24(g,j)).map(j=>itemB24(i,j)).join('  ·  ')||'No relics fitted.',(g&12)===12?'SET ACTIVE':'LEGENDARY')
@@ -147,6 +148,7 @@ function paint31(page){
   card('The long fare',waiting49()?'World → '+stops49[next49()][4]+' is calling.':'Calls resume as the story advances.',next49()+' / 7')
   const ch=chapter25(),f=file25()
   tip('Signal '+roman25[ch],place33()+'   /   '+round().join(' · '))
+  button31(rail,'Unfinished Business',()=>desk51(first51()))
   button31(rail,'Local map',()=>go31(showMap))
   button31(rail,'Field files',()=>go31(open25))
   button31(rail,'Night Post',()=>go31(log21))

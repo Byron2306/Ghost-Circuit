@@ -1,3 +1,19 @@
+# Ghost Circuit • R34C Unfinished Business
+
+Open Command deck → Quests → Unfinished Business, or World → Unfinished Business aboard the Peregrine. Iona, Tavi and Merrin can also point you to their leads in person. Each traveller has two clues, one puzzle at each site, and a final decision. The cases run independently.
+
+| Investigation | First site | Second site |
+| --- | --- | --- |
+| A Bed for the Dead | Sable City | Cab Terminal |
+| The Counterfeit Sun | Hangar 12 | Nave of Wires |
+| A God in Lost Property | Ash Shore | Platform Zero |
+
+Walk to evidence from the local case file. Once you have reached a later chapter, Recover recording allows you to solve an earlier clue from anywhere. A wrong answer gives a hint. Confirm closes a case and pays its reward once. Close all three cases and awaken MOTHER to investigate Cab 07. Your answer changes CALL HOME and adds a line to the Chapter VII ending.
+
+R34C also keeps the selected field contact when walking through a crowd, shows the Kio discount in Equipment and counts Peregrine exploration towards the 90-tile galaxy clock. Saves carry partial travel progress. Rehearsal progress is temporary.
+
+Run qa/unfinished51.py with GAME_URL pointing to a served index.html and CHROME pointing to Chromium. Repeat qa/world49.py, qa/galaxy50-run.cjs, qa/kin48.py and qa/mother29.py for continuity checks. The tests use chapter fixtures. The new scenes use text and existing effects.
+
 # Ghost Circuit • R34B.4 The Galaxy Endures
 
 The Living Galaxy adds evolving settlements across all seven chapters, the travelling NPCs Iona, Tavi and Merrin, and fourteen regional incidents. Open Command Deck → World (also available aboard the Peregrine) to track regional developments and respond to incidents. Travel and exploration advance the deterministic world clock; settlement appearances and migrant locations reflect arrival history. Incident receipts, crew memories and Long Fare decisions persist through campaign saves. Rehearsals remain isolated.
@@ -130,7 +146,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R34A-The-Persistent-World-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R34C-Unfinished-Business-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

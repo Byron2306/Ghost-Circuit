@@ -151,6 +151,7 @@ function call49(i,ship,replay=false){
 }
 let slot49=-1
 function openWorld49(i=-1){
+ file51=-1
  slot49=i<0?Math.min(next49(),chapter49()-1):i
  bridgeOpen31(8)
 }
@@ -158,6 +159,7 @@ function world49(rail,title,card,launch,redraw){
  const ship=aboard291(),n=next49(),ch=chapter49()
  if(slot49<0||slot49>=ch)slot49=Math.min(n,ch-1)
  const i=slot49,s=stops49[i],picked=fare49(i)
+ button31(rail,'Unfinished Business',()=>desk51(first51()))
  node31(rail,'small','THE LONG FARE   '+n+' / 7')
  stops49.forEach((r,j)=>button31(rail,(j<n?'◆ ':j===n&&j<ch?'◈ ':'◇ ')+(j+1)+'  '+(j<ch?r[4]:'Unheard'),j<ch?()=>{slot49=j;redraw()}:null,j===i))
  title(s[5],s[6]+'   /   '+(picked?'Reply delivered':i===n?'Incoming call':'Answer the earlier calls first'))
@@ -176,7 +178,7 @@ function world49(rail,title,card,launch,redraw){
   if(m)card(p.n,m,'CREW MEMORY')
  }
  const galaxy=galaxy50()
- card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
+ card('Galaxy clock','Campaign epoch '+galaxy.clock+' • '+Math.ceil(90-steps14)+' tiles to next shift','LIVING GALAXY')
  for(const r of settlement50())card(r.name,r.condition+' • '+r.age+' epochs since arrival • '+['Initial','Relief station','Outpost','Established hub'][r.stage],'REGIONAL STATE')
  for(const r of travellers50())card(r.name,r.job+' • '+regions50[r.region],'TRAVELLING CIVILIAN')
  for(const e of incidents50()){card(e.name,e.detail+' • '+e.reaction.split('|')[1],regions50[e.region]+' / '+(e.done?'RESOLVED':'REGIONAL INCIDENT'));if(!e.done&&!preview30())launch(e.kind?'Trade supplies':'Offer relief',()=>resolveIncident50(e.region))}
@@ -213,7 +215,7 @@ function advance50(f=flags){
  f.chapter50=ch;f.birth50=birth.join(',')
 }
 function tick50(){
- if(preview30()||mode!=='walk')return
+ if(preview30()||mode!=='walk'&&!aboard291())return
  advance50()
  flags.clock50=Math.min(1000000,flags.clock50+1)
  local21=-1
@@ -266,7 +268,7 @@ function migrants50(){
 function migrantTalk50(r){
  const condition=galaxy50().regions[r.region].condition
  mode='fare49'
- ui(r.name,r.job+' • '+condition+'. '+({Iona:'The relief ships follow the lights. I carry the names of everyone still waiting.',Tavi:'Every port has something another port needs. Even the broken ones.',Merrin:'I used to follow the gods. Now I follow the people who survived them.'}[r.name]),['Back',walk])
+ ui(r.name,r.job+' • '+condition+'. '+({Iona:'The relief ships follow the lights. I carry the names of everyone still waiting.',Tavi:'Every port has something another port needs. Even the broken ones.',Merrin:'I used to follow the gods. Now I follow the people who survived them.'}[r.name]),['Follow lead',()=>{walk();desk51(routes50.findIndex(row=>row[0]===r.name))}],['Back',walk])
 }
 
 // Settlement dressing follows signed decisions and elapsed campaign epochs.

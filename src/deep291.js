@@ -106,10 +106,12 @@ function move291(dt){
  }
  let d=Math.hypot(dx,dy)
  if(!d){p.step=0;return}
+ const oldX=p.x,oldY=p.y
  let rate=Math.min(1,dt*(keys.shift||route291.length?10:6.4)/d)
  p.face=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3
  if(floor291(Math.round(p.x+dx*rate),Math.round(p.y)))p.x+=dx*rate
  if(floor291(Math.round(p.x),Math.round(p.y+dy*rate)))p.y+=dy*rate
+ travel51(Math.hypot(p.x-oldX,p.y-oldY))
  p.step+=dt*10
  let n=nearest291(p.x,p.y)
  if(n!==cell29){let held=keys;map29(n);keys=held}
