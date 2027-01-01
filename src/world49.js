@@ -31,7 +31,7 @@ function visitor49(){
  return i<0||tour21?null:[stops49[i][1],stops49[i][2],166,'fare49_'+i,i]
 }
 function drawVisitor49(p,x,y){
- if(p[5]){walker21({id:p[5].sprite,step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y);txt(p[5].name,x,y-43,10,aqua);return}
+ if(p[5]){walker21({id:p[5].sprite,step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y);return}
  const i=p[4],live=i===next49(),col=live?gold:aqua
  glowC(x,y-14,29,col,.24)
  walker21({id:stops49[i][3],step:reduce?1:1+.38*Math.sin(t*2),flip:X<p[0]?-1:1},x,y)
@@ -179,7 +179,7 @@ function world49(rail,title,card,launch,redraw){
  card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
  for(const r of settlement50())card(r.name,r.condition+' • '+r.age+' epochs since arrival • '+['Initial','Relief station','Outpost','Established hub'][r.stage],'REGIONAL STATE')
  for(const r of travellers50())card(r.name,r.job+' • '+regions50[r.region],'TRAVELLING CIVILIAN')
- for(const e of incidents50()){card(e.name,e.detail+' • '+e.reaction.split('|')[1],regions50[e.region]+' / '+(e.done?'RESOLVED':'REGIONAL INCIDENT'));if(!e.done&&!ship)launch(e.kind?'Trade supplies':'Offer relief',()=>resolveIncident50(e.region))}
+ for(const e of incidents50()){card(e.name,e.detail+' • '+e.reaction.split('|')[1],regions50[e.region]+' / '+(e.done?'RESOLVED':'REGIONAL INCIDENT'));if(!e.done&&!preview30())launch(e.kind?'Trade supplies':'Offer relief',()=>resolveIncident50(e.region))}
  const rows=history49(flags)
  if(rows.length)for(const [k,v] of rows.reverse())card(k,v,'WORLD RECORD')
  else card('First shift','Decisions from your campaign will appear here.')
@@ -196,15 +196,31 @@ function fareEnd49(){
 // R34B.1: deterministic campaign clock, independent of wall time.
 const regions50=['Sable City','Sleeping Ark','Glass Meridian','Black Orchard','Machine Cathedral','Pier Nine','Intergalactic Void']
 function valid50(f){
- return (!('clock50' in f)||Number.isInteger(f.clock50)&&f.clock50>=0&&f.clock50<=1000000)&&(!('chapter50' in f)||Number.isInteger(f.chapter50)&&f.chapter50>=1&&f.chapter50<=chapter49(f))&&(('clock50' in f)===('chapter50' in f))
+ if(('clock50' in f)!==('chapter50' in f))return false
+ if('clock50' in f&&(!Number.isInteger(f.clock50)||f.clock50<0||f.clock50>1000000||!Number.isInteger(f.chapter50)||f.chapter50<1||f.chapter50>chapter49(f)))return false
+ if('birth50' in f){
+  if(!('clock50' in f)||typeof f.birth50!=='string'||!/^\d{1,7}(,\d{1,7}){0,6}$/.test(f.birth50))return false
+  const a=f.birth50.split(',').map(Number)
+  if(a.length!==f.chapter50||a.some((v,i)=>v>f.clock50||(i&&v<a[i-1])))return false
+ }
+ return true
 }
 function advance50(f=flags){
- const ch=chapter49(f),prior=f.chapter50||1
- f.clock50=Math.min(1000000,(f.clock50||0)+Math.max(0,ch-prior))
- f.chapter50=ch
+ const ch=chapter49(f),prior=f.chapter50||1,old=f.clock50||0
+ const birth=f.birth50?f.birth50.split(',').map(Number):Array.from({length:prior},(_,i)=>Math.min(i,old))
+ f.clock50=Math.min(1000000,old+Math.max(0,ch-prior))
+ while(birth.length<ch)birth.push(Math.min(f.clock50,old+birth.length-prior+1))
+ f.chapter50=ch;f.birth50=birth.join(',')
+}
+function tick50(){
+ if(preview30()||mode!=='walk')return
+ advance50()
+ flags.clock50=Math.min(1000000,flags.clock50+1)
+ local21=-1
 }
 function galaxy50(f=flags){
- const ch=chapter49(f),clock=(f.clock50||0)+Math.max(0,ch-(f.chapter50||1))
+ const ch=chapter49(f),clock=Math.min(1000000,(f.clock50||0)+Math.max(0,ch-(f.chapter50||1)))
+ const birth=f.birth50?f.birth50.split(',').map(Number):[]
  const conditions=[
  f.grid33===4?'Power restored':f.soup33===2?'Clinic supplied':'Recovery pending',
  f.verdict==='names'?'Public refugee register':f.verdict?'Protected passengers':'Convoy forming',
@@ -214,7 +230,7 @@ function galaxy50(f=flags){
  f.end15?'Temporal crossing resolved':'Temporal instability',
  f.home29?'Homeward signal':f.mother29?'MOTHER awakened':'Uncharted'
  ]
- return {clock,regions:regions50.slice(0,ch).map((name,i)=>({name,condition:conditions[i],age:Math.max(0,clock-i)}))}
+ return {clock,regions:regions50.slice(0,ch).map((name,i)=>({name,condition:conditions[i],age:Math.max(0,clock-(birth[i]??(f.birth50?Math.min(clock,(f.clock50||0)+i-(f.chapter50||1)+1):Math.min(i,clock))))}))}
 }
 
 // R34B.2: deterministic civilian migration, independent of Long Fare actors.
@@ -235,6 +251,8 @@ function migrants50(){
  if(tour21||indoors33())return []
  const i=stops49.findIndex(s=>s[0]===zone)
  if(i<0)return []
+ const residents=travellers50().filter(r=>r.region===i)
+ if(!residents.length)return []
  const [_,x,y]=stops49[i]
  const occupied=points[zone].map(p=>p.slice(0,2).join(','))
  occupied.push([x,y].join(','))
@@ -243,7 +261,7 @@ function migrants50(){
   const a=x+dx,b=y+dy
   if([1,2,3,6].includes(tile(a,b,zone))&&!occupied.includes([a,b].join(',')))spots.push([a,b])
  }
- return travellers50().filter(r=>r.region===i).slice(0,spots.length).map((r,j)=>[...spots[j],166,'migrant50_'+j,7+j,r])
+ return residents.slice(0,spots.length).map((r,j)=>[...spots[j],166,'migrant50_'+j,7+j,r])
 }
 function migrantTalk50(r){
  const condition=galaxy50().regions[r.region].condition
@@ -290,19 +308,24 @@ function incidents50(f=flags){
  })
 }
 function resolveIncident50(i){
- if(preview30()||mode!=='walk')return
+ const ship=aboard291()
+ if(preview30()||(!ship&&mode!=='walk'))return
+ advance50()
  const e=incidents50()[i]
  if(!e||e.done)return openWorld49()
  const price=30+5*i
- const back=()=>{walk();openWorld49()}
- mode='fare49'
- ui(e.name,e.detail+' '+e.reaction.split('|')[1],[
- e.kind?'Buy 1 kit • '+price+' CR':'Donate 1 kit',
- ()=>{const now=incidents50()[i]
- if(!now||now.done||now.epoch!==e.epoch)return back()
- if(e.kind?credits<price:kit<1)return back()
- if(e.kind){credits-=price;kit++}else{kit--;credits+=10+i*5}
- flags[e.key]=e.epoch+1
- walk();checkpoint14(true);openWorld49()
- }],['Later',back])
+ const back=()=>{if(ship)map29();else walk();openWorld49()}
+ const affordable=e.kind?credits>=price:kit>=1
+ const confirm=()=>{
+  const now=incidents50()[i]
+  if(preview30()||!now||now.done||now.epoch!==e.epoch||(e.kind?credits<price:kit<1))return back()
+  if(e.kind){credits-=price;kit++}else{kit--;credits+=10+i*5}
+  flags[e.key]=e.epoch+1
+  if(ship){map29();store29()}else{walk();checkpoint14(true)}
+  openWorld49()
+ }
+ const detail=e.detail+' '+e.reaction.split('|')[1]+(affordable?'':e.kind?' • Not enough credits.':' • No medkits available.')
+ const options=[[e.kind?'Buy 1 kit • '+price+' CR':'Donate 1 kit',affordable?confirm:null],['Later',back]]
+ if(ship)return room29('story',1,e.name,detail,...options)
+ mode='fare49';ui(e.name,detail,...options)
 }

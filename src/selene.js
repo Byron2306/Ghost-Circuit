@@ -23,7 +23,7 @@ let v=Math.sin(a*.49)+Math.cos(b*.71)+Math.sin(a*.35+b*.62)
 return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);ps.push(...migrants50());return ps}
-function label(p){if(p[2]===166)return stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
+function label(p){if(p[2]===166)return p[5]?.name||stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
 function reset(){car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
@@ -89,6 +89,6 @@ let n=Math.hypot(dx,dy),v=Math.min(n,dt*5.7)/(n||1),old=here()
 if(n)face=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3
 if(pass(Math.round(X+dx*v),Math.round(Y)))X+=dx*v
 if(pass(Math.round(X),Math.round(Y+dy*v)))Y+=dy*v
-walking=dist(old,here())>0;if(walking){stride+=dt*10;steps14+=dist(old,here());danger(dist(old,here()));if(mode!=="walk")return;if(steps14>=90){steps14=0;checkpoint14(true)}}
+walking=dist(old,here())>0;if(walking){stride+=dt*10;steps14+=dist(old,here());danger(dist(old,here()));if(mode!=="walk")return;if(steps14>=90){steps14=0;if(!focusTarget?.[5])tick50();checkpoint14(true)}}
 refresh()}
 let team=[],savedKit

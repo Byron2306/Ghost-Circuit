@@ -1,3 +1,9 @@
+# Ghost Circuit • R34B.4 The Galaxy Endures
+
+The Living Galaxy adds evolving settlements across all seven chapters, the travelling NPCs Iona, Tavi and Merrin, and fourteen regional incidents. Open Command Deck → World (also available aboard the Peregrine) to track regional developments and respond to incidents. Travel and exploration advance the deterministic world clock; settlement appearances and migrant locations reflect arrival history. Incident receipts, crew memories and Long Fare decisions persist through campaign saves. Rehearsals remain isolated.
+
+The R34B.4 continuity pass fixes migrant labels and interaction routing, advances regional time through exploration, migrates older saves, and guards repeat or stale incident resolutions. Run `node qa/galaxy50-run.cjs` from a fresh web build to exercise the Chromium fixtures. The release run passed 283 checks across seven chapter fixtures and 128 Long Fare reply combinations. Dedicated new voice recordings, full continuous campaign playthrough and measured mobile performance remain outstanding.
+
 # Ghost Circuit • R34A The Persistent World
 
 The Long Fare starts three tiles west of Sable’s south entrance. Find Kio, Ada, Mara Vale and Copy at Sable City, Hangar 12, Cab Terminal, Ash Shore, Nave of Wires and Platform Zero. Look for a gold diamond. The last call reaches the Peregrine in Chapter VII.
