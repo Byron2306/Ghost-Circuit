@@ -1,3 +1,20 @@
+# Ghost Circuit • R35B The Art of War
+
+In battle choose **Tactics**. Pick an enemy before opening the menu. The initiative preview estimates the next four actors at current speed. The log (L) shows active effects, crew combinations and combat history. Try **Simulations → The Art of War** for both new lineups, or use the three Intelligent Opposition drills.
+
+Each order takes a turn and one energy. A setup lasts for two actions by the affected enemy. Use the partner’s tactic on the same target while ◆ is visible to consume the setup for 34 extra base damage and the finisher below. A different setup replaces it. The first name in each row acts first.
+
+| Pair | First → second | Reverse order |
+| --- | --- | --- |
+| Vex + Bit | Clean Room heals 30 and clears poison | Blackout delays all enemies by 30 |
+| Orra + Senna | Waking Dream drains 45 initiative and gives allies 18 | Requiem shields each survivor for 24 |
+| Kesh + Atlas | Kill Box strips guard and delays all enemies by 20 | Feeding Frenzy heals survivors by 25 |
+| Briggs + Nýr | Cambrian Bloom restores one energy per survivor | Demolition strips guard and shields the lowest-HP survivor for 50 |
+
+Vex and Bit can sever a link at either end. Orra weakens hits and removes guard, Senna weakens and slows, Kesh inflicts Bleed, Atlas pins, Briggs amplifies Strike and Mind Spike, and Nýr inflicts Blight. Residual damage leaves one HP for a finishing move.
+
+Use **Relay** to give a standing ally the next action, or **Cover** to cleanse poison and add 45 shield. For three enemy actions, **Rush** gives 25% extra speed at the cost of 20% more direct damage taken. **Bulwark** trades 15% speed for 30% less direct damage taken. These effects reset each fight. Scripted splash damage and special objectives retain their existing rules.
+
 # Ghost Circuit • R35A Intelligent Opposition
 
 Try **Title → Simulations → Intelligent Opposition**. The three repeatable drills put Atlas, Kesh, Vex and Bit up against a fresh Bastion, a Relay prepared for Salvo and a Pincer prepared for Rend. Drills leave campaign saves alone.

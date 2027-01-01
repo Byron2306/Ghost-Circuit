@@ -1,7 +1,7 @@
 // Tactical state is local to one ordinary encounter. Only victories teach regional patrols.
 let squad52=null,drill52=-1
 const letter52=f=>String.fromCharCode(65+foes.indexOf(f))
-const ready52=f=>f?.hp>0&&!f.cut20&&!f.rewindT&&!f.anchored&&!f.muteD
+const ready52=f=>f?.hp>0&&!isolated53(f)&&!f.cut20&&!f.rewindT&&!f.anchored&&!f.muteD
 const key52=()=>'patrol52_'+chapter25()
 function valid52(f){
  return Object.keys(f).every(k=>!k.startsWith('patrol52')||/^patrol52_[0-5]$/.test(k)&&typeof f[k]==='string'&&/^[0-3]{2}$/.test(f[k]))
@@ -9,7 +9,7 @@ function valid52(f){
 function begin52(){
  squad52=null
  if(!wild||mission||hunt24||postal||lab24||runE>=0||demoC>=0||demoD>=0||tour21||drill20&&drill52<0||!drill20&&preview30())return
- const key=key52(),prior=drill52<0?flags[key]||'00':['00','30','03'][drill52]
+ const key=key52(),prior=drill52<0?flags[key]||'00':['00','30','03','00','00'][drill52]
  const role=f=>({guard:'Shield',heavy:'Hammer',rush:'Flank',leech:'Flank',drain:'Jammer',delay:'Jammer',shot:'Gunner',fire:'Gunner',venom:'Flank'})[f.kind.trait]||'Hunter'
  for(const f of foes)f.role52=role(f)
  const ranked=foes.slice().sort((a,b)=>b.hp-a.hp)
@@ -197,9 +197,11 @@ function art52(){
 function drillStart52(n){
  if(mode!=='title'&&drill52<0)return
  silence();reset();party=makeParty14();kit=4;boost=4;route='';drill20=true;drill52=n;packB=false
- Object.assign(flags,{kesh:true,atlas:true,order:[5,4,0,1]})
+ Object.assign(flags,drill52===3?{orra:true,senn:true,order:[2,3,0,1]}:
+  drill52===4?{atlas:true,kesh:true,briggs:true,nyr:true,order:[6,7,4,5]}:
+  {kesh:true,atlas:true,order:[5,4,0,1]})
  xp=520;equip=party.map(()=>[1,1])
- pending=[[15,5,0],[3,5,13],[4,0,11]][n].map(i=>({...roster[i],hp:540,d:29,s:68}))
+ pending=[[15,5,0],[3,5,13],[4,0,11],[3,13,5],[15,4,11]][n].map(i=>({...roster[i],hp:540,d:29,s:68}))
  wild=pending[0];battle(5)
 }
 function report52(){

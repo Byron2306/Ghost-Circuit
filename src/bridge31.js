@@ -200,6 +200,9 @@ function paint31(page){
   tip(flags.mother29?'MOTHER  /  Awake':'Onboard assist',guide31())
   title(mode==='title'?'Simulation library':'Flight controls')
   if(mode==='title'){
+   title('The Art of War','Choose Tactics on your turn. Use a partner’s tactic on the same foe within two enemy actions. ◆ means a finisher is ready. L opens Intel.')
+   launch('Orra + Senna',()=>drillStart52(3))
+   launch('Briggs + Nýr',()=>drillStart52(4))
    title('Intelligent Opposition','Atlas, Kesh, Vex and Bit. Test a fresh formation or face a patrol that knows your habits. Open Log to inspect tactics or exit.')
    ;['Bastion • fresh','Relay • Salvo read','Pincer • Rend read'].forEach((label,n)=>launch(label,()=>drillStart52(n)))
    title('Director’s Cut','Watch crew scenes with Auto enabled. The ship reads selected logs and transcripts. Toggle Ship reader in Mix. Contains story spoilers. Exit reel returns here.')
