@@ -5,21 +5,25 @@ let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
 let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
 const void29=()=>mission==='void29'
 const ready29=()=>!!flags.mother29&&(!sim29||void29()||mission==='kinJaw')&&!lab24&&!drill20&&demoC<0&&demoD<0
+const blocked57=()=>void29()&&!answered29
+const canCall57=()=>ready29()&&!used29&&res29>=100&&!blocked57()
 function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
  silence();keys={};mode='ark29';age29=t;page29=page;art29=img
  ui(head,text,...buttons)
- if(lines291[text]){
-  narrate291(text)
+ const cue=cueIndex18.get(key18(head,text))
+ if(cue?.[0]===crossingBank57||lines291[text]){
+  const play=()=>cue?.[0]===crossingBank57?clip7(...cue):narrate291(text)
+  play()
   let b=document.createElement('button');b.textContent='↻ Replay'
-  b.onclick=()=>narrate291(text);$('nav').append(b)
+  b.onclick=play;$('nav').append(b)
   layoutButtons16([...buttons,['Replay']])
  }
 }
 function story29(rows,after,i=0){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
- record32(who,line,'PEREGRINE  /  VII',!!lines291[line])
+ record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||cueIndex18.get(key18(who,line))?.[0]===crossingBank57)
  room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
 }
 function rehearsal29(bossOnly=false){
@@ -182,7 +186,7 @@ function remember29(i){
 }
 function ask29(){
  if(mode!=='battle'||!active||anim||used29||res29<100||!ready29())return
- if(void29()&&!split29)return ui('NO CARRIER','The Interval still has her voice. Break its first half.',['Back',()=>commands(active)])
+ if(blocked57())return ui('NO CARRIER','The Interval still has her voice. Break its first half.',['Back',()=>commands(active)])
  let p=active
  room29('request',0,'CALL HOME  /  ONCE PER BATTLE','Ask the Peregrine to intervene. All enemies take piercing damage. Everyone returns with full health and energy.',
  ['Call home',()=>invoke29(p,false)],...(flags.seen29?[['Short cut',()=>invoke29(p,true)]]:[]),['Cancel',()=>{mode='battle';commands(p)}])
@@ -255,7 +259,7 @@ function stars29(speed=1){
 function counsel29(){
  const wounded=team.find(u=>!u.hp)
  if(wounded)return wounded.n+' is down. '+(kit?'Use a kit.':'I still hear them.')
- if(void29()&&split29)return 'Vex? I am here.'
+ if(void29()&&canCall57())return 'Vex, call home.'
  if(void29()&&enemy.count%2&&!enemy.mark)return 'Mark it before UNNAME.'
  if(guard29)return 'I have you. '+guard29+' hits.'
  if(used29)return 'I need a moment.'
@@ -264,7 +268,7 @@ function counsel29(){
 }
 function rail29(){
  if(mode==='battle'&&ready29()){
-  const v=used29?'ARK • '+(guard29?'SHIELD ×'+guard29:'RESTING'):res29===100?'◆ CALL HOME':'RESONANCE '+res29+'%'
+  const v=used29?'ARK • '+(guard29?'SHIELD ×'+guard29:'RESTING'):res29===100?(blocked57()?'◆ SIGNAL LOCKED':'◆ CALL HOME'):'RESONANCE '+res29+'%'
   rect(4-margin16,49,134,17,'#050722ed')
   if(!anim&&active){
    rect(4-margin16,67,158,13,'#050722e6');txt(counsel29(),8-margin16,77,9,aqua,'left')

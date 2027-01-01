@@ -1,3 +1,11 @@
+# Ghost Circuit • R36B One Long Journey
+
+Six crossings and the ending now use 64 new dialogue cues. The cast for these scenes is Bit, Copy, Kesh, Atlas, Briggs, Orra, Senna and MOTHER. The voice bank includes alternate routes and uses the main voice volume, mute, replay and dialogue animation systems. These are new performances. Vex's 30 crossing and coda cues remain text-only. Her previous recordings are unchanged.
+
+The Interval now shows Signal Locked at full resonance until the crew has answered. CALL HOME appears when it can actually be used.
+
+With the web build served locally, set GAME_URL and CHROME for the Playwright Python tests. qa/marathon57.py starts a fresh shift, uses the normal navigation and combat systems, rescues Briggs, follows all six crossings and checks the Chapter VII ending autosave. This is one accelerated route with sound off. qa/crossings57.py separately checks each new cue in Chromium with sound enabled.
+
 # Ghost Circuit • R36A One Long Journey
 
 Start **New shift** for the full story. After Selene, travel on or stay to finish local jobs. **Command deck → Quests** separates the campaign from the local signal. Visiting the Ark early no longer advances a fresh campaign. The title screen and save confirmation show your story chapter even when you travel back.

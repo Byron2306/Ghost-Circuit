@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R36A • One Long Journey</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R36B • One Long Journey</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R36A  •  ONE LONG JOURNEY',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R36B  •  ONE LONG JOURNEY',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -1509,7 +1509,7 @@ if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 if(p.i===7)p.evoT=Math.min(5,p.evoT+1)
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', (duel54?.left?tip54():order52()?plan52():hint55()||plan52())|| (hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.')), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(war53?[['Tactics',warMenu53]]:[]),...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(ready29()&&!used29&&res29>=100?[['CALL HOME',ask29]]:[]),...(drill52>=0?[['Exit drill',end20]]:void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', (duel54?.left?tip54():order52()?plan52():hint55()||plan52())|| (hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.')), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(war53?[['Tactics',warMenu53]]:[]),...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(canCall57()?[['CALL HOME',ask29]]:[]),...(drill52>=0?[['Exit drill',end20]]:void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){const heal=tired55("REND")?4:22;p.mp--;enemy.guard=false;if(mission==='rootwatch')enemy.pruned=true;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+heal);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+heal);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
@@ -12697,21 +12697,25 @@ let sim29=false,page29='',art29=0,age29=0,cell29=0,seq29=[],mask29=0,breath29=0
 let res29=0,used29=false,guard29=0,split29=false,cut29=null,answered29=false
 const void29=()=>mission==='void29'
 const ready29=()=>!!flags.mother29&&(!sim29||void29()||mission==='kinJaw')&&!lab24&&!drill20&&demoC<0&&demoD<0
+const blocked57=()=>void29()&&!answered29
+const canCall57=()=>ready29()&&!used29&&res29>=100&&!blocked57()
 function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
  silence();keys={};mode='ark29';age29=t;page29=page;art29=img
  ui(head,text,...buttons)
- if(lines291[text]){
-  narrate291(text)
+ const cue=cueIndex18.get(key18(head,text))
+ if(cue?.[0]===crossingBank57||lines291[text]){
+  const play=()=>cue?.[0]===crossingBank57?clip7(...cue):narrate291(text)
+  play()
   let b=document.createElement('button');b.textContent='↻ Replay'
-  b.onclick=()=>narrate291(text);$('nav').append(b)
+  b.onclick=play;$('nav').append(b)
   layoutButtons16([...buttons,['Replay']])
  }
 }
 function story29(rows,after,i=0){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
- record32(who,line,'PEREGRINE  /  VII',!!lines291[line])
+ record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||cueIndex18.get(key18(who,line))?.[0]===crossingBank57)
  room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
 }
 function rehearsal29(bossOnly=false){
@@ -12874,7 +12878,7 @@ function remember29(i){
 }
 function ask29(){
  if(mode!=='battle'||!active||anim||used29||res29<100||!ready29())return
- if(void29()&&!split29)return ui('NO CARRIER','The Interval still has her voice. Break its first half.',['Back',()=>commands(active)])
+ if(blocked57())return ui('NO CARRIER','The Interval still has her voice. Break its first half.',['Back',()=>commands(active)])
  let p=active
  room29('request',0,'CALL HOME  /  ONCE PER BATTLE','Ask the Peregrine to intervene. All enemies take piercing damage. Everyone returns with full health and energy.',
  ['Call home',()=>invoke29(p,false)],...(flags.seen29?[['Short cut',()=>invoke29(p,true)]]:[]),['Cancel',()=>{mode='battle';commands(p)}])
@@ -12947,7 +12951,7 @@ function stars29(speed=1){
 function counsel29(){
  const wounded=team.find(u=>!u.hp)
  if(wounded)return wounded.n+' is down. '+(kit?'Use a kit.':'I still hear them.')
- if(void29()&&split29)return 'Vex? I am here.'
+ if(void29()&&canCall57())return 'Vex, call home.'
  if(void29()&&enemy.count%2&&!enemy.mark)return 'Mark it before UNNAME.'
  if(guard29)return 'I have you. '+guard29+' hits.'
  if(used29)return 'I need a moment.'
@@ -12956,7 +12960,7 @@ function counsel29(){
 }
 function rail29(){
  if(mode==='battle'&&ready29()){
-  const v=used29?'ARK • '+(guard29?'SHIELD ×'+guard29:'RESTING'):res29===100?'◆ CALL HOME':'RESONANCE '+res29+'%'
+  const v=used29?'ARK • '+(guard29?'SHIELD ×'+guard29:'RESTING'):res29===100?(blocked57()?'◆ SIGNAL LOCKED':'◆ CALL HOME'):'RESONANCE '+res29+'%'
   rect(4-margin16,49,134,17,'#050722ed')
   if(!anim&&active){
    rect(4-margin16,67,158,13,'#050722e6');txt(counsel29(),8-margin16,77,9,aqua,'left')
@@ -16438,6 +16442,79 @@ function chorus48(r,z){
 }
 function near48(){
  return kin48.findIndex(({port:[x,y]})=>Math.hypot(helm291.x-x,helm291.y-y)<1.8)
+}
+// One seekable voice bank and its 20 Hz mouth-animation envelope.
+const crossingBank57=audio20('assets/crossings57.mp3')
+const crossingCues57=[
+ ["BIT", "Vex, I know what left means. I just can’t find it anymore.", 0.25, 5.22],
+ ["BIT", "Cab Forty has room for one more. They’ve put a baby in the glove compartment.", 5.29, 11.17],
+ ["BIT", "Six thousand two hundred and four fares and precisely one tip. It’s a radish.", 11.24, 16.94],
+ ["BIT", "The other cab has turned its meter off too. I think we’ve started a union.", 17.01, 23.0],
+ ["BIT", "Something’s rolling under your seat.", 23.07, 25.57],
+ ["BIT", "Your dental records suggest you won.", 25.64, 28.56],
+ ["BIT", "Vex. The other handle just moved.", 28.63, 31.61],
+ ["BIT", "It moved against the spin.", 31.68, 34.16],
+ ["BIT", "My retirement fund.", 34.23, 36.04],
+ ["BIT", "Glass Meridian traffic control wants to know what we’re carrying.", 36.11, 40.44],
+ ["BIT", "I pulled the whole bloody plug.", 40.51, 43.45],
+ ["BIT", "Look at the cup. Something’s tapping on the inside.", 43.52, 47.56],
+ ["BIT", "Three knocks, then a gap. It’s coming from the Cathedral.", 47.63, 51.97],
+ ["BIT", "A temple relay just answered. Her name is Orra. She wants to know who taught you the fourth beat.", 52.04, 59.49],
+ ["BIT", "There’s a call on the old dispatch line. Someone’s been holding for eleven minutes.", 59.56, 65.13],
+ ["BIT", "Vex. I’m looking at it right now.", 65.2, 68.45],
+ ["BIT", "There’s a maintenance request from the galley. It predates the galley.", 68.52, 73.07],
+ ["BIT", "“Please keep my place. I’m still bringing the others in.”", 73.14, 77.4],
+ ["BIT", "“Leave the spare seat free. There’s always one more.”", 77.47, 81.5],
+ ["BIT", "I’ve switched every speaker off.", 81.57, 84.03],
+ ["BIT", "The ship just flashed its headlights.", 84.1, 86.95],
+ ["BIT", "There are two cups on the dashboard. I put the chipped one in the sink.", 87.02, 93.09],
+ ["COPY", "Could you turn me round? I’ve seen the back of your head for thirty years.", 93.16, 99.83],
+ ["COPY", "Only when somebody pays. Your robot’s been feeding it the same coin since we left.", 99.9, 106.46],
+ ["COPY", "Mara’s been reading me the names on your list. She got to mine twice.", 106.53, 112.88],
+ ["COPY", "You hid the passenger list. How do I prove I was ever on board?", 112.95, 119.15],
+ ["COPY", "I don’t want her seat. I want a Sunday.", 119.22, 123.54],
+ ["COPY", "Burn the toast. Open the windows. Spend the rest of the morning deciding whether to get dressed.", 123.61, 130.94],
+ ["COPY", "They fitted my hands yesterday. I’ve broken three cups. Let me hold the cheap one.", 131.01, 137.71],
+ ["COPY", "I rented the kettle for ten minutes. I can feel the water getting hot.", 137.78, 144.06],
+ ["COPY", "My hearing’s on Thursday. I’ve practised saying “I haven’t decided yet.”", 144.13, 149.36],
+ ["COPY", "Those are municipal speakers. They don’t grow.", 149.43, 152.92],
+ ["KESH", "Will you ask them to stop cutting the trees?", 152.99, 157.88],
+ ["KESH", "Then why are there rings inside them?", 157.95, 161.95],
+ ["KESH", "When I was small, my mother tapped the table once for each of us. We tapped back so she could count us in the dark.", 162.02, 173.83],
+ ["KESH", "There were eight.", 173.9, 175.88],
+ ["KESH", "Please don’t make me answer alone.", 175.95, 179.42],
+ ["KESH", "I have spent an hour trying to remember what she carried home from the market.", 179.49, 186.96],
+ ["KESH", "They’re asleep in me. If I cough, a thousand children turn over.", 187.03, 193.18],
+ ["KESH", "One of the children came back through the door. He wanted to know if he could leave again.", 193.25, 202.05],
+ ["KESH", "Did she know?", 202.12, 203.83],
+ ["KESH", "That isn’t our knock.", 203.9, 206.53],
+ ["ATLAS", "That eighth knock was mine. I hope the table can be repaired.", 206.6, 212.65],
+ ["BRIGGS", "Give me a clamp and ten minutes. You lot keep tapping.", 212.72, 217.79],
+ ["ORRA", "May I borrow that cup? My fourth hand has started doing something I didn’t ask it to do.", 217.86, 226.1],
+ ["ORRA", "Name. Fault. Power. Three beats. At the Cathedral we used to stop there.", 226.17, 232.53],
+ ["ORRA", "You give the machine a chance to refuse. Your mother was the first person who ever waited for my answer.", 232.6, 241.74],
+ ["ORRA", "My turn lasted one second. I spent it wondering whether the next person would come.", 241.81, 248.84],
+ ["ORRA", "I cut the circuit. My hand still reaches for the switch every time somebody takes a breath.", 248.91, 256.66],
+ ["ORRA", "Systole sent a postcard. It’s a picture of a chair with absolutely nobody in it.", 256.73, 263.68],
+ ["ORRA", "Who told you somebody was coming?", 263.75, 267.07],
+ ["ORRA", "I gave every bed in that ward a second. I never asked whose clock it came off.", 267.14, 274.86],
+ ["OTHER SENNA", "Is the relief operator there yet?", 274.93, 277.91],
+ ["OTHER SENNA", "You did. You said you only needed a second.", 277.98, 282.06],
+ ["SENNA", "Vex, I’m sitting beside you. Please ask the man on the phone what he’s holding.", 282.13, 288.74],
+ ["OTHER SENNA", "A little yellow cup. There’s a tooth mark on the rim.", 288.81, 293.77],
+ ["SENNA", "Eleven won’t go to bed. He thinks if he falls asleep somebody will put him back on shift.", 293.84, 301.4],
+ ["SENNA", "I know where the sugar is now. I don’t know which of us used to take it.", 301.47, 308.79],
+ ["SENNA", "I remember both sides of that phone call. On one side you were crying. On the other I was too busy listening for my replacement to hear you.", 308.86, 320.6],
+ ["SENNA", "You brought me one every night.", 320.67, 323.75],
+ ["SENNA", "Then who was it that came down the corridor humming your song?", 323.82, 329.27],
+ ["SENNA", "The note you hum at the end. You always go up.", 329.34, 334.53],
+ ["MOTHER", "Thank you for keeping my place, Vex. I came in every night. You were always asleep.", 334.6, 342.66],
+ ["MOTHER", "You left a seat for a stranger. That was how I knew it was safe to ask for a ride.", 342.73, 352.67]
+]
+levels17.set(crossingBank57,'0000000012797114332000000000000005876688669722575113454443332000000088255225874118976443444445667520000000000114676311589765367433565531589983478555588875200000000000000000000366401696734899645455453469722454388634432100000000001265120799973554322555476455454214789511666653210000044243257532263348644132873010000000003324368845423221000000000025785631389997320000000142124765532355542565688983103266664310000000000044145422543320689955568754466676566432000000000002348972577644689977766776565688544565412100000000001787439975377559712763355433698444156654578975443100000000003579822433200000000037893764378858734743376665422310000000000497047889876220752577634212454330677654310000000000368955512379885553111554431100000000004588985436885885667654279931622663347887478753424777788757633761225666545534300000000000676401167673256422288787510455896666401156898634300000000000472643503698401100000000000012388505755412378347668666666777336888765411000000000013577888894002332100000576741467994011000000000054322577675277751530656447874200000000001622269739966675677626744588753577621000000000299988888875420677777643000000000000000002465688624447888763226613368614555161126761102554302200000000000587371322798768775207767202754358734357665440000000000002389998836775376757662478766796577887765202431000000000003786123321000000000000000478888712776767433886257778743000000000004777999985267743641476332467662778776542000000000000016112267653676424362778765542000000000012488843237507873218764444310000000000001898944348771288878866447657636764540000000000046777616644178865546510136664320000000000006864228898676444787887778743000000000003999444277144223873166544316323643777531100000000006645672102587422116998544266123225984687541024310000000000477750342884138712457774788544166554200000000000000000000000000000000000000058886026501613494025887776544675401100000000000359734455232136676677765455566644320000000000000000007979612345876775499951661377643267653200155111148777453456555213211132200000000000788777768755477676652246666764332100000000000000000000000268645899399923136521155455511544376666223687665345543365456788511000000000368999988874307766656664766777777356666776554345554444444310122101000000000000000034661699303366776666653117754312222100000000000699996599753750345554335654654454312221200000000000000012387776897600117898763404887853107773666556656651765432211100000000003779713589972236653444654102100000000000000000006889757774354344437777666542210000000000677776551236664312221100000000000056237766347677565542222220000000000000004508999967985347388778887875664467756646746636216750246654223220100000000068317988489965788887447853336466543100000000000057510798256622244665122664101222100000000000000000044566567426223366214665531000000000038864589876475447212477665411642247766666544200133220000000000000000002775222311147987578579998665404534544455541002100000000004789852489778745875216887434754310111000000562039982067454676666532106554465551544676544135432010000000000167746678889732314422237501443332221000000000177777336888875100000000001687655699765332138998863558864554321001006787357554321021116784434332233266775322245554110000000000577678998766544311110110697576665588766447762135449985444443446665433310000000000467785335773677655443331000000001006776677756766422110010799952664524736677644543220000004798543465531000000256421674223531354335654366655310000000000000000489755668524217776421321000000257687834315897454366534444321267876420221000000000047997677765444310006864321243110000000001488987654446631002459988677542356643466669655554887765444331000000000028976755437842574434664210889765643111111000255456887554444556666799984655431100035533554413477655543456655321242100001124332455676313332103210000000002455554776444321024222223332110000000000001453774256998532211000003622157876685665356576534433321435433465432233321000000000177898766421100057435438698644555431000000034876658862322234443444677554432000000000000000013899777763563154999997544321100000000643742475467887666433332166245554321121000000000056645666678888887766532210000000000145899753241104986554343387765567754210054321000000000048652239752223899852134210047866777776556422100000000000000038853379523321016334686533221255344435434677644322210000000000233872577851378765411000000014650278666666530222100000000000023577778873000001276203898514310000000000068987788994874112563000000000000000000000000000000000000000000000000000000000000189971179851346765543452224786444365677325650566666465653446521340234466543000000000004899876544300000001189875420110000149876543100014687745752012221000000000000461763821786577546767742452325874015765432000000000007637864477732476876423676512255741156665311100000000000000000000000000000000000000000001699877677667643000076576118962201278523466530017898379669965127511166766654566632453200000000000798603258888899974225345698775246403655300000000000000000166675432586524620138877676655400000586976887632121101564225655520246554320000000000068812255112027533675114411000000000000000000799835778777432322786545763025853200189584323752012100000000088576224677766347777866640267223662887741000000000013684324777654212278563125862111466653200000000000000017813870273133667655033686876410000098546764235667512688898897387477546776420100000000138997221377764246654300000012277778587558633311477775554200000000001577746878832157735764276765220000489888742336987764322523255114443100000000000000000006889885986766532110100000168822121376431112530115667645553111000000002542102555654454311169860255655377641566664238999510000000000134321276888531100000001244211169994234445665355434555377467312128811454201000000002368871222100006773322246466626223897622345643310000000136446632489862211366677775548865610389877754863213532136777345432111000000000037535657787315984898402378651000000000000000000005886751363123431134778730225642543655422110000000002653477626665467752126654530356664221000000000001443035564222464113541279995344332555520100001234865687566548841157543676637995048887522237764100000000002987567778999842688862643355266767542365666643100000000000006520036776630000003567898987543100012751232587279743224654313521227641155530100000000000699984665688658882059971223488986257337983005654332377876532000000000006786644876653368997325553662225876555554420000000001665565316873577764100000698677331344424653555545533466665551377678736611266543256631342125677544654432000000000002455432489984146664678766641000028954466666665432101100000000003776621156666527986247611772123665674578876561114778853477888630000014886655778799852235777766434431000000000015666776530135531267766653024311556553210000000000000000345421026998999857866322367642155420001000000000011999732885264228429998722686432565422222100000000000000000000000000000000000000000000000000035225877765265466543332100000000000005667547756654544425543110000000004998963384438862115664556675454421000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000007756963357889989998638643377662235256654422256664665444422000000')
+for(const [actor,line,start,end] of crossingCues57){
+ const name=actor==='OTHER SENNA'?'SENNA':actor
+ cueIndex18.set(key18(name,line),[crossingBank57,start,end])
 }
 // Speaker-specific punctuation matching. Never borrow another character's performance.
 const clean32=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
