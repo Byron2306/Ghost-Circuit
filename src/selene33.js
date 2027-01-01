@@ -146,13 +146,8 @@ function interior33(){
  for(const p of visible()){
   const [a,b,,id]=p,x=a*T,y=b*T+9
   if(id==='exit'){rect(207,249,66,20,dark);txt('▼ SABLE',240,262,11,gold);continue}
-  if(id==='chef'||id==='medic')icon(13,x,y,34)
-  else{
-   ring(x,y-10,7+Math.sin(3*u),ink,1)
-   rect(x-2,y-13,5,5,ink)
-   rect(x-6,y,12,2,ink+'88')
-  }
-  const l=label(p).length*6+9,h=y-(p[2]?37:24)
+  const size=object58(id,x,y)
+  const l=label(p).length*6+9,h=y-size+1
   rect(x-l/2,h-10,l,13,dark);txt(label(p),x,h,10,near===p?gold:ink)
  }
  for(const [a,b] of path)rect(a*T-1,b*T+8,3,3,gold)

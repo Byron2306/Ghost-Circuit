@@ -1,3 +1,11 @@
+# Ghost Circuit • R37A The Definitive World
+
+Sable’s four interiors now have illustrated clues, a chef and a medic. Eight counter scenes cover the equipment, item and spell menus and Glass Meridian vendors. Shop controls and prices are unchanged.
+
+The field renderer fits new architecture to solid regions of the tile map and keeps only the current area plan. Watch the two canal districts, the Cathedral aisle and the deck inlays aboard the Peregrine after awakening. Reduced motion holds new light and reflection effects still.
+
+Run qa/world58.py against a local web build with GAME_URL and CHROME. It renders all 41 field zones at desktop and phone viewport sizes, checks facade placement against walkable tiles, exercises the eight shop scenes and visits the seven ship bays. qa/marathon57.py runs an accelerated campaign separately.
+
 # Ghost Circuit • R36B One Long Journey
 
 Six crossings and the ending now use 64 new dialogue cues. The cast for these scenes is Bit, Copy, Kesh, Atlas, Briggs, Orra, Senna and MOTHER. The voice bank includes alternate routes and uses the main voice volume, mute, replay and dialogue animation systems. These are new performances. Vex's 30 crossing and coda cues remain text-only. Her previous recordings are unchanged.

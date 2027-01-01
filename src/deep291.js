@@ -138,6 +138,7 @@ function drawShip291(){
   if(!floor291(u,v))continue
   let x=u*20-10,y=v*20-10
   rect(x,y,20,20,'#10142c');rect(x+1,y+1,19,19,(u+v)%2?'#212847':'#1e2340')
+  if((u*17+v*13)%11===0)for(let k=0;k<4;k++)rect(x+4,y+5+k*3,12,2,"#0c1025")
   rect(x+2,y+1,17,1,'#45476b');rect(x+3,y+4,2,2,'#131832')
   for(let [h,k] of [[1,0],[-1,0],[0,1],[0,-1]])if(!floor291(u+h,v+k)){
    let bx=x+(h>0?17:0),by=y+(k>0?17:0)
@@ -154,6 +155,7 @@ function drawShip291(){
   let [u,v]=deck291[i],x=u*20,y=v*20
   if(x<a-220||x>a+700||y<b-115||y>b+465)continue
   let tone=hues291[i],q=[1,2,4].indexOf(i),ready=q>=0&&!bit29(q)||!i&&solved29()&&!flags.mother29
+  deckArt58(i,x,y,flags.mother29&&i===0?gold:tone,z)
   for(let h of [-140,140])for(let k of [-40,60]){
    rect(x+h-10,y+k-20,20,29,'#080c22');rect(x+h-8,y+k-17,16,24,'#3b3959')
    rect(x+h-6,y+k-16,12,3,tone);ring(x+h,y+k-20,10,tone,1,.32)

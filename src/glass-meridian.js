@@ -137,7 +137,7 @@ function buy11(z,msg=''){
  7:[['Emergency kit',24,()=>kit++],['Mist capsule',35,()=>smoke++]],
  8:[['Dinner • 2 kits and 75 safe steps',55,()=>{kit+=2;ward+=75}],['Rocket broth • faster opening turn',300,()=>flags.fast11=true,'fast11']]
  }[z]
- mode='shop';ui(stores[z]+'  /  '+credits+' CR',msg||'Upgrades apply to the whole crew. Supplies stack.',...stock.map(([n,c,fn,key])=>[n+(key&&flags[key]?' ✓':' • '+c+' CR'),credits<c||key&&flags[key]?null:()=>{credits-=c;fn();effect(3);buy11(z,n+' purchased.')}]),['Leave',walk])}
+ mode='shop';store58=[4,1,0,2,2,7,5,5,6][z];ui(stores[z]+'  /  '+credits+' CR',msg||'Upgrades apply to the whole crew. Supplies stack.',...stock.map(([n,c,fn,key])=>[n+(key&&flags[key]?' ✓':' • '+c+' CR'),credits<c||key&&flags[key]?null:()=>{credits-=c;fn();effect(3);buy11(z,n+' purchased.')}]),['Leave',walk])}
 function offer11(n,msg,k,ids){mode='choice';ui(n,msg,['Engage',()=>conflict('gm'+k,ids.map(i=>i+24))],['Later',walk])}
 function main11(z){if(z===0&&flags.done11)return arrive12();
  if(z===7)return arrival11()

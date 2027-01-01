@@ -58,8 +58,6 @@ if(j%10===8&&i%12===9)icon(12,a,b+9,45)
 if(j%10===8&&i%12===4)icon(13,a+Math.sin(t+i)*12,b+7,27)
 if(i===36&&j===48){rect(a-50,b-8,100,15,dark);txt('SABLE  /  MARKET',a,b+3,10,pink)}
 }
-if(zone===3&&i%12===6&&j%10===5)buildings.push([8+Math.floor(r*4),a,b+10,65])
-if(zone===2&&i%12===3&&j%10===8)buildings.push([4,a,b,55])
 }
 let buildings=[],plans={}
 function radar(full){

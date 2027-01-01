@@ -10,7 +10,7 @@ const spells=[
 ['Chorus',2,0,99,'All allies • heal 40 HP and clear poison.']]
 function knows(j){return !!flags['spell'+j]||spells[j][3]>0&&level()>=spells[j][3]&&j!==8}
 function spellInfo(j){let [s,m,c,l,d]=spells[j];return s+' • '+m+' energy • '+d+' '+(knows(j)?'Learned.':j===8?'Complete the letter quest.':c?'Sable City • '+c+' CR.':'Learn at level '+l+'.')}
-function academy(j=4){mode='shop';let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;effect(3);academy(j)}:null],['Leave',walk])}
+function academy(j=4){mode='shop';store58=zone===18?7:3;buyer58=j;let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;effect(3);academy(j)}:null],['Leave',walk])}
 let foes=[],pending=[],chosen,casting=false,bookPage=0
 function formation(){
 let list=pending;pending=[]

@@ -39,23 +39,11 @@ function street33(ox,oy){
   if(x< -95-margin16||x>575+margin16||y< -45||y>420)continue
   const hue=power?'#62ffcd':['#ff69a7','#54dcff','#ffd269','#ae98ff'][(i+3*j)%4]
   // Clip each facade to actual wall tiles so doorways stay visible.
-  for(let u=-2;u<=3;u++)for(let v=-4;v<=0;v++){
-   const a=i*12+5+u,b=j*10+6+v
+  for(let u=-2;u<=3;u++){
+   const a=i*12+5+u,b=j*10+6
    if(tile(a,b)!==9)continue
-   const l=x+24*u-12,h=y+24*v-12
-   rect(l,h,24,24,v===-4?'#2d3658':u%2?'#171932':'#232647')
-   rect(l,h,24,2,'#4b5470')
-   if(v===-4){
-    rect(l+3,h+5,17,14,'#101832')
-    for(let m=0;m<4;m++)rect(l+5,h+7+m*3,12,1,'#414663')
-   }else{
-    for(let m=0;m<3;m++){
-     rect(l+m*7+2,h+6,6,12,'#080d25')
-     if(random(a*7+m,b)>.45||power)rect(l+m*7+3,h+7,4,8,m===1?hue+'aa':'#ffcf89b0')
-    }
-    rect(l,h+20,24,1,hue+'55')
-   }
-   if(!v){
+   const l=x+24*u-12,h=y-12
+   {
     rect(l,h+21,24,3,hue)
     for(let m=0;m<6;m++)rect(l+Math.sin(m+sec*2)*3,h+26+m*4,20-m*3,2,hue+'30')
    }
