@@ -1,3 +1,21 @@
+# Ghost Circuit • R35D The Crucible
+
+In ordinary patrols and the seven main boss encounters, **L** shows resistances and weaknesses. Strike, Mind Spike, Salvo and Rend share one pressure meter across the entire enemy formation. Five hits trigger Punish in patrols and Chapter I, three in Chapters II–VI and four against the Interval. A multi-target attack counts once.
+
+| Defence | Resists (−35%) | Weaknesses (+20%) |
+| --- | --- | --- |
+| MECH | Rend | Breach, Storm, Arc Net, Frost Wire |
+| BIO | Salvo | Strike, Rend, Breakwater |
+| PSI | Strike | Mind Spike, Salvo, Oblivion |
+
+A mark, tactical setup or break bypasses type resistance. After two uses of Salvo or Rend, further uses of that move lose at least 65% of normal damage before rounding. Rend healing falls from 22 to 4. Changing targets or taking a healing turn preserves pressure.
+
+At full pressure, repeated basics and the two specialist attacks deal 32% damage against boss formations and 72% against patrols, before other defences. Incoming direct attacks hit harder. Bosses after Chapter I accelerate as the crew keeps repeating the pattern. The Quorum and First Mouth also gain 25 initiative on entering Punish.
+
+**To recover**, land an offensive tactic, Breach, Storm, Anchor, a damaging spell or another damaging move outside the four listed above. This clears pressure and adaptation. Answer a phase threat to earn two Open attacks with a 35% bonus to direct attacks, Salvo or damage spells. Signature animations and CALL HOME keep their own damage rules. The regional patrol memory still applies independently.
+
+**Practice** via Boss practice or Simulations → Intelligent Opposition. The browser test in qa/crucible55.py compares four strategies across six fixed boss encounters. Chapter VII uses its own story and summon test in qa/mother29.py.
+
 # Ghost Circuit • R35C Breaking Point
 
 Choose **New shift** once, then **Continue** to follow one campaign through all seven chapters. On the field, take the unlocked departure or open **Command deck → Quests**. You can stay to explore. Your latest campaign save keeps your crew, equipment, local patrol memory and decisions. The title’s **Chapter practice** menu groups the separate II–VI saves and VII rehearsal. Existing practice banks stay separate. Older instructions below that refer to a chapter shortcut start in this menu.

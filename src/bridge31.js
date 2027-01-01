@@ -4,6 +4,7 @@ let page31=0,who31=0,pick31=-1,savedFocus31,paused31
 function guide31(){
  if(mode==='title')return 'New shift begins the campaign. Chapter practice runs separately. Use Continue to keep your crew and rewards.'
  if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
+ if(mode==='battle'&&crucible55)return 'Pressure rises with Strike, Mind Spike, Salvo and Rend. Clear it with a damaging tactic, Breach or spell. L shows each resistance and counter.'
  if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
  if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
  if(mode!=='walk')return $('p').textContent||'Select an action below the scene.'

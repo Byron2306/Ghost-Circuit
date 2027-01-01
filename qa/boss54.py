@@ -32,6 +32,8 @@ with sync_playwright() as w:
     if(s.left&&[0,1,3].includes(i)&&!p.i)choose(f)
     if(s.left&&i===5&&p.i===3&&p.mp){powers15(p)[0][1]();continue}
     if(i===3&&p.i===4&&f.hp)choose(f)
+    if(i===5&&p.i===3&&p.mp){powers15(p)[0][1]();continue}
+    if(p.mp&&crucible55.heat>=2&&p.i>1&&!s.left){artOrder53();continue}
     if(p.mp&&(p.i===0&&(!enemy.mark||s.left)||p.i===1&&team.some(u=>u.hp&&u.hp<maxLife(u.i)*.56)||[2,4,5].includes(p.i)))use(1)
     else use(0)
    }

@@ -19,7 +19,7 @@ function begin53(){
 }
 function speed53(u){
  if(!war53)return u.s
- if(foes.includes(u))return u.s*(u.tag53?.id===5 ? .65 : u.tag53?.id===3 ? .85 : 1)
+ if(foes.includes(u))return u.s*pace55(u)*(u.tag53?.id===5 ? .65 : u.tag53?.id===3 ? .85 : 1)
  return u.s*[1,1.25,.85][war53.line]
 }
 function hit53(p,q,n,d){
@@ -124,7 +124,7 @@ function artOrder53(){
 function paint53(){
  if(!war53)return
  c.save()
- if(war53.left)txt(lines53[war53.line]+' ×'+war53.left,242,62,10,gold)
+ if(war53.left&&!crucible55)txt(lines53[war53.line]+' ×'+war53.left,242,62,10,gold)
  for(const f of alive())if(f.tag53){
   const y=Math.max(75,f.y-(foes.length===1?126:80))
   rect(f.x-37,y-10,74,13,dark)

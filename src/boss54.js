@@ -58,7 +58,7 @@ function resolve54(a){
   for(const [u,d] of a.hits||[[a.q,a.d]])if(d>0)s.hit.add(u)
   s.acts.add(a.name);s.actors.add(a.p)
   s.spent+=energy.reduce((v,m,j)=>v+Math.max(0,s.energy[j]-m),0)
-  const ok=[f.cut20||a.name==='BREACH',f.mark||isolated53(f),
+  const ok=[f.cut20||a.name==='BREACH',f.mark||isolated53(f)||(a.name==='BREACH'&&a.q===f),
    wings.every(u=>s.hit.has(u)),f.pruned||(a.name==='REND'&&a.q===f)||[4,7].includes(f.tag53?.id),
    s.spent>=3||a.deity!=null||f.rest,s.acts.size>=2||f.anchored,s.actors.size>=2][i]
   if(ok){

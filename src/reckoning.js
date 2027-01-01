@@ -51,7 +51,7 @@ function enterE(i){
  Object.assign(flags,{order:[[0,1],[0,1,2,3],[0,1,3,5],[4,0,1,2],[2,3,1,5],[3,0,1,4]][i],orra:i>0,senn:i>0,atlas:i>1,kesh:i>2,chapter2:i>0,reveal12:i>=3,enter15:i===5})
  if(i>=4)Object.assign(flags,{god0:'Freed',god1:'Freed',god2:'Freed'})
  if(pack)conflict(m,pack);else battle(3)
- ui('BOSS PRACTICE  /  '+n,finaleE[i][4])
+ ui('BOSS PRACTICE  /  '+n,finaleE[i][4]+' L • Resistances and pressure.')
 }
 function exitE(){
  runE=-1;coreE=null;mission='';postal=false;pending=[];wild=null;anim=active=null;drill20=false;title()
