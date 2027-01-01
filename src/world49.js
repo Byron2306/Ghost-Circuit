@@ -179,6 +179,7 @@ function world49(rail,title,card,launch,redraw){
  card('Galaxy clock','Campaign epoch '+galaxy.clock,'LIVING GALAXY')
  for(const r of settlement50())card(r.name,r.condition+' • '+r.age+' epochs since arrival • '+['Initial','Relief station','Outpost','Established hub'][r.stage],'REGIONAL STATE')
  for(const r of travellers50())card(r.name,r.job+' • '+regions50[r.region],'TRAVELLING CIVILIAN')
+ for(const e of incidents50()){card(e.name,e.detail+' • '+e.reaction.split('|')[1],regions50[e.region]+' / '+(e.done?'RESOLVED':'REGIONAL INCIDENT'));if(!e.done&&!ship)launch(e.kind?'Trade supplies':'Offer relief',()=>resolveIncident50(e.region))}
  const rows=history49(flags)
  if(rows.length)for(const [k,v] of rows.reverse())card(k,v,'WORLD RECORD')
  else card('First shift','Decisions from your campaign will appear here.')
@@ -269,4 +270,39 @@ function drawSettlement50(ox,oy){
   rect(u+7,v+15,5,3,'#101929')
  }
  txt(['','RELIEF','OUTPOST','HUB'][r.stage],a,b-50,9,col)
+}
+
+// R34B.3: one deterministic incident per unlocked region and epoch.
+const incidentTable50=[
+ [['Clinic shortage','Iona needs sterile supplies.','BIT|I can spare a kit.'],['Blackout relief','Volunteers are restoring the street lights.','VEX|Keep the lights on.']],
+ [['Refugee convoy','A transport needs emergency provisions.','BIT|Nobody should travel hungry.'],['Salvage ferry','A ferry offers surplus medical stock.','ATLAS|Cargo manifest received.']],
+ [['Witness evacuation','Crown is tracking civilian witnesses.','BRIGGS|I know the collection routes.'],['Union relief','Workers are distributing supplies.','BRIGGS|Finally, a useful payroll.']],
+ [['Root fever','A settlement reports strange symptoms.','KESH|The roots remember their names.'],['Seed exchange','Growers are trading surplus provisions.','KESH|Something new is growing.']],
+ [['Pilgrim rescue','Travellers are stranded beneath the nave.','ORRA|Faith should not require starvation.'],['Machine surplus','The workshops offer spare medical stock.','ORRA|A miracle with an invoice.']],
+ [['Displaced ferry','Passengers arrived without their luggage.','SENNA|They remember a different departure.'],['Tomorrow market','A trader has supplies from tomorrow.','SENNA|Check the expiry dates twice.']],
+ [['Ark distress','A distant Ark requests provisions.','VEX|Nobody gets left in the dark.'],['Quiet transmission','A friendly Ark offers supplies.','NÝR|I demand a shipping fee in gravel. Glub.']]
+]
+function incidents50(f=flags){
+ const g=galaxy50(f)
+ return g.regions.map((r,i)=>{
+  const kind=(g.clock+i)%2,key='incident50_'+i,entry=incidentTable50[i][kind]
+  return {region:i,epoch:g.clock,kind,key,name:entry[0],detail:entry[1],reaction:entry[2],done:f[key]===g.clock+1}
+ })
+}
+function resolveIncident50(i){
+ if(preview30()||mode!=='walk')return
+ const e=incidents50()[i]
+ if(!e||e.done)return openWorld49()
+ const price=30+5*i
+ const back=()=>{walk();openWorld49()}
+ mode='fare49'
+ ui(e.name,e.detail+' '+e.reaction.split('|')[1],[
+ e.kind?'Buy 1 kit • '+price+' CR':'Donate 1 kit',
+ ()=>{const now=incidents50()[i]
+ if(!now||now.done||now.epoch!==e.epoch)return back()
+ if(e.kind?credits<price:kit<1)return back()
+ if(e.kind){credits-=price;kit++}else{kit--;credits+=10+i*5}
+ flags[e.key]=e.epoch+1
+ walk();checkpoint14(true);openWorld49()
+ }],['Later',back])
 }

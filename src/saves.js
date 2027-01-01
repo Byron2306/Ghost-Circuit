@@ -70,6 +70,7 @@ function check14(d){
  if(k==='trace33'&&!num(v,15)||k==='paper33'&&!num(v,7)||k==='tapes33'&&!num(v,15)||k==='soup33'&&![1,2].includes(v))fail()
  if(k==='radio33'&&(![1,2].includes(v)||f.tapes33!==15)||k==='fare33'&&(v!==true||f.paper33!==7))fail()
  if(k==='grid33'&&![1,2,3,4].includes(v))fail()
+ if(k.startsWith('incident50_')&&(!/^incident50_[0-6]$/.test(k)||!num(v,1000001)||v<1||v>(f.clock50||0)+1||+k.slice(-1)>=chapter49(f)))fail()
  if(!valid27(k,v))fail()
  if(!/^[a-zA-Z0-9_-]{1,48}$/.test(k)||k in Object.prototype||k==='prototype')fail()
  if(['bloomK','huskK'].includes(k)&&(!num(v,63)||k==='huskK'&&(v&~f.bloomK)))fail()
