@@ -1,7 +1,8 @@
 // Forecast and resolution use the same living party, initiative order and skill clock.
 const strip20=$('#intents'),log20=$('#log20')
 let drill20=false,events20=[],before20=new Map(),start20=0
-function forecast20(f){
+function forecast20(f){return target52(f,baseForecast52(f))}
+function baseForecast52(f){
  if(f.rewindT&&!f.cut20){let q=living24()[0];return {big:false,q,move:f.rewindT===2?"FLOP":"THROW ROCK",target:q?.n||"—"}}
  if(hunt24)return forecastH(f)
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
@@ -15,6 +16,7 @@ function forecast20(f){
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
+ begin52()
  begin26()
  domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();beginT();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
@@ -35,6 +37,11 @@ function show20(){
   const a=forecast20(f),pct=Math.min(100,Math.floor(f.g)),sel=f===chosen
   const values=[(sel?'▶ ':'')+String.fromCharCode(65+i)+' · '+f.n,(a.big&&!a.stopped?'! ':'')+a.move+' › '+a.target,(a.open?'BREACH • ':a.stopped?'SAFE • ':a.big?'SKILL • ':'')+pct+'%']
   values.push(phaseD(f)?'II • '+trackB(f):firstB?trackB(f):weakD(f))
+  if(squad52){
+   const stance=stance52(f)
+   if(!a.stopped&&!a.open&&(stance||screen52(f)))values[2]=(stance||'Cover')+' • '+pct+'%'
+   if(!firstB)values[3]=f.role52+' / '+traitD(f)
+  }
   const sig=values.join(' ');if(b.title===sig)return
   b.title=sig;b.setAttribute('aria-pressed',sel);b.className=a.stopped?'safe':a.big?'danger':''
   b.style.setProperty('--fill',pct+'%')
@@ -44,21 +51,21 @@ function show20(){
 function record20(a){
  feed29(a)
  if(post26&&team.includes(a.p))post26.wait=false
- cueE(a);resolveT(a);resolveB(a)
+ cueE(a);resolveT(a);resolveB(a);observe52(a);if(squad52?.note)a.tactics52=squad52.note
  const changes=[]
  for(const u of [...team,...foes]){
   const diff=u.hp-before20.get(u)
   if(diff)changes.push(u.n+' '+(diff>0?'+':'')+diff)
   before20.set(u,u.hp)
  }
- events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
+ events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.tactics52?' / '+a.tactics52:'')+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
  if(events20.length>200)events20.shift()
 }
 function open20(){
  if(log20.open||mode!=='battle'&&!events20.length)return
  keys={}
- $('#history20').textContent=events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…'
- $('#changeB').hidden=!drill20||demoC>=0||demoD>=0
+ $('#history20').textContent=(squad52?report52():'')+(events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…')
+ $('#changeB').hidden=drill52>=0||!drill20||demoC>=0||demoD>=0
  $('#changeB').textContent=packB?'Boss drill':'Pack drill'
  $('#exit20').hidden=!drill20&&runE<0
  log20.showModal();$('#history20').scrollTop=0
@@ -80,8 +87,13 @@ function practice20(pack=false){
  ui('FIRST BREAK  /  DRILL','Press B or tap Return Fare on your turn. L opens the log and switches drills.')
 }
 function end20(){
+ drill52=-1;squad52=null
  demoD=-1;demoC=-1;drill20=false;active=anim=null;wild=null;title()
 }
 function result20(){
+ if(drill52>=0){
+  mode='dead'
+  return ui('SQUAD DRILL  /  '+(alive().length?'SIGNAL LOST':'CLEAR'),squad52.shape+' • Review the log or try a different patrol.',['Retry',()=>drillStart52(drill52)],['Next squad',()=>drillStart52((drill52+1)%3)],['Combat log',open20],['Title',end20])
+ }
  mode='dead';ui('TRAINING  /  '+(alive().length?'SIGNAL LOST':'CLEAR'),'Practice only. Saves and rewards unchanged.',['Retry',()=>practice20(packB)],['Combat log',open20],['Title',end20])
 }

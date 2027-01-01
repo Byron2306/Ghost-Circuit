@@ -1,3 +1,20 @@
+# Ghost Circuit • R35A Intelligent Opposition
+
+Try **Title → Simulations → Intelligent Opposition**. The three repeatable drills put Atlas, Kesh, Vex and Bit up against a fresh Bastion, a Relay prepared for Salvo and a Pincer prepared for Rend. Drills leave campaign saves alone.
+
+| Formation | Watch for | Counterplay |
+| --- | --- | --- |
+| Bastion | The shield covers allies against Strike. Shield Ram guards the opener. | Mark the shield or its protected target. Rend cuts through cover. |
+| Relay | Jam Link costs the victim 24 initiative. | Interrupt the link before a charged ally loses their turn advantage. |
+| Pincer | Crossfire hits for 165% base damage. | Breach either end of the link or take one attacker down. |
+| Duel | A lone survivor loses linked attacks. | Check for Parry before committing Kesh. |
+
+Look for the gold link and the ring around the intended victim. The finisher waits for a crew command and spends its own turn. If the leader falls, two survivors regroup into a Pincer.
+
+Ordinary patrols track Salvo and Rend separately in six regions. Each use raises the in-fight reading by one. At two, Scatter cuts Salvo damage to wings by 45% and Parry cuts Rend damage to the leader by 45%. Mark the relevant foe to bypass its stance, or have the specialist switch actions to cool their reading by two. Other crew turns won't fool the patrol.
+
+Check **Archive → Patrol reports**. After victory, each regional score rises by one for a single use or two for repeated use, and falls by one for no uses. Scores stay between zero and three. Retreats and simulations teach nothing. Existing saves begin with a clean record. Scripted encounters and legendary hunts keep their own tactics.
+
 # Ghost Circuit • R34C Unfinished Business
 
 Open Command deck → Quests → Unfinished Business, or World → Unfinished Business aboard the Peregrine. Iona, Tavi and Merrin can also point you to their leads in person. Each traveller has two clues, one puzzle at each site, and a final decision. The cases run independently.
@@ -146,7 +163,7 @@ Visit the nursery, orchard and voiceprint in any order. The pressure lock and ou
 
 Switch attackers, heal, revive, breach and combine attacks to reach 100 resonance. CALL HOME appears among the active hero’s commands. It pierces defences, revives and restores the field team, fills signature charges and shields against direct hits. Each battle permits one request. Legendary hunt damage is capped at 23% of maximum HP. The Interval requires a memory sequence before the finishing blow. Mark before Unname, then use Remember and Call Home. The first clear awards 1,000 credits and 300 XP. Repeat invocations offer a short version.
 
-Build with `python build.py`. Extract the complete Ghost-Circuit-R34C-Unfinished-Business-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
+Build with `python build.py`. Extract the complete Ghost-Circuit-R35A-Intelligent-Opposition-offline.zip and open its index.html. Leave the assets folder alongside it so voice and music can load from disk on demand. The legacy `--single-file` export requires substantially more browser memory and may crash on constrained devices. Use `GAME_URL=http://localhost:8000/index.html python qa/mother29.py` against a local web server for the chapter test.
 
 # Ghost Circuit R28 • The Long Way Home
 

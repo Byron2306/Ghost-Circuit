@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R34C • Unfinished Business</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R35A • Intelligent Opposition</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R34C  •  UNFINISHED BUSINESS','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R35A  •  INTELLIGENT OPPOSITION','Choose New shift or resume your campaign. Open Simulations for the Director’s Cut and crew training.', ['New shift',()=>begin19(start)],['Continue',saved()?loadGame:null],['Meet the crew',()=>selectHero()],['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Saves',()=>vault14(true,0)],['★ Hunts · Y',huntsH],['Crown · R',open27],['Chapter VII',rehearsal29])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],walk)}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -554,7 +554,7 @@ return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);ps.push(...migrants50());let clue=signal51();if(clue)ps.push(clue);return ps}
 function label(p){if(p[2]===167)return sites51[p[4]][3];if(p[2]===166)return p[5]?.name||stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
-function reset(){file51=-1;car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
+function reset(){drill52=-1;squad52=null;file51=-1;car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
@@ -623,11 +623,225 @@ if(pass(Math.round(X),Math.round(Y+dy*v)))Y+=dy*v
 walking=dist(old,here())>0;if(walking){stride+=dt*10;travel51(dist(old,here()));danger(dist(old,here()));if(mode!=="walk")return}
 refresh()}
 let team=[],savedKit
+// Tactical state is local to one ordinary encounter. Only victories teach regional patrols.
+let squad52=null,drill52=-1
+const letter52=f=>String.fromCharCode(65+foes.indexOf(f))
+const ready52=f=>f?.hp>0&&!f.cut20&&!f.rewindT&&!f.anchored&&!f.muteD
+const key52=()=>'patrol52_'+chapter25()
+function valid52(f){
+ return Object.keys(f).every(k=>!k.startsWith('patrol52')||/^patrol52_[0-5]$/.test(k)&&typeof f[k]==='string'&&/^[0-3]{2}$/.test(f[k]))
+}
+function begin52(){
+ squad52=null
+ if(!wild||mission||hunt24||postal||lab24||runE>=0||demoC>=0||demoD>=0||tour21||drill20&&drill52<0||!drill20&&preview30())return
+ const key=key52(),prior=drill52<0?flags[key]||'00':['00','30','03'][drill52]
+ const role=f=>({guard:'Shield',heavy:'Hammer',rush:'Flank',leech:'Flank',drain:'Jammer',delay:'Jammer',shot:'Gunner',fire:'Gunner',venom:'Flank'})[f.kind.trait]||'Hunter'
+ for(const f of foes)f.role52=role(f)
+ const ranked=foes.slice().sort((a,b)=>b.hp-a.hp)
+ const wall=ranked.find(f=>f.role52==='Shield')
+ const shape=foes.length===1?'Duel':wall?'Bastion':foes.some(f=>f.role52==='Jammer')?'Relay':'Pincer'
+ const lead=wall||ranked.find(f=>f.role52==='Jammer')||ranked[0]
+ const wing=ranked.find(f=>f!==lead&&f.role52==='Gunner')||ranked.find(f=>f!==lead)
+ squad52={key,prior,shape,lead,wing,seen:[0,0],read:[...prior].map(Number),last:null,order:null,serial:0,cool:0,damage:new Map(),note:'',flash:null}
+ if(wing){
+  // Rear ranks and firing lanes keep the original lower and upper floor bounds.
+  const coords=foes.length===2?[[155,222],[62,154]]:
+   shape==='Bastion'?[[159,192],[57,146],[57,240]]:
+   shape==='Relay'?[[54,193],[155,146],[155,240]]:[[57,145],[154,193],[57,240]]
+  const line=[lead,wing,...foes.filter(f=>f!==lead&&f!==wing)]
+  line.forEach((f,i)=>{[f.x,f.y]=coords[i]})
+ }
+}
+function finish52(){
+ const s=squad52
+ if(!s||drill52>=0||preview30())return
+ const data=s.seen.map((v,i)=>clamp(+s.prior[i]+(v>=2?2:v?1:-1),0,3)).join('')
+ if(data==='00')delete flags[s.key]
+ else flags[s.key]=data
+ squad52=null
+}
+function stance52(f){
+ const s=squad52
+ if(!s||!ready52(f)||f.mark)return ''
+ if(s.read[0]>=2&&alive().length>1&&f!==s.lead)return 'Scatter'
+ if(s.read[1]>=2&&f===s.lead)return 'Parry'
+ return ''
+}
+function screen52(f){
+ const s=squad52
+ return s?.shape==='Bastion'&&s.lead!==f&&ready52(s.lead)&&!s.lead.mark&&!f.mark
+}
+function strike52(p,q,n,d){
+ if(!squad52||!team.includes(p)||!foes.includes(q)||d<=0)return d
+ if(n==='REND'&&stance52(q)==='Parry')return Math.ceil(d*.55)
+ if(n==='STRIKE'&&screen52(q))return Math.ceil(d*.75)
+ return d
+}
+function order52(){
+ const o=squad52?.order
+ return o&&ready52(o.a)&&ready52(o.b)&&!o.a.mark&&!o.b.mark&&o.q.hp>0?o:null
+}
+function target52(f,base){
+ const s=squad52
+ if(!s||!base.q||base.stopped||f.cut20||f.rewindT||!f.hp)return base
+ const o=order52()
+ if(o&&o.b===f)return {...base,q:o.q,target:o.q.n,move:o.move,big:true,open:!f.recoverB,combo:true}
+ if(base.big||f.role52==='Shield')return base
+ const live=team.filter(u=>u.hp)
+ // Prefer a charged or dangerous opponent. Avoid repeated focus on a wounded character.
+ const score=u=>(s.damage.get(u)||0)*.25+(f.role52==='Jammer'?u.mp*9:u.g*.23)+
+  (s.read[0]>=2&&u.i===5||s.read[1]>=2&&u.i===4?23:0)+(base.q===u?9:0)-(s.last===u?42:0)
+ const q=live.reduce((a,b)=>score(a)>=score(b)?a:b)
+ return {...base,q,target:q.n}
+}
+function regroup52(s){
+ const survivors=alive()
+ if(!survivors.length)return
+ if(s.lead.hp){
+  if(survivors.length===1&&s.shape!=='Duel'){
+   s.shape='Duel';s.wing=null;s.order=null;s.note='LAST STAND • '+letter52(s.lead)
+  }else if(!s.wing?.hp)s.wing=survivors.find(f=>f!==s.lead)
+  return
+ }
+ s.lead=survivors.reduce((a,b)=>a.hp>=b.hp?a:b)
+ s.wing=survivors.find(f=>f!==s.lead)
+ s.shape=s.wing?'Pincer':'Duel'
+ s.order=null;s.cool=1
+ // Keep the physical slots stable for taps, particles and existing attack animations.
+ s.note='REGROUP • '+letter52(s.lead)+' leads '+s.shape
+}
+function observe52(a){
+ const s=squad52
+ if(!s)return
+ const p=a.p,ally=team.includes(p)
+ s.note=''
+ if(ally){
+  s.serial++
+  const hits=a.hits||[[a.q,a.d]]
+  let total=0
+  for(const [f,d] of hits)if(foes.includes(f)&&d>0)total+=d
+  if(total)s.damage.set(p,Math.min(250,total))
+  const i=a.name==='SALVO'?0:a.name==='REND'?1:-1
+  if(i>=0){
+   s.seen[i]++
+   if(a.scatter52||a.parry52){
+    s.note=a.scatter52?'SCATTER • wings evaded 45%':'PARRY • Rend reduced 45%'
+    s.flash={kind:i,at:t,targets:a.scatter52||[a.q]}
+   }
+   const prior=s.read[i]
+   s.read[i]=Math.min(3,prior+1)
+   if(prior<2&&s.read[i]===2)s.note=i?'PARRY ready • mark the leader':'SCATTER ready • mark the wings'
+  }
+  for(let j=0;j<2;j++){
+   // Only changing the specialist's own command cools their read.
+   if(j!==i&&p.i===[5,4][j]&&s.read[j])s.read[j]=Math.max(0,s.read[j]-2)
+  }
+  if(s.order&&(!order52()||a.name==='BREACH'&&[s.order.a,s.order.b].includes(a.q))){
+   s.note='LINK BROKEN • '+s.order.move
+   s.order=null;s.cool=2
+  }
+  regroup52(s)
+  return
+ }
+ if(!foes.includes(p))return
+ s.last=a.q
+ if(s.order&&(!order52()||p===s.order.b)){s.order=null;s.cool=2;return}
+ if(s.cool){s.cool--;return}
+ if(s.order||!ready52(p)||p.mark||a.d<=0||!a.q?.hp||a.name!=='RIP'||team.length<3)return
+ // Reserve one ordinary enemy turn for a linked strike. The player gets a full command window.
+ const priority=f=>f.g+(f===s.wing?30:0)+(f.role52==='Hammer'?15:0)
+ const b=alive().filter(f=>f!==p&&ready52(f)&&!f.mark&&!f.recoverB).sort((u,v)=>priority(v)-priority(u))[0]
+ if(!b)return
+ s.order={a:p,b,q:a.q,move:({Bastion:'SHIELD RAM',Relay:'JAM LINK',Pincer:'CROSSFIRE'})[s.shape],serial:s.serial}
+ s.note=letter52(p)+' → '+letter52(b)+' • '+s.order.move+' on '+a.q.n
+}
+function hold52(f){
+ const s=squad52,o=order52()
+ return o&&o.b===f&&o.serial===s.serial
+}
+function combo52(p,q,d){
+ const s=squad52,o=order52()
+ if(!o||o.b!==p)return false
+ const scale=s.shape==='Relay'?1.25:s.shape==='Pincer'?1.65:1.45
+ if(s.shape==='Relay')q.g=Math.max(0,q.g-24)
+ if(s.shape==='Bastion')o.a.guard=true
+ act(q,Math.round(d*scale),o.move)
+ anim.partner52=o.a
+ return true
+}
+function plan52(){
+ const s=squad52
+ if(!s)return ''
+ const o=order52()
+ if(o)return o.move+' → '+o.q.n+'. Breach '+letter52(o.a)+' or '+letter52(o.b)+' to break the link. '+({Bastion:'Guards the opener.',Relay:'−24 initiative.',Pincer:'165% base damage.'}[s.shape]||'')
+ const f=enemy,stance=stance52(f)
+ if(stance==='Parry')return 'Parry cuts Rend by 45%. Mark '+letter52(f)+' or Strike with Kesh to reset.'
+ if(stance==='Scatter'||s.read[0]>=2&&alive().some(u=>stance52(u)==='Scatter'))return 'Scatter cuts Salvo on wings by 45%. Mark a wing or Strike with Atlas.'
+ if(screen52(f))return 'Shield '+letter52(s.lead)+' covers this target against Strike. Mark either, or Rend through it.'
+ return ''
+}
+function art52(){
+ const s=squad52
+ if(!s)return
+ const o=order52(),z=reduce?0:t
+ c.save()
+ if(o){
+  const a=o.a,b=o.b,q=o.q
+  beam(a.x,a.y-29,b.x,b.y-29,2,gold)
+  for(let i=0;i<9;i++){
+   const r=(i+z*2)%9/9
+   rect(b.x+(q.x-b.x)*r-1,b.y+(q.y-b.y)*r-31,3,3,pink)
+  }
+  ring(q.x,q.y-29,19+2*Math.sin(z*6),pink,1,.86)
+ }
+ if(anim?.partner52){
+  const r=clamp((t-anim.time)/anim.len,0,1),q=anim.q
+  for(const f of [anim.partner52,anim.p]){
+   const u=reduce?1:Math.min(1,r*2.4)
+   beam(f.x,f.y-31,f.x+(q.x-f.x)*u,f.y-31+(q.y-f.y)*u,reduce?1:3,gold)
+  }
+ }
+ for(const f of foes)if(f.hp){
+  const stance=stance52(f),col=stance?gold:f===s.lead?aqua:'#b99aff'
+  if(stance||screen52(f))ring(f.x,f.y-33,31,col,1,.33)
+  if(stance==='Scatter')for(const k of [-1,1])txt(k===1?'›':'‹',f.x+k*(32+Math.sin(z*6)*3),f.y-25,17,col)
+ }
+ if(s.flash&&t-s.flash.at<.72){
+  const k=reduce ? .5 : (t-s.flash.at)/.72
+  for(const f of s.flash.targets){
+   ring(f.x,f.y-35,23+16*k,aqua,2,.8)
+   txt(s.flash.kind?'PARRY':'SCATTER',f.x,f.y-42-14*k,10,gold)
+  }
+ }
+ if(!anim){
+  rect(3,50,178,15,'#070b21ed')
+  txt(s.shape.toUpperCase()+'  /  '+(o?letter52(o.a)+' → '+letter52(o.b)+' LINK':letter52(enemy)+' '+(stance52(enemy)||enemy.role52)),9,61,10,o?pink:aqua,'left')
+ }
+ c.restore()
+}
+function drillStart52(n){
+ if(mode!=='title'&&drill52<0)return
+ silence();reset();party=makeParty14();kit=4;boost=4;route='';drill20=true;drill52=n;packB=false
+ Object.assign(flags,{kesh:true,atlas:true,order:[5,4,0,1]})
+ xp=520;equip=party.map(()=>[1,1])
+ pending=[[15,5,0],[3,5,13],[4,0,11]][n].map(i=>({...roster[i],hp:540,d:29,s:68}))
+ wild=pending[0];battle(5)
+}
+function report52(){
+ const s=squad52
+ return s.shape.toUpperCase()+' • SALVO '+s.read[0]+'/3 • REND '+s.read[1]+'/3\n'+
+  ({Bastion:'Shield protects allies against Strike. Shield Ram guards its partner.',Relay:'Jam Link drains 24 initiative.',Pincer:'Crossfire hits one crew member for 165% base damage.',Duel:'No partner left to link.'}[s.shape])+
+  '\nAt 2/3, wings scatter against Salvo and the leader parries Rend. Mark to bypass. Change the specialist’s action to cool their read. Breach either linked foe to cancel.\n\n'
+}
+function patrolReport52(){
+ return 'Local reports • Salvo / Rend. A score of 2 prepares a counter. Win without the move to lower it.\n'+
+ ['Selene','Ark','Meridian','Orchard','Cathedral','Pier Nine'].map((n,i)=>n+' '+[...(flags['patrol52_'+i]||'00')].join('/')).join('   •   ')
+}
 function battle(i){stage28=0;start29();casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
 mode='battle';anim=active=null;savedKit=kit;pulse=(flags.end15==='both'?1:0)+(flags.ending12==="door"?1:0)+(flags.veil11?2:flags.chime10?1:0);if(fare49(4)===2)pulse=Math.min(4,pulse+1);used9.clear();let lineup9=squad();team=lineup9.slice(0,4);reserves=lineup9.slice(4);team.forEach((p,j)=>Object.assign(p,{hp:maxLife(p.i),mp:3,poison:0,g:(flags.fast11?93:75)+(fare49(3)===2?6:0)-12*j,s:speed14(p.i),x:team.length>4?265+(j%3)*75+Math.floor(j/3)*22:team.length===4?266+j*56:288+j*69,y:team.length>4?148+(j%3)*9+Math.floor(j/3)*84:team.length===4?151+j*32:180+30*j}))
 let hp=i===5?135:i===4?330:(route==='hack'?450:610)+(team.length-2)*105
 enemy={i,n:['PORT AUTHORITY IX','MARROW HOUND','TOLL DRONE'][i-3],hp,max:hp,s:[58,49,40][i-3],g:0,x:110,y:216,count:0,mark:false}
-if(wild)Object.assign(enemy,{hp:wild.hp,max:wild.hp,n:wild.n,s:wild.s});formation();arrange16();balance14();initFight15();beginE();begin20();ui(wild?'AMBUSH':'CONTACT', 'Time pauses when a crew member is ready. Strike restores 1 energy.')}
+if(wild)Object.assign(enemy,{hp:wild.hp,max:wild.hp,n:wild.n,s:wild.s});formation();arrange16();balance14();initFight15();beginE();begin20();ui(squad52?'CONTACT  /  '+squad52.shape.toUpperCase():wild?'AMBUSH':'CONTACT',plan52()||'Time pauses when a crew member is ready. Strike restores 1 energy.')}
 function tick(dt){
 if(anim){if(anim.endE||anim.castE)soundE(anim);else if(anim.link)soundD(anim);else if(anim.sig)soundTickC(anim)
 else{if(!anim.wind){if(!anim.logged20)record20(anim);anim.wind=true;strikeSound(anim,true)}if(!anim.sounded&&t-anim.time>=anim.len*.44){anim.sounded=true;strikeSound(anim)}}
@@ -653,8 +867,8 @@ if(mission==='mind4'&&foes[1].hp>0&&foes[1].hp<foes[1].max*.5&&!foes[1].split15)
 if(mission==='gmcourt'&&!foes[0].hp&&!foes[2].hp)foes[1].s=29
 if(!chosen.hp)chosen=alive().find(q=>shield9(q,100)===100)||alive()[0]
 choose(chosen)
-for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;active=p
-if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
+for(let p of [...team,...foes])if(p.hp&&(p.g+=dt*p.s)>=100){p.g=100;if(hold52(p))continue;active=p
+if(foes.includes(p)){enemy=p;wild=p.kind;let {q,big,move}=forecast20(p);p.count++;if(p.cut20){p.cut20=false;p.brk=0;p.recoverB=true;return act(q,0,'INTERRUPTED')}p.recoverB=false;if(incomingD(p,q,big,move))return;let d=wild?Math.round(wild.d*(foes.length===3?.68:foes.length===2?.81:1)):[34+3*(team.length-2),29,19][p.i-3];if(!wild&&enemy.i===3&&enemy.hp<enemy.max*.45){enemy.s=66;d+=5};if(combo52(p,q,d))return;if(phaseD(p)&&big){for(let u of team)if(u.hp&&u!==q)u.hp=Math.max(1,u.hp-12);return act(q,Math.floor(d*1.4),'SALVO')}
 if(p.rewindT)return act(q,p.rewindT===2?0:Math.min(d,8),p.rewindT===2?"FLOP":"THROW ROCK")
 if(hunt24){if(big&&p.anchored){p.anchored=false;return act(q,0,"ANCHORED")}return attackH(p,q,big,d)}
 if(void29())return unname29(p,q,big,d);if(wild)return specialHit(p,q,big,d);return act(q,big?Math.floor(d*1.6):d,big?'CRUSH':'RIP')}
@@ -662,7 +876,7 @@ if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 if(p.i===7)p.evoT=Math.min(5,p.evoT+1)
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.'), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(ready29()&&!used29&&res29>=100?[['CALL HOME',ask29]]:[]),...(void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', plan52()|| (hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.')), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(ready29()&&!used29&&res29>=100?[['CALL HOME',ask29]]:[]),...(drill52>=0?[['Exit drill',end20]]:void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]))}
 function use(k){let p=active
 if(k===1&&p.i===4){p.mp--;enemy.guard=false;if(mission==='rootwatch')enemy.pruned=true;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+22);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+22);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
@@ -676,14 +890,15 @@ function act(q,d,name,fare=null){let p=active;
 let amount=firstB&&foes.includes(q)?gainB(p,q,name):0;active=null;p.g=0;
 if(d>0)d=p===enemy?Math.max(2,Math.round(d*(p.force14||1))-equip[q.i][1]*(wild?.trait==="shot"&&name===wild.skill?2:4)):d+power(p.i)-boost
 if(!firstB&&team.includes(p)&&foes.includes(q)&&d>0&&({MECH:'BREACH',BIO:'STRIKE',PSI:'MIND SPIKE'})[traitD(q)]===name)d+=10
-d=adaptT(p,q,d);d=baseB24(p,q,name,modify24(p,q,d,name))
+const parry52=name==='REND'&&stance52(q)==='Parry'
+d=adaptT(p,q,d);d=baseB24(p,q,name,modify24(p,q,d,name));d=strike52(p,q,name,d)
 if(p===enemy){let wall=domeD&&d>0;d=protectD(q,d);if(wall)name+=' / LAST LINE'}
 if(p===enemy&&d>0&&interceptC?.hp){q=interceptC;interceptC=null;d=Math.ceil(d*.2);name+=' / INTERCEPT'}
 else if(p===enemy&&d>0&&q.wardC){q.wardC=false;d=0;name+=' / TIME SHIELD'}
 if(p===enemy&&d>0&&pulse>0){pulse--;d=Math.ceil(d/2)}if(q===enemy&&q.guard){if(name!=='BREACH')d=Math.ceil(d/2);q.guard=false}
 if(name==='BREACH')hack16();if(name==='STORM')say('ORRA',4);if(name==='PATCH'){if(p.mp===0)callout(4);else say('BIT',5)};
 if(p===enemy&&d>0&&guard29){guard29--;d=0;name='MOTHER • SHELTER'}
-d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);procB24(p,name,q);anim={p,q,d,name,fare,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.')}
+d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);procB24(p,name,q);anim={p,q,d,name,fare,parry52,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,anim.tactics52||(fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.'))}
 function ending(){silence();if(flags.spell8&&!flags.finale){flags.finale=true;return talk(flags.market?['IRA|The market is open. Every shop has put a kettle on.','SOL|Six thousand cups. You were right to keep the big kettle.','VEX|Do you think they’ll recognise the city?','IRA|We left the old street names up for them.']:['SOL|I patched the recorder into the city radio. Listen.','RADIO|Mum? I’m at the tram stop. I’m wearing your red coat.','RADIO|We never sold the piano. It’s still out of tune.','BIT|I am receiving a great many requests to leave the meter off.'],ending)}mode='choice';ui('FLIGHT RECORDER  /  6,204 VOICES','The cab can hold one mind. Erase Bit’s navigation core to carry everyone, and he’ll never fly again.', ['Erase core',()=>epilogue(true)],['Take Mum',()=>epilogue(false)],...(flags.rescued?[['Board the ark',arkEnd]]:[]),...(flags.ledger&&flags.meter?[['Wake all • Keep Bit',home]]:[]))}
 function epilogue(all){talk(all?['BIT|I have always wanted to try walking.','VEX|You don’t have legs.','BIT|I was hoping you could be involved.',(flags.orra?'ORRA':'VEX')+'|Six thousand voices are singing through the radio. One is asking you to put on a coat.']:['MOTHER|You came for me. Where are the others?','VEX|Still down there. Bit, turn us around.','BIT|Already on it. I have requested six thousand two hundred and three additional taxis.'],()=>{mode='end';ui('END OF CHAPTER 01  /  '+(all?'A LONG WALK HOME':'THE CONVOY'),all?'Bit rides home in Vex’s backpack. The meter is still running.':'Across the city, every available cab turns toward the dead moon.',['Play again',title])})}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
@@ -887,7 +1102,7 @@ function route28(normal){
 }
 function fight(){
 if(domeD||team.some(u=>u.shieldD&&u.hp))txt(domeD?'LAST LINE':'SHIELD',339,62,10,aqua)
-let e=enemy;if(foes.length>1){for(let f of foes)if(f!==e&&f.hp)sideEnemy16(f)}motion();miracleArt13();linkArt9();dread12();if(foes.length>1)groupBars();if(pulse)txt('VEIL ×'+pulse,430,62,11,'#efacff');if(!wild&&e.i===3&&e.hp<e.max*.45)txt('II • OVERDRIVE',58,62,11,pink)
+let e=enemy;if(foes.length>1){for(let f of foes)if(f!==e&&f.hp)sideEnemy16(f)}motion();miracleArt13();linkArt9();dread12();if(foes.length>1)groupBars();art52();if(pulse)txt('VEIL ×'+pulse,430,62,11,'#efacff');if(!wild&&e.i===3&&e.hp<e.max*.45)txt('II • OVERDRIVE',58,62,11,pink)
 c.save();c.translate(-margin16,0);rect(5,5,193,42,dark);txt(e.n+'  '+e.hp,12,18,11,pink,'left');rect(12,23,178*e.hp/e.max,4,pink);rect(12,29,178*e.g/100,3,gold);txt((e.guard?'GUARD ':'')+(e.mark?'MARK ':'')+(forecast20(e).move+' › '+forecast20(e).target),12,43,10,gold,'left')
 c.restore();c.save();c.translate(margin16,0);team.forEach((p,j)=>{if(team.length>4){let x=203+j*46;rect(x,5,45,52,dark);txt(p.n,x+22,16,9,p===active?gold:aqua);txt(p.hp||'KO',x+22,28,10,'white');rect(x+3,32,38*p.hp/maxLife(p.i),3,aqua);rect(x+3,38,38*p.g/100,3,gold);for(let q=0;q<p.mp;q++)rect(x+4+q*11,45,8,5,'#c68aff');return}let x=204+j*69;rect(x,5,67,43,dark);txt(p.n+' '+(p.hp||'KO'),x+33,18,10,p===active?gold:aqua);rect(x+5,23,57*p.hp/(maxLife(p.i)),4,aqua);rect(x+5,30,57*p.g/100,3,gold);for(let i=0;i<p.mp;i++)rect(x+5+i*10,37,7,5,'#bd8dff')
  for(let i=0;i<3;i++)rect(x+36+i*9,37,7,5,i<chargeB[p.i]?swatches[p.i]:'#31415c')
@@ -1111,7 +1326,7 @@ function check14(d){
  if(!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()
- if(!valid51(f)||!valid49(f)||!valid48(f)||!valid50(f))fail()
+ if(!valid52(f)||!valid51(f)||!valid49(f)||!valid48(f)||!valid50(f))fail()
  for(let [k,v] of Object.entries(f)){
  if(k==="nyr"&&v!==true||k.startsWith("geneT")&&(!f.nyr||!/^geneT[02346]$/.test(k)||!num(v,3)))fail()
  if(k==='echo29'&&(!num(v,7)||!f.signal29)||k==='mother29'&&(![1,2].includes(v)||f.echo29!==7)||k==='home29'&&(![1,2].includes(v)||!f.mother29))fail()
@@ -1285,6 +1500,7 @@ if(flags.ready25===4){delete flags.ready25;flash14('SENNA  /  PATROL DIVERTED');
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
 function reward(){
+finish52()
 const priorB24=collectionB24()
 let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(mass*.32)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2
 for(let f of foes){let key='kill'+f.kind.id;flags[key]=(flags[key]||0)+1}
@@ -1292,7 +1508,7 @@ credits+=pay;xp+=gain;if(drop)kit++;wild=null;mode='win';if(mission&&team.some(p
 let key8=mission;mission="";let post=postal;postal=false;if(post)flags.sent=true
 let learned=spells.filter(s=>s[3]>l&&s[3]<=level()&&s[3]<99).map(s=>s[0]).join(', ')
 ui('VICTORY • '+credits+' CR'+(collectionB24()>priorB24?' ◆ New gear • G':''),'+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
-function leaveFight(){mission="";postal=false;pending=[];wild=null;active=anim=null;walk()}
+function leaveFight(){squad52=null;mission="";postal=false;pending=[];wild=null;active=anim=null;walk()}
 function bigTile(a,b,z){
 if(a<1||b<1||a>71||b>53)return 9
 if(points[z].some(p=>dist(p,[a,b])<2.3)||Math.abs(a-36)<2||b>=50)return 6
@@ -1766,9 +1982,9 @@ if(key==='atlas'){flags.atlas=true;return talk([quote(1,3),'VEX|We could use som
 if(key==='kesh'){flags.kesh=true;return talk(['VEX|I’m hearing my mother sing. I don’t know the words, but I know the tune.',quote(0,0),quote(0,3),quote(0,4),'KESH JOINED|Rend tears through guard and restores Kesh’s health.'],walk)}
 flags.rescued=true;return talk(['ATLAS|All decks secure. I can feel the engines turning beneath my feet.',quote(0,5),'BIT|Would you like me to tell the people at Pier Nine their ride is here?','VEX|Let’s tell them in person.','COURSE LOCKED|Visit the lounge to unlock duets, then take the cab to Selene. Defeat the loader at Pier Nine and choose Board the ark.'],walk)}
 function arkEnd(){talk(['VEX|Mum, bring everyone up. We found the ship.','MOTHER|You were six when I put you in that yellow taxi.','VEX|You promised you’d take the next one.','ATLAS|One passenger is asking whether the roof is safe.','KESH|Tell her who is standing beneath it.',flags.senn?'SENNA|For the first time, they’re dreaming different dreams.':'BIT|All 6,204 passengers accounted for.','BIT|I have a small bookkeeping question. Who pays for thirty years of parking?'],()=>{mode='end';silence();ui('THE PEREGRINE  /  ALL ABOARD','On the first morning out, the garden blooms in six thousand different colours.',['Chapter II',begin9],['Title',title])})}
-function salvo(p){p.mp--;p.g=0;active=null;voice8(1,4)
-let hits=alive().map(q=>{if(armB24(p)===1)q.guard=false;if(has24(p,11,16))advance24(q,-10);let d=Math.round((31+power(5)+(has24(p,11,4)?8:0))*(q.guard?.5:1));q.guard=false;d=shield9(q,d);q.hp=Math.max(0,q.hp-d);return [q,d]})
-anim={p,q:enemy,d:31,name:'SALVO',hits,j:3,time:t,len:1.02};ui('ATLAS  /  SALVO','Twin cannons hit every target.')}
+function salvo(p){const scatter=alive().filter(q=>stance52(q)==='Scatter');p.mp--;p.g=0;active=null;voice8(1,4)
+let hits=alive().map(q=>{if(armB24(p)===1)q.guard=false;if(has24(p,11,16))advance24(q,-10);let d=Math.round((31+power(5)+(has24(p,11,4)?8:0))*(q.guard?.5:1));q.guard=false;if(scatter.includes(q))d=Math.ceil(d*.55);d=shield9(q,d);q.hp=Math.max(0,q.hp-d);return [q,d]})
+anim={p,q:enemy,d:31,name:'SALVO',hits,scatter52:scatter.length?scatter:null,j:3,time:t,len:1.02,logged20:true};record20(anim);ui('ATLAS  /  SALVO',anim.tactics52||'Twin cannons hit every target.')}
 
 const lounge=new Image
 stage30(lounge,'assets/30-media.webp')
@@ -3909,7 +4125,8 @@ function paint19(s){
 // Forecast and resolution use the same living party, initiative order and skill clock.
 const strip20=$('#intents'),log20=$('#log20')
 let drill20=false,events20=[],before20=new Map(),start20=0
-function forecast20(f){
+function forecast20(f){return target52(f,baseForecast52(f))}
+function baseForecast52(f){
  if(f.rewindT&&!f.cut20){let q=living24()[0];return {big:false,q,move:f.rewindT===2?"FLOP":"THROW ROCK",target:q?.n||"—"}}
  if(hunt24)return forecastH(f)
  const live=team.filter(u=>u.hp),k=f.kind,id=k?.id,big=(f.count+1)%(k?2:3)===0
@@ -3923,6 +4140,7 @@ function forecast20(f){
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
+ begin52()
  begin26()
  domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();beginT();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
@@ -3943,6 +4161,11 @@ function show20(){
   const a=forecast20(f),pct=Math.min(100,Math.floor(f.g)),sel=f===chosen
   const values=[(sel?'▶ ':'')+String.fromCharCode(65+i)+' · '+f.n,(a.big&&!a.stopped?'! ':'')+a.move+' › '+a.target,(a.open?'BREACH • ':a.stopped?'SAFE • ':a.big?'SKILL • ':'')+pct+'%']
   values.push(phaseD(f)?'II • '+trackB(f):firstB?trackB(f):weakD(f))
+  if(squad52){
+   const stance=stance52(f)
+   if(!a.stopped&&!a.open&&(stance||screen52(f)))values[2]=(stance||'Cover')+' • '+pct+'%'
+   if(!firstB)values[3]=f.role52+' / '+traitD(f)
+  }
   const sig=values.join(' ');if(b.title===sig)return
   b.title=sig;b.setAttribute('aria-pressed',sel);b.className=a.stopped?'safe':a.big?'danger':''
   b.style.setProperty('--fill',pct+'%')
@@ -3952,21 +4175,21 @@ function show20(){
 function record20(a){
  feed29(a)
  if(post26&&team.includes(a.p))post26.wait=false
- cueE(a);resolveT(a);resolveB(a)
+ cueE(a);resolveT(a);resolveB(a);observe52(a);if(squad52?.note)a.tactics52=squad52.note
  const changes=[]
  for(const u of [...team,...foes]){
   const diff=u.hp-before20.get(u)
   if(diff)changes.push(u.n+' '+(diff>0?'+':'')+diff)
   before20.set(u,u.hp)
  }
- events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
+ events20.push({sec:+(t-start20).toFixed(1),actor:a.link?.crew||(a.fare?'VEX + BIT':a.p.n),action:a.name+(a.tactics52?' / '+a.tactics52:'')+(a.relicName?' ◆ '+a.relicName:''),charge:[...chargeB],broken:a.broken||[],reflected:a.reflectD||a.fare?.attack,signature:!!a.sig,target:a.q?.n,changes})
  if(events20.length>200)events20.shift()
 }
 function open20(){
  if(log20.open||mode!=='battle'&&!events20.length)return
  keys={}
- $('#history20').textContent=events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…'
- $('#changeB').hidden=!drill20||demoC>=0||demoD>=0
+ $('#history20').textContent=(squad52?report52():'')+(events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…')
+ $('#changeB').hidden=drill52>=0||!drill20||demoC>=0||demoD>=0
  $('#changeB').textContent=packB?'Boss drill':'Pack drill'
  $('#exit20').hidden=!drill20&&runE<0
  log20.showModal();$('#history20').scrollTop=0
@@ -3988,9 +4211,14 @@ function practice20(pack=false){
  ui('FIRST BREAK  /  DRILL','Press B or tap Return Fare on your turn. L opens the log and switches drills.')
 }
 function end20(){
+ drill52=-1;squad52=null
  demoD=-1;demoC=-1;drill20=false;active=anim=null;wild=null;title()
 }
 function result20(){
+ if(drill52>=0){
+  mode='dead'
+  return ui('SQUAD DRILL  /  '+(alive().length?'SIGNAL LOST':'CLEAR'),squad52.shape+' • Review the log or try a different patrol.',['Retry',()=>drillStart52(drill52)],['Next squad',()=>drillStart52((drill52+1)%3)],['Combat log',open20],['Title',end20])
+ }
  mode='dead';ui('TRAINING  /  '+(alive().length?'SIGNAL LOST':'CLEAR'),'Practice only. Saves and rewards unchanged.',['Retry',()=>practice20(packB)],['Combat log',open20],['Title',end20])
 }
 // R20B. Encounter-local gauges only. Nothing here is serialized into a save.
@@ -12938,6 +13166,7 @@ function paint31(page){
  }else if(page===6){
   tip('Bestiary','Search by threat or trait. Combat records are taken from this save.')
   title('Field archive')
+  card('Patrol reports',patrolReport52(),'INTELLIGENT OPPOSITION')
   const input=node31(body,'input');input.placeholder='Search hostiles';input.setAttribute('aria-label',input.placeholder)
   const results=node31(body,'div')
   input.oninput=()=>{
@@ -12953,6 +13182,8 @@ function paint31(page){
   tip(flags.mother29?'MOTHER  /  Awake':'Onboard assist',guide31())
   title(mode==='title'?'Simulation library':'Flight controls')
   if(mode==='title'){
+   title('Intelligent Opposition','Atlas, Kesh, Vex and Bit. Test a fresh formation or face a patrol that knows your habits. Open Log to inspect tactics or exit.')
+   ;['Bastion • fresh','Relay • Salvo read','Pincer • Rend read'].forEach((label,n)=>launch(label,()=>drillStart52(n)))
    title('Director’s Cut','Watch crew scenes with Auto enabled. The ship reads selected logs and transcripts. Toggle Ship reader in Mix. Contains story spoilers. Exit reel returns here.')
    for(const [label,room,lines] of reels32)launch(label,()=>screen32(room,lines))
    title('Training')

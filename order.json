@@ -2,7 +2,7 @@
   "src/shell.html",
   "src/controls.js",
   "src/selene.js",
-  "src/combat.js",
+  "src/opposition52.js","src/combat.js",
   "src/render.js",
   "src/music.js",
   "src/enemies.js",

@@ -184,6 +184,7 @@ function paint31(page){
  }else if(page===6){
   tip('Bestiary','Search by threat or trait. Combat records are taken from this save.')
   title('Field archive')
+  card('Patrol reports',patrolReport52(),'INTELLIGENT OPPOSITION')
   const input=node31(body,'input');input.placeholder='Search hostiles';input.setAttribute('aria-label',input.placeholder)
   const results=node31(body,'div')
   input.oninput=()=>{
@@ -199,6 +200,8 @@ function paint31(page){
   tip(flags.mother29?'MOTHER  /  Awake':'Onboard assist',guide31())
   title(mode==='title'?'Simulation library':'Flight controls')
   if(mode==='title'){
+   title('Intelligent Opposition','Atlas, Kesh, Vex and Bit. Test a fresh formation or face a patrol that knows your habits. Open Log to inspect tactics or exit.')
+   ;['Bastion • fresh','Relay • Salvo read','Pincer • Rend read'].forEach((label,n)=>launch(label,()=>drillStart52(n)))
    title('Director’s Cut','Watch crew scenes with Auto enabled. The ship reads selected logs and transcripts. Toggle Ship reader in Mix. Contains story spoilers. Exit reel returns here.')
    for(const [label,room,lines] of reels32)launch(label,()=>screen32(room,lines))
    title('Training')
