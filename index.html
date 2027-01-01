@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37B • In Motion</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37C • Hostile Design</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37B  •  IN MOTION',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37C  •  HOSTILE DESIGN',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -1955,6 +1955,162 @@ function stance59(p,x,y,w){
  }
  c.restore()
 }
+// The four 5x4 plates follow bestiary order, skipping the eight animated R37B strips.
+// Last four cells are alternate illustrations for the loader, Redactor and Interval.
+const hunters60=stage30(new Image(),'assets/hunters60.webp')
+const plates60=[
+ stage30(new Image(),'assets/hostiles60-0.webp'),
+ stage30(new Image(),'assets/hostiles60-1.webp'),
+ stage30(new Image(),'assets/hostiles60-2.webp'),
+ stage30(new Image(),'assets/hostiles60-3.webp')
+]
+const rulers60=[
+ stage30(new Image(),'assets/sovereigns60-0.webp'),
+ stage30(new Image(),'assets/sovereigns60-1.webp')
+]
+const slot60=new Map()
+for(let n=0;n<84;n++)if(monster59[n]===undefined)slot60.set(n,slot60.size)
+const flying60=new Set([3,6,10,14,16,19,23,29,30,35,38,41,42,50,51,53,54,57,61,68,69,75,77,83])
+const wings60=new Set([6,16,29,38,41,45,54,61,69,75])
+const coils60=new Set([3,7,10,19,25,33,35,51,57,72,81])
+const hue60=['#ffad48','#69faff','#b491ff','#fb5b86','#ffdb79','#98daff','#db7dff','#ffdf84']
+function ruler60(p){
+ if(!p.kind&&p.i===3)return 0
+ if(p.kind?.id===129)return split29||duel54?.f===p&&duel54.phase===3?7:6
+ if(p.n==='REDACTOR'||p.n==='THE REDACTOR')return 1
+ return ({39:2,55:3,71:4,83:5})[p.kind?.id]
+}
+function cell60(sheet,n,x,y,w,h=w,cols=5){
+ w=Math.round(w);h=Math.round(h)
+ c.drawImage(sheet,n%cols*160,Math.floor(n/cols)*160,160,160,Math.round(x-w/2),Math.round(y)-h,w,h)
+}
+function diadem60(i,x,y,w,phase,z,casting){
+ const col=hue60[i],r=w*(.44+.02*phase),cy=y-w*.43
+ c.save()
+ c.globalAlpha*=casting?.85:.48
+ for(let k=0;k<6+phase*2;k++){
+  let a=k*Math.PI/(3+phase)+z*(i===5?-1:1),u=Math.cos(a),v=Math.sin(a)
+  let X=x+u*r,Y=cy+v*r
+  switch(i){
+   case 0: rect(X-3,Y,6,2,k%2?gold:col);break
+   case 1: rect(X-8,Y,16,3,'#080518');rect(X-8,Y,4,1,pink);break
+   case 2: beam(X,Y,X,cy+v*r*.68,1,col);rect(X-1,Y,3,3,gold);break
+   case 3: ring(X,Y,2+Math.sin(a*3+z),col,1);break
+   case 4: rect(X-2,Y,5,1,col);rect(X,Y-2,1,6,col);break
+   case 5: beam(X,Y,X-u*6,Y-v*6,1,col);break
+   default: beam(X,Y,X-v*7-u*3,Y+u*7-v*3,2,col)
+  }
+ }
+ if(i===5||i>5)ring(x,cy,r,col,1)
+ if(phase>1)ring(x,y,r*.86,col,1,.18)
+ c.restore()
+}
+function sovereign60(p,i,x,y,w,frame){
+ const state=duel54?.f===p?duel54:null,phase=state?.phase||1
+ let z=reduce?0:t*(.75+phase*.22),lift=i>=5?w*.045+(reduce?0:Math.sin(z*3)*2):0
+ let size=w*(w<90?1.06:1),h=size
+ if(!reduce&&!frame)h+=Math.sin(z*3)*2
+ if(!reduce&&anim?.endE&&anim.p===p)frame=3
+ if(foes.includes(p)&&mode==='battle'&&!anim?.endE){
+  diadem60(i,x,y,w,phase,z,frame===1)
+  if(!reduce&&state&&t>=state.flash&&t-state.flash<.64){
+   const u=(t-state.flash)/.64
+   c.save();c.globalAlpha*=.45*(1-u)
+   cell60(rulers60[i>>2],i%4*4+3,x,y,size*(1+u),size*(1+u),4)
+   c.restore()
+  }
+ }
+ // Low stances keep their feet on the same baseline, even in boss cut-ins.
+ cell60(rulers60[i>>2],i%4*4+frame,x,y-lift,size,h,4)
+}
+function hostile60(p,x,y,w,frame){
+ const hunt=p.kind?.id>=100&&p.kind.id<114?p.kind.id-100:!p.kind&&p.i>=4&&p.i<=5?p.i+10:-1
+ if(hunt>=0&&frame===2){
+  cell60(hunters60,hunt,x,y-(hunt===15?10:0),w,w,4)
+  if(hunt===13)ring(x+w*.28,y-w*.32,w*.17,gold,2,.65)
+  if(hunt===12)for(let d of [-1,1])beam(x+d*w*.28,y-4,x+d*w*.37,y-12,2,gold)
+  return true
+ }
+ const boss=ruler60(p)
+ if(boss!==undefined){sovereign60(p,boss,x,y,w,frame);return true}
+ let id=p.kind?.id,n=slot60.get(id)
+ if(n===undefined)return false
+ const img=plates60[Math.floor(n/20)],air=flying60.has(id),wing=wings60.has(id)
+ const z=reduce?0:t*(2.8+id%5*.46)+id+(p.slot||0),s=reduce?0:Math.sin(z)
+ let size=Math.round(w*(w<90?.86:.83))
+ let h=size*(1+s*.019+[0,-.105,.025,-.045][frame])
+ let width=size*(1+[0,.04,.07,-.03][frame]+(wing&&!reduce?.065*Math.sin(z*2):0))
+ y-=air?size*.085+s*3:0
+ c.save()
+ c.translate(Math.round(x),Math.round(y))
+ let lean=[0,.08,-.105,.14][frame]
+ if(lean)c.transform(1,0,lean,1,0,0)
+ if(!reduce&&coils60.has(id)){
+  let u=n%5*160,v=Math.floor(n%20/5)*160
+  for(let k=0;k<10;k++){
+   let a=Math.round(h*k/10),b=Math.round(h*(k+1)/10)
+   let dx=Math.sin(z*1.65+k*.7)*size*.032*(1-k/10)
+   c.drawImage(img,u,v+k*16,160,16,Math.round(-width/2+dx),a-Math.round(h),Math.round(width),b-a)
+  }
+ }else cell60(img,n%20,0,0,width,h)
+ c.restore()
+ return true
+}
+// Keep particles transient. Their positions are a pure function of the current strike.
+function contactFX60(a){
+ if(!a?.p||!a.q||a.endE||a.loss||a.negatedE||a.name==='INTERRUPTED'||a.huntEnd||a.huntRise||reduce)return
+ let r=(t-a.time)/a.len
+ if(r<.14||r>.84)return
+ let foe=foes.includes(a.p),trait=foe?a.p.kind?.trait||'heavy':''
+ let col=foe?tell59[trait]||pink:swatches[a.p.i]||aqua
+ c.save()
+ c.beginPath();c.rect(-margin16,64,cv.width,181);c.clip()
+ for(let [q,d] of a.hits||[[a.q,a.d]]){
+  if(!q||!Number.isFinite(q.x)||!d)continue
+  let x=q.x,y=q.y-33,u=clamp((r-.44)/.4,0,1)
+  let X=a.castE?130:a.p.x,Y=a.castE?143:a.p.y-38
+  if(r<.44){
+   if(!foe||!['shot','fire','drain','delay','venom'].includes(trait))continue
+   let k=(r-.14)/.3
+   for(let j=0;j<6;j++){
+    let f=Math.max(0,k-j*.028),v=trait==='venom'?Math.sin(f*Math.PI)*36:0
+    rect(X+(x-X)*f,Y+(y-Y)*f-v,6-j,5-j*.55,j?col:'white')
+   }
+   continue
+  }
+  c.globalAlpha*=1-u
+  if(d<0){
+   for(let j=0;j<5;j++){
+    let px=x+Math.cos(j*4)*20,py=y+18-u*41-j*5
+    rect(px-3,py,7,1,'#67ffb1');rect(px,py-3,1,7,'#67ffb1')
+   }
+  }else if(trait==='drain'||trait==='leech'){
+   for(let j=0;j<6;j++){
+    let f=Math.max(0,u*1.3-j*.06)
+    rect(x+(X-x)*f,y+(Y-y)*f+Math.sin(f*7+j)*9,3,3,col)
+   }
+  }else if(trait==='heavy'||trait==='guard'||a.p.i===5&&!foe){
+   for(let j=-4;j<=4;j++){
+    let h=25*Math.abs(Math.sin(j*7+1))*Math.sin(u*Math.PI)
+    rect(x+j*10*u,q.y-h,4,h,col)
+   }
+   ring(x,q.y,8+u*46,col,2,.23)
+  }else if(trait==='fire'||trait==='venom'||trait==='delay'){
+   for(let j=0;j<9;j++){
+    let a=j*2.4+u*3,px=x+Math.cos(a)*(10+21*u),py=y+Math.sin(a)*17-u*18
+    if(trait==='venom')ring(px,py,1+j%4,col,1)
+    else rect(px,py,2,trait==='fire'?7:2,col)
+   }
+  }else{
+   for(let k=-1;k<=1;k++){
+    let b=x+k*9-14+u*24
+    beam(b,y+17,b+26*(1-u),y-19+u*36,k?1:3,k?col:'white')
+   }
+  }
+  c.globalAlpha=1
+ }
+ c.restore()
+}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=reduce?0:Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run&&!reduce?Math.abs(Math.sin(t*13))*5:0
@@ -2164,7 +2320,7 @@ function route28(normal){
 }
 function fight(){
 if(domeD||team.some(u=>u.shieldD&&u.hp))txt(domeD?'LAST LINE':'SHIELD',339,62,10,aqua)
-let e=enemy;if(foes.length>1){for(let f of foes)if(f!==e&&f.hp)sideEnemy16(f)}motion();miracleArt13();linkArt9();dread12();if(foes.length>1)groupBars();art52();paint53();paint54();draw55();if(pulse)txt('VEIL ×'+pulse,430,62,11,'#efacff');if(!wild&&e.i===3&&e.hp<e.max*.45)txt('II • OVERDRIVE',58,62,11,pink)
+let e=enemy;if(foes.length>1){for(let f of foes)if(f!==e&&f.hp)sideEnemy16(f)}motion();contactFX60(anim);miracleArt13();linkArt9();dread12();if(foes.length>1)groupBars();art52();paint53();paint54();draw55();if(pulse)txt('VEIL ×'+pulse,430,62,11,'#efacff');if(!wild&&e.i===3&&e.hp<e.max*.45)txt('II • OVERDRIVE',58,62,11,pink)
 c.save();c.translate(-margin16,0);rect(5,5,193,42,dark);txt(e.n+'  '+e.hp,12,18,11,pink,'left');rect(12,23,178*e.hp/e.max,4,pink);rect(12,29,178*e.g/100,3,gold);txt((e.guard?'GUARD ':'')+(e.mark?'MARK ':'')+(forecast20(e).move+' › '+forecast20(e).target),12,43,10,gold,'left')
 c.restore();c.save();c.translate(margin16,0);team.forEach((p,j)=>{if(team.length>4){let x=203+j*46;rect(x,5,45,52,dark);txt(p.n,x+22,16,9,p===active?gold:aqua);txt(p.hp||'KO',x+22,28,10,'white');rect(x+3,32,38*p.hp/maxLife(p.i),3,aqua);rect(x+3,38,38*p.g/100,3,gold);for(let q=0;q<p.mp;q++)rect(x+4+q*11,45,8,5,'#c68aff');return}let x=204+j*69;rect(x,5,67,43,dark);txt(p.n+' '+(p.hp||'KO'),x+33,18,10,p===active?gold:aqua);rect(x+5,23,57*p.hp/(maxLife(p.i)),4,aqua);rect(x+5,30,57*p.g/100,3,gold);for(let i=0;i<p.mp;i++)rect(x+5+i*10,37,7,5,'#bd8dff')
  for(let i=0;i<3;i++)rect(x+36+i*9,37,7,5,i<chargeB[p.i]?swatches[p.i]:'#31415c')
@@ -4324,9 +4480,9 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&mission==='mindFare'&&foes.includes(p)){let core=p===foes[1];return prop47(core?2:3,x,y+(reduce||core?0:Math.sin(t*5)*5),core?Math.round(w*1.45):w)}
  if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
  if(foe&&mission==='rootwatch'&&foes.includes(p)){let core=p===foes[1];return prop45(core?3:2,x,y,core?Math.round(w*1.35)+(reduce?0:Math.round(Math.sin(t*4)*4)):w)}
- if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
+ if(foe&&hostile60(p,x,y,w,action))return
  if(foe&&enemy59(p,x,y,w,action))return
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
@@ -4353,7 +4509,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(bottom<=top){top=0;bottom=s.height}
  f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
- let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
+ let hover=foe&&!kind&&p.i===5||!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0
  let h=f.bottom-f.top,breath=pose<0&&!reduce?Math.sin(phase)*h*.013:0
  let height=Math.round(h+breath)
@@ -6494,6 +6650,7 @@ function drawE(a){
   if(a.negatedE){
    for(let k of [-1,1])surgeC(x-44,y-44*k,x+44,y+44*k,aqua,2)
   }else if(!reduce)volleyE(i,r,x,y,a.q,A,B)
+  contactFX60(a)
   if(reduce||r>.45){
    let u=a.q
    rect(u.x-23,u.y-78,46,21,dark);txt(a.d?String(a.d):'SAFE',u.x,u.y-62,15,a.d?'#fff':aqua)
@@ -8473,7 +8630,7 @@ function prepareH(){
  }
  for(let i=0;i<2;i++){
   let tile=document.createElement('canvas');tile.width=tile.height=256
-  tile.getContext('2d').drawImage(metal26,i*384,384,384,384,0,0,256,256);atlasH.push(tile)
+  tile.getContext('2d').drawImage(hunters60,i*160,480,160,160,0,0,256,256);atlasH.push(tile)
  }
  for(let i=0;i<36;i++){
   const s=document.createElement('canvas'),g=s.getContext('2d'),w=tilesC24.width/6
@@ -8818,6 +8975,8 @@ function huntFX(){
      case 9:beam(x+dx*50,250,x+dx*(1-z)*55,y+dy*40,2,h);break
      case 10:if((j+Math.floor(z*6))%2)rect(x-60+j%4*30,y-60+Math.floor(j/4)*30,29,29,h+'6a');break
      case 11:if(j<4)beam(100,134,team[j%team.length].x,team[j%team.length].y-20,2+f*7,h);break
+     case 12:beam(x+dx*m,y+dy*m,x+dx*(m+13)-dy*10,y+dy*(m+13)+dx*10,2,h);break
+     case 13:if(j<7)rect(x-38+12*j,y-36,3+j%3,12+52*f,h);break
     }
    }
   }
