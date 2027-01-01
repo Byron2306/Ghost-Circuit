@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R36B • One Long Journey</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37A • The Definitive World</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R36B  •  ONE LONG JOURNEY',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37A  •  THE DEFINITIVE WORLD',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -1534,6 +1534,314 @@ if(p===enemy&&d>0&&guard29){guard29--;d=0;name='MOTHER • SHELTER'}
 d=shield9(q,d);q.hp=Math.max(0,Math.min(foes.includes(q)?q.max:maxLife(q.i),q.hp-d));after24(p,q,name);procB24(p,name,q);anim={p,q,d,name,fare,parry52,gainB:amount,time:t,logged20:true,len:fare?(reduce?.92:1.68):name==='INTERRUPTED'?.61:name==='STORM'?1.16:name==='STRIKE'?.78:.89};record20(anim);ui((fare?'VEX × BIT':p.n)+'  /  '+name,anim.tactics52||(fare?fare.attack+' reflected • '+d+' damage.':name==='INTERRUPTED'?'Attack cancelled.':anim.broken?.length?'BREAK • '+q.n+' loses its next action.':name==='BREACH'&&q.cut20?'Heavy attack blocked • Mark applied.':d<0?'Repair pulse received.':q.n+' takes '+d+' damage.'))}
 function ending(){silence();if(flags.spell8&&!flags.finale){flags.finale=true;return talk(flags.market?['IRA|The market is open. Every shop has put a kettle on.','SOL|Six thousand cups. You were right to keep the big kettle.','VEX|Do you think they’ll recognise the city?','IRA|We left the old street names up for them.']:['SOL|I patched the recorder into the city radio. Listen.','RADIO|Mum? I’m at the tram stop. I’m wearing your red coat.','RADIO|We never sold the piano. It’s still out of tune.','BIT|I am receiving a great many requests to leave the meter off.'],ending)}mode='choice';ui('FLIGHT RECORDER  /  6,204 VOICES','The cab can hold one mind. Erase Bit’s navigation core to carry everyone, and he’ll never fly again.', ['Erase core',()=>epilogue(true)],['Take Mum',()=>epilogue(false)],...(flags.rescued?[['Board the ark',arkEnd]]:[]),...(flags.ledger&&flags.meter?[['Wake all • Keep Bit',home]]:[]))}
 function epilogue(all){talk(all?['BIT|I have always wanted to try walking.','VEX|You don’t have legs.','BIT|I was hoping you could be involved.',(flags.orra?'ORRA':'VEX')+'|Six thousand voices are singing through the radio. One is asking you to put on a coat.']:['MOTHER|You came for me. Where are the others?','VEX|Still down there. Bit, turn us around.','BIT|Already on it. I have requested six thousand two hundred and three additional taxis.'],()=>departure54(all?'core':'mum'))}
+// R37A • Atlas coordinates are in source pixels. Only static scenery enters the wall plan.
+const walls58=stage30(new Image(),'assets/walls58.webp')
+const counters58=stage30(new Image(),'assets/counters58.webp')
+const props58=stage30(new Image(),'assets/objects58.webp')
+const picks58={sxSoup:0,song:1,sxSlip:2,sxCold:3,sxWard:4,sxCot:5,sxTape:6,sxAir:7,sxDesk:8,sxCat:9,sxClock:10,sxTicket:11,sxRail:12,sxBench:13,chef:14,medic:15}
+let cutouts58,store58=0,buyer58=0
+function object58(id,x,y){
+ // Key the neutral backing at load size. Preserve whites enclosed by sprite outlines.
+ if(!cutouts58){
+  const a=document.createElement('canvas');a.width=a.height=512
+  const g=a.getContext('2d');g.drawImage(props58,0,0,512,512)
+  const im=g.getImageData(0,0,512,512),d=im.data
+  const queue=[]
+  function add(i){
+   const n=i*4
+   if(d[n+3]&&Math.min(d[n],d[n+1],d[n+2])>176&&Math.abs(d[n]-d[n+2])<22){
+    d[n+3]=0;queue.push(i)
+   }
+  }
+  for(let i=0;i<512;i++){add(i);add(511*512+i)}
+  for(let k=0;k<queue.length;k++){
+   let i=queue[k];add(i+512);add(i-512);if(i%512)add(i-1);if(i%512!==511)add(i+1)
+  }
+  g.putImageData(im,0,0);cutouts58=a
+ }
+ const n=picks58[id],w=[28,41,25,38,35,52,27,32,38,33,41,27,42,51,46,46][n]
+ rect(x-w*.36,y-4,w*.72,5,'#04051cb0')
+ icon(n,x,y,w,cutouts58)
+ return w
+}
+function counter58(){
+ const k=store58,h=['#ff9c66','#8ee7ff','#ff91b2','#df99ff','#7fffe3','#ffc779','#ffab7c','#ff85ed'][k]
+ const u=reduce?0:t
+ const shopNames=['Edge','Bastion','Drift','Lumen','Nursery','Salvage','Noodles','Spell ROMs']
+ const name=metro()?stores[district()]:shopNames[k]
+ rect(0,0,480,270,'#080a1c')
+ c.drawImage(counters58,836*(k%2)+5,235*(k>>1)+5,826,224,0,38,480,132)
+ rect(0,36,480,2,h);rect(0,170,480,1,h)
+ txt(name.toUpperCase(),16,24,16,h,'left')
+ txt(names[zone].toUpperCase(),462,23,10,'#d3deff','right')
+ if(!reduce)for(let i=0;i<15;i++){
+  const y=(i*23+u*(5+i%7))%88
+  rect((i*103+Math.sin(u+i)*4+22)%480,162-y,1,2,h+'ab')
+ }
+ // The counter reflects the display in broken strips.
+ c.save();c.globalAlpha=.19
+ for(let j=0;j<16;j++)c.drawImage(counters58,836*(k%2)+5,235*(k>>1)+222-j*6,826,5,Math.round(Math.sin(u*2+j)*2),172+j*2,480,2)
+ c.restore()
+ if(k<2){
+  const i=buyer58,l=equip[i][k]
+  body16({i,x:0},47,254,62)
+  txt(party[i].n.toUpperCase()+'   /   '+(k?'DEFENCE':'ATTACK'),89,211,10,h,'left')
+  txt(gearName(i,k),89,231,13,'white','left')
+  txt(l<3?'Next   '+wares[k][i][l]:'Fully upgraded',89,251,10,'#b5c8ed','left')
+  for(let j=0;j<3;j++)rect(374+j*25,220,21,5,j<l?h:'#373c60')
+ }else if(k===3||k===7){
+  txt(spells[buyer58][0],18,222,16,'white','left')
+  txt(spells[buyer58][1]+' ENERGY   /   '+(knows(buyer58)?'LEARNED':'AVAILABLE'),18,247,11,h,'left')
+  for(let i=0;i<28;i++)rect(297+i*6,248,3,-5-38*Math.abs(Math.sin(i*.73+u*2)*Math.cos(i*.23-u)),h)
+ }else{
+  for(const [i,s] of [kit+'  KITS',smoke+'  MIST',Math.ceil(ward)+'  SAFE STEPS'].entries()){
+   rect(18+155*i,211,3,32,h);txt(s,30+155*i,232,11,'white','left')
+  }
+ }
+}
+let layout58
+// Partition solid runs into bounded rectangles once per active area. Each rectangle
+// gets a single continuous facade, including when the camera cuts across its edge.
+function plan58(){
+ const key=[zone,flags.verdict,!!flags.open10,copper15()].join('/')
+ if(layout58?.key===key)return layout58
+ const mask=new Uint8Array(73*55),blocks=[]
+ layout58={key,mask,blocks}
+ if(!large()||zone===11||[2,3,16,19].includes(zone))return layout58
+ function solid(i,j){
+  if(i<1||i>71||j<1||j>53||mask[j*73+i])return false
+  if(zone>=8&&zone<=10&&(i<8||i>64||j<7||j>51||Math.abs(i-36)+Math.abs(j-29)>43))return false
+  if(zone===12&&(j<7||j>49||(i-36)*side10() < -6||(i-36)*side10()>27||j===24))return false
+  if(zone>=22&&(i<(orchard()?5:6)||i>(orchard()?67:66)||j<6||j>50||pier15()&&j===21))return false
+  return tile(i,j)===9
+ }
+ const variants=zone<13?[[],[0,1,10,0,1,11],[2,11],[3],[4,12],[5,11],[0],[2],[5,11],[7,6],[6,8],[],[6,5]][zone]:
+  metro()?[[7,3],[9],[11,5],[],[8,9],[10,1],[],[8,1],[0,10]][district()]:
+  orchard()?[12,13]:cathedral()?[14,14,9]:[15,15,copper15()?11:8]
+ for(let j=1;j<=53;j++)for(let i=1;i<=71;i++){
+  if(!solid(i,j))continue
+  let w=1,h=1
+  while(w<9&&solid(i+w,j))w++
+  outer:while(h<8){
+   for(let a=0;a<w;a++)if(!solid(i+a,j+h))break outer
+   h++
+  }
+  if(w*h<4||w===1||h===1||zone===1&&(w<3||h<2))continue
+  const r=random(i+zone*37,j+9)
+  let k=variants[Math.floor(r*variants.length)]
+  if(zone===1&&j===42)k=i===27?11:i===39?1:k
+  for(let dy=0;dy<h;dy++)mask.fill(1,(j+dy)*73+i,(j+dy)*73+i+w)
+  blocks.push([i*24-12,j*24-12,w*24,h*24,k,r])
+ }
+ return layout58
+}
+function fronts58(plan,ox,oy){
+ for(const [a,b,w,h,k,r] of plan.blocks){
+  const x=a+ox,y=b+oy
+  if(x+w< -margin16||x>480+margin16||y+h<0||y>270)continue
+  const sw=Math.min(305,Math.round(365*w/h)),sh=Math.min(305,Math.round(365*h/w))
+  const sx=Math.round((k%4)*313.5+4+(305-sw)*r),sy=Math.round((k>>2)*313.5+4+(305-sh)*(1-r))
+  rect(x,y,w,h,'#080c21')
+  c.drawImage(walls58,sx,sy,sw,sh,x+1,y+1,w-2,h-3)
+  rect(x,y,w,h,pier15()&&copper15()?'#8b1a234f':cathedral()?'#130d3040':'#070a2445')
+  const hue=metro()?hues[district()]:orchard()?tint12[grove()]:cathedral()?lights[aisle()]:pier15()?hue15():zone===1&&state33()===4?aqua:['#ff9267','#53e2ff','#ffb958','#6efcea','#ce76fe','#b7ccff','#6fe6ff','#a1ffc1','#5cdcff','#ffcf88','#ec80fe','#ff773d'][k]||gold
+  rect(x+1,y+1,w-2,1,hue+'77')
+  rect(x,y+h-3,w,3,'#040619')
+  if(!orchard()&&zone!==4){
+   rect(x+3,y+h-4,w-6,1,hue+'98')
+   if(w>49)for(let n=0;n<3;n++)rect(x+6+n*5,y+h-8,3,2,n===1||reduce||Math.sin(t*2+a)>0?hue:'#423557')
+  }
+  for(let i=0;i<w;i+=24){
+   if(!pass((a+12+i)/24,(b+12+h)/24))continue
+   rect(x+i,y+h,24,7,'#05071c91')
+   if(!orchard()&&zone!==4)for(let n=0;n<4;n++)rect(x+i+2+n,y+h+3+n*3,19-3*n,2,hue+'26')
+  }
+ }
+}
+
+// Long shadows, embedded paths and pools of light belong below actors and labels.
+function pools58(ox,oy){
+ const u=reduce?0:t,mid=ox+36*T
+ if(cathedral()){
+  const h=lights[aisle()]
+  for(let j=6;j<=50;j++){
+   const y=oy+j*24
+   if(y< -25||y>295)continue
+   rect(mid-49,y-12,98,24,'#210f32aa')
+   for(const s of [-1,1]){
+    rect(mid+s*47,y-12,2,24,h+'b0')
+    rect(mid+s*41,y-12,1,24,h+'88')
+    rect(mid+s*38,y-4,3,8,h+'bd')
+   }
+   if(j%5===0){
+    ring(mid,y,34,h+'88',1,.56);ring(mid,y,28,h+'55',2,.56)
+    for(let m=0;m<8;m++){
+     const a=m*Math.PI/4
+     beam(mid,y,mid+Math.cos(a)*28,y+Math.sin(a)*15,1,h+'78')
+    }
+   }
+  }
+  for(let j=9;j<50;j+=9){
+   const y=oy+j*24
+   if(y< -50||y>380)continue
+   for(const d of [-1,1]){
+    c.save();c.globalAlpha=.075
+    for(let i=0;i<3;i++)beam(mid+d*(94+9*i),y-113,mid+d*(10+16*i),y+15,11,[h,'#ae84ff','#ffcd77'][i])
+    c.restore()
+    rect(mid+d*57-4,y-6,9,10,'#21112e')
+    rect(mid+d*57-3,y-9,7,3,h)
+    rect(mid+d*57-1,y-15,3,6+Math.sin(j+u*5),gold)
+   }
+  }
+ }else if(orchard()||zone===4){
+  const h=zone===4?'#de95ff':tint12[grove()]
+  for(const [a,b,w,l] of layout58.blocks){
+   const x=a+ox,y=b+oy+l
+   if(x>490+margin16||x+w< -margin16||y<0||y>280)continue
+   for(let j=0;j<w;j+=13){
+    let px=x+j,py=y-8
+    for(let m=0;m<6;m++){
+     const dx=Math.sin(a+j+m*.71)*4
+     beam(px,py,px+dx,py+4,6-m,'#170e25')
+     if(m<4)beam(px,py,px+dx,py+4,1,h+'7d')
+     px+=dx;py+=4
+    }
+    if(j%3===0)rect(px,py-4+Math.sin(u+j),2,2,h)
+   }
+  }
+ }else if(pier15()||zone===5){
+  const h=pier15()?hue15():gold
+  for(let j=5;j<=50;j++){
+   const y=oy+j*24
+   if(y< -15||y>285||tile(36,j)===9)continue
+   rect(mid-27,y-12,54,24,'#060d2080')
+   for(let k=-9;k<12;k+=8)rect(mid-22,y+k,45,3,'#06091b')
+   for(const s of [-1,1]){
+    rect(mid+15*s,y-12,3,24,'#41455f')
+    rect(mid+15*s,y-12,1,24,h+'af')
+    if(j%4===0)rect(mid+24*s,y-8,2,13,h)
+   }
+  }
+ }else if(zone===2||zone===3||zone>=8&&zone<=10||zone===12){
+  const h=zone===3?'#81ffde':zone===9?'#8affab':zone===12&&!public10()?aqua:gold
+  for(let i=6;i<=50;i++){
+   const y=oy+i*24
+   if(y< -15||y>285||tile(36,i)===9)continue
+   for(const d of [-1,1]){
+    const x=mid+d*29
+    rect(x-3,y-12,7,24,'#030e22aa')
+    rect(x,y-12,1,24,h+'a8')
+    if(i%3===0){
+     rect(x-2,y-2,5,5,h)
+     rect(x-6,y-6,13,13,h+'25')
+    }
+   }
+   if(zone===3&&i%4===0)ring(mid,y,23,h+'88',2,.51)
+  }
+ }
+ if(!zone){
+  for(const [i,j,,id] of points[0]){
+   if(typeof id!=='number'&&id!=='ark')continue
+   const x=ox+i*T,y=oy+j*T
+   ring(x,y+6,28,'#092035',6,.34);ring(x,y+6,27,'#89ddd3',1,.34)
+   for(let m=0;m<6;m++)rect(x+Math.cos(m*1.047)*29,y+5+Math.sin(m*1.047)*10,2,2,gold)
+  }
+ }
+}
+function deckArt58(i,x,y,h,u){
+ // Radial console inlays align with the three non-walkable fixtures in each bay.
+ const phase=flags.mother29?1:0
+ const pulse=reduce?.5:.5+.5*Math.sin(u*2.1)
+ for(const side of [-1,1]){
+  const a=x+side*140
+  for(let dy=0;dy<100;dy+=5){
+   const r=phase?6*Math.sin(dy*.09+u):0
+   rect(a-7,y-40+dy,15,5,'#08092186')
+   rect(a+r,y-40+dy,2,5,h+'89')
+   if(dy%20===0)rect(a-3+r,y-39+dy,7,2,h)
+  }
+  for(let j=0;j<5;j++){
+   const dx=side*(42+j*17)
+   rect(x+dx-5,y+65,11,3,h+'77')
+   rect(x+dx-4,y+70,8,1,h+'44')
+  }
+ }
+ const r=62+3*pulse
+ ring(x,y+9,r,h+'88',1,.52);ring(x,y+9,54,h+'55',2,.52)
+ const count=[8,6,9,12,5,16,7][i]
+ for(let j=0;j<count;j++){
+  const a=j*Math.PI*2/count+(phase?u*.08:0)
+  const dx=Math.cos(a),dy=Math.sin(a)*.52
+  if(i===1||i===2||i===4)ring(x+dx*35,y+9+dy*35,16,h+'49',1,.55)
+  else beam(x+dx*24,y+9+dy*24,x+dx*52,y+9+dy*52,2,h+'58')
+  rect(x+dx*r-2,y+9+dy*r-1,5,3,h)
+ }
+ if(phase)ring(x,y+9,39+8*pulse,gold+'aa',1,.52)
+}
+
+// Relay towers and temple gates sit on pairs of piers, leaving the passage open.
+function pier58(x,y,i,j){
+ if(zone===2){
+  rect(x-12,y-12,24,24,'#101329')
+  for(const s of [-1,1]){
+   rect(x+s*8,y-12,3,24,'#435678')
+   rect(x+s*8,y-12,1,24,'#918398')
+  }
+  rect(x-9,y-10,20,3,'#675573')
+  beam(x-6,y-6,x+7,y+10,2,'#78637a')
+  if(j%10===3){
+   rect(x-11,y-9,22,18,'#142039')
+   for(let n=0;n<3;n++)rect(x-8+n*6,y-6,3,11,n===2?gold:aqua)
+  }
+ }else{
+  rect(x-12,y-12,24,24,'#181432')
+  rect(x-8,y-11,16,22,'#425463')
+  rect(x-6,y-10,12,20,'#133754')
+  rect(x-3,y-8,6,15,'#79f5cb')
+  rect(x-10,y+7,20,4,gold)
+ }
+}
+function shrine58(ox,oy){
+ for(let j=5;j<54;j+=10)for(let i=3;i<72;i+=12){
+  const x=ox+i*T,y=oy+j*T
+  if(x< -margin16-90||x>570+margin16||y< -90||y>370)continue
+  if(zone===2){
+   if(tile(i,j)!==9||tile(i,j+1)!==9)continue
+   const k=random(i,j)>.45?2:11
+   c.drawImage(walls58,k%4*313.5+5,(k>>2)*313.5+5,303,303,x-26,y-51,53,75)
+   rect(x-26,y+22,53,3,'#111126')
+  }else{
+   if(tile(i+1,j+2)!==9||tile(i+5,j+2)!==9||tile(i+1,j-2)!==9||tile(i+5,j-2)!==9)continue
+   c.drawImage(walls58,946,4,300,165,x+9,y-97,127,52)
+   rect(x+9,y-46,127,3,'#102431')
+   for(let s of [24,120]){
+    rect(x+s-6,y-46,12,84,'#0d1227');rect(x+s-4,y-46,8,84,'#315463');rect(x+s-3,y-46,2,84,'#6cd1bc');rect(x+s+2,y-46,1,84,'#c79556')
+    rect(x+s-6,y-46,12,9,'#897764')
+    rect(x+s-3,y-46,6,7,gold)
+   }
+  }
+ }
+}
+
+// Keep the canal water unobstructed. Reflections use world coordinates and follow the tide.
+function canal58(x,y,i,j,r){
+ const h=hues[district()],u=reduce?0:t
+ rect(x-12,y-12,24,24,zone===16?'#0a3053':'#16153d')
+ const reflection=[h,'#fb83cc','#f7cd80','#9383ff'][Math.floor(random(i,zone)*4)]
+ for(let n=0;n<5;n++){
+  const dx=Math.round(Math.sin(j*2+n+u*1.5+i)*3),w=2+Math.floor(10*random(i+n,j))
+  rect(x+dx-w/2,y-10+n*5,w,1+n%2,reflection+(r>.66?'8a':'37'))
+ }
+ const top=tile(i,j-1)!==9,bottom=tile(i,j+1)!==9
+ if(top||bottom){
+  const b=top?y-12:y+7
+  rect(x-12,b,24,5,'#070b22');rect(x-12,b+2,24,1,h)
+  if(i%3===0){rect(x-4,b-8,7,13,'#100c2c');rect(x-3,b-7,5,3,gold)}
+ }
+ for(const s of [-1,1])if(tile(i+s,j)!==9){
+  rect(x+s*10-2,y-12,4,24,'#101734');rect(x+s*10,y-12,1,24,h)
+ }
+}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run?Math.abs(Math.sin(t*13))*5:0
@@ -1542,21 +1850,29 @@ c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.begi
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}
 let land,person
 function icon(i,x,y,w,img=land){let k=img.width/4;c.drawImage(img,i%4*k,Math.floor(i/4)*k,k,k,Math.round(x-w/2),Math.round(y-w),w,w)}
-function field(dt){if(mode==='walk'){live21(dt);move(dt)};if(zone===11)return room9();if(indoors33())return interior33()
+function field(dt){if(mode==='shop')return counter58();if(mode==='walk'){live21(dt);move(dt)};if(zone===11)return room9();if(indoors33())return interior33()
 let [ox,oy]=camera();ox=Math.round(ox);oy=Math.round(oy)
 rect(-margin16,0,cv.width,270,dark)
+const layout=plan58()
 buildings=[];let deco=[],accent=[aqua,pink,gold,aqua,'#de74ff',gold,pink,aqua][zone]
 for(let j=Math.floor(-oy/T)-1;j<=(270-oy)/T+2;j++)for(let i=Math.floor((-margin16-ox)/T)-1;i<=(480+margin16-ox)/T+1;i++){
 let a=ox+i*T,b=oy+j*T,r=random(i,j),k=tile(i,j),u=a-12,v=b-12
-if(large()){bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);if(original43())bulkhead43(a,b,i,j,k,r);continue}
+if(large()){
+ if(k===9&&(zone===16||zone===19)&&i>=1&&i<=71&&j>=1&&j<=53){canal58(a,b,i,j,r);continue}
+ if(k===9&&(zone===2||zone===3)&&i>0&&i<72&&j>0&&j<54){pier58(a,b,i,j);continue}
+ if(k===9&&i>=1&&i<=71&&j>=1&&j<=53&&layout.mask[j*73+i])continue
+ bigGround(a,b,i,j,k,r,accent);dungeonH(a,b,i,j,k,r);if(original43())bulkhead43(a,b,i,j,k,r);continue}
 if(k===9){rect(u,v,24,24,'#11152c');rect(u+2,v+2,20,20,'#202743');rect(u+4,v+6,16,2,accent);if(zone)dungeonH(a,b,i,j,k,r);continue}
 if(zone){ground6(a,b,i,j,k,r);c.globalAlpha=.46;rect(u+1,v+1,23,23,['','#29304e','#39354a','#173948','#35233f','#353249','#46253a','#264457'][zone]);c.globalAlpha=1;rect(u+2,v+2,21,1,'#ffffff1a');if(i===8||i===12)rect(a,v,2,24,accent+'66');dungeonH(a,b,i,j,k,r);if(k===1)deco.push([zone===4?2:10,a,b+12,34]);continue}
-if(k===8){rect(u,v,24,24,'#0d3160');rect(u+2+Math.sin(t+i)*2,v+4+r*15,6+r*10,1,'#2484ad')
+if(k===8){rect(u,v,24,24,'#0d3160');for(let m=0;m<4;m++){const q=random(i+11*m,j);rect(u+4+Math.sin((reduce?0:t)+i+m)*3,v+3+m*5,3+q*10,1,q>.7?'#2989af':'#164777')}
 for(let [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(tile(i+dx,j+dy)!==8){rect(u+(dx>0?20:0),v+(dy>0?20:0),dx?4:24,dy?4:24,'#28a8bd');rect(u+(dx>0?23:0),v+(dy>0?23:0),dx?1:24,dy?1:24,aqua)}continue}
 ground6(a,b,i,j,k,r);rect(u,v,24,24,'#15575288')
 for(let m=0;m<10;m++){let l=random(i+m,j-m);rect(u+l*22,v+random(i*m,j+m)*21,2+m%4,1+m%2,m%3?'#276469':'#183b4a')}
 if(k<4)deco.push([k,a,b+12,k<2?36:21])
 }
+fronts58(layout,ox,oy)
+pools58(ox,oy)
+if(zone===2||zone===3)shrine58(ox,oy)
 if(pier15())glass15(ox,oy);for(let d of buildings)icon(...d,cathedral()?icons13:orchard()?trees12:metro()?skyline:art6);for(let d of deco)icon(...d)
 if(zone>5&&!inArk()){
 let props=[[],[4,4,15],[15,10,11],[14,2,3],[0,3,2],[5,10,15],[10,3,11],[11,10,2]][zone]
@@ -1900,7 +2216,7 @@ if(h>0&&d!==0&&!a.hits)txt((d<0?'+':'')+Math.abs(d),x,y-8-32*h,hit?26:20,col)
 c.restore()}
 function setup(){plans[12]=null;channel10=-1;mission='';pending=[];postal=false;credits=200;xp=0;equip=Array.from({length:8},()=>[0,0]);ward=0;smoke=0;distance=12+Math.random()*9;wild=null}
 function members(){return party.filter(p=>p.i<2||flags[["","","orra","senn","kesh","atlas","briggs","nyr"][p.i]])}
-function shop(k,i=0,msg=''){if(mode!=='shop')clip7(market7,3.9,7.92);mode='shop'
+function shop(k,i=0,msg=''){if(mode!=='shop')clip7(market7,3.9,7.92);mode='shop';store58=k;buyer58=i
 let heading=['EDGE / WEAPONS','BASTION / ARMOUR','DRIFT / ITEMS'][k]+'   •   '+credits+' CR'
 if(k===2)return ui(heading,msg||'Medkits heal or revive. Mist prevents encounters for 100 tiles. Overdrive +1 attack • '+(flags.drive14||0)+'/8 installed.',...items.map(([n,c,d],j)=>[n+' '+c,credits>=c&&(j!==2||(flags.drive14||0)<8)?()=>{credits-=c;if(!j)kit++;else if(j===1)smoke++;else{boost++;flags.drive14=(flags.drive14||0)+1}effect(3);shop(k,0,n+' purchased. '+d)}:null]),['Leave',walk])
 let tier=equip[i][k],price=gearPrice51(tier),obj=wares[k][i]
@@ -2179,8 +2495,6 @@ if(j%10===8&&i%12===9)icon(12,a,b+9,45)
 if(j%10===8&&i%12===4)icon(13,a+Math.sin(t+i)*12,b+7,27)
 if(i===36&&j===48){rect(a-50,b-8,100,15,dark);txt('SABLE  /  MARKET',a,b+3,10,pink)}
 }
-if(zone===3&&i%12===6&&j%10===5)buildings.push([8+Math.floor(r*4),a,b+10,65])
-if(zone===2&&i%12===3&&j%10===8)buildings.push([4,a,b,55])
 }
 let buildings=[],plans={}
 function radar(full){
@@ -2254,7 +2568,7 @@ const spells=[
 ['Chorus',2,0,99,'All allies • heal 40 HP and clear poison.']]
 function knows(j){return !!flags['spell'+j]||spells[j][3]>0&&level()>=spells[j][3]&&j!==8}
 function spellInfo(j){let [s,m,c,l,d]=spells[j];return s+' • '+m+' energy • '+d+' '+(knows(j)?'Learned.':j===8?'Complete the letter quest.':c?'Sable City • '+c+' CR.':'Learn at level '+l+'.')}
-function academy(j=4){mode='shop';let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;effect(3);academy(j)}:null],['Leave',walk])}
+function academy(j=4){mode='shop';store58=zone===18?7:3;buyer58=j;let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;effect(3);academy(j)}:null],['Leave',walk])}
 let foes=[],pending=[],chosen,casting=false,bookPage=0
 function formation(){
 let list=pending;pending=[]
@@ -2995,7 +3309,7 @@ function buy11(z,msg=''){
  7:[['Emergency kit',24,()=>kit++],['Mist capsule',35,()=>smoke++]],
  8:[['Dinner • 2 kits and 75 safe steps',55,()=>{kit+=2;ward+=75}],['Rocket broth • faster opening turn',300,()=>flags.fast11=true,'fast11']]
  }[z]
- mode='shop';ui(stores[z]+'  /  '+credits+' CR',msg||'Upgrades apply to the whole crew. Supplies stack.',...stock.map(([n,c,fn,key])=>[n+(key&&flags[key]?' ✓':' • '+c+' CR'),credits<c||key&&flags[key]?null:()=>{credits-=c;fn();effect(3);buy11(z,n+' purchased.')}]),['Leave',walk])}
+ mode='shop';store58=[4,1,0,2,2,7,5,5,6][z];ui(stores[z]+'  /  '+credits+' CR',msg||'Upgrades apply to the whole crew. Supplies stack.',...stock.map(([n,c,fn,key])=>[n+(key&&flags[key]?' ✓':' • '+c+' CR'),credits<c||key&&flags[key]?null:()=>{credits-=c;fn();effect(3);buy11(z,n+' purchased.')}]),['Leave',walk])}
 function offer11(n,msg,k,ids){mode='choice';ui(n,msg,['Engage',()=>conflict('gm'+k,ids.map(i=>i+24))],['Later',walk])}
 function main11(z){if(z===0&&flags.done11)return arrive12();
  if(z===7)return arrival11()
@@ -12620,6 +12934,7 @@ function drawShip291(){
   if(!floor291(u,v))continue
   let x=u*20-10,y=v*20-10
   rect(x,y,20,20,'#10142c');rect(x+1,y+1,19,19,(u+v)%2?'#212847':'#1e2340')
+  if((u*17+v*13)%11===0)for(let k=0;k<4;k++)rect(x+4,y+5+k*3,12,2,"#0c1025")
   rect(x+2,y+1,17,1,'#45476b');rect(x+3,y+4,2,2,'#131832')
   for(let [h,k] of [[1,0],[-1,0],[0,1],[0,-1]])if(!floor291(u+h,v+k)){
    let bx=x+(h>0?17:0),by=y+(k>0?17:0)
@@ -12636,6 +12951,7 @@ function drawShip291(){
   let [u,v]=deck291[i],x=u*20,y=v*20
   if(x<a-220||x>a+700||y<b-115||y>b+465)continue
   let tone=hues291[i],q=[1,2,4].indexOf(i),ready=q>=0&&!bit29(q)||!i&&solved29()&&!flags.mother29
+  deckArt58(i,x,y,flags.mother29&&i===0?gold:tone,z)
   for(let h of [-140,140])for(let k of [-40,60]){
    rect(x+h-10,y+k-20,20,29,'#080c22');rect(x+h-8,y+k-17,16,24,'#3b3959')
    rect(x+h-6,y+k-16,12,3,tone);ring(x+h,y+k-20,10,tone,1,.32)
@@ -14307,23 +14623,11 @@ function street33(ox,oy){
   if(x< -95-margin16||x>575+margin16||y< -45||y>420)continue
   const hue=power?'#62ffcd':['#ff69a7','#54dcff','#ffd269','#ae98ff'][(i+3*j)%4]
   // Clip each facade to actual wall tiles so doorways stay visible.
-  for(let u=-2;u<=3;u++)for(let v=-4;v<=0;v++){
-   const a=i*12+5+u,b=j*10+6+v
+  for(let u=-2;u<=3;u++){
+   const a=i*12+5+u,b=j*10+6
    if(tile(a,b)!==9)continue
-   const l=x+24*u-12,h=y+24*v-12
-   rect(l,h,24,24,v===-4?'#2d3658':u%2?'#171932':'#232647')
-   rect(l,h,24,2,'#4b5470')
-   if(v===-4){
-    rect(l+3,h+5,17,14,'#101832')
-    for(let m=0;m<4;m++)rect(l+5,h+7+m*3,12,1,'#414663')
-   }else{
-    for(let m=0;m<3;m++){
-     rect(l+m*7+2,h+6,6,12,'#080d25')
-     if(random(a*7+m,b)>.45||power)rect(l+m*7+3,h+7,4,8,m===1?hue+'aa':'#ffcf89b0')
-    }
-    rect(l,h+20,24,1,hue+'55')
-   }
-   if(!v){
+   const l=x+24*u-12,h=y-12
+   {
     rect(l,h+21,24,3,hue)
     for(let m=0;m<6;m++)rect(l+Math.sin(m+sec*2)*3,h+26+m*4,20-m*3,2,hue+'30')
    }
@@ -14491,13 +14795,8 @@ function interior33(){
  for(const p of visible()){
   const [a,b,,id]=p,x=a*T,y=b*T+9
   if(id==='exit'){rect(207,249,66,20,dark);txt('▼ SABLE',240,262,11,gold);continue}
-  if(id==='chef'||id==='medic')icon(13,x,y,34)
-  else{
-   ring(x,y-10,7+Math.sin(3*u),ink,1)
-   rect(x-2,y-13,5,5,ink)
-   rect(x-6,y,12,2,ink+'88')
-  }
-  const l=label(p).length*6+9,h=y-(p[2]?37:24)
+  const size=object58(id,x,y)
+  const l=label(p).length*6+9,h=y-size+1
   rect(x-l/2,h-10,l,13,dark);txt(label(p),x,h,10,near===p?gold:ink)
  }
  for(const [a,b] of path)rect(a*T-1,b*T+8,3,3,gold)
