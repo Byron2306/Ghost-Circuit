@@ -272,9 +272,9 @@ function floor15(x,y,i,j,k,r){
  if(g===5&&(i+j)%2)rect(u,v,24,24,'#ed925927')
 }
 function lead15(x,y){
- c.save();c.globalAlpha=.33;c.translate(x+4,2*y+14);c.scale(-1,-1);psi(0,0,y+10,42);c.restore()
+ c.save();c.globalAlpha=.33;c.translate(x+4,2*y+14);c.scale(-1,-1);explorer59(3,0,y+10,43,face,stride,walking);c.restore()
  ring(x,y+4,13,hue15(),1,.32)
- psi(walking&&Math.sin(stride)>0?1:0,x,y+11,46)
+ explorer59(3,x,y+11,43,face,stride,walking)
 }
 function atmos15(){
  if(mode!=='walk')return

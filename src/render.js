@@ -1,6 +1,6 @@
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
-function sprite(i,x,y,w,flip=false,run=false){let f=Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run?Math.abs(Math.sin(t*13))*5:0
+function sprite(i,x,y,w,flip=false,run=false){let f=reduce?0:Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run&&!reduce?Math.abs(Math.sin(t*13))*5:0
 c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.beginPath();c.ellipse(0,0,w*.4,w*.065,0,0,7);c.fill();c.scale(flip?-1:1,1);c.drawImage(group30,i%3*256,Math.floor(i/3)*256,256,256,-Math.floor(w/2),-w-Math.round(bob+f*1.5)+Math.floor(w*.06),w,w+Math.round(f*1.5));c.restore()}
 
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}

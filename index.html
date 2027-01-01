@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37A • The Definitive World</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37B • In Motion</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37A  •  THE DEFINITIVE WORLD',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37B  •  IN MOTION',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -1842,9 +1842,122 @@ function canal58(x,y,i,j,r){
   rect(x+s*10-2,y-12,4,24,'#101734');rect(x+s*10,y-12,1,24,h)
  }
 }
+// Foot anchors are baked at row 159. Each strip shares a scale across all four poses.
+const cast59=[
+ stage30(new Image(),'assets/crew59.webp'),
+ stage30(new Image(),'assets/reserve59.webp'),
+ stage30(new Image(),'assets/street59.webp'),
+ stage30(new Image(),'assets/beasts59.webp'),
+ stage30(new Image(),'assets/night59.webp')
+]
+function frame59(row,k,x,y,w,h=w){
+ w=Math.round(w);h=Math.round(h)
+ c.drawImage(cast59[row>>2],160*k,160*(row%4),160,160,Math.round(x-w/2),Math.round(y)-h,w,h)
+}
+function explorer59(i,x,y,w,dir,step,moving){
+ moving=moving&&!reduce
+ let z=reduce?0:t,f=moving?Math.floor(step)%4:1
+ if(!i&&(dir===0||dir===3))return icon(dir*4+f,x,y,w,person)
+ let size=w*[.89,.58,.91,.87,.99,1.1,.98,.83][i]
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir===2?-1:1,1)
+ c.imageSmoothingEnabled=false
+ let r=size*.28
+ ring(0,0,r, i?swatches[i]+'99':'#071027aa',1,.25)
+ if(i===1){
+  f=moving?f:[1,0,1,3][Math.floor(z*2)%4]
+  y=-6-Math.round(Math.sin(z*4)*2)
+  rect(-3,y+1,6,1,aqua)
+ }else y=0
+ if(i===7&&!moving)f=[1,1,1,2,3,3,2,1][Math.floor(z*3)%8]
+ if(!reduce&&moving&&(i===5||i===6)&&f%2===0){
+  for(let j=0;j<3;j++)rect(r+j*2,-j,3-j,1,j?'#add4df88':gold)
+ }
+ frame59(i,f,0,y,size,size+(reduce||moving||i===7?0:Math.sin(z*3+i)*.65))
+ if(!reduce&&i===7)for(let j=0;j<2;j++){
+  let u=(z*1.2+j*.5)%1
+  rect(2+Math.sin(z*5+j)*2,-size*(.28+u*.57),1,1,'#baffff')
+ }
+ c.restore()
+}
+// Recurrent pedestrians use the same look in every district, including return visits.
+const citizen59={5:8,3:9,7:10,10:11}
+function pedestrian59(a,row){
+ let z=reduce?0:t+a.id,k=reduce||!a.moving?1:Math.floor(a.step*1.1)%4
+ if(row===10)c.globalAlpha*=.77+.12*Math.cos(z*5)
+ frame59(row,k,0,0,row===11?32:37,37+(reduce||a.moving?0:Math.sin(z*3)*.75))
+ if(!reduce&&row===10)rect(-12,-3-(z*17)%30,22,1,'#a9ffff99')
+ if(!reduce&&row===11&&Math.sin(z*5)>.75)rect(5,-28,2,1,gold)
+}
+const monster59={0:12,1:13,12:14,40:15,59:16,56:17,74:18,73:19}
+const tell59={rush:'#ff638c',shot:'#5eeaff',guard:'#68adff',delay:'#c69aff',leech:'#fc4993',drain:'#d283ff',venom:'#b2ef58',heavy:'#ffc558',fire:'#ff8037'}
+function acting59(p,x,y,w){
+ let a=mode==='battle'&&!reduce?anim:null
+ let r=a?clamp((t-a.time)/a.len,0,1):0
+ let turn=a&&(a.p===p||a.partner52===p)&&!a.endE&&!a.huntEnd&&a.name!=='INTERRUPTED'
+ let hit=a&&r>.44&&r<.73&&((a.q===p&&a.d>0)||a.hits?.some(([q,d])=>q===p&&d>0))
+ let frame=hit?3:turn&&r<.8?(r<.34||r>.65?1:2):0
+ let trait=p.kind?.trait,colour=tell59[trait]||pink
+ if(turn&&r<.44){
+  let u=r/.44,cy=y-w*.44
+  c.save();c.globalAlpha*=Math.sin(Math.PI*u)
+  for(let k=0;k<8;k++){
+   let v=k*Math.PI/4+u*1.5,d=w*(.54-.31*u)
+   rect(x+Math.cos(v)*d,cy+Math.sin(v)*d,2,2,colour)
+  }
+  if(['delay','drain','shot','leech'].includes(trait))ring(x,cy,w*(.54-.3*u),colour,1)
+  c.restore()
+ }
+ return frame
+}
+function enemy59(p,x,y,w,frame){
+ let row=monster59[p.kind?.id]
+ if(row===undefined)return false
+ let z=reduce?0:t*3.6+(p.x||0),air=row===13||row===14||row===19
+ let lift=air?w*.09+(reduce?0:Math.sin(z)*3):0
+ let size=w*(air?.85:.9)
+ frame59(row,frame,x,y-lift,size,size+(reduce||frame?0:Math.sin(z)*size*.024))
+ if(!reduce&&row===16)for(let j=0;j<3;j++){
+  let u=(z*.47+j*.33)%1
+  rect(x+Math.sin(j*2+u)*size*.13,y-size*(frame===1?.66:.82)-u*10,1,2,gold)
+ }
+ return true
+}
+// Small idle gestures behind the combatants. Keep attack silhouettes clear.
+function stance59(p,x,y,w){
+ if(reduce||mode!=='battle'||!p.hp||!team.includes(p))return
+ let i=p.i,z=t*3+i,u=z%4
+ c.save()
+ c.translate(Math.round(x),Math.round(y))
+ if(i===0&&u<.32){
+  let k=u/.32
+  rect(-w*(.1+.33*k),-w*(.43+.12*k),3,1,'#e7ffff')
+ }else if(i===1){
+  ring(0,-5,5+Math.sin(z*2)*2,'#69faff99',1,.25)
+ }else if(i===2){
+  for(let j=0;j<3;j++){
+   let a=z*.62+j*2.094
+   rect(12*Math.cos(a),-w*.78+6*Math.sin(a),2,2,gold)
+  }
+ }else if(i===3){
+  for(let j of [-1,1]){
+   let a=j*w*.29,b=-w*(.45+.13*Math.sin(z+j))
+   rect(a,b-3,1,7,'#be76ff');rect(a-1,b-1,3,3,'#f0deff')
+  }
+ }else if(i===4&&u<1){
+  rect(-w*.31,-w*.4-6*u,1,3,'#ffe480')
+ }else if(i===5&&u<1.4){
+  for(let j of [-1,1])for(let k=0;k<3;k++){
+   let a=(u*.7+k/3)%1
+   rect(j*(w*.25+4*a),-w*.7-12*a,3,2,'#9bced988')
+  }
+ }else if(i===6&&u<.42){
+  for(let k=0;k<4;k++)rect(-w*.27-k*3,-w*.45+k*k*u,2,1,k%2?gold:aqua)
+ }
+ c.restore()
+}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
-function sprite(i,x,y,w,flip=false,run=false){let f=Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run?Math.abs(Math.sin(t*13))*5:0
+function sprite(i,x,y,w,flip=false,run=false){let f=reduce?0:Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run&&!reduce?Math.abs(Math.sin(t*13))*5:0
 c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle='#030616aa';c.beginPath();c.ellipse(0,0,w*.4,w*.065,0,0,7);c.fill();c.scale(flip?-1:1,1);c.drawImage(group30,i%3*256,Math.floor(i/3)*256,256,256,-Math.floor(w/2),-w-Math.round(bob+f*1.5)+Math.floor(w*.06),w,w+Math.round(f*1.5));c.restore()}
 
 function cut(im,size=im.width){let a=document.createElement('canvas');a.width=a.height=size;let g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,size,Math.round(im.height*size/im.width));let pixels=g.getImageData(0,0,a.width,a.height),d=pixels.data;for(let i=0;i<d.length;i+=4){let v=Math.max(d[i],d[i+2]);if(d[i+1]>v+48)d[i+3]=0;else d[i+1]=Math.min(d[i+1],v+12)}g.putImageData(pixels,0,0);return a}
@@ -2120,7 +2233,7 @@ let tier=equip[i][k],y=67+k*94;row(k?'ARMOUR':'WEAPON',gearName(i,k),y,clr[i]);r
 row('NEXT',wares[k][i][tier]||'MAX',y+43,aqua)
 if(tier<3)row('COST',[75,175,340][tier]+' CR   +'+(k?4:8),y+62,gold)}
 }else if(tab==='Bestiary'){
-let m=roster[i];enemyArt(i,99,208,135);txt(m.n,99,66,12,pink);txt('DEFEATED  '+(flags['kill'+i]||0),99,224,10,gold)
+let m=roster[i];body16({kind:m,x:99},99,208,135,-1,true);txt(m.n,99,66,12,pink);txt('DEFEATED  '+(flags['kill'+i]||0),99,224,10,gold)
 row('HULL',m.hp,69);row('HIT',m.d,92);row('SPEED',m.s,115);row('SPECIAL',m.skill,145,pink);row('TRAIT',m.trait.toUpperCase(),168,gold)
 regions.forEach((a,z)=>{if(a.includes(i))txt(names[z],330,192+regions.slice(0,z).filter(b=>b.includes(i)).length*14,11,aqua)})
 }else if(tab==='Spells'){
@@ -4073,9 +4186,9 @@ function floor15(x,y,i,j,k,r){
  if(g===5&&(i+j)%2)rect(u,v,24,24,'#ed925927')
 }
 function lead15(x,y){
- c.save();c.globalAlpha=.33;c.translate(x+4,2*y+14);c.scale(-1,-1);psi(0,0,y+10,42);c.restore()
+ c.save();c.globalAlpha=.33;c.translate(x+4,2*y+14);c.scale(-1,-1);explorer59(3,0,y+10,43,face,stride,walking);c.restore()
  ring(x,y+4,13,hue15(),1,.32)
- psi(walking&&Math.sin(stride)>0?1:0,x,y+11,46)
+ explorer59(3,x,y+11,43,face,stride,walking)
 }
 function atmos15(){
  if(mode!=='walk')return
@@ -4205,6 +4318,8 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(!foe&&pose<0)stance59(p,x,y,w)
+ let action=foe?acting59(p,x,y,w):0
  if(foe&&mission==='kinJaw'&&foes.includes(p)){let core=p===foes[1];return ship48(core?4:5,x,y+(reduce?0:4*Math.sin(t*3)),core?Math.round(w*1.55):w)}
  if(foe&&mission==='mindFare'&&foes.includes(p)){let core=p===foes[1];return prop47(core?2:3,x,y+(reduce||core?0:Math.sin(t*5)*5),core?Math.round(w*1.45):w)}
  if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
@@ -4212,6 +4327,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
+ if(foe&&enemy59(p,x,y,w,action))return
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
  let f=frames16.get(key)
@@ -4237,13 +4353,19 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(bottom<=top){top=0;bottom=s.height}
  f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
- let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+p.x
+ let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0
  let h=f.bottom-f.top,breath=pose<0&&!reduce?Math.sin(phase)*h*.013:0
  let height=Math.round(h+breath)
+ if(action){
+  c.save();c.translate(Math.round(x),Math.round(y))
+  c.transform(1,0,[0,.055,-.09,.12][action],[1,.94,1.035,.96][action],0,0)
+  c.translate(-Math.round(x),-Math.round(y))
+ }
  let xx=Math.round(x-f.center),yy=Math.round(y-lift-height)
  if(hover&&!reduce){for(let i=-1;i<=1;i++){let glow=foe?pink:aqua;rect(x+6*i-1,y-lift+1,2,2+2*Math.sin(t*19+i),glow);rect(x+6*i-3,y,7,1,glow+"85")}}
  c.drawImage(f.s,0,f.top,f.s.width,h,xx,yy,f.s.width,height)
+ if(action)c.restore()
 }
 function arrange16(){
  let a=team.length===4?[[266,157],[326,186],[382,214],[440,242]]:team.length===3?[[282,167],[354,201],[428,237]]:[[310,176],[403,229]]
@@ -6619,6 +6741,7 @@ function live21(dt){
  if(!actors21.length)return
  let phase=phase21()
  for(let a of actors21){
+  a.moving=false
   if(focusTarget?.[4]?.actor===a||dist([a.x,a.y],here())<1.25)continue
   let shift=(phase+a.id)%3
   let speed=[1.08,1.48,.83][shift],rest=[4,1,7][shift]
@@ -6628,15 +6751,18 @@ function live21(dt){
   if(zone===1&&a.id===0)goal=[0,Math.floor(a.n/2),a.n][phase]
   let at=(a.x-a.x0)*a.dx+(a.y-a.y0)*a.dy
   let step=clamp(goal-at,-dt*1.65,dt*1.65)
-  if(Math.abs(step)>.001){a.flip=Math.sign(step);a.step+=Math.abs(step)*5}
+  a.moving=Math.abs(step)>.001
+  if(a.moving){a.flip=Math.sign(step);a.step+=Math.abs(step)*5}
   a.x=a.x0+(at+step)*a.dx;a.y=a.y0+(at+step)*a.dy
  }
 }
 const feet22=[121,122,122,122,120,121,121,121,103,102,103,102,123,123,123,123]
 function walker21(a,x,y){
- let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
+ let row=a.id%4,f=reduce||!a.moving?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(a.flip,1)
  c.fillStyle='#05081d99';c.beginPath();c.ellipse(0,0,11,3,0,0,Math.PI*2);c.fill()
+ let role=citizen59[a.id%12]
+ if(role!==undefined){pedestrian59(a,role);c.restore();return}
  let w=row===2?36:40,lift=row===2?5+(reduce?0:Math.round(Math.sin(clock21*3+a.id)*2)):0
  c.imageSmoothingEnabled=false;c.drawImage(street30,img%8*96,Math.floor(img/8)*96,96,96,-w/2,-Math.round(feet22[img%16]*w/128)-lift,w,w);c.restore()
 }
@@ -8989,17 +9115,9 @@ function near25(){
 }
 function fieldLead25(x,y,w){
  let i=lead25(),step=mode==='walk'&&walking&&!reduce
- if(!i)icon(face*4+(step?Math.floor(stride)%4:1),x,y,w,person)
- else if(i===3&&pier15())lead15(x,y-11)
- else{
-  let bounce=step?Math.abs(Math.sin(stride*1.57)):0
-  c.save();c.translate(Math.round(x),Math.round(y));c.scale(face===2?-1:1,1)
-  ring(0,-3,i===5?15:10,swatches[i]+'99',1,.28)
-  if(step&&i!==1&&i!==7)for(let s of [-1,1])rect(s*(4+Math.sin(stride*1.57)*3)-3,-5+2*s*Math.cos(stride*1.57),7,4,swatches[i])
-  body16({i,x:0},0,-bounce*3,Math.round(w*[1,.76,1,1,1.15,1.28,1.2,1.3][i]))
-  c.restore()
- }
- if(i!==1&&zone!==11&&mode!=='lairH')sprite(1,x+18,y-17,22)
+ if(i===3&&pier15())lead15(x,y-11)
+ else explorer59(i,x,y,w,face,stride,step)
+ if(i!==1&&zone!==11&&mode!=='lairH')explorer59(1,x+(face===2?-18:18),y-13,27,face,stride,step)
 }
 function changeLead25(i){
  if(!members().some(p=>p.i===i))return
@@ -12964,13 +13082,12 @@ function drawShip291(){
   let label=['Mess','Cradle','Ferry','Actuator','Recorder','Interval','Bell'][i]
   txt((ready?'◆ ':'')+label,x,y-73,10,ready?gold:'white')
   let mate=[1,5,4,6,3,2,7][i]
-  if(mate!==p.lead&&members().some(n=>n.i===mate))body16({i:mate,x:mate},x+84,y+35+Math.sin(z+mate)*3,40)
+  if(mate!==p.lead&&members().some(n=>n.i===mate))explorer59(mate,x+84,y+35,38,p.x*20>x+84?2:1,0,false)
  }
  if(flags.mother29)ports48(z)
  let x=Math.round(p.x*20),y=Math.round(p.y*20)
  ring(x,y,11,col,1,.28)
- if(!p.lead)icon(p.face*4+(p.step&&!reduce?Math.floor(p.step)%4:1),x,y,36,person)
- else body16({i:p.lead,x:0},x,y-(reduce?0:Math.abs(Math.sin(p.step*1.5))*3),39)
+ explorer59(p.lead,x,y,37,p.face,p.step,!!p.step)
  c.restore()
  rect(5,5,148,18,'#060820e8');txt(places29[cell29].toUpperCase(),12,18,11,col,'left')
  rect(375,4,100,67,'#04081def')
@@ -13382,7 +13499,13 @@ function draw29(){
  }
 }
 function abyss29(x,y,w){
- c.save();c.beginPath();c.arc(x,y-w*.5,w*.47,0,7);c.clip()
+ let z=reduce?0:t,charge=!reduce&&anim&&anim.p===enemy?Math.sin(Math.PI*clamp((t-anim.time)/anim.len,0,1)):0
+ for(let j=0;j<9;j++){
+  let a=z*.6+j*Math.PI*2/9,d=w*(.51+.04*Math.sin(z*2+j)-charge*.19)
+  let dx=Math.cos(a)*d,dy=Math.sin(a)*d
+  rect(x+dx-1,y-w*.5+dy-1,3,3,j%3?pink:gold)
+ }
+ c.save();c.beginPath();c.arc(x,y-w*.5,w*(.47-charge*.1),0,7);c.clip()
  c.drawImage(panels29,154,507,424,424,x-w/2,y-w,w,w)
  c.restore()
  for(let i=0;i<3;i++)ring(x,y-w*.5,w*(.46+i*.036)+2*Math.sin((reduce?0:t)*4+i),i===1?pink:'#800b51',1)
@@ -16566,7 +16689,7 @@ function move48(d){
  let w=ark48,q=w.p+[-13,1,13,-1][d],k=tile48(q)
  if(!k||k==='#'||Math.abs(q%13-w.p%13)>1)return free48('Hull tissue. Follow the open cells.')
  if(k===(w.tide?'+':'~'))return free48('Shift on solid ground. Amber bridges open at ebb, blue at flood.')
- w.p=q
+ w.dir59=[3,2,0,1][d];w.at59=t;w.p=q
  if('ABCR'.includes(k))return inspect48()
  free48()
 }
@@ -16728,8 +16851,10 @@ function draw48(){
   }
  }
  let x=60+30*(p%13),y=65+27*Math.floor(p/13)
+ let dir=ark48.dir59??1,u=reduce?1:clamp((t-(ark48.at59??-1))/.14,0,1)
+ x-=[0,-30,30,0][dir]*(1-u);y-=[27,0,0,-27][dir]*(1-u)
  ring(x,y+6,13,'white',1,.55)
- body16({i:helm291.lead},x,y+8,31)
+ explorer59(helm291.lead,x,y+8,29,dir,u*4,u<1)
  rect(28,244,424,19,dark);txt('G Gate    A+B Records    C Heart    R Shift    '+(tide?'FLOOD':'EBB'),240,257,10,tide?aqua:gold)
 }
 function chorus48(r,z){

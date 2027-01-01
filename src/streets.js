@@ -40,6 +40,7 @@ function live21(dt){
  if(!actors21.length)return
  let phase=phase21()
  for(let a of actors21){
+  a.moving=false
   if(focusTarget?.[4]?.actor===a||dist([a.x,a.y],here())<1.25)continue
   let shift=(phase+a.id)%3
   let speed=[1.08,1.48,.83][shift],rest=[4,1,7][shift]
@@ -49,15 +50,18 @@ function live21(dt){
   if(zone===1&&a.id===0)goal=[0,Math.floor(a.n/2),a.n][phase]
   let at=(a.x-a.x0)*a.dx+(a.y-a.y0)*a.dy
   let step=clamp(goal-at,-dt*1.65,dt*1.65)
-  if(Math.abs(step)>.001){a.flip=Math.sign(step);a.step+=Math.abs(step)*5}
+  a.moving=Math.abs(step)>.001
+  if(a.moving){a.flip=Math.sign(step);a.step+=Math.abs(step)*5}
   a.x=a.x0+(at+step)*a.dx;a.y=a.y0+(at+step)*a.dy
  }
 }
 const feet22=[121,122,122,122,120,121,121,121,103,102,103,102,123,123,123,123]
 function walker21(a,x,y){
- let row=a.id%4,f=reduce?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
+ let row=a.id%4,f=reduce||!a.moving?1:Math.floor(a.step*1.55)%4,img=row*4+f+16*(Math.floor(a.id/4)%3)
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(a.flip,1)
  c.fillStyle='#05081d99';c.beginPath();c.ellipse(0,0,11,3,0,0,Math.PI*2);c.fill()
+ let role=citizen59[a.id%12]
+ if(role!==undefined){pedestrian59(a,role);c.restore();return}
  let w=row===2?36:40,lift=row===2?5+(reduce?0:Math.round(Math.sin(clock21*3+a.id)*2)):0
  c.imageSmoothingEnabled=false;c.drawImage(street30,img%8*96,Math.floor(img/8)*96,96,96,-w/2,-Math.round(feet22[img%16]*w/128)-lift,w,w);c.restore()
 }

@@ -70,17 +70,9 @@ function near25(){
 }
 function fieldLead25(x,y,w){
  let i=lead25(),step=mode==='walk'&&walking&&!reduce
- if(!i)icon(face*4+(step?Math.floor(stride)%4:1),x,y,w,person)
- else if(i===3&&pier15())lead15(x,y-11)
- else{
-  let bounce=step?Math.abs(Math.sin(stride*1.57)):0
-  c.save();c.translate(Math.round(x),Math.round(y));c.scale(face===2?-1:1,1)
-  ring(0,-3,i===5?15:10,swatches[i]+'99',1,.28)
-  if(step&&i!==1&&i!==7)for(let s of [-1,1])rect(s*(4+Math.sin(stride*1.57)*3)-3,-5+2*s*Math.cos(stride*1.57),7,4,swatches[i])
-  body16({i,x:0},0,-bounce*3,Math.round(w*[1,.76,1,1,1.15,1.28,1.2,1.3][i]))
-  c.restore()
- }
- if(i!==1&&zone!==11&&mode!=='lairH')sprite(1,x+18,y-17,22)
+ if(i===3&&pier15())lead15(x,y-11)
+ else explorer59(i,x,y,w,face,stride,step)
+ if(i!==1&&zone!==11&&mode!=='lairH')explorer59(1,x+(face===2?-18:18),y-13,27,face,stride,step)
 }
 function changeLead25(i){
  if(!members().some(p=>p.i===i))return

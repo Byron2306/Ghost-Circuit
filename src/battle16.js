@@ -9,6 +9,8 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(!foe&&pose<0)stance59(p,x,y,w)
+ let action=foe?acting59(p,x,y,w):0
  if(foe&&mission==='kinJaw'&&foes.includes(p)){let core=p===foes[1];return ship48(core?4:5,x,y+(reduce?0:4*Math.sin(t*3)),core?Math.round(w*1.55):w)}
  if(foe&&mission==='mindFare'&&foes.includes(p)){let core=p===foes[1];return prop47(core?2:3,x,y+(reduce||core?0:Math.sin(t*5)*5),core?Math.round(w*1.45):w)}
  if(foe&&mission==='tithe46'&&foes.includes(p)){let core=p===foes[1];return saint46(core?3:5,x,y+(reduce?0:Math.sin(t*3)*3),core?Math.round(w*1.45):w)}
@@ -16,6 +18,7 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(foe&&p.kind?.id===129)return abyss29(x,y,w)
  if(!foe&&p.i===7)return bowlT(x,y,w,pose)
  if(foe&&p.rewindT)return formT(p,x,y,w)
+ if(foe&&enemy59(p,x,y,w,action))return
  let kind=foe?p.kind:null
  let key=[foe,kind?.id??p.i,w,pose].join(':')
  let f=frames16.get(key)
@@ -41,13 +44,19 @@ function body16(p,x,y,w,pose=-1,foe=false){
  if(bottom<=top){top=0;bottom=s.height}
  f={s,center,top,bottom};frames16.set(key,f);pixels30+=s.width*s.height;clearFrames30(2097152)
  }
- let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+p.x
+ let hover=!foe&&p.i===1||kind&&[75,79].includes(kind.id),phase=t*3.4+(p.x||0)
  let lift=hover?8+(reduce?0:Math.sin(phase)*2):0
  let h=f.bottom-f.top,breath=pose<0&&!reduce?Math.sin(phase)*h*.013:0
  let height=Math.round(h+breath)
+ if(action){
+  c.save();c.translate(Math.round(x),Math.round(y))
+  c.transform(1,0,[0,.055,-.09,.12][action],[1,.94,1.035,.96][action],0,0)
+  c.translate(-Math.round(x),-Math.round(y))
+ }
  let xx=Math.round(x-f.center),yy=Math.round(y-lift-height)
  if(hover&&!reduce){for(let i=-1;i<=1;i++){let glow=foe?pink:aqua;rect(x+6*i-1,y-lift+1,2,2+2*Math.sin(t*19+i),glow);rect(x+6*i-3,y,7,1,glow+"85")}}
  c.drawImage(f.s,0,f.top,f.s.width,h,xx,yy,f.s.width,height)
+ if(action)c.restore()
 }
 function arrange16(){
  let a=team.length===4?[[266,157],[326,186],[382,214],[440,242]]:team.length===3?[[282,167],[354,201],[428,237]]:[[310,176],[403,229]]

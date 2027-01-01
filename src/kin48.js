@@ -129,7 +129,7 @@ function move48(d){
  let w=ark48,q=w.p+[-13,1,13,-1][d],k=tile48(q)
  if(!k||k==='#'||Math.abs(q%13-w.p%13)>1)return free48('Hull tissue. Follow the open cells.')
  if(k===(w.tide?'+':'~'))return free48('Shift on solid ground. Amber bridges open at ebb, blue at flood.')
- w.p=q
+ w.dir59=[3,2,0,1][d];w.at59=t;w.p=q
  if('ABCR'.includes(k))return inspect48()
  free48()
 }
@@ -291,8 +291,10 @@ function draw48(){
   }
  }
  let x=60+30*(p%13),y=65+27*Math.floor(p/13)
+ let dir=ark48.dir59??1,u=reduce?1:clamp((t-(ark48.at59??-1))/.14,0,1)
+ x-=[0,-30,30,0][dir]*(1-u);y-=[27,0,0,-27][dir]*(1-u)
  ring(x,y+6,13,'white',1,.55)
- body16({i:helm291.lead},x,y+8,31)
+ explorer59(helm291.lead,x,y+8,29,dir,u*4,u<1)
  rect(28,244,424,19,dark);txt('G Gate    A+B Records    C Heart    R Shift    '+(tide?'FLOOD':'EBB'),240,257,10,tide?aqua:gold)
 }
 function chorus48(r,z){

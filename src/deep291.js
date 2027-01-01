@@ -168,13 +168,12 @@ function drawShip291(){
   let label=['Mess','Cradle','Ferry','Actuator','Recorder','Interval','Bell'][i]
   txt((ready?'◆ ':'')+label,x,y-73,10,ready?gold:'white')
   let mate=[1,5,4,6,3,2,7][i]
-  if(mate!==p.lead&&members().some(n=>n.i===mate))body16({i:mate,x:mate},x+84,y+35+Math.sin(z+mate)*3,40)
+  if(mate!==p.lead&&members().some(n=>n.i===mate))explorer59(mate,x+84,y+35,38,p.x*20>x+84?2:1,0,false)
  }
  if(flags.mother29)ports48(z)
  let x=Math.round(p.x*20),y=Math.round(p.y*20)
  ring(x,y,11,col,1,.28)
- if(!p.lead)icon(p.face*4+(p.step&&!reduce?Math.floor(p.step)%4:1),x,y,36,person)
- else body16({i:p.lead,x:0},x,y-(reduce?0:Math.abs(Math.sin(p.step*1.5))*3),39)
+ explorer59(p.lead,x,y,37,p.face,p.step,!!p.step)
  c.restore()
  rect(5,5,148,18,'#060820e8');txt(places29[cell29].toUpperCase(),12,18,11,col,'left')
  rect(375,4,100,67,'#04081def')

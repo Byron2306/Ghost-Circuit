@@ -374,7 +374,13 @@ function draw29(){
  }
 }
 function abyss29(x,y,w){
- c.save();c.beginPath();c.arc(x,y-w*.5,w*.47,0,7);c.clip()
+ let z=reduce?0:t,charge=!reduce&&anim&&anim.p===enemy?Math.sin(Math.PI*clamp((t-anim.time)/anim.len,0,1)):0
+ for(let j=0;j<9;j++){
+  let a=z*.6+j*Math.PI*2/9,d=w*(.51+.04*Math.sin(z*2+j)-charge*.19)
+  let dx=Math.cos(a)*d,dy=Math.sin(a)*d
+  rect(x+dx-1,y-w*.5+dy-1,3,3,j%3?pink:gold)
+ }
+ c.save();c.beginPath();c.arc(x,y-w*.5,w*(.47-charge*.1),0,7);c.clip()
  c.drawImage(panels29,154,507,424,424,x-w/2,y-w,w,w)
  c.restore()
  for(let i=0;i<3;i++)ring(x,y-w*.5,w*(.46+i*.036)+2*Math.sin((reduce?0:t)*4+i),i===1?pink:'#800b51',1)

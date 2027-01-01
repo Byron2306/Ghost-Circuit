@@ -27,7 +27,7 @@ let tier=equip[i][k],y=67+k*94;row(k?'ARMOUR':'WEAPON',gearName(i,k),y,clr[i]);r
 row('NEXT',wares[k][i][tier]||'MAX',y+43,aqua)
 if(tier<3)row('COST',[75,175,340][tier]+' CR   +'+(k?4:8),y+62,gold)}
 }else if(tab==='Bestiary'){
-let m=roster[i];enemyArt(i,99,208,135);txt(m.n,99,66,12,pink);txt('DEFEATED  '+(flags['kill'+i]||0),99,224,10,gold)
+let m=roster[i];body16({kind:m,x:99},99,208,135,-1,true);txt(m.n,99,66,12,pink);txt('DEFEATED  '+(flags['kill'+i]||0),99,224,10,gold)
 row('HULL',m.hp,69);row('HIT',m.d,92);row('SPEED',m.s,115);row('SPECIAL',m.skill,145,pink);row('TRAIT',m.trait.toUpperCase(),168,gold)
 regions.forEach((a,z)=>{if(a.includes(i))txt(names[z],330,192+regions.slice(0,z).filter(b=>b.includes(i)).length*14,11,aqua)})
 }else if(tab==='Spells'){

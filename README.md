@@ -1,4 +1,12 @@
-# Ghost Circuit • R37A The Definitive World
+# Ghost Circuit • R37B In Motion
+
+All eight leads have four-frame field cycles. Vex retains her front and back views. Pier Nine mirrors Senna’s gait, the awakened ship uses the same crew sheets and the four Ark maps animate each step. Street crowds gain a squid merchant, an augmented worker, a projected commuter and a cargo bot.
+
+Razor Jackal, Mind Squid, Hex Rotor, Widow Bloom, Wick Spider, Ash Novice, Hour Spider and Empty Coat have new ready, wind-up, attack and recoil poses. The rest of the roster uses the existing illustrations with shared combat cues. The Interval contracts around its core. Reduced motion holds the new effects still.
+
+Run qa/cast59.py with GAME_URL pointing to the served build and CHROME pointing to Chromium. It checks atlas coverage, motion settings and combat rendering at desktop and phone widths.
+
+## R37A The Definitive World
 
 Sable’s four interiors now have illustrated clues, a chef and a medic. Eight counter scenes cover the equipment, item and spell menus and Glass Meridian vendors. Shop controls and prices are unchanged.
 
