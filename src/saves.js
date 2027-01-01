@@ -49,6 +49,7 @@ function check14(d){
   if(!f.signal29||!num(lead,7)||!Number.isFinite(x)||!Number.isFinite(y)||!floor291(Math.round(x),Math.round(y)))fail()
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
+ if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
  if(!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()

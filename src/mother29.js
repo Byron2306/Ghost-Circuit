@@ -22,9 +22,10 @@ function story29(rows,after,i=0){
  record32(who,line,'PEREGRINE  /  VII',!!lines291[line])
  room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
 }
-function rehearsal29(){
+function rehearsal29(bossOnly=false){
  reset();sim29=true;silence();party=makeParty14();xp=1760;boost=23;kit=12;credits=2400;equip=party.map(()=>[2,2])
  Object.assign(flags,{end15:'both',enter15:true,end13:'open',chapter2:true,orra:true,senn:true,kesh:true,atlas:true,briggs:true,nyr:true,order:[0,1,3,7,2,4,5,6]})
+ if(bossOnly===true){Object.assign(flags,{signal29:true,echo29:7,mother29:1});zone=35;return fight29()}
  enter29()
 }
 function exit29(){
@@ -112,7 +113,7 @@ function fight29(){
  wild={id:129,n:'THE INTERVAL',s:59,hp:1820,d:42,skill:'UNNAME',trait:'drain'}
  battle(5)
  enemy.max=enemy.hp=390*team.length+250
- enemy.force14=1;enemy.g=15
+ enemy.force14=team.length<4 ? .9 : 1;enemy.g=15
  ui('THE INTERVAL   /   I','It eats names. Mark it before UNNAME to reflect the drain. Keep changing who acts to build resonance.')
 }
 function start29(){

@@ -80,3 +80,7 @@ function outroE(){
  ui(loss?'SIGNAL LOST':coreE.n+'  /  DEFEATED',loss?'Crew telemetry offline.':alive().length?'The remaining enemies are still active.':briefE?'Channel closed.':finaleE[indexE][6])
  return true
 }
+const interval54=document.createElement('button')
+interval54.innerHTML='<strong>07 / THE INTERVAL</strong><span>Alternate survivors. Break the silence and CALL HOME.</span>'
+interval54.onclick=()=>{ringE.close();rehearsal29(true)}
+$('#rosterE').append(interval54)

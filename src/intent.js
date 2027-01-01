@@ -16,7 +16,7 @@ function baseForecast52(f){
  return {big,q,open:open&&!muted,stopped:stopped||muted,move:muted?(f.reverseD?'REVERSE':'SILENCE'):stopped?'BLOCKED':!big?'RIP':root?'RECALL':k?k.skill:phaseD(f)?'SALVO':'CRUSH',target:muted||stopped?'SAFE':(q?.n||'—')+(splash||big&&phaseD(f)?' + ALL':'')}
 }
 function begin20(){
- begin52();begin53()
+ begin52();begin53();begin54()
  begin26()
  domeD=false;preD=offerD=null;for(let u of team)u.shieldD=0;beginB();begin24();beginT();ambush25();if(real22())for(let u of team)if(done22(u.i))u.g=Math.min(99,u.g+8);start20=t;events20=[];before20=new Map([...team,...foes].map(u=>[u,u.hp]))
  strip20.replaceChildren()
@@ -53,7 +53,7 @@ function record20(a){
  feed29(a)
  if(post26&&team.includes(a.p))post26.wait=false
  cueE(a);resolveT(a);resolveB(a);observe52(a);if(squad52?.note)a.tactics52=squad52.note
- tick53(a)
+ tick53(a);resolve54(a)
  const changes=[]
  for(const u of [...team,...foes]){
   const diff=u.hp-before20.get(u)
@@ -66,7 +66,7 @@ function record20(a){
 function open20(){
  if(log20.open||mode!=='battle'&&!events20.length)return
  keys={}
- $('#history20').textContent=guide53()+(squad52?report52():'')+(events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…')
+ $('#history20').textContent=intel54()+guide53()+(squad52?report52():'')+(events20.slice().reverse().map((a,i)=>(events20.length-i)+'   '+a.actor+' · '+a.action+(a.reflected?' ['+a.reflected+']':'')+' → '+a.target+'\n     '+(a.changes.join('   ')||'No HP change')).join('\n\n')||'Waiting for first action…')
  $('#changeB').hidden=drill52>=0||!drill20||demoC>=0||demoD>=0
  $('#changeB').textContent=packB?'Boss drill':'Pack drill'
  $('#exit20').hidden=!drill20&&runE<0

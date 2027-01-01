@@ -2,7 +2,7 @@
 const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System','World']
 let page31=0,who31=0,pick31=-1,savedFocus31,paused31
 function guide31(){
- if(mode==='title')return 'New shift begins the campaign. Chapter shortcuts run separately. Use Continue to keep your crew and rewards.'
+ if(mode==='title')return 'New shift begins the campaign. Chapter practice runs separately. Use Continue to keep your crew and rewards.'
  if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
  if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
  if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
@@ -145,6 +145,7 @@ function paint31(page){
   title('Relics')
   list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
  }else if(page===4){
+  campaign54(rail,card)
   card('The long fare',waiting49()?'World → '+stops49[next49()][4]+' is calling.':'Calls resume as the story advances.',next49()+' / 7')
   const ch=chapter25(),f=file25()
   tip('Signal '+roman25[ch],place33()+'   /   '+round().join(' · '))

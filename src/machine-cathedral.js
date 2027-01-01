@@ -80,7 +80,7 @@ function approach13(){
  silence();mode='cathedral'
  ui('CHAPTER V  /  THE MACHINE CATHEDRAL','Every star in the west goes out. The shutters open again. A face the size of a moon is looking through the window.', ['Dock',()=>{
  go13(0);if(flags.enter13)return
- let hereBefore=flags.orra;flags.enter13=true;flags.orra=true
+ let hereBefore=flags.orra;flags.enter13=true;flags.orra=true;checkpoint14(true)
  talk([hereBefore?'ORRA|Turn the radio off. It knows my baptismal name.':'ORRA|I came from the temple as soon as the bells began. My name is Orra. I knew your mother.',
  'BIT|Radio disconnected.',...(flags.senn?['SENNA|Those bells are still ringing, even here.']:[]),'THE VICAR|Welcome home, little circuit.','BIT|That came from my brakes.',
  flags.ending12==='door'?'KESH|Someone on the other side of my little door is kneeling.':flags.ending12==='keep'?'KESH|Every voice I carry just held its breath.':'KESH|The silence I made in the Orchard is singing.',
@@ -156,7 +156,7 @@ function conclude13(k){
  talk(k==='chair'?['ORRA|I will sit for one second. Then the next volunteer.','BIT|Put me down for the second second.','ATLAS|I can take the third.','THE VICAR|I had forgotten how short a second was.']:k==='break'?['ORRA|My name is Orra. My fault is obedience. Take the last of my charge.','THE VICAR|Will you break me?','ORRA|Yes.','NAVE|The organ pipes fill with the sound of chairs scraping back.']:['ORRA|I’ve been trying to open both doors for thirty years. I never once asked anyone to push from the other side.','SAINT ZERO|On three.','NAVE|A million hands turn the hinges. The gods step down into the aisles.','SYSTOLE|Is there a garden near here?'],()=>talk([bound.length?(k==='open'?'ORRA|I undid every binding. I am sorry I made you ask.':'ORRA|I still have chains in my pocket. I know whose they are.'):'BIT|Three gods on the passenger list. All travelling of their own accord.',
  'VEX|Do you remember what Mum did when the lights came back?','ORRA|She plugged the kettle in. She asked me how I took my tea.',
  flags.senn?'SENNA|Vex, I remember sitting on that floor too. In my memory, your mother never came in.':'BIT|We have two recordings of the same night. In the second one, the doors never open.',
- 'CHAPTER V COMPLETE|'+({chair:'Watch • +24 crew HP.',break:'Rupture • +9 crew attack.',open:'Release • free gods cost 1 energy.'})[k]+' Save via Menu.'],()=>{mode='cathedral';ui('VI  /  THE WAR OF MEMORIES','Two incompatible distress calls arrive from Pier Nine, both signed by Senna. Follow the two calls.', ['Nave',()=>go13(0)],['Ash Shore',()=>jump12(0)],['Chapter VI',approach15])}))}
+ 'CHAPTER V COMPLETE|'+({chair:'Watch • +24 crew HP.',break:'Rupture • +9 crew attack.',open:'Release • free gods cost 1 energy.'})[k]+' Save via Menu.'],()=>{mode='cathedral';ui('VI  /  THE WAR OF MEMORIES','Two incompatible distress calls arrive from Pier Nine, both signed by Senna. Follow the two calls.', ['Continue • VI',approach15],['Nave',()=>go13(0)],['Ash Shore',()=>jump12(0)])}))}
 function invokeMenu13(){
  const p=active
  ui('ORRA  /  INVOKE','Systole heals '+(gift46(0)?85:65)+'. Vigil marks and delays'+(gift46(1)?', strips guard':'')+'. Cantor pierces guard'+(gift46(2)?' (+24)':'')+'. Binding costs 20 HP.',...[0,1,2].filter(j=>flags['god'+j]).map(j=>{

@@ -1,3 +1,23 @@
+# Ghost Circuit • R35C Breaking Point
+
+Choose **New shift** once, then **Continue** to follow one campaign through all seven chapters. On the field, take the unlocked departure or open **Command deck → Quests**. You can stay to explore. Your latest campaign save keeps your crew, equipment, local patrol memory and decisions. The title’s **Chapter practice** menu groups the separate II–VI saves and VII rehearsal. Existing practice banks stay separate. Older instructions below that refer to a chapter shortcut start in this menu.
+
+Every Pier Nine outcome continues. If the ship is still under corporate control, board Hangar 12, recruit Atlas and Kesh and take the bridge. If you already liberated it, the lounge receiver awaits. The receiver leads to Briggs, the Collector and Deck 12. The Redactor opens the flight to Glass Meridian. After the Tribunal choose the Orchard directly. Subsequent departures lead to the Cathedral, Pier Nine and the awakened ship. Starting over asks before replacing an existing campaign autosave.
+
+**Boss practice** includes all seven encounters. The phase banner shows how many crew commands remain. Open **L** for the penalty. Beat the two-command deadline to push the boss back 32 initiative. Phase thresholds stop excess damage. Save your biggest hit until the threat is resolved.
+
+| Chapter | Threat | Response |
+| --- | --- | --- |
+| I · Port Authority IX | Toll lock | Break or Breach the loader |
+| II · The Redactor | Whiteout | Mark or isolate the core |
+| III · The Quorum | Majority | Damage both surviving wings or take them out first |
+| IV · First Mouth | Graft | Rend the core or apply Bleed or Blight |
+| V · The Vicar | Tithe | Spend three energy or Invoke |
+| VI · The Promise | Déjà vu | Change commands or Anchor |
+| VII · The Interval | Dead air | Rotate between survivors, then recover the crew’s memories and CALL HOME |
+
+Browser checks in qa/boss54.py and qa/campaign54.py use GAME_URL and CHROME. They exercise practice victories, phase gates, chapter callbacks and save reloads. The handoff fixtures jump between completed objectives. qa/mother29.py covers the final encounter and summon.
+
 # Ghost Circuit • R35B The Art of War
 
 In battle choose **Tactics**. Pick an enemy before opening the menu. The initiative preview estimates the next four actors at current speed. The log (L) shows active effects, crew combinations and combat history. Try **Simulations → The Art of War** for both new lineups, or use the three Intelligent Opposition drills.
