@@ -33,6 +33,7 @@ function exit29(){
  if(sim29){reset();title()}else{mode='walk';walk()}
 }
 function enter29(){
+ if(crossingNeeded56(6,enter29))return
  if(!flags.end15)return
  answered29=false
  aboard22=false;keys={};path=[];focusTarget=null;cell29=0
@@ -234,7 +235,7 @@ function finish29(win){
 function end29(choice){
  if(flags.home29)choice=flags.home29
  if(!flags.home29){flags.home29=choice;credits+=1000;xp+=300;store29()}
- story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.'],...(fare49(6)?[[1,'MOTHER',fareEnd49()]]:[]),...(flags.room51?[[1,'MOTHER',roomEnds51[flags.room51-1][1]]]:[])],
+ story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.'],...coda56(),...(fare49(6)?[[1,'MOTHER',fareEnd49()]]:[]),...(flags.room51?[[1,'MOTHER',roomEnds51[flags.room51-1][1]]]:[])],
  ()=>room29('end',0,'VII COMPLETE   /   THE LONG WAY HOME',sim29?'Rehearsal complete. Continue a campaign after Pier Nine to keep CALL HOME.':'CALL HOME is yours in future battles. First clear grants 1,000 credits and 300 XP.',[sim29?'Title':'Return',exit29],['Deck',()=>map29(0)]))
 }
 

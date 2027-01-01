@@ -57,7 +57,7 @@ const files25=[
  end:'Atlas lifts his foot. The engineer crawls out. On the public record, the company claims the rescue as a successful weapons test.'}
 ]
 // Rotate the physical controls independently of the solution.
-const chapter25=()=>zone>=35?5:zone>=28?4:zone>=22?3:zone>=13?2:zone===12||zone===11&&flags.chapter2?1:0
+const chapter25=()=>region56(zone,flags)
 const lead25=()=>members().find(p=>p.i===flags.lead25)?.i??(pier15()&&flags.senn?3:0)
 const study25=()=>flags['study25_'+chapter25()]||0
 const closed25=i=>flags['case25_'+i]

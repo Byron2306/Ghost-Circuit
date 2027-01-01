@@ -19,7 +19,9 @@ const replies49=[
 ]
 const fare49=(i,f=flags)=>+(f.fare49||'')[i]||0
 function chapter49(f=flags){
- return f.signal29?7:f.enter15?6:f.enter13?5:f.arr12?4:f.landed11?3:f.boarded||f.chapter2?2:1
+ // Keep already unlocked early Ark content on legacy saves.
+ const legacy=f.boarded&&(f.chapter50===2||f.fare49?.length>=2||f.case51_1||f.incident50_1)
+ return Math.max(legacy?2:1,journey56(f).i+1)
 }
 function valid49(f){
  return !('fare49' in f)||typeof f.fare49==='string'&&/^[12]{1,7}$/.test(f.fare49)&&f.fare49.length<=chapter49(f)

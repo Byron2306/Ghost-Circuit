@@ -50,7 +50,7 @@ function check14(d){
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
  if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
- if(!check45(f))fail()
+ if(!valid56(f)||!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()
  if(!valid52(f)||!valid51(f)||!valid49(f)||!valid48(f)||!valid50(f))fail()
@@ -128,7 +128,7 @@ function restore14(data){
  if(d.deck){
   embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
  }else{last14=stamp14();walk()}
- steps14=(flags.miles51||0)/100;last14=stamp14();flash14('RESUMED')
+ steps14=(flags.miles51||0)/100;last14=stamp14();flash14('RESUMED');resumeCross56()
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
 function preview30(){return sim29||tour21||lab24||practiceH||preview22||drill20||demoD>=0||demoC>=0||runE>=0}
@@ -185,7 +185,7 @@ function vault14(home=false,b=bank14(flags),note=''){
 }
 function confirm14(d,label){
  pending14=d
- ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],place33(d.zone,d.annex||0)+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+(d.deck?'Peregrine':place33(d.zone,d.annex||0))+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
  ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
 }
 function import14(){

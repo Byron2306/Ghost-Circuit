@@ -2,21 +2,28 @@
 const arcs54=['Selene','The Sleeping Ark','Glass Meridian','The Black Orchard','The Machine Cathedral','The War of Memories','The Things Between Galaxies']
 const fare54={ark:'All aboard',core:'A long walk home',mum:'The convoy',cab:'The second cab'}
 function leg54(f=flags){
- return f.end15?6:f.end13?5:f.ending12?4:f.done11?3:f.finish10?2:f.chapter2||f.depart54?1:0
+ return journey56(f).i
 }
 function route54(){
- if(flags.end15)return ['VII • Peregrine',enter29]
- if(flags.end13&&!flags.enter15)return ['VI • Pier Nine',approach15]
- if(flags.ending12&&!flags.enter13)return ['V • Cathedral',approach13]
- if(flags.done11&&!flags.arr12)return ['IV • Orchard',arrive12]
- if(flags.finish10&&!flags.landed11)return ['III • Meridian',arrival11]
- if(flags.chapter2&&!flags.finish10&&flags.rescued){
-  if(flags.verdict&&!flags.visited10)return ['Deck 12',board10]
+ const {i,next}=journey56()
+ if(i===6||next===6)return ['VII • Peregrine',enter29]
+ if(next===5)return ['VI • Pier Nine',approach15]
+ if(next===4)return ['V • Cathedral',approach13]
+ if(next===3)return ['IV • Orchard',arrive12]
+ if(next===2)return ['III • Meridian',arrival11]
+ if(next===1)return [flags.rescued?'II • Lounge':'II • Hangar',depart54]
+ if(i===1){
+  if(!flags.rescued)return region56(zone,flags)!==1?['Return • Hangar',()=>dock(8,36,46)]:undefined
+  if(flags.verdict&&(!flags.visited10||zone!==12))return ['Deck 12',board10]
   if(!flags.verdict&&zone!==11)return ['II • Receiver',()=>dock(11,10,8)]
  }
- if(flags.depart54&&!flags.chapter2)return [flags.rescued?'II • Lounge':'II • Hangar',depart54]
+ if(i>=2&&region56(zone,flags)!==i){
+  const back=[()=>cityDock(7),()=>jump12(0),()=>go13(0),()=>jump15(0)]
+  return ['Return • '+arcs54[i],back[i-2]]
+ }
 }
 function depart54(){
+ if(crossingNeeded56(1,depart54))return
  if(flags.rescued)return begin9()
  flags.chapter2=true;flags.boarded=true
  dock(8,36,46)
@@ -42,7 +49,21 @@ function chapterMenu54(){
 function campaign54(rail,card){
  const i=leg54(),r=route54()
  if(r)button31(rail,r[0],()=>go31(r[1]))
- card(arcs54[i],(flags.depart54?fare54[flags.depart54]+'  /  ':'')+(r?'Departure ready • '+r[0]:guide31()),(bank14(flags)?'PRACTICE':'CAMPAIGN')+'  /  '+(i+1)+' OF 7')
+ const j=journey56()
+ const recap=[
+  'Find the woman behind the voice on the receiver.',
+  flags.depart54==='core'?'Bit gave up his navigation core. Now Vex reads the road for both of them.':'Cab Seven has a new fare. An entire ship is asking for a driver.',
+  flags.verdict==='names'?'We put the names on air. Now a woman on the list wants a life of her own.':'The list is sealed. How does a passenger prove she was aboard?',
+  flags.done11==='shell'?'Copy has hands of her own. Kesh has heard something tapping inside the city.':'Copy has time to choose. Kesh has heard something tapping inside the city.',
+  flags.ending12==='cut'?'Kesh is losing pieces of home. A machine has learned to knock.':'Something followed us out of the Orchard. Orra knows its rhythm.',
+  flags.end13==='break'?'Orra cut the circuit. Somebody is still waiting for relief.':'Orra counted the seconds she gave away. Senna remembers living through them.',
+  flags.end15==='both'?'Eleven has a ticket home. The ship is humming the other half of Mum’s song.':'Senna remembers the song. The ship knows the other half.'
+ ]
+ card(j.label,flags.home29?'Journey complete • CALL HOME unlocked':recap[i]+(r?'  /  '+r[0]:''),(bank14(flags)?'PRACTICE':'CAMPAIGN')+'  /  '+(i+1)+' OF 7')
+ if(flags.reels56){
+  card('Cab Seven',!flags.cup56?'Crossings recorded aboard the Peregrine.':flags.cup56===1?'Mum’s place is saved.':'The spare seat is open.','CROSSINGS  /  REPLAY')
+  titles56.forEach((name,k)=>{if(flags.reels56&1<<k)button31(rail,roman56[k]+' → '+roman56[k+1]+' • '+name,()=>go31(()=>replay56(k+1)))})
+ }
 }
 function newShift54(){
  if(!saved())return begin19(start)

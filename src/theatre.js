@@ -36,9 +36,10 @@ function talk(lines,next,screen=false){
   let side=previous?.name===n?previous.side:previous?.partner===n?1-previous.side:previous?1-previous.side:0
   const s=shot17=previous={name:n,msg,side,partner,screen,reverse:previous?.partner===n&&previous.name===partner,cut:previous&&previous.name!==n&&previous.partner!==n,chess:lines===dispute32,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
   document.body.style.setProperty("--actor",tones17[id17(n)]||aqua);startLine23(s);perform17()
+  if(crossing56)s.entry.location=titles56[crossing56.n-1]
   ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17){s.born=t;s.reverse=s.cut=false;perform17()}}],['Auto '+(auto17?'ON':'OFF'),()=>{
    auto17=!auto17;s.last=t;$('nav').children[2].textContent='3 Auto '+(auto17?'ON':'OFF')
-  }],...(screen?[["Exit reel",exitReel32]]:[]))
+  }],...(screen?[["Exit reel",exitReel32]]:crossing56&&(crossing56.n!==1||crossing56.replay||flags.cup56)?[["Skip crossing",finishCross56]]:[]))
   $('b').style.color=tones17[id17(n)]||aqua
  }
  advance()
@@ -103,7 +104,7 @@ function scene(){
   if(speaker==='INSPECTOR'&&aboard22){board22();rect(108,98,264,53,dark);txt('PARKING VIOLATION',240,119,17,pink);txt('B6   /   CAB 07   /   IMPOUNDED',240,139,11,gold)}
   else tableau17()
  }else{
-  let pan=pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
+  let pan=crossing56?lounge:pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
   let w=cv.width+18,h=Math.round(w*9/16)
   if(aboard22&&room22>=0)image22(room22,-margin16-9,Math.round((270-h)*.45),w,h);else c.drawImage(aboard22?lounge:pan,-margin16-9+Math.round(Math.sin(time*.32)*6),Math.round((270-h)*.45),w,h)
   rect(-margin16,0,cv.width,270,'#040721a6')
@@ -131,9 +132,10 @@ function scene(){
   if(!aboard22&&pier15()&&!reduce)rain15()
  }
  rect(-margin16,0,cv.width,16,'#070b20eb')
- txt((aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
+ txt((crossing56?roman56[crossing56.n-1]+' → '+roman56[crossing56.n]+'  /  '+titles56[crossing56.n-1]:aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
  txt((s.reader39&&s.status==='VOICE'?'SHIP READER':s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
  stage32(s,col)
+ if(crossing56)paintCross56(s)
  if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.chess&&s.index===10?1.12:s.hadAudio?.34:.53)&&s.index<s.total)s.advance()
 }
 

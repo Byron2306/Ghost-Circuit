@@ -11,7 +11,7 @@ with sync_playwright() as w:
   from tempfile import TemporaryDirectory
   from zipfile import ZipFile
   folder=TemporaryDirectory(dir=Path.cwd())
-  with ZipFile('Ghost-Circuit-R35D-The-Crucible-offline.zip') as z:z.extractall(folder.name)
+  with ZipFile('Ghost-Circuit-R36A-One-Long-Journey-offline.zip') as z:z.extractall(folder.name)
   url=(Path(folder.name)/'index.html').as_uri()
  p.goto(url,wait_until='domcontentloaded')
  p.wait_for_selector('nav button',timeout=30000)
@@ -48,7 +48,7 @@ with sync_playwright() as w:
  print('Rehearsal clean')
  assert not errors,errors[:2]
  E("""()=>{reset();party=makeParty14();flags={chapter2:true,senn:true,enter15:true,end13:'open',end15:'rain',order:[0,1,3]};xp=1500;boost=14;kit=8;route='';jump15(0);check14(snapshot14());epilogue15()}""")
- go('Chapter VII/Skip scene/Nursery/Cradle/Sun 1/Sun 2/Sun 3/Skip scene')
+ go('Chapter VII/Skip crossing/Skip scene/Nursery/Cradle/Sun 1/Sun 2/Sun 3/Skip scene')
  assert E('read14(0,".auto").flags.echo29===1')
  E('restore14(read14(0,".auto"))')
  go('Voiceprint/Playback/Rain/Wire/Star/Wire/Glass/Skip scene/Last orchard/Listen/Grazer/Alone/Fang/Grazer/Seed/Alone/Grazer/Skip scene/The mess/Open/Skip scene/Listen/Disembark')

@@ -67,11 +67,12 @@ function quick15(){
  }]),['Resume VI',newest14(5)?()=>loadGame(6):null],['Title',title])
 }
 function approach15(){
+ if(crossingNeeded56(5,approach15))return
  mode='memory';silence();ui('VI  /  THE WAR OF MEMORIES','The first call has been waiting thirty years. The second is coming from inside the cab. Both callers ask to speak to Senna alone.',
  ['Answer',()=>{
  if(flags.enter15)return jump15(0)
  let absent=!flags.senn;flags.senn=flags.enter15=true
- flags.order=[3,...squad().filter(u=>u.i!==3).map(u=>u.i)]
+ if(!flags.order)flags.order=[3,...squad().filter(u=>u.i!==3).map(u=>u.i)]
  jump15(0)
  talk([...(absent?['BIT|I traced the first call to the ticket window in Sable. He asked us to pick him up.','SENNA|You have my ticket. I think I have yours.']:[]),
  S15(0),'LEFT EAR|This is Senna at Pier Nine. Please send a relief operator.','RIGHT EAR|This is Senna at Pier Nine. Please don’t send him back.',S15(1),
@@ -79,7 +80,7 @@ function approach15(){
  flags.end13==='chair'?'ORRA|I know that sound. It’s a person counting the seconds until someone else takes the chair.':flags.end13==='break'?'ORRA|We cut power to the Cathedral. Why can I still hear a clock?':'ORRA|The gods have gone. Someone has been doing their work by hand.',
  'SENNA|Will you come in with me? You can leave whenever you like.','VEX|Yes. Give me your hand.',
  'VEX|Senna? Whose other hand am I holding?',S15(2),
- 'PIER NINE|Senna leads. Shift between Rain and Copper with R. Investigate the three stations in any order. Map lets you walk to a landmark.'],walk)
+ 'PIER NINE|Shift between Rain and Copper with R. Investigate the three stations in any order. Map lets you walk to a landmark.'],walk)
  }],['Nave',()=>go13(0)])
 }
 function say15(...v){talk(v,walk)}

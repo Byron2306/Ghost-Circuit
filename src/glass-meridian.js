@@ -79,6 +79,7 @@ function cityTitle(){
  ui('CHAPTER III  /  THE CITY WITHOUT BODIES','Quick start • level 5, six crew, separate save. Choose your Chapter II ledger outcome.', ['Broadcast',()=>seed11(true)],['Go dark',()=>seed11(false)],['Resume city',has?()=>loadGame(3):null],['Back',title])}
 function seed11(pub){start();xp=410;credits=1100;kit=6;boost=pub?3:0;equip=party.map(()=>[1,1]);Object.assign(flags,{preview11:true,finish10:true,chapter2:true,boarded:true,rescued:true,cleared9:true,chime10:true,verdict:pub?'names':'silence',orra:true,senn:true,atlas:true,kesh:true});arrival11()}
 function arrival11(){
+ if(crossingNeeded56(2,arrival11))return
  silence();mode='glass'
  ui('GLASS MERIDIAN  /  POPULATION 0','Nine districts. Eight million doorbells. Somebody has pressed every one of them.', ['Land',()=>{
  cityDock(7);if(flags.landed11)return

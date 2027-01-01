@@ -77,6 +77,7 @@ function quick13(){
  start();xp=1030;kit=10;credits=1700;boost=i===0?17:9;equip=party.map(()=>[2,2])
  Object.assign(flags,{preview13:true,chapter2:true,rescued:true,boarded:true,finish10:true,landed11:true,done11:'choice',verdict:'names',kesh:true,atlas:true,senn:true,orra:true,chime10:true,teaDone:true,prayer9Done:true,bloom9Done:true,star9Done:true,brace9Done:true,order:[2,0,1,4],arr12:true,reveal12:true,ending12:['cut','keep','door'][i],bell12:true,bone12:true,organ12:true,silenced12:true});jump12(0);approach13()}]),['Resume Cathedral',has?()=>loadGame(5):null],['Title',title])}
 function approach13(){
+ if(crossingNeeded56(4,approach13))return
  silence();mode='cathedral'
  ui('CHAPTER V  /  THE MACHINE CATHEDRAL','Every star in the west goes out. The shutters open again. A face the size of a moon is looking through the window.', ['Dock',()=>{
  go13(0);if(flags.enter13)return

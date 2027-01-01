@@ -15,7 +15,7 @@ with sync_playwright() as w:
  const skip=()=>{for(let k=0;mode==='talk'&&k<90;k++)shot17.advance()}
  let visits=[]
  function resume(ch){
-  const d=newest14(0);ok(d&&leg54(d.flags)===ch&&d.flags.depart54===flags.depart54,'checkpoint '+ch)
+  const d=newest14(0);ok(d&&leg54(d.flags)===ch&&chapter49(d.flags)===ch+1&&d.flags.depart54===flags.depart54,'checkpoint '+ch)
   title();click('Continue')
   ok(xp===388&&credits===777&&equip[0][0]===2&&kit===7&&flags.spell4&&flags.patrol52_0==='23','continuity')
   visits.push([ch+1,zone])
@@ -28,7 +28,8 @@ with sync_playwright() as w:
   else if(id==='cab')home()
   else epilogue(id==='core')
   skip();ok(flags.depart54===id,'ending')
-  resume(1);click(id==='ark'?'II • Lounge':'II • Hangar');skip()
+  resume(0);click(id==='ark'?'II • Lounge':'II • Hangar');skip()
+  ok(mode==='choice'&&flags.passage56===1,'seat choice');click(id==='core'?'Keep Mum’s place':'Leave it open');skip()
   if(id!=='ark'){
    ok(zone===8&&!flags.rescued&&!flags.atlas&&!flags.kesh,'hangar')
    shipWin('atlas');skip();shipWin('kesh');skip();shipWin('helm');skip()
@@ -36,12 +37,12 @@ with sync_playwright() as w:
   ok(zone===11&&flags.kesh&&flags.atlas&&flags.chapter2,'lounge')
  }
  flags.cleared9=true;resolve9(true);skip();click('Deck 12');click('Enter deck');skip()
- finish10();skip();resume(2);click('III • Meridian');click('Land');skip();resume(2)
- end11('choice');skip();resume(3);click('IV • Orchard');click('Land');skip();resume(3)
- end12('keep');skip();resume(4);click('V • Cathedral');click('Dock');skip();resume(4)
- conclude13('chair');skip();resume(5);click('VI • Pier Nine');click('Answer');skip();resume(5)
- finish15('rain');skip();resume(6);click('Chapter VII');click('Skip scene');resume(6)
- ok(flags.signal29&&flags.end15==='rain'&&flags.end13==='chair'&&flags.ending12==='keep'&&flags.done11==='choice'&&flags.verdict==='names'&&aboard291(),'deck')
+ finish10();skip();resume(1);click('III • Meridian');skip();click('Land');skip();resume(2)
+ end11('choice');skip();resume(2);click('IV • Orchard');skip();click('Land');skip();resume(3)
+ end12('keep');skip();resume(3);click('V • Cathedral');skip();click('Dock');skip();resume(4)
+ conclude13('chair');skip();resume(4);click('VI • Pier Nine');skip();click('Answer');skip();resume(5)
+ finish15('rain');skip();resume(5);click('Chapter VII');skip();click('Skip scene');resume(6)
+ ok(flags.reels56===63&&flags.cup56===2&&!flags.passage56&&flags.signal29&&flags.end15==='rain'&&flags.end13==='chair'&&flags.ending12==='keep'&&flags.done11==='choice'&&flags.verdict==='names'&&aboard291(),'deck')
  return visits
  }"""))
  assert not errors,errors

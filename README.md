@@ -1,3 +1,13 @@
+# Ghost Circuit • R36A One Long Journey
+
+Start **New shift** for the full story. After Selene, travel on or stay to finish local jobs. **Command deck → Quests** separates the campaign from the local signal. Visiting the Ark early no longer advances a fresh campaign. The title screen and save confirmation show your story chapter even when you travel back.
+
+Six animated crossings follow the chipped cup on the dashboard of Cab Seven. Your answer to Bit travels with you to Chapter VII. Quitting during a crossing restarts that conversation on Continue and preserves an answer already given. Quests lets you revisit recorded crossings from the field. These scenes use the dialogue system without new studio recordings.
+
+Existing campaigns continue from their current milestones. Earlier crossings and the first seat decision are never invented for an old save. Chapter practice stays separate.
+
+Browser checks in qa/journey56.py cover interruption, replay, travel and old progress. qa/campaign54.py stages chapter objectives, takes all four Selene departures and follows the campaign handoffs through VII.
+
 # Ghost Circuit • R35D The Crucible
 
 In ordinary patrols and the seven main boss encounters, **L** shows resistances and weaknesses. Strike, Mind Spike, Salvo and Rend share one pressure meter across the entire enemy formation. Five hits trigger Punish in patrols and Chapter I, three in Chapters II–VI and four against the Interval. A multi-target attack counts once.

@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R35D • The Crucible</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R36A • One Long Journey</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R35D  •  THE CRUCIBLE','One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R36A  •  ONE LONG JOURNEY',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -554,7 +554,7 @@ return v>2.19?0:v< -1.45?1:random(a,b)>.964?2+((a+b)%2):6}
 function pass(a,b){if(indoors33()&&b<5)return false;return [1,2,3,6].includes(tile(a,b))}
 function visible(){if(indoors33())return hall33();if(zone===12)return route10();let ps=points[zone].filter(p=>!flags[p[3]]&&(p[3]!=='lounge'||flags.rescued)&&(p[3]!=='brace9'||flags.atlas)&&(p[3]!=='bloom9'||flags.kesh)&&(p[3]!=='star9'||flags.senn)&&(p[3]!=='prayer9'||flags.orra)&&(p[3]!=='boss'||!flags.chapter2));if(cathedral())hidden46(ps);if(pier15())shadows47(ps);if(zone>5&&!inArk())ps.push([10,10,-1,'exit']);let v=visitor49();if(v)ps.push(v);ps.push(...migrants50());let clue=signal51();if(clue)ps.push(clue);return ps}
 function label(p){if(p[2]===167)return sites51[p[4]][3];if(p[2]===166)return p[5]?.name||stops49[p[4]][4];return names[p[3]]||labels[p[3]]}
-function reset(){crucible55=null;duel54=null;war53=null;drill52=-1;squad52=null;file51=-1;car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
+function reset(){crossing56=null;crucible55=null;duel54=null;war53=null;drill52=-1;squad52=null;file51=-1;car43=null;nextSound43=0;annex33=0;sim29=false;cut29=null;answered29=false;aboard22=preview22=false;rain21=arrival21=-99;if(rainBus21){rainBus21.disconnect();rainBus21=null}tour21=false;clock21=0;spot21=null;local21=-1;actors21=[];runE=-1;coreE=null;demoD=-1;demoC=-1;drill20=false;lastHack16=-20;nextHack16=0;lastRoom15=-1;flush15();last14='';until14=steps14=0;setup();zone=0;X=27;Y=20;flags={};face=0;mapOpen=false;path=[];keys={};active=anim=null}
 function walk(){silence();lanes21();mode='walk';path=[];focusTarget=null;near=null;notice='';refresh();checkpoint14()}
 function refresh(){near=visible().sort((a,b)=>dist(a,here())-dist(b,here()))[0];if(near&&dist(near,here())>1.65)near=null
 if(tour21)near=null
@@ -563,7 +563,7 @@ spot21=near?null:site>=0?{kind:'case25',j:site,name:'Scan '+file25().sites[site]
 let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
-ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':pier15()?'Map • '+loops47[room15()][2]+' booth. '+hint15():cathedral()?'Map • '+cells46[aisle()][2]+' service chapel. '+hint13():orchard()?'Map • '+roots45[grove()][2]+' leads below. '+hint12():inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(route54()&&!flags.end15?[route54()]:[]),...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
+ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':pier15()?'Map • '+loops47[room15()][2]+' booth. '+hint15():cathedral()?'Map • '+cells46[aisle()][2]+' service chapel. '+hint13():orchard()?'Map • '+roots45[grove()][2]+' leads below. '+hint12():inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(route54()&&!flags.end15?[route54()]:[]),...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&flags.enter15&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12&&flags.enter13?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
 function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(original43()){
  mode='map';return ui(names[zone]+'   /   SALVAGE MAP','Choose a destination to walk there. Three brass tags open Car Seven at 41,25 in the hangar.',['Back',walk],...areas43.flatMap(([z,a,b,,name],i)=>z===zone?[[name,()=>{walk();navigate(a,b,points[z].find(p=>p[3]==='ark43_'+i))}]]:[]))
 }if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
@@ -990,21 +990,28 @@ function paint53(){
 const arcs54=['Selene','The Sleeping Ark','Glass Meridian','The Black Orchard','The Machine Cathedral','The War of Memories','The Things Between Galaxies']
 const fare54={ark:'All aboard',core:'A long walk home',mum:'The convoy',cab:'The second cab'}
 function leg54(f=flags){
- return f.end15?6:f.end13?5:f.ending12?4:f.done11?3:f.finish10?2:f.chapter2||f.depart54?1:0
+ return journey56(f).i
 }
 function route54(){
- if(flags.end15)return ['VII • Peregrine',enter29]
- if(flags.end13&&!flags.enter15)return ['VI • Pier Nine',approach15]
- if(flags.ending12&&!flags.enter13)return ['V • Cathedral',approach13]
- if(flags.done11&&!flags.arr12)return ['IV • Orchard',arrive12]
- if(flags.finish10&&!flags.landed11)return ['III • Meridian',arrival11]
- if(flags.chapter2&&!flags.finish10&&flags.rescued){
-  if(flags.verdict&&!flags.visited10)return ['Deck 12',board10]
+ const {i,next}=journey56()
+ if(i===6||next===6)return ['VII • Peregrine',enter29]
+ if(next===5)return ['VI • Pier Nine',approach15]
+ if(next===4)return ['V • Cathedral',approach13]
+ if(next===3)return ['IV • Orchard',arrive12]
+ if(next===2)return ['III • Meridian',arrival11]
+ if(next===1)return [flags.rescued?'II • Lounge':'II • Hangar',depart54]
+ if(i===1){
+  if(!flags.rescued)return region56(zone,flags)!==1?['Return • Hangar',()=>dock(8,36,46)]:undefined
+  if(flags.verdict&&(!flags.visited10||zone!==12))return ['Deck 12',board10]
   if(!flags.verdict&&zone!==11)return ['II • Receiver',()=>dock(11,10,8)]
  }
- if(flags.depart54&&!flags.chapter2)return [flags.rescued?'II • Lounge':'II • Hangar',depart54]
+ if(i>=2&&region56(zone,flags)!==i){
+  const back=[()=>cityDock(7),()=>jump12(0),()=>go13(0),()=>jump15(0)]
+  return ['Return • '+arcs54[i],back[i-2]]
+ }
 }
 function depart54(){
+ if(crossingNeeded56(1,depart54))return
  if(flags.rescued)return begin9()
  flags.chapter2=true;flags.boarded=true
  dock(8,36,46)
@@ -1030,7 +1037,21 @@ function chapterMenu54(){
 function campaign54(rail,card){
  const i=leg54(),r=route54()
  if(r)button31(rail,r[0],()=>go31(r[1]))
- card(arcs54[i],(flags.depart54?fare54[flags.depart54]+'  /  ':'')+(r?'Departure ready • '+r[0]:guide31()),(bank14(flags)?'PRACTICE':'CAMPAIGN')+'  /  '+(i+1)+' OF 7')
+ const j=journey56()
+ const recap=[
+  'Find the woman behind the voice on the receiver.',
+  flags.depart54==='core'?'Bit gave up his navigation core. Now Vex reads the road for both of them.':'Cab Seven has a new fare. An entire ship is asking for a driver.',
+  flags.verdict==='names'?'We put the names on air. Now a woman on the list wants a life of her own.':'The list is sealed. How does a passenger prove she was aboard?',
+  flags.done11==='shell'?'Copy has hands of her own. Kesh has heard something tapping inside the city.':'Copy has time to choose. Kesh has heard something tapping inside the city.',
+  flags.ending12==='cut'?'Kesh is losing pieces of home. A machine has learned to knock.':'Something followed us out of the Orchard. Orra knows its rhythm.',
+  flags.end13==='break'?'Orra cut the circuit. Somebody is still waiting for relief.':'Orra counted the seconds she gave away. Senna remembers living through them.',
+  flags.end15==='both'?'Eleven has a ticket home. The ship is humming the other half of Mum’s song.':'Senna remembers the song. The ship knows the other half.'
+ ]
+ card(j.label,flags.home29?'Journey complete • CALL HOME unlocked':recap[i]+(r?'  /  '+r[0]:''),(bank14(flags)?'PRACTICE':'CAMPAIGN')+'  /  '+(i+1)+' OF 7')
+ if(flags.reels56){
+  card('Cab Seven',!flags.cup56?'Crossings recorded aboard the Peregrine.':flags.cup56===1?'Mum’s place is saved.':'The spare seat is open.','CROSSINGS  /  REPLAY')
+  titles56.forEach((name,k)=>{if(flags.reels56&1<<k)button31(rail,roman56[k]+' → '+roman56[k+1]+' • '+name,()=>go31(()=>replay56(k+1)))})
+ }
 }
 function newShift54(){
  if(!saved())return begin19(start)
@@ -1264,6 +1285,188 @@ function draw55(){
 function pace55(u){
  if(!duel54||duel54.f!==u||!hot55()||duel54.i===0)return 1
  return 1.2+Math.min(4,crucible55.surges)*.2
+}
+// Story milestones describe arrivals. Location still selects the six regional
+// encounter tables, including when the crew goes back for unfinished business.
+const roman56=['I','II','III','IV','V','VI','VII']
+const titles56=['The chipped cup','Sundays','A table for eight','The fourth hand','Relief operator','One more passenger']
+const landed56=['chapter2','landed11','arr12','enter13','enter15','signal29']
+const cleared56=['depart54','finish10','done11','ending12','end13','end15']
+function journey56(f=flags){
+ let i=6
+ while(i&&!f[landed56[i-1]]&&!f[cleared56[i]])i--
+ const next=i<6&&f[cleared56[i]]?i+1:0
+ return {i,next,label:roman56[i]+' • '+arcs54[i]}
+}
+function region56(z,f){
+ return z>=35?5:z>=28?4:z>=22?3:z>=13?2:z===12||z>=8&&z<=11&&f.chapter2?1:0
+}
+function valid56(f){
+ const j=journey56(f)
+ if('cup56' in f&&![1,2].includes(f.cup56))return false
+ if('passage56' in f&&(!Number.isInteger(f.passage56)||!j.next||f.passage56!==j.next))return false
+ return !('reels56' in f)||Number.isInteger(f.reels56)&&f.reels56>0&&f.reels56<(1<<(j.next||j.i))
+}
+let crossing56=null
+function scene56(n,f=flags){
+ const reserved=f.cup56===1
+ switch(n){
+ case 1:return [
+  f.depart54==='core'?'BIT|Vex, I know what left means. I just can’t find it anymore.':
+  f.depart54==='mum'?'BIT|Cab Forty has room for one more. They’ve put a baby in the glove compartment.':
+  f.depart54==='ark'?'BIT|Six thousand two hundred and four fares and precisely one tip. It’s a radish.':
+  'BIT|The other cab has turned its meter off too. I think we’ve started a union.',
+  f.depart54==='core'?'VEX|Then you read the street names. I’ll steer.':'VEX|You can put the meter back on when we’re out of sight.',
+  'BIT|Something’s rolling under your seat.',
+  'VEX|Mum’s cup. Look at that chip. I bit it when I was four.',
+  'BIT|Your dental records suggest you won.',
+  'VEX|When she worked nights she’d put it out with mine. Handles touching. So I’d know she’d come in while I was asleep.',
+  'BIT|Vex. The other handle just moved.',
+  'VEX|We’re in free fall. Everything moves.',
+  'BIT|It moved against the spin.']
+ case 2:return [
+  'COPY|Could you turn me round? I’ve seen the back of your head for thirty years.',
+  'VEX|Sorry. I didn’t know you could see out of the fare display.',
+  'COPY|Only when somebody pays. Your robot’s been feeding it the same coin since we left.',
+  'BIT|My retirement fund.',
+  f.verdict==='names'?'COPY|Mara’s been reading me the names on your list. She got to mine twice.':'COPY|You hid the passenger list. How do I prove I was ever on board?',
+  !f.cup56?'VEX|We’ve got a spare seat.':reserved?'VEX|I kept Mum’s place. I didn’t think there’d be two of you.':'VEX|I left a seat for whoever got here first. It’s yours.',
+  'COPY|I don’t want her seat. I want a Sunday.',
+  'VEX|What would you do with it?',
+  'COPY|Burn the toast. Open the windows. Spend the rest of the morning deciding whether to get dressed.',
+  'BIT|Glass Meridian traffic control wants to know what we’re carrying.',
+  'VEX|A woman on her day off.']
+ case 3:return [
+  f.done11==='shell'?'COPY|They fitted my hands yesterday. I’ve broken three cups. Let me hold the cheap one.':
+  f.done11==='net'?'COPY|I rented the kettle for ten minutes. I can feel the water getting hot.':
+  'COPY|My hearing’s on Thursday. I’ve practised saying “I haven’t decided yet.”',
+  'KESH|Will you ask them to stop cutting the trees?',
+  'COPY|Those are municipal speakers. They don’t grow.',
+  'KESH|Then why are there rings inside them?',
+  'VEX|Bit. Kill the sound.',
+  'BIT|I pulled the whole bloody plug.',
+  'KESH|When I was small, my mother tapped the table once for each of us. We tapped back so she could count us in the dark.',
+  'VEX|I heard seven.',
+  'KESH|There were eight.',
+  'VEX|Give me your hand.',
+  'KESH|Please don’t make me answer alone.',
+  'VEX|On three. One. Two.',
+  'ATLAS|That eighth knock was mine. I hope the table can be repaired.',
+  ...(f.briggs?['BRIGGS|Give me a clamp and ten minutes. You lot keep tapping.']:[])]
+ case 4:return [
+  f.ending12==='cut'?'KESH|I have spent an hour trying to remember what she carried home from the market.':
+  f.ending12==='keep'?'KESH|They’re asleep in me. If I cough, a thousand children turn over.':
+  'KESH|One of the children came back through the door. He wanted to know if he could leave again.',
+  'VEX|I used to ring Mum at work. I’d hang up as soon as I heard her breathe.',
+  'KESH|Did she know?',
+  'VEX|She’d call straight back and hang up on me.',
+  f.orra?'ORRA|May I borrow that cup? My fourth hand has started doing something I didn’t ask it to do.':'BIT|Look at the cup. Something’s tapping on the inside.',
+  'KESH|That isn’t our knock.',
+  f.orra?'ORRA|Name. Fault. Power. Three beats. At the Cathedral we used to stop there.':'BIT|Three knocks, then a gap. It’s coming from the Cathedral.',
+  'VEX|What happens if I tap back?',
+  f.orra?'ORRA|You give the machine a chance to refuse. Your mother was the first person who ever waited for my answer.':'BIT|A temple relay just answered. Her name is Orra. She wants to know who taught you the fourth beat.']
+ case 5:return [
+  f.end13==='chair'?'ORRA|My turn lasted one second. I spent it wondering whether the next person would come.':
+  f.end13==='break'?'ORRA|I cut the circuit. My hand still reaches for the switch every time somebody takes a breath.':
+  'ORRA|Systole sent a postcard. It’s a picture of a chair with absolutely nobody in it.',
+  'BIT|There’s a call on the old dispatch line. Someone’s been holding for eleven minutes.',
+  'VEX|Put him through.',
+  'OTHER SENNA|Is the relief operator there yet?',
+  'ORRA|Who told you somebody was coming?',
+  'OTHER SENNA|You did. You said you only needed a second.',
+  'ORRA|I gave every bed in that ward a second. I never asked whose clock it came off.',
+  ...(f.senn?['SENNA|Vex, I’m sitting beside you. Please ask the man on the phone what he’s holding.']:[]),
+  'VEX|What have you got in your hand?',
+  'OTHER SENNA|A little yellow cup. There’s a tooth mark on the rim.',
+  'BIT|Vex. I’m looking at it right now.']
+ case 6:return [
+  f.end15==='both'?'SENNA|Eleven won’t go to bed. He thinks if he falls asleep somebody will put him back on shift.':
+  f.end15==='stay'?'SENNA|I know where the sugar is now. I don’t know which of us used to take it.':
+  'SENNA|I remember both sides of that phone call. On one side you were crying. On the other I was too busy listening for my replacement to hear you.',
+  'VEX|I owe you a cup of tea.',
+  'SENNA|You brought me one every night.',
+  'VEX|I was six.',
+  'SENNA|Then who was it that came down the corridor humming your song?',
+  'BIT|There’s a maintenance request from the galley. It predates the galley.',
+  'VEX|Read it.',
+  reserved?'BIT|“Please keep my place. I’m still bringing the others in.”':'BIT|“Leave the spare seat free. There’s always one more.”',
+  'SENNA|The note you hum at the end. You always go up.',
+  'VEX|Mum used to sing the other half.',
+  'BIT|I’ve switched every speaker off.',
+  'VEX|I know. Put your hand on the wall.']
+ }
+}
+function finishCross56(){
+ const s=crossing56
+ if(!s)return
+ crossing56=null;shot17=null;auto17=false;silence()
+ if(!s.replay){
+  flags.reels56=(flags.reels56||0)|1<<(s.n-1)
+  delete flags.passage56
+  checkpoint14(true)
+ }
+ s.after()
+}
+function runCross56(n,after,replay=false){
+ crossing56={n,after,replay}
+ talk(scene56(n),()=>{
+  if(n!==1)return finishCross56()
+  if(flags.cup56)return reply56(flags.cup56)
+  if(replay)return finishCross56()
+  mode='choice'
+  ui('CAB SEVEN  /  THE EMPTY SEAT','Bit opens the passenger door. Vex sets down the cup.',
+   ['Keep Mum’s place',()=>chooseCup56(1)],['Leave it open',()=>chooseCup56(2)])
+ })
+}
+function chooseCup56(k){
+ flags.cup56=k
+ checkpoint14(true)
+ reply56(k)
+}
+function reply56(k){
+ talk([k===1?'VEX|Leave it there. She’ll know I waited up.':'VEX|Whoever gets here first. That’s how a taxi works.',
+ 'BIT|The ship just flashed its headlights.',
+ 'VEX|Flash ours back.'],finishCross56)
+}
+function crossingNeeded56(n,after){
+ if(preview30()||bank14(flags)||journey56().next!==n||((flags.reels56||0)&1<<(n-1)))return false
+ flags.passage56=n
+ checkpoint14(true)
+ runCross56(n,after)
+ return true
+}
+function resumeCross56(){
+ const n=flags.passage56
+ if(n)runCross56(n,[null,depart54,arrival11,arrive12,approach13,approach15,enter29][n])
+}
+function replay56(n){
+ if(mode!=='walk'||!(flags.reels56&1<<(n-1)))return
+ runCross56(n,walk,true)
+}
+function coda56(){
+ if(!flags.cup56)return []
+ return [[0,'BIT','There are two cups on the dashboard. I put the chipped one in the sink.'],
+ [3,'MOTHER',flags.cup56===1?'Thank you for keeping my place, Vex. I came in every night. You were always asleep.':'You left a seat for a stranger. That was how I knew it was safe to ask for a ride.'],
+ [1,'VEX',flags.home29===1?'Let them hear the other half, Mum. I’ll take the high part.':'We can wait up together this time.'],
+ [0,'CAB SEVEN','In the dark, two handles touch.']]
+}
+
+// Six short legs between seven lights. The handles meet on the final line.
+function paintCross56(s){
+ const n=crossing56.n,u=(s.index-1+(reduce?1:Math.min(1,(t-s.born)*2)))/s.total
+ rect(185,18,110,23,'#060b22dc')
+ rect(192,35,96,1,'#495478')
+ rect(192,35,Math.round(16*(n-1+u)),1,aqua)
+ for(let k=0;k<7;k++)rect(190+16*k,34,4,3,k<n?aqua:k===n?gold:'#777d9e')
+ const gap=Math.round(10*(1-u))
+ for(const d of [-1,1]){
+  const x=d<0?227-gap:244+gap,col=d<0?gold:aqua
+  const h=d<0?x+9:x-4
+  rect(h,23,4,5,col);rect(h+1,24,2,3,dark)
+  rect(x,21,9,8,col);rect(x+1,29,7,1,col);rect(x+1,22,7,1,dark)
+  rect(x+1,24,1,4,'#fff9db')
+  if(d<0)rect(x+6,21,2,2,dark)
+ }
 }
 function battle(i){stage28=0;start29();casting=false;mode='battle';if(!wild)vexLine(i===3?4:5);
 mode='battle';anim=active=null;savedKit=kit;pulse=(flags.end15==='both'?1:0)+(flags.ending12==="door"?1:0)+(flags.veil11?2:flags.chime10?1:0);if(fare49(4)===2)pulse=Math.min(4,pulse+1);used9.clear();let lineup9=squad();team=lineup9.slice(0,4);reserves=lineup9.slice(4);team.forEach((p,j)=>Object.assign(p,{hp:maxLife(p.i),mp:3,poison:0,g:(flags.fast11?93:75)+(fare49(3)===2?6:0)-12*j,s:speed14(p.i),x:team.length>4?265+(j%3)*75+Math.floor(j/3)*22:team.length===4?266+j*56:288+j*69,y:team.length>4?148+(j%3)*9+Math.floor(j/3)*84:team.length===4?151+j*32:180+30*j}))
@@ -1754,7 +1957,7 @@ function check14(d){
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
  if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
- if(!check45(f))fail()
+ if(!valid56(f)||!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()
  if(!valid52(f)||!valid51(f)||!valid49(f)||!valid48(f)||!valid50(f))fail()
@@ -1832,7 +2035,7 @@ function restore14(data){
  if(d.deck){
   embark291();Object.assign(helm291,d.deck);map29(nearest291(d.deck.x,d.deck.y))
  }else{last14=stamp14();walk()}
- steps14=(flags.miles51||0)/100;last14=stamp14();flash14('RESUMED')
+ steps14=(flags.miles51||0)/100;last14=stamp14();flash14('RESUMED');resumeCross56()
 }
 function flash14(msg){toast14=msg;until14=t+2.4}
 function preview30(){return sim29||tour21||lab24||practiceH||preview22||drill20||demoD>=0||demoC>=0||runE>=0}
@@ -1889,7 +2092,7 @@ function vault14(home=false,b=bank14(flags),note=''){
 }
 function confirm14(d,label){
  pending14=d
- ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],place33(d.zone,d.annex||0)+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+(d.deck?'Peregrine':place33(d.zone,d.annex||0))+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
  ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
 }
 function import14(){
@@ -2734,6 +2937,7 @@ function cityTitle(){
  ui('CHAPTER III  /  THE CITY WITHOUT BODIES','Quick start • level 5, six crew, separate save. Choose your Chapter II ledger outcome.', ['Broadcast',()=>seed11(true)],['Go dark',()=>seed11(false)],['Resume city',has?()=>loadGame(3):null],['Back',title])}
 function seed11(pub){start();xp=410;credits=1100;kit=6;boost=pub?3:0;equip=party.map(()=>[1,1]);Object.assign(flags,{preview11:true,finish10:true,chapter2:true,boarded:true,rescued:true,cleared9:true,chime10:true,verdict:pub?'names':'silence',orra:true,senn:true,atlas:true,kesh:true});arrival11()}
 function arrival11(){
+ if(crossingNeeded56(2,arrival11))return
  silence();mode='glass'
  ui('GLASS MERIDIAN  /  POPULATION 0','Nine districts. Eight million doorbells. Somebody has pressed every one of them.', ['Land',()=>{
  cityDock(7);if(flags.landed11)return
@@ -2938,6 +3142,7 @@ function quick12(){
  ui('IV  /  THE BLACK ORCHARD','Separate save • level 8, six crew. Pick the outcome of the Glass Meridian hearing.',...['Shells','Network','Individual choice'].map((n,i)=>[n,()=>{start();xp=730;boost=7;credits=1250;kit=8;equip=party.map(()=>[2,2]);Object.assign(flags,{preview12:true,chapter2:true,rescued:true,boarded:true,finish10:true,landed11:true,done11:['shell','net','choice'][i],verdict:'names',kesh:true,atlas:true,senn:true,orra:true,chime10:true,teaDone:true,prayer9Done:true,bloom9Done:true,star9Done:true,brace9Done:true,order:[0,4,1,3]});cityDock(0);arrive12()}]),['Resume orchard',has?()=>loadGame(4):null],['Title',title])}
 function jump12(g){distance=40+Math.random()*24;dock(22+g,36,g?44:40)}
 function arrive12(){
+ if(crossingNeeded56(3,arrive12))return
  silence();mode='orch'
  ui('THE BLACK ORCHARD  /  APPROACH','The planet disappears every eleven seconds. On the third pass, Bit realises it is blinking.', ['Land',()=>{
  jump12(0);if(flags.arr12)return;flags.arr12=true;checkpoint14(true)
@@ -3109,6 +3314,7 @@ function quick13(){
  start();xp=1030;kit=10;credits=1700;boost=i===0?17:9;equip=party.map(()=>[2,2])
  Object.assign(flags,{preview13:true,chapter2:true,rescued:true,boarded:true,finish10:true,landed11:true,done11:'choice',verdict:'names',kesh:true,atlas:true,senn:true,orra:true,chime10:true,teaDone:true,prayer9Done:true,bloom9Done:true,star9Done:true,brace9Done:true,order:[2,0,1,4],arr12:true,reveal12:true,ending12:['cut','keep','door'][i],bell12:true,bone12:true,organ12:true,silenced12:true});jump12(0);approach13()}]),['Resume Cathedral',has?()=>loadGame(5):null],['Title',title])}
 function approach13(){
+ if(crossingNeeded56(4,approach13))return
  silence();mode='cathedral'
  ui('CHAPTER V  /  THE MACHINE CATHEDRAL','Every star in the west goes out. The shutters open again. A face the size of a moon is looking through the window.', ['Dock',()=>{
  go13(0);if(flags.enter13)return
@@ -3348,11 +3554,12 @@ function quick15(){
  }]),['Resume VI',newest14(5)?()=>loadGame(6):null],['Title',title])
 }
 function approach15(){
+ if(crossingNeeded56(5,approach15))return
  mode='memory';silence();ui('VI  /  THE WAR OF MEMORIES','The first call has been waiting thirty years. The second is coming from inside the cab. Both callers ask to speak to Senna alone.',
  ['Answer',()=>{
  if(flags.enter15)return jump15(0)
  let absent=!flags.senn;flags.senn=flags.enter15=true
- flags.order=[3,...squad().filter(u=>u.i!==3).map(u=>u.i)]
+ if(!flags.order)flags.order=[3,...squad().filter(u=>u.i!==3).map(u=>u.i)]
  jump15(0)
  talk([...(absent?['BIT|I traced the first call to the ticket window in Sable. He asked us to pick him up.','SENNA|You have my ticket. I think I have yours.']:[]),
  S15(0),'LEFT EAR|This is Senna at Pier Nine. Please send a relief operator.','RIGHT EAR|This is Senna at Pier Nine. Please don’t send him back.',S15(1),
@@ -3360,7 +3567,7 @@ function approach15(){
  flags.end13==='chair'?'ORRA|I know that sound. It’s a person counting the seconds until someone else takes the chair.':flags.end13==='break'?'ORRA|We cut power to the Cathedral. Why can I still hear a clock?':'ORRA|The gods have gone. Someone has been doing their work by hand.',
  'SENNA|Will you come in with me? You can leave whenever you like.','VEX|Yes. Give me your hand.',
  'VEX|Senna? Whose other hand am I holding?',S15(2),
- 'PIER NINE|Senna leads. Shift between Rain and Copper with R. Investigate the three stations in any order. Map lets you walk to a landmark.'],walk)
+ 'PIER NINE|Shift between Rain and Copper with R. Investigate the three stations in any order. Map lets you walk to a landmark.'],walk)
  }],['Nave',()=>go13(0)])
 }
 function say15(...v){talk(v,walk)}
@@ -3902,9 +4109,10 @@ function talk(lines,next,screen=false){
   let side=previous?.name===n?previous.side:previous?.partner===n?1-previous.side:previous?1-previous.side:0
   const s=shot17=previous={name:n,msg,side,partner,screen,reverse:previous?.partner===n&&previous.name===partner,cut:previous&&previous.name!==n&&previous.partner!==n,chess:lines===dispute32,index:idx,total:lines17.length,born:t,advance,read:Math.max(1.6,msg.length/16+.6)}
   document.body.style.setProperty("--actor",tones17[id17(n)]||aqua);startLine23(s);perform17()
+  if(crossing56)s.entry.location=titles56[crossing56.n-1]
   ui(n,msg,['Continue ›',advance],['Replay',()=>{if(s===shot17){s.born=t;s.reverse=s.cut=false;perform17()}}],['Auto '+(auto17?'ON':'OFF'),()=>{
    auto17=!auto17;s.last=t;$('nav').children[2].textContent='3 Auto '+(auto17?'ON':'OFF')
-  }],...(screen?[["Exit reel",exitReel32]]:[]))
+  }],...(screen?[["Exit reel",exitReel32]]:crossing56&&(crossing56.n!==1||crossing56.replay||flags.cup56)?[["Skip crossing",finishCross56]]:[]))
   $('b').style.color=tones17[id17(n)]||aqua
  }
  advance()
@@ -3969,7 +4177,7 @@ function scene(){
   if(speaker==='INSPECTOR'&&aboard22){board22();rect(108,98,264,53,dark);txt('PARKING VIOLATION',240,119,17,pink);txt('B6   /   CAB 07   /   IMPOUNDED',240,139,11,gold)}
   else tableau17()
  }else{
-  let pan=pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
+  let pan=crossing56?lounge:pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
   let w=cv.width+18,h=Math.round(w*9/16)
   if(aboard22&&room22>=0)image22(room22,-margin16-9,Math.round((270-h)*.45),w,h);else c.drawImage(aboard22?lounge:pan,-margin16-9+Math.round(Math.sin(time*.32)*6),Math.round((270-h)*.45),w,h)
   rect(-margin16,0,cv.width,270,'#040721a6')
@@ -3997,9 +4205,10 @@ function scene(){
   if(!aboard22&&pier15()&&!reduce)rain15()
  }
  rect(-margin16,0,cv.width,16,'#070b20eb')
- txt((aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
+ txt((crossing56?roman56[crossing56.n-1]+' → '+roman56[crossing56.n]+'  /  '+titles56[crossing56.n-1]:aboard22?'PEREGRINE  /  '+(room22===-2?'STARBOARD LOUNGE':arcs22[room22][0]):names[zone]||'CAB SEVEN').toUpperCase(),10-margin16,11,9,'#bfcbea','left')
  txt((s.reader39&&s.status==='VOICE'?'SHIP READER':s.status||'TEXT')+'   '+(auto17?'AUTO   ':'')+String(s.index).padStart(2,'0')+' / '+String(s.total).padStart(2,'0'),470+margin16,11,9,col,'right')
  stage32(s,col)
+ if(crossing56)paintCross56(s)
  if(auto17&&!document.hidden&&!playing&&t-s.start>s.read*opts23.pace&&t-s.last>(s.chess&&s.index===10?1.12:s.hadAudio?.34:.53)&&s.index<s.total)s.advance()
 }
 
@@ -8453,7 +8662,7 @@ const files25=[
  end:'Atlas lifts his foot. The engineer crawls out. On the public record, the company claims the rescue as a successful weapons test.'}
 ]
 // Rotate the physical controls independently of the solution.
-const chapter25=()=>zone>=35?5:zone>=28?4:zone>=22?3:zone>=13?2:zone===12||zone===11&&flags.chapter2?1:0
+const chapter25=()=>region56(zone,flags)
 const lead25=()=>members().find(p=>p.i===flags.lead25)?.i??(pier15()&&flags.senn?3:0)
 const study25=()=>flags['study25_'+chapter25()]||0
 const closed25=i=>flags['case25_'+i]
@@ -12516,6 +12725,7 @@ function exit29(){
  if(sim29){reset();title()}else{mode='walk';walk()}
 }
 function enter29(){
+ if(crossingNeeded56(6,enter29))return
  if(!flags.end15)return
  answered29=false
  aboard22=false;keys={};path=[];focusTarget=null;cell29=0
@@ -12717,7 +12927,7 @@ function finish29(win){
 function end29(choice){
  if(flags.home29)choice=flags.home29
  if(!flags.home29){flags.home29=choice;credits+=1000;xp+=300;store29()}
- story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.'],...(fare49(6)?[[1,'MOTHER',fareEnd49()]]:[]),...(flags.room51?[[1,'MOTHER',roomEnds51[flags.room51-1][1]]]:[])],
+ story29([[0,choice===1?'OUTGOING  /  ALL VESSELS':'PASSIVE ARRAY   /   NIGHT WATCH',choice===1?'One by one, distant lights turn towards the little freighter.':'At dawn a single voice asks permission to come in.'],[3,'MOTHER',flags.nyr?'Specimen fourteen, your wheels need oil.':'Tea is ready. I counted twice.'],...coda56(),...(fare49(6)?[[1,'MOTHER',fareEnd49()]]:[]),...(flags.room51?[[1,'MOTHER',roomEnds51[flags.room51-1][1]]]:[])],
  ()=>room29('end',0,'VII COMPLETE   /   THE LONG WAY HOME',sim29?'Rehearsal complete. Continue a campaign after Pier Nine to keep CALL HOME.':'CALL HOME is yours in future battles. First clear grants 1,000 credits and 300 XP.',[sim29?'Title':'Return',exit29],['Deck',()=>map29(0)]))
 }
 
@@ -12926,7 +13136,9 @@ const replies49=[
 ]
 const fare49=(i,f=flags)=>+(f.fare49||'')[i]||0
 function chapter49(f=flags){
- return f.signal29?7:f.enter15?6:f.enter13?5:f.arr12?4:f.landed11?3:f.boarded||f.chapter2?2:1
+ // Keep already unlocked early Ark content on legacy saves.
+ const legacy=f.boarded&&(f.chapter50===2||f.fare49?.length>=2||f.case51_1||f.incident50_1)
+ return Math.max(legacy?2:1,journey56(f).i+1)
 }
 function valid49(f){
  return !('fare49' in f)||typeof f.fare49==='string'&&/^[12]{1,7}$/.test(f.fare49)&&f.fare49.length<=chapter49(f)
@@ -13570,7 +13782,7 @@ function paint31(page){
   campaign54(rail,card)
   card('The long fare',waiting49()?'World → '+stops49[next49()][4]+' is calling.':'Calls resume as the story advances.',next49()+' / 7')
   const ch=chapter25(),f=file25()
-  tip('Signal '+roman25[ch],place33()+'   /   '+round().join(' · '))
+  tip('Region '+roman25[ch],place33()+'   /   '+round().join(' · '))
   button31(rail,'Unfinished Business',()=>desk51(first51()))
   button31(rail,'Local map',()=>go31(showMap))
   button31(rail,'Field files',()=>go31(open25))
@@ -13578,9 +13790,9 @@ function paint31(page){
   button31(rail,'Legendary hunts',()=>go31(huntsH))
   if(metro())button31(rail,'City jobs',()=>go31(journal11))
   if(metro())button31(rail,'Night Census',()=>go31(census44))
-  if(flags.end15)button31(rail,'Chapter VII',()=>go31(enter29))
+
   title('Mission log')
-  card('Main signal',guide31(),'CAMPAIGN')
+  card('Local signal',guide31(),'FIELD')
   if(metro()||flags.notes44)cards44(card)
   if(flags.mother29)log48(card)
   if(pier15()||flags.sync47)notes47(card)

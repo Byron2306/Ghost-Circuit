@@ -72,6 +72,7 @@ function quick12(){
  ui('IV  /  THE BLACK ORCHARD','Separate save • level 8, six crew. Pick the outcome of the Glass Meridian hearing.',...['Shells','Network','Individual choice'].map((n,i)=>[n,()=>{start();xp=730;boost=7;credits=1250;kit=8;equip=party.map(()=>[2,2]);Object.assign(flags,{preview12:true,chapter2:true,rescued:true,boarded:true,finish10:true,landed11:true,done11:['shell','net','choice'][i],verdict:'names',kesh:true,atlas:true,senn:true,orra:true,chime10:true,teaDone:true,prayer9Done:true,bloom9Done:true,star9Done:true,brace9Done:true,order:[0,4,1,3]});cityDock(0);arrive12()}]),['Resume orchard',has?()=>loadGame(4):null],['Title',title])}
 function jump12(g){distance=40+Math.random()*24;dock(22+g,36,g?44:40)}
 function arrive12(){
+ if(crossingNeeded56(3,arrive12))return
  silence();mode='orch'
  ui('THE BLACK ORCHARD  /  APPROACH','The planet disappears every eleven seconds. On the third pass, Bit realises it is blinking.', ['Land',()=>{
  jump12(0);if(flags.arr12)return;flags.arr12=true;checkpoint14(true)
