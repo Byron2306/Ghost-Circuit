@@ -279,7 +279,7 @@ function limitT(a){
   let y=270-(j*57+r*420)%270,x=j*83%480
   ring(x,y,1+j%5,'#86faff99',1)
  }
- bowlT(75,226,116,2)
+ if(reduce)bowlT(75,226,116,2);else limitPose62(7,r,75,226,116)
  rect(0,0,480,34,'#040f23ed');txt(a.name,240,22,16,aqua)
  rect(0,231,480,39,'#040f23ed')
  txt(a.link?'BIT   /   Can we keep him?':r<.65?'Before your gods learned to speak…':'I taught life to breathe.',240,254,13,gold)

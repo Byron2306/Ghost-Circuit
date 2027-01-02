@@ -9,6 +9,7 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(!foe&&crewMotion62(p,x,y,w))return
  if(!foe&&pose<0)stance59(p,x,y,w)
  let action=foe?acting59(p,x,y,w):0
  if(foe&&side61[mission]!==undefined&&foes.includes(p))return sidePose61(p,x,y,w,action)

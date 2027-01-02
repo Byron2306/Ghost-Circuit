@@ -1,4 +1,10 @@
-# Ghost Circuit • R37D Impact
+# Ghost Circuit • R37E Ensemble
+
+All eight crew members have four-frame strikes, casts and damage reactions. Close attacks advance while support abilities stay back. Individual colours and shapes follow each performer into the solo, duet and trio cutaways. Replays still use the original combat clock, including fast playback, and reduced motion bypasses the new animation layers.
+
+Run qa/ensemble62.py with CHROME and GAME_URL set. It checks the 96 WebP cells and exercises eight signatures and fifteen links in normal and reduced motion at desktop and portrait widths. The remaining combat checks are in qa/impact61.py, qa/hostiles60.py and qa/marathon57.py.
+
+## R37D Impact
 
 Enemy attacks now cut from anticipation to a dedicated contact pose. Every damaged target in a group recoils. The 76 R37C bestiary slots have strike and recoil sheets, the 14 hunts and two opening foes have recoil art, and eight mission enemies have new idle, strike and hit poses. Existing bespoke boss and R37B strips take priority.
 

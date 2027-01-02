@@ -1,6 +1,6 @@
 function motion(){
 let a=anim,r=a?clamp((t-a.time)/a.len,0,1):0,h=clamp((r-.44)/.56,0,1),hit=h>0&&h<.22
-let surge=clamp((r-.15)/.26,0,1)**2-clamp((r-.63)/.34,0,1)
+let surge=reduce?0:clamp((r-.15)/.26,0,1)**2-clamp((r-.63)/.34,0,1)
 let magic=a&&['STORM','BREACH','PATCH'].includes(a.name)
 if(magic)rect(-margin16,0,cv.width,270,'rgba(5,3,37,'+.54*Math.sin(Math.PI*r)+')')
 c.save()
@@ -16,13 +16,13 @@ if(acting&&!reduce&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=M
 contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0
-x-=acting?surge*(p.i===4||p.i===6?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
+x-=acting?surge*(close62(a)?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
 }else if(p.i===3){x-=acting?surge*22:0;contact16(p,x,p.y);body16(p,x,y,acting?88:76,acting?(r<.32?1:r<.73?(a.name==='VEIL'?3:2):0):-1)
 }else if(acting&&a.name!=='MEDKIT'){
 let k=r<.18?0:r<.38?1:r<.62?2:3
 let size=[102,78,103][p.i]
-if(!a.fare)x-=surge*[Math.max(47,p.x-enemy.x-65),24,27][p.i];y-=Math.sin(surge*Math.PI)*12
-if(!a.fare&&!p.i&&r>.2&&r<.56){c.globalAlpha=.24;for(let j=1;j<=3;j++)icon(1,x+j*24,y+9,size,poses);c.globalAlpha=1}
+if(!a.fare)x-=surge*[close62(a)?Math.max(47,p.x-enemy.x-65):22,24,27][p.i];y-=Math.sin(surge*Math.PI)*12
+if(!reduce&&close62(a)&&!a.fare&&!p.i&&r>.2&&r<.56){c.globalAlpha=.24;for(let j=1;j<=3;j++)cel62(0,0,1,x+j*24,y+9,size);c.globalAlpha=1}
 contact16(p,x,p.y);body16(p,x,y,size,k)
 }else{contact16(p,x,p.y);body16(p,x,y,[76,64,85][p.i])}
 c.filter='none';c.globalAlpha=1

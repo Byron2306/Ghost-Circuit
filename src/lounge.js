@@ -109,7 +109,7 @@ rect(119,64,78,14,dark);txt(u.mark?'JAMMED':u.count%2?'ERASE NEXT':'REDACTOR',15
 if(mission==='audit'&&shield9(foes[1],100)<100){ring(158,137,44,gold);txt('LIEN',158,85,10,gold)}
  if(!a?.partner)return
  let q=a.partner,f=(t-a.time)/a.len,col=swatches[q.i],x=q.x,y=q.y
- if(reserves.includes(q)){x=229;y=235;if(q.i>=4)draw8(q.i,x,y,66,2);else if(q.i===3)psi(2,x,y,65);else sprite(q.i,x,y,56)}
+ if(reserves.includes(q)){x=229;y=235;if(!reduce)limitPose62(q.i,f,x,y,71);else if(q.i>=4)draw8(q.i,x,y,66,2);else if(q.i===3)psi(2,x,y,65);else sprite(q.i,x,y,56)}
  for(let h of [q,a.p]){let u=h===q?x:h.x,v=h===q?y:h.y
  ring(u,v,29,col,2,.3)
  if(!reduce)for(let [target] of a.hits||[[a.q]])for(let k=0;k<24;k++){

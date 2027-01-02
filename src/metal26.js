@@ -91,14 +91,14 @@ function metalFX26(a){
  beam(b,0,b+12,12,12,j%2?amber26:dark);beam(b,258,b+12,270,12,j%2?amber26:dark)
  }
  let launch=easeC((f-(h?.48:.29))/(h?.13:.27))
- if(l)body16({i:other,x:0},376,211,h?151:113,launch>.1?2:1)
+ if(l)body16(a.units.find(u=>u.i===other),376,211,h?151:113,launch>.1?2:1)
  let X=320+(x+55-320)*launch,Y=187+(q.y-187)*launch-52*Math.sin(Math.PI*launch)
  if(h&&f<.3)Y=121
  for(let j=0;j<10;j++){
  let v=(j*53+f*500)%180
  beam(X+v,Y-49+j*4,X+v+32,Y-49+j*4,2,j%2?col:amber26)
  }
- rig26(X,Y,114,launch>.25?2:1)
+ if(reduce)rig26(X,Y,114,2);else limitPose62(6,r,X,Y,114)
  if(f>.54){
  for(let [u,d] of a.hits){
  let m=u.x,b=u.y-35

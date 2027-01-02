@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37D • Impact</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37E • Ensemble</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37D  •  IMPACT',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37E  •  ENSEMBLE',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -2236,6 +2236,150 @@ function burst61(a){
  }
  c.restore()
 }
+// Crew plates: two casts of four rows per action, four exposures per row.
+const crew62=[
+ stage30(new Image(),'assets/crew62-0.webp'),
+ stage30(new Image(),'assets/crew62-1.webp'),
+ stage30(new Image(),'assets/crew62-2.webp'),
+ stage30(new Image(),'assets/crew62-3.webp'),
+ stage30(new Image(),'assets/crew62-4.webp'),
+ stage30(new Image(),'assets/crew62-5.webp')
+]
+function cel62(i,action,k,x,y,w){
+ const sheet=crew62[action*2+(i>>2)]
+ w=Math.round(w)
+ c.drawImage(sheet,k*160,(i%4)*160,160,160,Math.round(x-w/2),Math.round(y)-w,w,w)
+}
+function close62(a){return ['STRIKE','REND','PISTON RAM','PILE DRIVER'].includes(a.name)}
+function crewMotion62(p,x,y,w){
+ if(reduce||mode!=='battle'||!anim||!team.includes(p))return false
+ const a=anim,r=unitC((t-a.time)/a.len),i=p.i
+ if(a.endE||a.name==='INTERRUPTED')return false
+ if(wound61(a,p)&&r>=.44&&r<.89){
+  const u=(r-.44)/.45
+  cel62(i,2,u<.13?0:u<.34?1:u<.67?2:3,x,y-(i===1?8:0),w)
+  return true
+ }
+ if(!p.hp||!(a.fare?i<2:a.units?a.units.includes(p):a.p===p||a.partner===p))return false
+ if(a.sig||a.fare||a.partner){
+  limitPose62(i,r,x,y,w)
+  return true
+ }
+ const cast=!close62(a)
+ const k=r<.18?0:r<.37?1:r<.65?2:3
+ const col=swatches[i],v=Math.sin(Math.PI*r),lift=i===1?8:0
+ y-=lift
+ c.save()
+ if(cast){
+  let d=w*(.24+v*.24)
+  glowC(x,y-w*.48,d,col,.52*v)
+  haloC(x,y-3,d,12,col,r*4,.22)
+  for(let j=0;j<7;j++){
+   let a=j*turnC/7+r*4,b=(r*1.7+j/7)%1
+   rect(x+Math.cos(a)*d*(1-b*.6),y-b*w,2,3,j%2?col:'white')
+  }
+ }else if(k===2){
+  for(let j=2;j>0;j--){
+   c.globalAlpha=.16/j
+   cel62(i,0,k,x+j*12,y,w)
+  }
+ }
+ c.restore()
+ cel62(i,+cast,k,x,y,w)
+ return true
+}
+function limitPose62(i,r,x,y,w){
+ const charge=r<.47,k=charge?(r<.24?0:r<.34?1:r<.41?2:3):(r<.5?0:r<.54?1:r<.74?2:3)
+ cel62(i,charge?1:0,k,x,y,w)
+}
+// Signature motifs are local to a clipped lane. The same grammar follows each
+// participant into a duet or trio. No random draws or wall-clock callbacks.
+function motif62(i,x,y,u){
+ const A=swatches[i],B=auxC[i]
+ c.save();c.translate(x,y)
+ for(let n=0;n<12;n++){
+  let k=(n/12+u)%1,d=k*130,v=n*turnC/12+u*3,s=Math.sin(v),h=Math.cos(v)
+  if(i===0){
+   // Vex — broken scanlines.
+   rect(98-d*1.6,n*8-45,6+n%4*8,2,n%3?A:B)
+   if(n%3===0)rect(88-d*1.6,n*8-45,4,2,'white')
+  }else if(i===1){
+   let X=h*80,Y=s*35
+   rect(X-5,Y-1,11,3,A);rect(X-1,Y-5,3,11,A)
+  }else if(i===2){
+   beam(h*37,s*37,h*(n%2?48:78),s*(n%2?48:78),2,B)
+   if(n%3===0)ring(h*46,s*46,5,A,1)
+  }else if(i===3){
+   let X=h*75,Y=s*38
+   polygonC([[X,Y-10],[X+5,Y],[X,Y+10],[X-5,Y]],n%2?A:B)
+  }else if(i===4){
+   polygonC([[h*80,s*54],[h*46,s*30],[Math.cos(v+.19)*72,Math.sin(v+.19)*47]],n%2?A:B)
+  }else if(i===5){
+   beam(d-60,-55,d-90,-12,3,A);beam(d-60,56,d-30,12,2,B)
+  }else if(i===6){
+   for(let z of [-1,1])beam(d-65,z*49,d-53,z*34,7,n%2?A:'#211525')
+  }else{
+   let X=n*13-71,Y=22*Math.sin(v*2)
+   beam(X,Y,X,-Y,1,'#97d8ff');ring(X,Y,3,A,2);ring(X,-Y,3,B,2)
+  }
+ }
+ c.restore()
+}
+function crescendo62(a){
+ if(reduce)return
+ const r=unitC((t-a.time)/a.len),ids=a.link?.ids||[a.p.i],N=ids.length
+ // Leave the illustrated Atlas launch and the original opening portraits intact.
+ seal62(a,r)
+ let start=a.link?.k===13?.475:(a.link?a.link.k>=8:a.p.i>=6)?.21:.30
+ let end=a.link?.k===13?.59:.55
+ if(r<=start||r>=end)return
+ const u=(r-start)/(end-start),W=cv.width,L=-margin16
+ const H=184/N,open=unitC(u*7)*unitC((1-u)*7)
+ c.save();c.globalAlpha=open;rect(L,35,W,190,"#06071c");c.restore()
+ for(let j=0;j<N;j++){
+  const i=ids[j],A=swatches[i],B=auxC[i],Y=134+(j-(N-1)/2)*H
+  const v=unitC(u*1.25-j*.09),shift=(1-easeC(v*2))*W-easeC((v-.84)*6)*W
+  const X=240+shift+(j%2?-1:1)*(N===1?0:57)-v*26
+  c.save()
+  c.beginPath();c.rect(L,Y-open*H*.5,W,H*open);c.clip()
+  rect(L,Y-H/2,W,H,'#06071cf5')
+  glowC(X,Y,H*1.23,A,.62)
+  for(let h=0;h<24;h++){
+   let x=L+W*((h*.618+2-v*1.55)%1),y=Y+H*((h*17%24)/24-.5)
+   beam(x,y,x+30+h*3,y-5,h%4?1:2,(h%3?A:B)+'80')
+  }
+  motif62(i,X-82,Y,v);motif62(i,X+82,Y,v)
+  let w=N===1?172:N===2?88:58
+  cel62(i,v<.48?1:0,v<.22?1:v<.48?2:v<.6?1:2,X,Y+w*.5,w)
+  rect(L,Y-open*H*.5,W,2,A);rect(L,Y+open*H*.5-2,W,2,B)
+  c.restore()
+ }
+}
+// Coloured fragments converge at the committed contact, then fan back out.
+// The inner gap protects the target and heal/damage numbers.
+function seal62(a,r){
+ if(reduce||r<.55||r>.88)return
+ const ids=a.link?.ids||[a.p.i],u=(r-.55)/.33
+ c.save()
+ c.beginPath();c.rect(-margin16,35,cv.width,186);c.clip()
+ c.globalAlpha=Math.sin(Math.PI*Math.sqrt(u))*.88
+ for(let [q,d] of a.hits){
+  if(!d)continue
+  let x=q.x,y=q.y-34
+  for(let n=0;n<18;n++){
+   const id=ids[n%ids.length],col=d<0?'#83ffbe':swatches[id]
+   const b=n*turnC/18+u*(id%2?-1:1),dx=Math.cos(b),dy=Math.sin(b)
+   const radius=28+(n%3*7+36)*easeC(u)
+   let X=x+dx*radius,Y=y+dy*radius*.64
+   if(d<0){rect(X-3,Y,7,1,col);rect(X,Y-3,1,7,col)}
+   else if(id===7)ring(X,Y,1+n%4,col,1)
+   else if(id===0)rect(X,Y,4+n%8,2,col)
+   else if(id===3||id===2)flashC(X,Y,n%2?6:4,col)
+   else beam(X,Y,X+dx*11,Y+dy*7,id===6?4:2,col)
+  }
+ }
+ c.restore()
+}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=reduce?0:Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run&&!reduce?Math.abs(Math.sin(t*13))*5:0
@@ -2537,7 +2681,7 @@ function beam(x,y,u,v,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeS
 function ring(x,y,r,col,w=2,aspect=1){c.beginPath();c.ellipse(x,y,r,r*aspect,0,0,Math.PI*2);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
 function motion(){
 let a=anim,r=a?clamp((t-a.time)/a.len,0,1):0,h=clamp((r-.44)/.56,0,1),hit=h>0&&h<.22
-let surge=clamp((r-.15)/.26,0,1)**2-clamp((r-.63)/.34,0,1)
+let surge=reduce?0:clamp((r-.15)/.26,0,1)**2-clamp((r-.63)/.34,0,1)
 let magic=a&&['STORM','BREACH','PATCH'].includes(a.name)
 if(magic)rect(-margin16,0,cv.width,270,'rgba(5,3,37,'+.54*Math.sin(Math.PI*r)+')')
 c.save()
@@ -2553,13 +2697,13 @@ if(acting&&!reduce&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=M
 contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0
-x-=acting?surge*(p.i===4||p.i===6?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
+x-=acting?surge*(close62(a)?p.x-enemy.x-54:15):0;contact16(p,x,p.y);body16(p,x,y,acting?94:76,acting?k:-1)
 }else if(p.i===3){x-=acting?surge*22:0;contact16(p,x,p.y);body16(p,x,y,acting?88:76,acting?(r<.32?1:r<.73?(a.name==='VEIL'?3:2):0):-1)
 }else if(acting&&a.name!=='MEDKIT'){
 let k=r<.18?0:r<.38?1:r<.62?2:3
 let size=[102,78,103][p.i]
-if(!a.fare)x-=surge*[Math.max(47,p.x-enemy.x-65),24,27][p.i];y-=Math.sin(surge*Math.PI)*12
-if(!a.fare&&!p.i&&r>.2&&r<.56){c.globalAlpha=.24;for(let j=1;j<=3;j++)icon(1,x+j*24,y+9,size,poses);c.globalAlpha=1}
+if(!a.fare)x-=surge*[close62(a)?Math.max(47,p.x-enemy.x-65):22,24,27][p.i];y-=Math.sin(surge*Math.PI)*12
+if(!reduce&&close62(a)&&!a.fare&&!p.i&&r>.2&&r<.56){c.globalAlpha=.24;for(let j=1;j<=3;j++)cel62(0,0,1,x+j*24,y+9,size);c.globalAlpha=1}
 contact16(p,x,p.y);body16(p,x,y,size,k)
 }else{contact16(p,x,p.y);body16(p,x,y,[76,64,85][p.i])}
 c.filter='none';c.globalAlpha=1
@@ -3439,7 +3583,7 @@ rect(119,64,78,14,dark);txt(u.mark?'JAMMED':u.count%2?'ERASE NEXT':'REDACTOR',15
 if(mission==='audit'&&shield9(foes[1],100)<100){ring(158,137,44,gold);txt('LIEN',158,85,10,gold)}
  if(!a?.partner)return
  let q=a.partner,f=(t-a.time)/a.len,col=swatches[q.i],x=q.x,y=q.y
- if(reserves.includes(q)){x=229;y=235;if(q.i>=4)draw8(q.i,x,y,66,2);else if(q.i===3)psi(2,x,y,65);else sprite(q.i,x,y,56)}
+ if(reserves.includes(q)){x=229;y=235;if(!reduce)limitPose62(q.i,f,x,y,71);else if(q.i>=4)draw8(q.i,x,y,66,2);else if(q.i===3)psi(2,x,y,65);else sprite(q.i,x,y,56)}
  for(let h of [q,a.p]){let u=h===q?x:h.x,v=h===q?y:h.y
  ring(u,v,29,col,2,.3)
  if(!reduce)for(let [target] of a.hits||[[a.q]])for(let k=0;k<24;k++){
@@ -4599,6 +4743,7 @@ function clearFrames30(limit=0){
  }
 }
 function body16(p,x,y,w,pose=-1,foe=false){
+ if(!foe&&crewMotion62(p,x,y,w))return
  if(!foe&&pose<0)stance59(p,x,y,w)
  let action=foe?acting59(p,x,y,w):0
  if(foe&&side61[mission]!==undefined&&foes.includes(p))return sidePose61(p,x,y,w,action)
@@ -12442,14 +12587,14 @@ function metalFX26(a){
  beam(b,0,b+12,12,12,j%2?amber26:dark);beam(b,258,b+12,270,12,j%2?amber26:dark)
  }
  let launch=easeC((f-(h?.48:.29))/(h?.13:.27))
- if(l)body16({i:other,x:0},376,211,h?151:113,launch>.1?2:1)
+ if(l)body16(a.units.find(u=>u.i===other),376,211,h?151:113,launch>.1?2:1)
  let X=320+(x+55-320)*launch,Y=187+(q.y-187)*launch-52*Math.sin(Math.PI*launch)
  if(h&&f<.3)Y=121
  for(let j=0;j<10;j++){
  let v=(j*53+f*500)%180
  beam(X+v,Y-49+j*4,X+v+32,Y-49+j*4,2,j%2?col:amber26)
  }
- rig26(X,Y,114,launch>.25?2:1)
+ if(reduce)rig26(X,Y,114,2);else limitPose62(6,r,X,Y,114)
  if(f>.54){
  for(let [u,d] of a.hits){
  let m=u.x,b=u.y-35
@@ -13189,7 +13334,7 @@ function limitT(a){
   let y=270-(j*57+r*420)%270,x=j*83%480
   ring(x,y,1+j%5,'#86faff99',1)
  }
- bowlT(75,226,116,2)
+ if(reduce)bowlT(75,226,116,2);else limitPose62(7,r,75,226,116)
  rect(0,0,480,34,'#040f23ed');txt(a.name,240,22,16,aqua)
  rect(0,231,480,39,'#040f23ed')
  txt(a.link?'BIT   /   Can we keep him?':r<.65?'Before your gods learned to speak…':'I taught life to breathe.',240,254,13,gold)
@@ -17473,7 +17618,7 @@ if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 if(aboard291())move291(dt)
 if(mode==='battle')tick(dt)
 if(mode!=='title')c.drawImage(bg,-Math.round(12),-14,536,302)
-if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig)drawSigC(anim)
+if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig){drawSigC(anim);crescendo62(anim)}
 else{fight();impact16();effectsT(anim);if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
 else if(mode==='crown27')draw27();else if(mode==='bay26')draw26();else if(mode==='med25')drawG25();else if(mode==='rite25')drawF25();else if(mode==='hive25')drawK25();else if(mode==='siege25')drawA25();else if(mode==='psy25')drawP25();else if(mode==='wire25')drawW25();else if(mode==='field25')drawField25();else if(mode==='introD')drawIntroD();else if(mode==='lairH')drawLairH();else if(['hunts','briefH','lostH','wonH'].includes(mode))paintBoardH();else if(mode==='deck22')drawDeck22();else if(mode==='chess22')board22();else if(mode==='bossResult'){arena16();summaryE()}
 else if(mode==='dead'&&demoD>=0){arena16();bannerD(linksD[demoD],.17);txt('TEAMWORK   /   '+(demoD+1)+' OF 15',240,24,12,aqua)}
