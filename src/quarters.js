@@ -74,12 +74,23 @@ function open22(){
 }
 $('#open22').onclick=open22
 function leave22(){silence();aboard22=false;if(preview22){reset();title()}else walk()}
+// Choose one invitation from actual crew state. Opening it grants nothing.
+function invitation72(){
+ const pending=known67().filter(k=>!flags['bond22_'+k])
+ const ready=pending.find(ready22)
+ if(ready!==undefined)return {name:pair22[ready][0],hint:linksD[ready].crew+' • A shared scene is ready.',open:()=>pairMenu22(ready)}
+ const ids=members().map(p=>p.i).filter(i=>!done22(i))
+ const next=ids.find(i=>flags['arc22_'+i])??ids.find(i=>pending.some(k=>linksD[k].ids.includes(i)&&linksD[k].ids.some(done22)))??ids[0]
+ if(next===undefined)return null
+ const arc=arcs22[next],step=flags['arc22_'+next]||0
+ return {name:arc[1],hint:party[next].n+' • '+['Inspect the '+arc[2].toLowerCase()+'.','A puzzle is waiting.','A decision is waiting.'][step],open:()=>cabin22(next)}
+}
 function deck22(){
  picking67=true;mode='deck22';room22=-1
- const crew=members()
- ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),crew.filter(u=>done22(u.i)).length+' / '+crew.length+' stories • Finish two cabin stories to see their shared scene. Completed stories grant +8 starting initiative.',
+ const crew=members(),invite=invitation72()
+ ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),crew.filter(u=>done22(u.i)).length+' / '+crew.length+' stories • '+(invite?invite.hint+' '+invite.name:'All available cabin stories and bonds complete.'),
  ...crew.map(({n,i})=>[n+(done22(i)?' ✓':flags['arc22_'+i]?' ◆':''),()=>cabin22(i)]),
- ...(flags.atlas?[['Chess',()=>chess22()]]:[]),['Bonds',bonds22],...(flags.briggs?[['Bay 13',enter26]]:[]),[preview22?'Title':'Return',leave22])
+ ...(flags.atlas?[['Chess',()=>chess22()]]:[]),...(invite?[['Visit',invite.open]]:[]),['Bonds',bonds22],...(flags.briggs?[['Bay 13',enter26]]:[]),[preview22?'Title':'Return',leave22])
 }
 function cabin22(i,hint=''){
  if(!present22(i))return deck22()
@@ -123,6 +134,7 @@ function pairMenu22(k){
  let l=linksD[k],on='bond22_'+k,off='off22_'+k,got=flags[on]
  let needs=l.ids.map(i=>!present22(i)?'Recruit '+party[i].n:k!==4&&!done22(i)?'Finish '+arcs22[i][1]:'').filter(Boolean)
  ui(l.crew+'   /   '+pair22[k][0],(needs.length?needs.join(' • ')+'. ':'')+l.name+' ◆ '+pair22[k][1],
+ ...(!ready22(k)?l.ids.filter(i=>present22(i)&&!done22(i)).map(i=>[party[i].n+' • Cabin',()=>cabin22(i)]):[]),
  [got?'Replay':'Watch',ready22(k)?()=>k===4?chess22():talk(pair22[k][2],()=>{if(!got)set22(on,true);pairMenu22(k)}):null],
  ...(got?[[flags[off]?'Enable':'Disable',()=>{set22(off,!flags[off]);pairMenu22(k)}]]:[]),['Bonds',bonds22],['Deck',deck22])
 }

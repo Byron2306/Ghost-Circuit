@@ -5,7 +5,7 @@ function guide31(){
  if(mode==='walk'&&first64())return target64().slice(1).join(' • ')+' Open Dispatch to walk there.'
  if(mode==='battle'&&tip64(active))return tip64(active)
  if(mode==='title')return 'New shift begins the campaign. Chapter practice runs separately. Use Continue to keep your crew and rewards.'
- if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
+ if(aboard291())return course72()+'   M opens the deck map. E inspects.'
  if(mode==='battle'&&crucible55)return 'Pressure rises with Strike, Mind Spike, Salvo and Rend. Clear it with a damaging tactic, Breach or spell. L shows each resistance and counter.'
  if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
  if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
@@ -82,6 +82,13 @@ function paint31(page){
  if(field&&page===7)tip("Navigation","Q / E or controller shoulders change tabs. Select a crew member from the roster.")
  const redraw=()=>paint31(page)
  const save=()=>{checkpoint14();redraw()}
+ if(field&&[0,4,5].includes(page)){
+  const invite=invitation72()
+  if(invite){
+   const box=card(invite.name,invite.hint,'OFF DUTY')
+   button31(box,'Visit',()=>go31(()=>{open22();invite.open()}))
+  }
+ }
  if(page===9)manifest67(rail,body,title,card,act,launch,redraw)
  else if(page===8&&file51>=0)casebook51(rail,title,card,launch,redraw)
  else if(page===8)world49(rail,title,card,launch,redraw)

@@ -9,7 +9,7 @@ const blocked57=()=>void29()&&!answered29
 const canCall57=()=>ready29()&&!used29&&res29>=100&&!blocked57()
 function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
- silence();keys={};mode='ark29';age29=t;page29=page;art29=img
+ chorus72=-1;silence();keys={};mode='ark29';age29=t;page29=page;art29=img
  ui(head,text,...buttons)
  const local=cue69(head,text)
  const cue=cueIndex18.get(key18(head,text))
@@ -24,11 +24,17 @@ function room29(page,img,head,text,...buttons){
   replay69(buttons,play)
  }
 }
-function story29(rows,after,i=0){
+let chorus72=-1,chorusStart72=0
+function story29(rows,after,i=0,chorus=false){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
  record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||!!cue69(who,line)||cueIndex18.get(key18(who,line))?.[0]===crossingBank57)
- room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
+ const show=j=>story29(rows,after,j,chorus)
+ room29('story',pic,who,line,['Next ›',()=>show(i+1)],['Skip scene',after],...(i?[['Back',()=>show(i-1)]]:[]))
+ if(chorus){
+  chorus72=i
+  if(i<=3)chorusStart72=t
+ }
 }
 function rehearsal29(bossOnly=false){
  reset();sim29=true;silence();party=makeParty14();xp=1760;boost=23;kit=12;credits=2400;equip=party.map(()=>[2,2])
@@ -63,7 +69,7 @@ const solved29=()=>flags.echo29===7
 function map29(n=cell29){
  if(!helm291||nearest291(helm291.x,helm291.y)!==n)embark291(n)
  cell29=n
- let task=[flags.home29?'Open Kin to trace the Arks, or revisit the far side.':flags.mother29?'Open Kin to follow the Arks. The Interval waits on the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
+ let task=[solved29()&&!flags.mother29?'The mess has grown another door. Open it.':course72(),
  'The cradle stops turning when a light goes out.','A living sample. Something is tapping on the glass.','A maintenance ticket filed before this hull existed.',
  'Mum’s recording has a second voice underneath it.','The stars behind you are going out, one by one.','There is a bicycle bell welded to the outer hull.'][n]
  let op=[solved29()&&!flags.mother29?awaken29:null,bit29(0)?null:()=>lights29(5),bit29(1)?null:()=>river29(0,0),flags.hull29?null:repair29,bit29(2)?null:()=>song29([]),flags.mother29?fight29:null,bell29][n]
@@ -254,9 +260,12 @@ function finish29(win){
   return room29('story',2,'SIGNAL LOST','You can still hear her counting. Mark before UNNAME. Patch, revive and alternate attacks to charge CALL HOME.',['Retry',fight29],['Deck',()=>map29(0)])
  }
  answered29=true
+ return reunion72()
+}
+function reunion72(){
  story29([[2,'THE INTERVAL','You carry a dead galaxy. Why will you not put it down?'],[0,'MOTHER','I thought I had lost you.'],[3,'SENNA','Listen.'],[1,'THE FIRST LULLABY','In Glass Meridian a stranger hums into a disconnected phone. In the Orchard, a billion wings pick up the next note.'],[1,'MOTHER','There are so many…'],[3,'VEX','Yeah, Mum. We grew up.']],
  ()=>room29('story',1,'CONTINUITY   /   THE LAST INSTRUCTION','There are other Arks out there. Broadcasting will reveal us. Listening will leave them to choose.',
- ...(flags.home29?[[ 'Recall decision',()=>end29(flags.home29)]]:['Send our song','Keep watch'].map((n,i)=>[n,()=>end29(i+1)]))))
+ ...(flags.home29?[[ 'Recall decision',()=>end29(flags.home29)]]:['Send our song','Keep watch'].map((n,i)=>[n,()=>end29(i+1)])),['Revisit scene',reunion72]),0,true)
 }
 function end29(choice){
  if(flags.home29)choice=flags.home29
@@ -312,6 +321,27 @@ function rail29(){
  }
  txt('M • '+msg,36-margin16,y,9,gold,'left')
 }
+// The voices reach the ship from outside. Each family of lights answers
+// in its own colour. Keep the centre clear for the ship's waveform.
+function answer72(z){
+ const age=reduce?6:Math.max(t-chorusStart72,(chorus72-3)*1.4)
+ const palette=['#7efaf3','#ffd184','#ff96ca','#c4b3ff']
+ rect(0,0,480,224,'#08082088')
+ for(let j=0;j<32;j++){
+  const a=j*2.39996,r=83+(j*47%94)
+  const x=240+Math.cos(a)*r*1.26,y=112+Math.sin(a)*r*.55
+  const dt=age-j*.105,col=palette[j%4]
+  if(dt<0)continue
+  const pulse=Math.max(0,1-dt/1.2)
+  glowC(x,y,10+pulse*17,col,.48)
+  if(pulse)ring(x,y,3+18*(1-pulse),col+'99',1)
+  for(let k=0;k<12;k++){
+   if(dt<k*.044)break
+   const phase=a+k*2.4+z*.12,d=k*1.8
+   rect(x+d*Math.cos(phase),y+d*.6*Math.sin(phase),k?2:3,k?1:3,k?col:'white')
+  }
+ }
+}
 function draw29(){
  if(page29==='fare68'&&mode==='ark29')return draw68()
  if(on48())return draw48()
@@ -320,13 +350,11 @@ function draw29(){
  const z=reduce?0:t
  sky29(art29)
  if(page29==='story'&&art29===1){
-  const count=members().length
-  for(let j=0;j<count;j++){
-   const a=j*Math.PI*2/count+z*.18
-   glowC(240+115*Math.cos(a),123+72*Math.sin(a),7,gold,.9)
+  if(chorus72>=3)answer72(z)
+  else for(let j=0;j<4;j++){
+   const a=j*Math.PI/2+z*.12
+   glowC(240+124*Math.cos(a),116+74*Math.sin(a),13,gold,.8)
   }
-  rect(147,201,186,17,'#090720de')
-  txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
  }
  if(art29!==3)stars29(.32)
  if(page29==='story'){arkMemory39();arkShot32()}
@@ -340,7 +368,10 @@ function draw29(){
    rect(x+(u-x)*h,y+(v-y)*h,3,3,gold)
   }))
   coords29.forEach(([x,y],i)=>{
-   let b=[1,2,4].indexOf(i),col=i===cell29?'#ffffff':b>=0&&!bit29(b)?gold:i===5?pink:aqua
+   let b=[1,2,4].indexOf(i)
+   const goal=solved29()?i===(flags.mother29?5:0)&&!flags.home29:b>=0&&!bit29(b)
+   let col=i===cell29?'#ffffff':goal?gold:aqua
+   if(goal)ring(x,y,17,gold,1)
    glowC(x,y,23,col,.4);ring(x,y,i===cell29?13+Math.sin(z*3):7,col,2)
    rect(x-2,y-2,5,5,col);txt(places29[i],x,y+25,10,col)
   })
@@ -465,7 +496,7 @@ function station68(first=false){
  const back=['Deck',()=>map29(0)]
  if(first)return show68(lullaby28,0,0,'03:14   /   SABLE CITY','ONE FARE WAITING','VII COMPLETE   /   CAB SEVEN',
  'Pick-up under the old bridge. Destination blank. In the back seat, the little dent where you used to put your feet.',
- ['Take the fare',()=>seats68(false)],['Later',back[1]])
+ ['Take the fare',()=>seats68(false)],['Later',back[1]],['Family album',()=>album48(0,()=>station68(true))])
  const next=flags.arks48!==15?'Kin • wake the four Arks.':!flags.dawn48?'Kin • visit the graveyard.':!flags.jaw48?'Kin • a hunt remains.':'The last stop remembers the Empty Ark.'
  show68(lullaby28,0,0,'CAB 07   /   NIGHT SERVICE','THE LONG WAY HOME','RETURN TICKETS   /   '+seats+' OF '+members().length+' RIDES   •   '+starsA25(flags.verses68)+'/3 STOPS',
  (flags.home29===1?'Song sent. ':'Watch kept. ')+next+' CALL HOME retained. Replays never replace your decision.',

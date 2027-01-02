@@ -75,15 +75,41 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;context();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(mixer);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;balanceFX70();e.target.textContent=fx?'FX ON':'FX OFF';beep()}
+// Keep the interaction, destination and crew in reach. Secondary actions
+// retain their existing callbacks and hotkeys. Rebuild on a change of location.
+function fieldBar72(title,msg,actions,expanded=false){
+ const primary=[],extra=[]
+ actions.forEach((a,i)=>{
+  if(i&&['Formation','Night Post','Jobs','Notes','Crown · R','Saves'].includes(a[0]))extra.push(a)
+  else primary.push(a)
+ })
+ const more=[expanded?'Less':'More',()=>fieldBar72(title,msg,actions,!expanded)]
+ const rows=expanded?[...primary,more,...extra]:[...primary,more]
+ ui(title,msg,...rows)
+ const berth=primary.findIndex(a=>a[0]==='Quarters')
+ if(berth>=0&&known67().some(k=>ready22(k)&&!flags['bond22_'+k])){
+  const button=$('nav').children[berth]
+  button.classList.add('dispatch64')
+  button.title='A new crew scene is ready'
+  button.setAttribute('aria-label','Quarters • New crew scene ready')
+ }
+ const toggle=$('nav').children[primary.length]
+ toggle.setAttribute('aria-expanded',String(expanded))
+ toggle.title=extra.map(a=>a[0]).join(' • ')
+ if(expanded)$('nav').scrollTop=$('nav').scrollHeight
+}
 function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;document.body.dataset.mother=flags.mother29&&!inTitle()?'yes':'no';
  if(mode==='title'||mode==='walk'){
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39B.1   /   THE DEFINITIVE SOUND':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39C   /   THE FAMILY ALBUM':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
- $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{
+  if(!(mode==='ark29'&&['story','fare68','remember'].includes(page29)))beep()
+  fn()
+ };$('nav').append(b)})}
 onkeydown=e=>{
  if(!document.querySelector('dialog[open]')){
   if(mode==='title'&&e.key==='Escape'&&screen64!=='home'){e.preventDefault();title();return}

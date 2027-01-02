@@ -52,10 +52,17 @@ function inspect291(){
  let line=flags.mother29?sample291[cell29]:['I am afraid.',sample291[1],sample291[2],'I have forgotten how.',sample291[4],'Were we going somewhere?',sample291[6]][cell29]
  story29([[3,lines291[line]?'PEREGRINE':'DECK LOG',line]],()=>map29())
 }
+function course72(){
+ if(flags.home29)return sim29?'Kin follows the other Arks.':'Cab Seven is waiting. Kin follows the other Arks.'
+ if(flags.mother29)return 'The far side • Confront the Interval. Kin can wait.'
+ const missing=['Nursery','Last orchard','Voiceprint'].filter((_,i)=>!bit29(i))
+ return missing.length?'Memories left • '+missing.join(' / '):'The mess • Open the new door.'
+}
 function chart291(){
  route291=[];target291=null
- room29('map',3,'PEREGRINE  /  '+places29[cell29].toUpperCase(),'Select a destination to walk there. Gold lights mark the three memories.',
- ['Back',()=>map29()],...places29.map((name,i)=>[name,()=>{map29();walkTo291(...deck291[i])}]))
+ room29('map',3,'PEREGRINE  /  '+places29[cell29].toUpperCase(),course72()+' Select a stop to walk there.',
+ ['Back',()=>map29()],...places29.map((name,i)=>[name,()=>{map29();walkTo291(...deck291[i])}]),
+ ...(flags.mother29?[['Family album',()=>album48(0,chart291)]]:[]))
 }
 function switch291(){
  const crew=members()

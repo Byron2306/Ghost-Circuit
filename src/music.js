@@ -122,6 +122,7 @@ function pick28(i){
  if(mode==='call29')return remember28
  if(mode==='ark29'){
   if(page29==='fare68')return film68.track
+  if(page29==='story'&&answered29&&!void29()&&(chorus72<0||chorus72>=3))return lullaby28
   if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map'&&page29!=='deck')return remember28
   return art29===2?phase28:lullaby28
  }

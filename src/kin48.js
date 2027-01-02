@@ -94,7 +94,9 @@ function petition48(j){
  page48(6,n+'  /  '+l,boon48(j)?s+' '+b:'Bring both survivors through their gates. '+b+'. Link the heart before touching the gold shell.',
  ['Next',()=>petition48(1-j)],['Kin',menu48])
 }
-function album48(j){
+function album48(j,back=null){
+ // This is a memory, separate from the rescue board and its counters.
+ ark48={i:-1,wall:j,back}
  let lines=[
  ['MOTHER','Before I had a name I was a room. My first memory is of somebody drawing a line on the wall to see how much taller her son had grown.'],
  ['MOTHER','The last thing my builders asked of me was to save the wall. I carried it across the dark between galaxies.'],
@@ -105,7 +107,8 @@ function album48(j){
  ['MOTHER',flags.mother29===1?'You asked me to shelter you. My first children asked me to leave the door open. I am trying to do both.':'You asked me to listen. There is a little scratching above us. Somebody is still growing.']
  ]
  let [who,line]=lines[j]
- page48(j<4?0:7,who+'   /   The wall',line,...(j+1<lines.length?[['Next',()=>album48(j+1)]]:[]),['Kin',menu48])
+ page48(j<4?0:7,who+'   /   The wall',line,...(j+1<lines.length?[['Next',()=>album48(j+1,back)]]:[]),
+ ...(j?[['Previous',()=>album48(j-1,back)]]:[]),...(back?[['Return',back]]:[]),['Kin',menu48])
 }
 const on48=()=>mode==='ark29'&&page29==='kin48'
 const tile48=(p,w=ark48)=>decks48[w.i].join('')[p]
@@ -225,7 +228,7 @@ function finish48(win){
  store29()
 }
 function key48(k){
- if(k==='escape'){map29();return true}
+ if(k==='escape'){if(ark48.back)ark48.back();else map29();return true}
  if(!ark48.field)return false
  let d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
  if(d>=0)move48(d%4)
@@ -254,9 +257,71 @@ function ports48(z){
   rect(x-38,y-75,76,14,dark);txt((safe48(i)?'◆ ':'')+name,x,y-65,10,h)
  })
 }
+function wall72(j){
+ const u=reduce?1:clamp((t-age29)*.8,0,1)
+ // Two generations of height marks share the same doorframe.
+ rect(0,0,480,270,'#100d23a8')
+ glowC(231,163,158,'#ffaa55',.35)
+ for(let i=0;i<6;i++){
+  const x=115+i*42
+  rect(x,48,41,222,i%2?'#482b37':'#54333d')
+  rect(x,48,1,222,'#c38259')
+  for(let a=0;a<13;a++)rect(x+3+(a*13+i*9)%36,50+(a*47)%202,1,11+a%7,'#230f2544')
+ }
+ // Brass fittings catch the light from the old galley.
+ for(let x of [106,357]){
+  rect(x,44,18,226,'#241828');rect(x+3,45,11,224,'#754139')
+  rect(x+5,45,2,225,'#ca7750')
+  for(let y of [65,184]){
+   rect(x-2,y,22,9,'#351f29');rect(x-1,y,20,6,'#995442')
+   rect(x,y,18,1,gold);rect(x+8,y+2,2,2,gold)
+  }
+ }
+ rect(100,39,282,5,'#482937')
+ rect(102,42,278,2,'#f7bd76')
+ rect(110,43,262,5,'#d39361')
+ rect(110,48,262,6,'#29182a')
+ rect(227,48,26,222,'#241a2a')
+ rect(229,48,22,222,'#83503c')
+ for(let i=0;i<16;i++){
+  rect(124,54+i*2,233,2,'rgba(15,6,26,'+(.54-i*.032)+')')
+  rect(124,219-i*2,233,2,'rgba(15,6,26,'+(.54-i*.032)+')')
+ }
+ glowC(179,166,109,'#ff993e',.39)
+ glowC(320,66,102,'#a680ff',.21)
+ for(let i=0;i<27;i++){
+  const x=127+i*53%218,y=66+(i*71+(reduce?0:t*3))%145
+  rect(x,y,1,1,'#ffdfa88a')
+ }
+ const rows=[207,194,173,159,147,129,106,85,74,60,45,30,16,4]
+ const n=[1,6,6,7,10,14,14][j],prev=[0,1,6,6,7,10,14][j]
+ for(let i=0;i<n;i++){
+  const y=rows[i],col=i===6?aqua:i<6?'#f8be78':'#fff4bd'
+  const k=i<prev?1:clamp(u*(n-prev)-(i-prev),0,1)
+  if(k===0)continue
+  rect(225-i%3,y,Math.round((27+i%3*4)*k),2,col)
+  if(i===6&&k===1)txt('VEX   4',262,y+4,10,col,'left')
+  if(i>=10)glowC(240,y,12,col,.55)
+ }
+ if(j<3)return
+ for(let i=0;i<18;i++)rect(61-i*3,221+i,358+i*6,1,i%4?'#8f503c':'#b86c43')
+ rect(9,239,462,31,'#271728');rect(10,239,460,2,'#f4ab64');rect(11,243,458,4,'#583041')
+ for(const x of [169,306]){
+  const d=x===169?1:-1,ink=d>0?'#d58b56':'#57989c'
+  rect(x-19,226,41,3,'#34172cbb')
+  ring(x+d*13,216,6,ink,3)
+  rect(x-10,205,21,20,ink);rect(x-8,225,17,2,ink)
+  rect(x+6,207,5,18,'#35193466');rect(x-7,208,2,15,'#fff6bd99')
+  rect(x-11,204,23,4,'#ffe4ac');rect(x-9,205,19,2,'#45202a')
+  if(d>0)rect(x-5,204,3,3,'#612d25')
+  for(let i=0;i<14;i++)rect(x+3*Math.sin(i*.48+(reduce?0:t*2)),202-i*1.4,2,2,'#ffeac544')
+ }
+
+}
 function draw48(){
  let {i,p,pic,field,tide}=ark48,f=reduce?0:t
  sky48(pic)
+ if(ark48.wall!==undefined)return wall72(ark48.wall)
  rect(-margin16,0,cv.width,270,field?'#06081995':'#05091939')
  for(let j=0;j<58;j++)rect((j*79+f*(5+j%7))%cv.width-margin16,(j*37+Math.sin(j+f)*6+6)%270,2,1,'#ffffffaa')
  rect(-margin16,0,cv.width,24,'#060918ed')

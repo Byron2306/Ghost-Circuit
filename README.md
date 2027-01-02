@@ -1,4 +1,12 @@
-# Ghost Circuit • R39B.1 Leave the Meter Running
+# Ghost Circuit • R39C The Family Album
+
+**More** holds secondary field actions. Keep an eye on **Quarters** for a highlighted crew scene. The Command Deck offers one optional visit at a time. A locked bond can take you straight to either unfinished cabin. Visits and replays leave your choices to you.
+
+In Chapter VII, the deck map tracks the remaining memories. After the awakening, the **Family album** opens from the map and the first Cab Seven pickup. **Return** takes you back to where you opened it. Use **Back** to revisit a line, or **Revisit scene** at the transmission choice to see the answer again. Rewatching earns no rewards and commits no choice.
+
+Run `python build.py` for the site and offline editions. With `CHROME` and `GAME_URL` set, run `python qa/family72.py` for field controls, cabin suggestions, the album and the final decision at phone and desktop sizes.
+
+## Ghost Circuit • R39B.1 Leave the Meter Running
 
 [Listen to the ending theme](https://byron2306.github.io/Ghost-Circuit/assets/meter71.mp3) • 2:30
 

@@ -10,7 +10,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   THE DEFINITIVE SOUND',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   THE FAMILY ALBUM',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -26,7 +26,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R39B.1','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R39C','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -173,9 +173,9 @@ function fieldMenu64(s){
  if(local)tip='Nearby • '+s+'   /   E or tap to interact.'
  if(!local&&flags.lessons64===1&&!flags.fare64&&!flags.orra&&!flags.senn)tip='Dispatch → Cab licence tracks your combat challenges. Orra waits at the temple.'
  if(!help64&&!local)tip='Pier Nine • 6,204 passengers. One asked for you by name.'
- ui(names[zone].toUpperCase()+'   /   '+(help64?name.toUpperCase():'CAB 07'),tip,
+ fieldBar72(names[zone].toUpperCase()+'   /   '+(help64?name.toUpperCase():'CAB 07'),tip,[
  [local?s:'Use',interact],['Dispatch',dispatch64],['Map',showMap],['Command deck',crew],
- ['Formation',()=>lineup()],['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22])
+ ['Formation',()=>lineup()],['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22]])
 }
 // Optional terminal. It supplies a clue and changes no security outcome.
 function trace64(seq){
