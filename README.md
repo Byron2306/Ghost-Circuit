@@ -130,9 +130,9 @@ Run `qa/price66.py` for workshop transactions, stored rewards, invalid saves, ci
 
 ### The people at our design table
 
-*Design is law.* These are Byron’s heroes and the things we wanted a player to feel in Ghost Circuit.
+*Design is law.* These are Byron’s creative heroes and the things we wanted a player to feel in Ghost Circuit and across the wider game portfolio.
 
-| Inspiration | Where it lives in the game |
+| Inspiration | Where it lives in the work |
 | --- | --- |
 | Tom Hall · Anachronox | PAL made the interface feel like someone you travelled with. On the Peregrine, the question becomes whether the ship has been looking after you all along. And yes, a ridiculous companion gets to take himself completely seriously. |
 | Hironobu Sakaguchi · Final Fantasy | A party assembled one stranger at a time. A summon that means something because you know whom you’re calling. |
@@ -143,6 +143,10 @@ Run `qa/price66.py` for workshop transactions, stored rewards, invalid saves, ci
 | Ron Gilbert · Monkey Island | A good joke can teach you the rules of a puzzle. A chessboard can tell you everything about Bit and Atlas. |
 | Al Lowe · Leisure Suit Larry | Give the most undignified person in the room absolute confidence in his own charisma. |
 | John Romero, John Carmack and Adrian Carmack · early id Software | The joy of fast feedback, readable silhouettes and a room that announces trouble as soon as you enter it. |
+| Gary Gygax · Dungeons & Dragons | Character classes, distinct party roles and the pleasure of developing a character into someone only your decisions could have produced. |
+| Richard Garfield · Magic: The Gathering | Asymmetrical abilities, tactical interactions and emergent combinations that make a system richer than the sum of its rules. |
+| J. R. R. Tolkien · The Silmarillion and Middle-earth | The foremost influence on Byron’s fantasy worldbuilding: languages, myth, cultural histories and civilizations with lives beyond the immediate story, especially in Tales from Tir Gwind and the Albios legendarium. |
+| H. P. Lovecraft · cosmic horror | The unease of confronting intelligences and realities beyond human comprehension. A major influence on Surround Me and the cosmic theology of Tales from Tir Gwind, with echoes in Ghost Circuit’s ancient mysteries. |
 
 **Music** owes a creative debt to Nobuo Uematsu for tunes you associate with a friend, and Akira Yamaoka for the unease of a machine humming in an empty room. **Art** takes inspiration from Yoshitaka Amano’s otherworldly elegance and Chris Metzen’s weight and scale. Cyberpunk 2077 and Alien vs. Predator are also in the mix, from the street implants to the moment a corridor starts to feel like a throat.
 
