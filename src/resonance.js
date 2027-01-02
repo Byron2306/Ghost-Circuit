@@ -20,16 +20,17 @@ function applyMix23(){
 }
 function balance23(dt){
  const duck=playing?opts23.duck:humming28?.24:1
- const target=opts23.music*.5*duck
+ const level=opts23.music*.5*duck
  const next=songs[current]
  if(next){
-  if(dt<1&&!next.paused&&next.currentTime>0)fade70=Math.min(1,fade70+dt/(tail70 ? .72 : .32))
+  const target=level*trim71(current)
+  if(dt<1&&!next.paused&&next.currentTime>0)fade70=Math.min(1,fade70+dt/(current===meter71 ? 1.45 : tail70 ? .72 : .32))
   const goal=target*Math.sin(fade70*Math.PI/2)
   const speed=goal<next.volume?24:7
   next.volume=clamp(next.volume+(goal-next.volume)*Math.min(1,dt*speed),0,1)
   if(tail70){
    const a=tail70.track
-   a.volume=Math.min(tail70.volume,target)*Math.cos(fade70*Math.PI/2)
+   a.volume=Math.min(tail70.volume,level*trim71(songs.indexOf(a)))*Math.cos(fade70*Math.PI/2)
    if(fade70===1||a.paused){a.pause();tail70=null}
   }
  }

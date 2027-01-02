@@ -68,6 +68,24 @@ const [fight28,boss28,final28,phase28,remember28,lullaby28,...crew28]=[
 ].map(src=>{let a=audio20(src);a.loop=true;return songs.push(a)-1})
 const reprise68=songs.push(audio20(titleSrc68))-1
 songs[reprise68].loop=true
+// One performance from the chosen stop through the last credit, then silence.
+const meter71=songs.push(audio20('{{assets/meter71.mp3}}'))-1
+let resumeMeter71=null
+function replayScore71(){
+ if(!music)$('#music').click()
+ if(current!==meter71)return
+ const song=songs[meter71]
+ song.currentTime=0
+ if(song.paused)song.play().catch(()=>{if(current===meter71)stopScore70()})
+}
+// Measured integrated loudness. Preserve the quieter pulse and lullaby.
+function trim71(i){
+ if(i<base28)return [1.48,1.05,1.18,1.19,1.17,1.45,1.42,1.18][i]??1
+ if(i===meter71)return 1.19
+ if(i===phase28)return .79
+ if(i===lullaby28)return 1
+ return .9
+}
 const hums28=['{{assets/ark1.mp3}}','{{assets/ark2.mp3}}','{{assets/ark3.mp3}}','{{assets/ark4.mp3}}'].map(audio20)
 let humming28=null,quiet28=0,wait28=32+Math.random()*30,lastHum28=-1,stamp28=0
 function stopHum28(){
@@ -133,7 +151,8 @@ function stopScore70(){
 function route28(normal){
  if(!music||document.hidden)return
  let i=pick28(normal)
- if(songs[i].error)i=normal
+ if(i!==meter71)resumeMeter71=null
+ if(songs[i].error)i=i===meter71?reprise68:normal
  if(current===i||performance.now()<retry28)return
  const next=songs[i],old=songs[current],token=++change70
  const reverse=tail70?.track===next
@@ -148,7 +167,11 @@ function route28(normal){
  current=i;fade70=0
  if(!reverse){
   next.volume=0
-  if(i>=base28)next.currentTime=i===remember28&&mode==='call29'?40:0
+  if(i===meter71&&resumeMeter71!==null){
+   const at=resumeMeter71;resumeMeter71=null
+   if(at<0)return
+   next.currentTime=at
+  }else if(i>=base28)next.currentTime=i===remember28&&mode==='call29'?40:0
  }else fade70=Math.min(.9,next.volume/Math.max(.01,opts23.music*.5))
  next.play().catch(()=>{
   if(token!==change70||current!==i)return
@@ -158,6 +181,7 @@ function route28(normal){
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
+  if(current===meter71)resumeMeter71=songs[current].ended?-1:songs[current].currentTime
   stopScore70();stopHum28()
   if(playing&&!playing.paused){playing.pause();clearTimeout(stopTimer18);hiddenVoice70=playing}
  }else{

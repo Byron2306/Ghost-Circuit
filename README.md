@@ -1,14 +1,24 @@
-# Ghost Circuit • R39B The Definitive Sound
+# Ghost Circuit • R39B.1 Leave the Meter Running
+
+[Listen to the ending theme](https://byron2306.github.io/Ghost-Circuit/assets/meter71.mp3) • 2:30
+
+The music starts when you answer MOTHER at the last turn. All three stops lead into the same performance. Move through the credits at your own pace. The gold line follows the music, and **Replay score** starts it over. The final chord fades to silence.
+
+All three Senna ride variants now have audio and Replay. The two restored takes use pitch and resonance edits on their original recordings. The campaign mixer compensates for differences in track loudness while preserving the quieter pulse and lullaby.
+
+Run `qa/meter71.py` against a local web build with GAME_URL and CHROME. It exercises all three Senna variants, checks the actual music files and verifies the ending transition, credits, replay and mute. The older voice test covers the original 111 cues separately.
+
+## Ghost Circuit • R39B The Definitive Sound
 
 **R39A • The Final Frame** fits the battle controls and bond grid into compact landscape screens, separates paired portraits, protects map labels from the checkpoint banner and eases attack movement. The opening has smoother camera moves and a fallback clock if playback stalls.
 
-**R39B • The Definitive Sound** adds 28 Vex recordings across the six crossings, including both answers to Bit. The Mix panel has a separate effects level. Effects soften under dialogue and the outgoing gameplay score waits for the next cue to play before fading away. The two Senna ride variants below still use subtitles. Saves and story decisions carry over.
+**R39B • The Definitive Sound** adds 28 Vex recordings across the six crossings, including both answers to Bit. The Mix panel has a separate effects level. Effects soften under dialogue and the outgoing gameplay score waits for the next cue to play before fading away. Saves and story decisions carry over.
 
 Run `qa/final70.py` from the project root with GAME_URL pointing at the served web build and CHROME set to Chromium. Set FRAMES to a temporary directory to capture the 24 layouts and seven prologue frames for inspection. The test decodes the released Vex audio. Silent timed media stand in for the songs to test transitions independently of buffering. Use `qa/voice69.py` for the final ride and bond scenes.
 
 ## Ghost Circuit • R38E.1 The Long Way Home
 
-The last ride now has 111 new speech cues, including Vex and MOTHER’s closing exchange, both transmission paths and all ten lines of Senna and Nýr’s **The Far Bank**. Turn **Voice** on for the cast and **Mix → Ship reader** on for narration, bond callbacks and the 16 cabin notes. **Replay** repeats the current line. Two Senna ride variants remain marked TEXT because the voice changed in those takes. No save conversion is needed.
+The last ride now has 111 new speech cues, including Vex and MOTHER’s closing exchange, both transmission paths and all ten lines of Senna and Nýr’s **The Far Bank**. Turn **Voice** on for the cast and **Mix → Ship reader** on for narration, bond callbacks and the 16 cabin notes. **Replay** repeats the current line. No save conversion is needed.
 
 Run `qa/voice69.py` with GAME_URL set on the served build to check decoded cue boundaries, bond coverage, rapid skipping, replay, muting and playback. The audio loads on demand.
 
