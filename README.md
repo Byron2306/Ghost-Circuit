@@ -1,4 +1,8 @@
-# Ghost Circuit • R38E The Long Way Home
+# Ghost Circuit • R38E.1 The Long Way Home
+
+The last ride now has 111 new speech cues, including Vex and MOTHER’s closing exchange, both transmission paths and all ten lines of Senna and Nýr’s **The Far Bank**. Turn **Voice** on for the cast and **Mix → Ship reader** on for narration, bond callbacks and the 16 cabin notes. **Replay** repeats the current line. Two Senna ride variants remain marked TEXT because the voice changed in those takes. No save conversion is needed.
+
+Run `qa/voice69.py` with GAME_URL set on the served build to check decoded cue boundaries, bond coverage, rapid skipping, replay, muting and playback. The audio loads on demand.
 
 Finish Chapter VII and take the waiting fare. If you already have a clear save, board the Peregrine and select **Cab Seven**. The Manifest overview shows your rides, stops and rematch progress after the ending.
 

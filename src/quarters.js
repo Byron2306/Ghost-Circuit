@@ -107,7 +107,10 @@ function ready22(k){return linksD[k].ids.every(i=>present22(i)&&(k===4||done22(i
 function after67(i){
  const j=flags['kept22_'+i]||0,key='after67_'+i
  if(!flags[key])set22(key,true)
- ui(arcs22[i][0]+'  /  AFTERWARD',aftermath67[i][j],['Cabin',()=>cabin22(i)],['Bonds',bonds22],['Deck',deck22])
+ const msg=aftermath67[i][j],play=()=>play69(cue69('D',msg))
+ const close=fn=>()=>{silence();fn()}
+ ui(arcs22[i][0]+'  /  AFTERWARD',msg,['Cabin',close(()=>cabin22(i))],['Bonds',close(bonds22)],['Deck',close(deck22)],['Replay',play])
+ play()
 }
 function bonds22(){
  picking67=true;mode='deck22';room22=-2
