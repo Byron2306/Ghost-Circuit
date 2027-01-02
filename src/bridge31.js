@@ -2,6 +2,8 @@
 const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System','World']
 let page31=0,who31=0,pick31=-1,savedFocus31,paused31
 function guide31(){
+ if(mode==='walk'&&first64())return target64().slice(1).join(' • ')+' Open Dispatch to walk there.'
+ if(mode==='battle'&&tip64(active))return tip64(active)
  if(mode==='title')return 'New shift begins the campaign. Chapter practice runs separately. Use Continue to keep your crew and rewards.'
  if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
  if(mode==='battle'&&crucible55)return 'Pressure rises with Strike, Mind Spike, Salvo and Rend. Clear it with a damaging tactic, Breach or spell. L shows each resistance and counter.'
@@ -216,6 +218,7 @@ function paint31(page){
    card('Practice freely','Simulation rewards stay separate from the campaign. Chapter shortcuts have their own save banks.')
   }
   if(field){
+   if(first64())launch('Dispatch',dispatch64)
    launch('Save now',saveGame);launch('Saves & export',()=>vault14())
    launch('Crew quarters',open22)
    card('Continuity','Exploration autosaves when progress changes. The previous manual and automatic records are kept in Saves.')

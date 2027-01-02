@@ -57,6 +57,7 @@ if(j===8)q.poison=0
 let d=damage>0?damage+Math.round(power(p.i)*(targets.length>1?.45:1)):damage
 if(q.guard&&d>0){d=Math.ceil(d/2);q.guard=false}
 d=shield9(q,tune55(p,q,s.toUpperCase(),d));let before=q.hp;q.hp=clamp(q.hp-d,0,d>0?q.max:maxLife(q.i));hits.push([q,before-q.hp])}
+if(j===0&&hits.filter(([,d])=>d>0).length>=2)stamp64('net64')
 p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,time:t,len:1.05}
 ui(p.n+'  /  '+s,hits.map(([q,d])=>q.n+' '+(d<0?'+':'−')+Math.abs(d)).join('  •  '))}
 function spellFx(a,r){weave63(a,r)}

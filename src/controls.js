@@ -81,10 +81,16 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'?'Q Lead   M Map   V Field   K Skills':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38A   /   THE FIRST SHIFT':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
- $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
+ if(!document.querySelector('dialog[open]')){
+  if(mode==='title'&&e.key==='Escape'&&screen64!=='home'){e.preventDefault();title();return}
+  if(mode==='title'&&e.target.matches('button:focus-visible')&&['Enter',' '].includes(e.key))return
+  if(mode==='walk'&&first64()&&!e.repeat&&e.key.toLowerCase()==='g'&&e.shiftKey){e.preventDefault();dispatch64();return}
+  if(mode==='map'&&first64()&&e.key==='Escape'){e.preventDefault();walk();return}
+ }
  if(!document.querySelector('dialog[open]')){
   if(on48()&& (e.repeat||key48(e.key.toLowerCase()))){e.preventDefault();return}
   if(mode==='echo47'&&(e.repeat||key47(e.key.toLowerCase()))){e.preventDefault();return}
@@ -190,4 +196,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37F  •  AURORA',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();home64()}

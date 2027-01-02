@@ -1,5 +1,5 @@
 const cover=new Image
-stage30(cover,'data:image/png;base64,{{assets/full26.webp}}')
+stage30(cover,'data:image/png;base64,{{assets/shift64.webp}}')
 const dispatch7=audio20('data:audio/mpeg;base64,{{assets/23-media.mp3}}'),market7=audio20('data:audio/mpeg;base64,{{assets/24-media.mp3}}');const vex=audio20('data:audio/mpeg;base64,{{assets/mix39vex16.mp3}}')
 let gallery=0
 // Audio playback is scoped to one cue. A rejected play promise from an older
@@ -83,7 +83,7 @@ let z=Math.pow(Math.max(0,Math.sin(t*1.9+j*4)),10);c.globalAlpha=z;rect(u-6*z,v,
 c.restore()
 if(Math.random()<.36)emit(Math.random()*480,267,Math.random()<.5?pink:aqua,1,1,true)
 }
-themeBar()
+neon64();c.save();c.translate(25,26);c.scale(.9,.9);themeBar();c.restore()
 }
 const motes=[],swatches=['#4cf9ff','#ffc562','#9e94ff','#ff80ff','#62ffab','#fa7541','#ffbf58','#55eeff']
 function emit(x,y,col,n,power=1,up=false){

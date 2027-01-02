@@ -16,6 +16,10 @@ dust(dt);rail29();if(mode!=='title')score();if(mode==='walk'&&flags.senn&&!flags
 if(aboard291()&&t<until14){rect(130,24,220,16,dark);txt(toast14,240,35,10,aqua)}
 if(mode==='walk'){weather14();postcard21();shiftHud21();if(t<until14){rect(144,4,168,15,dark);txt(toast14,228,15,10,aqua)}if(metro()){let n=names[zone],col=hues[district()];rect(316+margin16,4,159,17,dark);txt(n+' '+(safe11(district())||liberated44(district())?'◆':'!'),396+margin16,16,11,col)}rect(4-margin16,4,119,16,dark);txt(credits+' CR  LV '+level()+(ward>0?'  MIST':''),10-margin16,16,10,gold,'left')}
 if(!reduce&&(['title','end'].includes(mode)||mode==='battle'&&zone===5))for(let j=0;j<115;j++){let y=(j*73+t*(136+j%5*32))%272;rect((j*119-y/6+cv.width)%cv.width-margin16,y,1,5,'#bcecff55')}
+field64()
+if(mode==='battle'&&first64()&&t<until14&&toast14?.startsWith('◆ ')){
+ rect(132,225,216,18,dark);txt(toast14,240,238,12,gold)
+}
 splice61()
 requestAnimationFrame(frame)}
 stage30(bg,'data:image/png;base64,{{assets/42-media.webp}}')

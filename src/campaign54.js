@@ -43,6 +43,7 @@ function departure54(choice){
  ['Continue • II',depart54],['Stay on Selene',walk],['Title',title])
 }
 function chapterMenu54(){
+ screen64='chapters'
  ui('CHAPTER PRACTICE','Separate saves for II–VI. VII is a rehearsal. Use Continue on the title screen to keep your campaign.',
  ['Chapter II',preview10],['Chapter III',cityTitle],['Chapter IV',quick12],['Chapter V',quick13],['Chapter VI',quick15],['Chapter VII',rehearsal29],['Back',title])
 }
@@ -67,6 +68,7 @@ function campaign54(rail,card){
 }
 function newShift54(){
  if(!saved())return begin19(start)
+ screen64='confirm'
  ui('NEW SHIFT','Starting over will replace your campaign autosave after the opening. Your manual save stays in Saves.',
  ['Continue',()=>loadGame()],['Start over',()=>begin19(start)],['Back',title])
 }

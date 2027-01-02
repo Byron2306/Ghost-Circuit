@@ -1,4 +1,12 @@
-# Ghost Circuit • R37F Aurora
+# Ghost Circuit • R38A The First Shift
+
+Start with New shift. With a campaign save, Continue moves to the first slot. Archives holds the opening, crew gallery, practice chapters, hunts and simulations. Use Settings to turn off Chapter I guidance.
+
+In Selene, open Dispatch to follow a lead, walk to shops, read Field notes or take Lost fare. Move manually to cancel automatic walking. Routes can be interrupted by battles. Open Dispatch again to resume. The Cab licence awards 80 CR once for landing Arc Net on a group and following Vex’s Breach with Orra’s Storm. Trace signal is optional at the relay.
+
+Run qa/shift64.py against a local web build with CHROME and GAME_URL set. It checks both fare outcomes, returning saves, the relay, route tracking, a shop and the two combat stamps at desktop and portrait sizes. qa/marathon57.py covers the main story without requiring the new optional content.
+
+## R37F Aurora
 
 Nine learned spells and sixteen active specialisations now use individual effects. Casting and impacts follow the existing turn clock. The display totals weapon echoes per target, shows actual recovery and shield gains from techniques, and draws numbers over the effects. All sixteen legendary weapons have visual accents and the fourteen existing hunt awakenings add gold seals.
 
