@@ -10,9 +10,9 @@ with sync_playwright() as w:
  E=p.evaluate
  p.wait_for_selector('nav button',timeout=18000)
  p.on("console",lambda msg:print(msg.text) if msg.type=='log' else None)
- E("""()=>{
+ E("""([seed,legacy])=>{
  music=voices=fx=false;reduce=true
- let battles=new Set(),actions=0,steps=0,seen=new Set()
+ let hist={},casts=0,byChapter=Array(7).fill(0); Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296); let battles=new Set(),actions=0,steps=0,seen=new Set()
  const nav=()=>[...$('nav').children],btn=s=>nav().find(b=>!b.disabled&&b.textContent.endsWith(s))
  function click(s){let b=typeof s==='number'?nav()[s]:btn(s);if(!b||b.disabled)throw Error('missing '+s);b.click()}
  function settle(){
@@ -29,8 +29,16 @@ with sync_playwright() as w:
  const p=active,heal=team.some(q=>q.hp&&q.hp<maxLife(q.i)*.78)
  if(duel54?.i===2&&alive().length>1&&enemy===foes[0])cycle(1)
  if(team.some(q=>!q.hp)&&kit)click(2)
+ else if(!legacy&&p.i===3&&p.mp&&mission.startsWith("mind")&&foes[1].hp&&!foes[1].anchored)click("Anchor −1")
+ else if(!legacy&&p.mp&&p.i===1&&heal)click(1)
+ else if(!legacy&&p.mp>=2&&(!p.i&&forecast20(enemy).open||p.i===2&&enemy.mark)&&!read65(p,p.i?'STORM':'BREACH'))click(1)
+ else if(!legacy&&pick65(p)!=null&&(duel54?.left||alive().length>1||hot55()||crucible55.heat>=2||read65(p,crucible55.last.get(p))||enemy.guard||enemy.tag53)){
+  click('Spells');click('Cast '+spells[bookPage][0])
+  casts++;byChapter[seen.size]++
+ }
+ else if(!legacy&&p.mp&&war53&&(match53(p,enemy)||crucible55?.heat>=2||read65(p,crucible55?.last.get(p))))artOrder53()
  else click(p.mp&&[0,2,4,5].includes(p.i)||p.i===1&&heal&&p.mp?1:0)
- actions++
+ hist[anim?.name]=(hist[anim?.name]||0)+1; actions++
  }
  }
  if(mode==='battle')throw Error('battle timeout')
@@ -82,7 +90,7 @@ with sync_playwright() as w:
  go('Last orchard/Listen/Grazer/Alone/Fang/Grazer/Seed/Alone/Grazer/STORY/The mess/Open/STORY/Shelter/Pressure lock/Repair/Fit brass/Outer skin/Ring bell/STORY')
  go('The far side/Confront/Hold on/Hold on/Hold on/Hold on/REMEMBER/Sing back/STORY/CALL HOME/Call home/STORY/Send our song/STORY')
  if(!flags.home29||!flags.seen29||seen.size!==6||flags.reels56!==63||!flags.briggs||!newest14(0)?.flags.home29)throw Error('incomplete')
- console.log(JSON.stringify({battles:battles.size,actions,steps,seen:[...seen]}))
- }""")
+ console.log(JSON.stringify({casts,byChapter,hist,battles:battles.size,actions,steps,seen:[...seen]}))
+ }""",[int(os.getenv("SEED","65")),bool(os.getenv("LEGACY"))])
  assert not errors,errors
  b.close()

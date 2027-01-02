@@ -1,9 +1,9 @@
 // Triggered by HP crossings after damage resolves. Every new threat allows two crew commands.
 const trials54=[
- ['Toll lock','Breach or break the loader','Delay all allies by 24','Overload'],
- ['Whiteout','Mark or isolate the core','Drain 1 energy from each ally','Missing pages'],
+ ['Toll lock','Breach, Arc Net or break the loader','Delay all allies by 24','Overload'],
+ ['Whiteout','Mark, isolate or Frost Wire the core','Drain 1 energy from each ally','Missing pages'],
  ['Majority','Hit both living wings or destroy them','Surviving wings gain guard and 35 charge','Veto'],
- ['Graft','Rend, Bleed or Blight the Mouth','Drain 9 HP per survivor into the root','Hatching'],
+ ['Graft','Rend, Bleed, Blight or Breakwater','Drain 9 HP per survivor into the root','Hatching'],
  ['Tithe','Spend 3 energy across the party or Invoke','The Vicar drains 1 energy and gains guard','Absolution'],
  ['Déjà vu','Use different actions twice or Anchor','The ushers gain 30 charge and heal 32','Second shift'],
  ['Dead air','Act with two different survivors','Lose 20 resonance and 18 initiative','Erasure']
@@ -58,8 +58,8 @@ function resolve54(a){
   for(const [u,d] of a.hits||[[a.q,a.d]])if(d>0)s.hit.add(u)
   s.acts.add(a.name);s.actors.add(a.p)
   s.spent+=energy.reduce((v,m,j)=>v+Math.max(0,s.energy[j]-m),0)
-  const ok=[f.cut20||a.name==='BREACH',f.mark||isolated53(f)||(a.name==='BREACH'&&a.q===f),
-   wings.every(u=>s.hit.has(u)),f.pruned||(a.name==='REND'&&a.q===f)||[4,7].includes(f.tag53?.id),
+  const ok=[f.cut20||a.spell65===0||a.name==='BREACH',f.mark||isolated53(f)||(a.spell65===4&&a.q===f)||(a.name==='BREACH'&&a.q===f),
+   wings.every(u=>s.hit.has(u)),f.pruned||a.spell65===2||(a.name==='REND'&&a.q===f)||[4,7].includes(f.tag53?.id),
    s.spent>=3||a.deity!=null||f.rest,s.acts.size>=2||f.anchored,s.actors.size>=2][i]
   if(ok){
    s.left=0;s.clears++;f.guard=false;advance24(f,-32)

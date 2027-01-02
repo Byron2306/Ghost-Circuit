@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R38A • The First Shift</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R38B • Design Is Law</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -433,7 +433,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38A   /   THE FIRST SHIFT':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38B   /   DESIGN IS LAW':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
@@ -1085,10 +1085,10 @@ function newShift54(){
 }
 // Triggered by HP crossings after damage resolves. Every new threat allows two crew commands.
 const trials54=[
- ['Toll lock','Breach or break the loader','Delay all allies by 24','Overload'],
- ['Whiteout','Mark or isolate the core','Drain 1 energy from each ally','Missing pages'],
+ ['Toll lock','Breach, Arc Net or break the loader','Delay all allies by 24','Overload'],
+ ['Whiteout','Mark, isolate or Frost Wire the core','Drain 1 energy from each ally','Missing pages'],
  ['Majority','Hit both living wings or destroy them','Surviving wings gain guard and 35 charge','Veto'],
- ['Graft','Rend, Bleed or Blight the Mouth','Drain 9 HP per survivor into the root','Hatching'],
+ ['Graft','Rend, Bleed, Blight or Breakwater','Drain 9 HP per survivor into the root','Hatching'],
  ['Tithe','Spend 3 energy across the party or Invoke','The Vicar drains 1 energy and gains guard','Absolution'],
  ['Déjà vu','Use different actions twice or Anchor','The ushers gain 30 charge and heal 32','Second shift'],
  ['Dead air','Act with two different survivors','Lose 20 resonance and 18 initiative','Erasure']
@@ -1143,8 +1143,8 @@ function resolve54(a){
   for(const [u,d] of a.hits||[[a.q,a.d]])if(d>0)s.hit.add(u)
   s.acts.add(a.name);s.actors.add(a.p)
   s.spent+=energy.reduce((v,m,j)=>v+Math.max(0,s.energy[j]-m),0)
-  const ok=[f.cut20||a.name==='BREACH',f.mark||isolated53(f)||(a.name==='BREACH'&&a.q===f),
-   wings.every(u=>s.hit.has(u)),f.pruned||(a.name==='REND'&&a.q===f)||[4,7].includes(f.tag53?.id),
+  const ok=[f.cut20||a.spell65===0||a.name==='BREACH',f.mark||isolated53(f)||(a.spell65===4&&a.q===f)||(a.name==='BREACH'&&a.q===f),
+   wings.every(u=>s.hit.has(u)),f.pruned||a.spell65===2||(a.name==='REND'&&a.q===f)||[4,7].includes(f.tag53?.id),
    s.spent>=3||a.deity!=null||f.rest,s.acts.size>=2||f.anchored,s.actors.size>=2][i]
   if(ok){
    s.left=0;s.clears++;f.guard=false;advance24(f,-32)
@@ -1206,10 +1206,11 @@ const families55={
 const basic55=n=>n==='STRIKE'||n==='MIND SPIKE'
 function begin55(){
  crucible55=null
- if(!duel54&&!squad52)return
+ const side=/^(atlas|kesh|helm|audit|gmfire|rootbell|rootbone|rootorgan|cat[012]|mind[123]|kinJaw)$/.test(mission)
+ if(!duel54&&!squad52&&!side)return
  const i=duel54?.i
- crucible55={heat:0,repeat:[0,0],open:0,report:new Set(),surges:0,
-  limit:i===0?5:i===6?4:duel54?3:5}
+ crucible55={last:new Map(),spark:null,heat:0,repeat:[0,0],open:0,report:new Set(),surges:0,
+  limit:i===0?5:i===6?4:duel54?3:side?4:5}
  if(duel54&&i!==6){
   for(const u of foes)u.force14*=[.92,1.08,1.18,1.16,1.08,1.14][i]
  }
@@ -1241,6 +1242,12 @@ function tune55(p,q,n,d){
  else if(!exposed55(q)&&n===resist){k=.65;s.report.add('RESIST')}
  else if(weak.includes(n)){k=1.2;s.report.add('WEAK')}
  if(tired55(n)&&!s.open){k=Math.min(k,.35);s.report.add('ADAPTED')}
+ if(read65(p,n)&&!s.open){
+  k*=.58;s.report.add('PATTERN READ')
+ }
+ if(s.spark&&s.spark!==p){
+  k+=.25;s.report.add('SPARK')
+ }
  return Math.max(1,Math.ceil(d*k))
 }
 function resolve55(a,prior){
@@ -1251,15 +1258,28 @@ function resolve55(a,prior){
   const j=n==='SALVO'?0:n==='REND'?1:-1
   const attack=(a.hits||[[a.q,a.d]]).some(([u,d])=>foes.includes(u)&&d>0)
   if(j>=0)s.repeat[j]=Math.min(2,s.repeat[j]+1)
-  if(attack){
+  const repeat=read65(a.p,n),spell=a.spell65!=null,spec=a.specFX!=null
+  s.last.set(a.p,n)
+  const support=!attack&&(spec&&a.gains63?.some(([,h,w])=>h||w)||spell&&a.hits.some(([,d])=>d<0))
+  const paid=s.report.has('SPARK')&&attack
+  if(paid){
+   const lead=s.spark
+   if(lead.mp<3){lead.mp++;s.report.add(lead.n+' +1 EN')}
+   s.spark=null
+  }
+  if(!paid&&!s.spark&&(support||attack&&(spec||spell&&!repeat))){
+   s.spark=a.p;s.report.add('SPARK READY')
+  }
+  if(attack||support){
    if(s.open&&s.report.has('OPEN'))s.open--
-   if(j>=0||basic55(n))s.heat=Math.min(s.limit,s.heat+1)
+   if(repeat||j>=0||basic55(n))s.heat=Math.min(s.limit,s.heat+1)
    else{
     s.heat=0;s.repeat=[0,0]
     s.surges=0
     if(was)s.report.add('READ BROKEN')
    }
   }
+  if(repeat)s.report.add('VARY ATTACK')
   if(duel54&&duel54.clears>prior){
    s.heat=0;s.repeat=[0,0];s.surges=0;s.open=2;s.report.add('OPEN ×2')
   }
@@ -1278,10 +1298,12 @@ function resolve55(a,prior){
 function hint55(){
  const s=crucible55
  if(!s)return ''
+ if(s.spark&&s.spark!==active&&!hot55())return 'Spark from '+s.spark.n+' • Next ally hit adds 25% base damage and restores 1 energy to the caster.'
  if(s.open)return 'Open ×'+s.open+' • +35% damage. Use a direct hit, Salvo or a damage spell.'
- if(hot55())return 'PUNISH • Attack with Tactics, Breach or a spell to reset. Strike, Salvo and Rend are read.'
- if(s.heat===s.limit-1)return 'One more basic, Salvo or Rend triggers Punish. Use an offensive tactic now.'
+ if(hot55())return 'PUNISH • Use a tactic, a different damage spell or a specialist skill to reset.'
+ if(s.heat===s.limit-1)return 'Punish next • Vary your attack with Spells or Tactics.'
  if(s.repeat.some(x=>x>=2))return 'Adapted to '+['Salvo','Rend'].filter((_,j)=>s.repeat[j]>=2).join(' + ')+'. Use an offensive tactic to reset.'
+ if(!s.open&&active&&active.mp&&read65(active,s.last.get(active)))return s.last.get(active)+' read • Switch to a different spell or tactic.'
  const resist=families55[traitD(enemy)][0]
  if(!exposed55(enemy)&&active&&((resist==='REND'&&active.i===4)||(resist==='SALVO'&&active.i===5)||(resist==='STRIKE'&&active.i!==3)))return traitD(enemy)+' resists '+resist+'. Mark it or set up a tactic. L shows weaknesses.'
  return ''
@@ -1292,12 +1314,20 @@ function intel55(){
  return 'THE CRUCIBLE  /  Pressure '+s.heat+'/'+s.limit+'\n'+alive().map(f=>{
   const [res,...weak]=families55[traitD(f)]
   return letter52(f)+' '+traitD(f)+' • '+(exposed55(f)?'Exposed':'Resists '+res)+' • Weak to '+weak.join(', ')
- }).join('\n')+'\nStrike, Mind Spike, Salvo and Rend build pressure. At full pressure they hit softer and foes punish with stronger direct hits. Bosses after I also accelerate. Change attack type to stop escalation. Other damaging moves clear pressure. Healing keeps it. After two volleys or rends, that move loses 65% damage and Rend loses most healing. A mark or status bypasses type resistance. Counter a phase threat for two boosted attacks.\n\n'
+ }).join('\n')+'\nStrike, Mind Spike, Salvo and Rend build pressure. At full pressure they hit softer and foes punish with stronger direct hits. Bosses after I also accelerate. Repeat Breach, Storm or the same damage spell on that character’s next turn and it builds pressure at 58% power outside Open. Fresh offensive skills, tactics and effective specialist or spell healing and shields reset pressure. Patch and kits keep it.\nSPARK • A fresh damaging spell, specialist hit or effective spell / specialist recovery sets up another ally. Their next regular, tactical, spell or specialist hit adds 25 percentage points and returns 1 energy to the lead. One refund per command. No chaining. Limits and links bypass the spark. After two volleys or rends, that move loses 65% damage and Rend loses most healing. A mark or status bypasses type resistance. Counter a phase threat for two boosted attacks.\n\n'
 }
 function draw55(){
  const s=crucible55
  if(!s)return
  const col=s.open?aqua:hot55()?pink:gold
+ if(s.spark&&s.spark.hp){
+  const u=s.spark,x=u.x-18,y=u.y-39
+  c.save()
+  if(!reduce)ring(x,y,5+2*Math.sin(t*5),aqua,1,.75)
+  rect(x-1,y-5,3,11,dark);rect(x-5,y-1,11,3,dark)
+  rect(x,y-4,1,9,aqua);rect(x-4,y,9,1,aqua);rect(x-1,y-1,3,3,'#fff')
+  c.restore()
+ }
  c.save()
  rect(182,49,116,16,dark)
  const line=war53?.left?(war53.line===1?'RUSH ':'WALL ')+war53.left+' / ':''
@@ -1310,6 +1340,42 @@ function draw55(){
 function pace55(u){
  if(!duel54||duel54.f!==u||!hot55()||duel54.i===0)return 1
  return 1.2+Math.min(4,crucible55.surges)*.2
+}
+
+// Only the last command per actor matters. A team-mate cannot clear a read.
+function read65(p,n){
+ if(!n||!crucible55||crucible55.last.get(p)!==n)return false
+ return n==='BREACH'||n==='STORM'||[0,2,3,4,6,7].some(j=>spells[j][0].toUpperCase()===n)
+}
+function spellTip65(p,j){
+ const s=crucible55
+ if(!s)return ''
+
+ const hit=![1,5,8].includes(j),read=read65(p,spells[j][0].toUpperCase())
+ if(hit&&s.spark&&s.spark!==p)return (read&&!s.open?' Read.':'')+' Spark +25%.'
+ if(read)return s.open?' Repeat builds pressure.':' Read • 58% power.'
+ return s.spark?'':hit?' Sets up Spark.':' Healing sets up Spark.'
+}
+function pick65(p){
+ if(!crucible55)return null
+ const f=enemy,group=alive(),s=duel54
+ const options=[
+  team.some(u=>!u.hp)?5:null,
+  s?.left?[0,6,2,2,3,null,null][s.i]:null,
+  team.some(u=>u.hp&&u.hp<maxLife(u.i)*.35)?8:null,
+  group.some(u=>u.guard)?2:null,
+  f.mark?7:null,f.g>=75&&!f.cut20&&!f.recoverB?4:null,
+  group.length>1&&group.some(u=>u.g>=60)?0:null,
+  group.length>1&&!group.some(u=>u.mark)?6:null,
+  group.length>1||f.tag53?3:null,2,0,4,3]
+ return options.find(j=>j!=null&&knows(j)&&p.mp>=spells[j][1]&&!read65(p,spells[j][0].toUpperCase()))
+}
+function advice65(p){
+ const j=pick65(p)
+ if(j==null||p.i===2&&enemy.mark||p.i===0&&forecast20(enemy).open)return ''
+ if(!help64)return ''
+ if(!duel54&&alive().length<2&&j!==4&&j!==5&&j!==7&&j!==8)return ''
+ return 'Spells → '+spells[j][0]+' • '+spells[j][4]
 }
 // Story milestones describe arrivals. Location still selects the six regional
 // encounter tables, including when the crew goes back for unfinished business.
@@ -1534,7 +1600,7 @@ if(p.poison){p.poison--;p.hp=Math.max(1,p.hp-7)}
 if(p.i===7)p.evoT=Math.min(5,p.evoT+1)
 commands(p);return}}
 function commands(p){casting=false;let skill=['Breach','Patch','Storm','Veil','Rend','Salvo','Rig'][p.i]
-ui(p.n+'  /  ENERGY '+p.mp+' OF 3', (duel54?.left?tip54():order52()?plan52():hint55())||tip64(p)||plan52()|| (hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.')), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book()],...(war53?[['Tactics',warMenu53]]:[]),...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(canCall57()?[['CALL HOME',ask29]]:[]),...(drill52>=0?[['Exit drill',end20]]:void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]));coach64(p)}
+ui(p.n+'  /  ENERGY '+p.mp+' OF 3', (duel54?.left?tip54():order52()?plan52():hint55())||tip64(p)||plan52()||advice65(p)|| (hunt24&&forecastH(enemy).big?hunt24.r[7]:firstB&&p.i<2?hintsB(p):[''+(forecast20(enemy).open?'Breach cancels '+forecast20(enemy).move+' on '+forecast20(enemy).target+'.':'Breach delays and marks for Storm. Tap a target or press T.')+'','Patch heals every standing ally by '+patchG25()+' HP.','Storm consumes a mark for double lightning damage.',flags.enter15?'Anchor marks and delays. It also cancels the next witness skill. Veil grants '+(flags.end15==='stay'?3:2)+' charges.':'Veil halves two incoming hits. Mind Spike gains +18 against marked foes.',flags.reveal12?'Rend severs Recall and heals every standing ally by 22.':'Tear through guard and recover up to 22 HP.','Fire both cannons at every enemy.','Rig • '+p.load26+' T. Ram or Brace costs 1 energy. Rebuild is free.',hintT(p)][p.i]+(wild&&enemy.count%2&&!forecast20(enemy).stopped&&!forecast20(enemy).open?' '+wild.skill+' next. '+traits[wild.trait]:' Kits restore 65 HP or revive.')), [p.i===3?'Mind Spike':'Strike',()=>use(0)],[p.i===7?'Evolve '+p.evoT:p.i===6?'Rig '+p.load26+'t':skill+' −1',p.i===7?()=>evolveT(p):p.i===6?()=>rigMenu26(p):p.mp?()=>use(1):null],['Kit ×'+kit,kit?()=>use(2):null],['Spells',()=>book(pick65(p)??0)],...(war53?[['Tactics',warMenu53]]:[]),...(p.i===2&&vows13()?[['Invoke',invokeMenu13]]:[]),...(alive().length>1?[['Target ›',cycle]]:[]),...powers15(p),...tactics9(p),...options24(p),...options26(),...(canCall57()?[['CALL HOME',ask29]]:[]),...(drill52>=0?[['Exit drill',end20]]:void29()?[['Withdraw',()=>{kit=savedKit;exit29()}]]:hunt24?[[ 'Withdraw',()=>{kit=savedKit;boardH()}]]:lab24?[['Exit test',exit24]]:runE>=0?[['Exit practice',exitE]]:wild?[['Flee',leaveFight]]:[]));coach64(p)}
 function use(k){let p=active
 if(k===1&&p.i===4){const heal=tired55("REND")?4:22;p.mp--;enemy.guard=false;if(mission==='rootwatch')enemy.pruned=true;if(flags.reveal12){for(let u of team)if(u.hp)u.hp=Math.min(maxLife(u.i),u.hp+heal);enemy.pruned=true}else p.hp=Math.min(maxLife(4),p.hp+heal);voice8(0,4);return act(enemy,43+boost,'REND')}
 if(k===1&&p.i===5)return salvo(p)
@@ -2716,7 +2782,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   THE FIRST SHIFT',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   DESIGN IS LAW',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -2732,7 +2798,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R38A','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R38B','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -3640,13 +3706,13 @@ ring(x,y,5+f*15,'#c583ff',2);rect(x-3,y-3,6,6,'white')}}
 
 const spells=[
 ['Arc Net',2,0,1,'All enemies • 16 damage and −8 charge.'],
-['Mend',1,0,2,'Restores 50 HP to the most injured standing ally.'],
+['Mend',1,0,2,'Restores 50 HP to the standing ally missing the most HP.'],
 ['Breakwater',2,0,3,'All enemies • 32 damage. Removes guard.'],
-['Starfall',3,0,5,'All enemies • 54 damage.'],
+['Starfall',3,0,5,'All enemies • 54 damage. −15 charge on tactical status.'],
 ['Frost Wire',1,60,0,'One enemy • 23 damage. Resets charge to zero.'],
 ['Second Wind',2,110,0,'Revive a fallen ally with 75 HP.'],
 ['Static Bloom',2,140,0,'All enemies • 26 damage. Marks each target.'],
-['Oblivion',3,190,0,'One enemy • 80 damage, plus 34 on a mark.'],
+['Oblivion',3,190,0,'One enemy • 80 damage. Consume mark for +34 and pierce guard.'],
 ['Chorus',2,0,99,'All allies • heal 40 HP and clear poison.']]
 function knows(j){return !!flags['spell'+j]||spells[j][3]>0&&level()>=spells[j][3]&&j!==8}
 function spellInfo(j){let [s,m,c,l,d]=spells[j];return s+' • '+m+' energy • '+d+' '+(knows(j)?'Learned.':j===8?'Complete the letter quest.':c?'Sable City • '+c+' CR.':'Learn at level '+l+'.')}
@@ -3679,18 +3745,20 @@ function book(j=0){casting=true;bookPage=j
 let list=spells.map((s,k)=>k).filter(knows),p=active
 if(!list.includes(j))j=0
 let [s,m]=spells[j]
-ui(p.n+'  /  '+p.mp+' ENERGY   •   '+enemy.n,spellInfo(j),...list.map(k=>[spells[k][0],()=>book(k)]),['Cast '+s,p.mp>=m&&(j!==5||team.some(u=>!u.hp))?()=>castSpell(j):null],['Back',()=>commands(p)])}
+ui(p.n+'  /  '+p.mp+' ENERGY   •   '+enemy.n,spellInfo(j)+spellTip65(p,j),...list.map(k=>[spells[k][0],()=>book(k)]),['Cast '+s,p.mp>=m&&(j!==5||team.some(u=>!u.hp))?()=>castSpell(j):null],['Back',()=>commands(p)])}
 function castSpell(j){if([1,5,8].includes(j))callout(j===1?2:3);let p=active,[s,cost]=spells[j];p.mp-=cost;casting=false
 let damage=[16,-50,32,54,23,-75,26,80,-40][j],targets=[0,2,3,6].includes(j)?alive():[enemy]
-if(j===7&&enemy.mark){damage+=34;enemy.mark=false}
+const marked=j===7&&enemy.mark
+if(marked){damage+=34;enemy.mark=false}
 if(damage<0){
-targets=team.filter(u=>j===5?!u.hp:u.hp).sort((a,b)=>a.hp-b.hp)
+targets=team.filter(u=>j===5?!u.hp:u.hp).sort((a,b)=>(maxLife(b.i)-b.hp)-(maxLife(a.i)-a.hp))
 if(j!==8)targets=targets.slice(0,1)
 }
 let hits=[]
 for(let q of targets){
 if(j===0&&!q.cut20&&!q.recoverB)q.g=Math.max(0,q.g-8)
-if(j===2)q.guard=false
+if(j===2||marked)q.guard=false
+if(j===3&&q.tag53&&!q.cut20&&!q.recoverB)advance24(q,-15)
 if(j===4&&!q.cut20&&!q.recoverB)q.g=0
 if(j===6)q.mark=true
 if(j===8)q.poison=0
@@ -3698,7 +3766,7 @@ let d=damage>0?damage+Math.round(power(p.i)*(targets.length>1?.45:1)):damage
 if(q.guard&&d>0){d=Math.ceil(d/2);q.guard=false}
 d=shield9(q,tune55(p,q,s.toUpperCase(),d));let before=q.hp;q.hp=clamp(q.hp-d,0,d>0?q.max:maxLife(q.i));hits.push([q,before-q.hp])}
 if(j===0&&hits.filter(([,d])=>d>0).length>=2)stamp64('net64')
-p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,time:t,len:1.05}
+p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,spell65:j,time:t,len:1.05}
 ui(p.n+'  /  '+s,hits.map(([q,d])=>q.n+' '+(d<0?'+':'−')+Math.abs(d)).join('  •  '))}
 function spellFx(a,r){weave63(a,r)}
 function groupBars(){
@@ -9019,7 +9087,7 @@ function cast24(p){
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
   if(u===e||id===3)d+=link.bonus
-  d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
+  d=shield9(u,tune55(p,u,name,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1))))
   u.guard=false;u.hp=Math.max(0,u.hp-d);hits.push([u,d])
  }
  const veil=n=>pulse=Math.min(4,pulse+n)

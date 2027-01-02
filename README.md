@@ -1,4 +1,43 @@
-# Ghost Circuit • R38A The First Shift
+# Ghost Circuit • R38B Design Is Law
+
+**Try this in your first fight.** Have Vex cast Arc Net on a pack, then let Bit hit a survivor. Look for the little cyan spark beside Vex. Bit gets extra damage and Vex gets one energy back. Or let Bit cast Mend on someone who needs it and give Vex the payoff.
+
+- **Spark** works in formation battles, selected story encounters and all seven chapter finales. A fresh damage spell, a specialist attack, or a spell or specialist skill that actually restores health or adds shields can start it. Another crew member cashes it in with a regular attack, tactic, spell or specialist hit. It adds 25% of base damage to each hit and refunds one energy per command, up to three. Spending Spark cannot start another one. Limits and links leave it available.
+- **Enemy reads** follow the actor across targets. Repeat Breach, Storm or the same offensive spell on your next turn and it builds pressure. Outside an Open window, its damage falls to 58% before Spark. Switch moves. A tactical strike or effective specialist shield can rescue a crew under pressure. L opens the log.
+- **Spells** opens on a contextual suggestion. You still choose what to cast. Static Bloom into Oblivion punches through guard. A tactical status makes Starfall knock back initiative. The Lumen counter in Sable City teaches advanced spells.
+- **Boss answers** include Arc Net against Toll Lock, Frost Wire on the Redactor during Whiteout, a sweep across both wings during Majority, Breakwater against Graft, and Starfall to pay the Tithe. Vary your actions against Déjà vu. Let two different survivors act in Dead Air. Save a thought for home.
+
+### The people at our design table
+
+*Design is law.* These are Byron’s heroes and the things we wanted a player to feel in Ghost Circuit.
+
+| Inspiration | Where it lives in the game |
+| --- | --- |
+| Tom Hall · Anachronox | PAL made the interface feel like someone you travelled with. On the Peregrine, the question becomes whether the ship has been looking after you all along. And yes, a ridiculous companion gets to take himself completely seriously. |
+| Hironobu Sakaguchi · Final Fantasy | A party assembled one stranger at a time. A summon that means something because you know whom you’re calling. |
+| Warren Spector · Deus Ex | The same locked door is a different problem for Vex, Orra and Briggs. |
+| Peter Molyneux · Populous and Black & White | A world that remembers what you did and carries on while you’re away. Bullfrog’s Syndicate also belongs here for squad tactics under corporate rule. |
+| Bruce Shelley, Rick Goodman and Ensemble Studios · Age of Empires | The pleasure of seeing individual jobs fit together, from a settlement to a four-person field team. |
+| Sid Meier · Civilization | Spend the last energy now or buy someone else a better turn? |
+| Ron Gilbert · Monkey Island | A good joke can teach you the rules of a puzzle. A chessboard can tell you everything about Bit and Atlas. |
+| Al Lowe · Leisure Suit Larry | Give the most undignified person in the room absolute confidence in his own charisma. |
+| John Romero, John Carmack and Adrian Carmack · early id Software | The joy of fast feedback, readable silhouettes and a room that announces trouble as soon as you enter it. |
+
+**Music** owes a creative debt to Nobuo Uematsu for tunes you associate with a friend, and Akira Yamaoka for the unease of a machine humming in an empty room. **Art** takes inspiration from Yoshitaka Amano’s otherworldly elegance and Chris Metzen’s weight and scale. Cyberpunk 2077 and Alien vs. Predator are also in the mix, from the street implants to the moment a corridor starts to feel like a throat.
+
+These are inspirations. The creators and studios above aren’t affiliated with Ghost Circuit.
+
+**A note from Nyr**
+
+“I witnessed the first division of a living cell. I will not be taking questions about the bicycle wheels.”
+
+*GLUB GLUB.*
+
+### Combat checks
+
+Run `qa/marathon57.py` with CHROME and GAME_URL set for the accelerated story route. SEED defaults to 65. LEGACY=1 runs the older control strategy, which can lose. `qa/law65.py` rotates each of 16 specialisations into a practice party with three unspecialised allies, including hypothetical early recruits. It checks the active skills with legal point budgets through six boss victories and the scripted erasure in VII. The marathon covers CALL HOME and the ending. Use `qa/crucible55.py` for the comparison between basic attacks, repeated Salvo/Rend and coordinated tactics.
+
+## R38A The First Shift
 
 Start with New shift. With a campaign save, Continue moves to the first slot. Archives holds the opening, crew gallery, practice chapters, hunts and simulations. Use Settings to turn off Chapter I guidance.
 

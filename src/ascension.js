@@ -90,7 +90,7 @@ function cast24(p){
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
   if(u===e||id===3)d+=link.bonus
-  d=shield9(u,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1)))
+  d=shield9(u,tune55(p,u,name,Math.ceil((d+(echo?0:power(p.i)))*(u.guard&&!pierce?.5:1))))
   u.guard=false;u.hp=Math.max(0,u.hp-d);hits.push([u,d])
  }
  const veil=n=>pulse=Math.min(4,pulse+n)

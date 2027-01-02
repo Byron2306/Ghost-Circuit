@@ -11,7 +11,7 @@ with sync_playwright() as w:
   from tempfile import TemporaryDirectory
   from zipfile import ZipFile
   folder=TemporaryDirectory(dir=Path.cwd())
-  with ZipFile('Ghost-Circuit-R38A-The-First-Shift-offline.zip') as z:z.extractall(folder.name)
+  with ZipFile('Ghost-Circuit-R38B-Design-Is-Law-offline.zip') as z:z.extractall(folder.name)
   url=(Path(folder.name)/'index.html').as_uri()
  p.goto(url,wait_until='domcontentloaded')
  p.wait_for_selector('nav button',timeout=30000)

@@ -1,12 +1,12 @@
 const spells=[
 ['Arc Net',2,0,1,'All enemies • 16 damage and −8 charge.'],
-['Mend',1,0,2,'Restores 50 HP to the most injured standing ally.'],
+['Mend',1,0,2,'Restores 50 HP to the standing ally missing the most HP.'],
 ['Breakwater',2,0,3,'All enemies • 32 damage. Removes guard.'],
-['Starfall',3,0,5,'All enemies • 54 damage.'],
+['Starfall',3,0,5,'All enemies • 54 damage. −15 charge on tactical status.'],
 ['Frost Wire',1,60,0,'One enemy • 23 damage. Resets charge to zero.'],
 ['Second Wind',2,110,0,'Revive a fallen ally with 75 HP.'],
 ['Static Bloom',2,140,0,'All enemies • 26 damage. Marks each target.'],
-['Oblivion',3,190,0,'One enemy • 80 damage, plus 34 on a mark.'],
+['Oblivion',3,190,0,'One enemy • 80 damage. Consume mark for +34 and pierce guard.'],
 ['Chorus',2,0,99,'All allies • heal 40 HP and clear poison.']]
 function knows(j){return !!flags['spell'+j]||spells[j][3]>0&&level()>=spells[j][3]&&j!==8}
 function spellInfo(j){let [s,m,c,l,d]=spells[j];return s+' • '+m+' energy • '+d+' '+(knows(j)?'Learned.':j===8?'Complete the letter quest.':c?'Sable City • '+c+' CR.':'Learn at level '+l+'.')}
@@ -39,18 +39,20 @@ function book(j=0){casting=true;bookPage=j
 let list=spells.map((s,k)=>k).filter(knows),p=active
 if(!list.includes(j))j=0
 let [s,m]=spells[j]
-ui(p.n+'  /  '+p.mp+' ENERGY   •   '+enemy.n,spellInfo(j),...list.map(k=>[spells[k][0],()=>book(k)]),['Cast '+s,p.mp>=m&&(j!==5||team.some(u=>!u.hp))?()=>castSpell(j):null],['Back',()=>commands(p)])}
+ui(p.n+'  /  '+p.mp+' ENERGY   •   '+enemy.n,spellInfo(j)+spellTip65(p,j),...list.map(k=>[spells[k][0],()=>book(k)]),['Cast '+s,p.mp>=m&&(j!==5||team.some(u=>!u.hp))?()=>castSpell(j):null],['Back',()=>commands(p)])}
 function castSpell(j){if([1,5,8].includes(j))callout(j===1?2:3);let p=active,[s,cost]=spells[j];p.mp-=cost;casting=false
 let damage=[16,-50,32,54,23,-75,26,80,-40][j],targets=[0,2,3,6].includes(j)?alive():[enemy]
-if(j===7&&enemy.mark){damage+=34;enemy.mark=false}
+const marked=j===7&&enemy.mark
+if(marked){damage+=34;enemy.mark=false}
 if(damage<0){
-targets=team.filter(u=>j===5?!u.hp:u.hp).sort((a,b)=>a.hp-b.hp)
+targets=team.filter(u=>j===5?!u.hp:u.hp).sort((a,b)=>(maxLife(b.i)-b.hp)-(maxLife(a.i)-a.hp))
 if(j!==8)targets=targets.slice(0,1)
 }
 let hits=[]
 for(let q of targets){
 if(j===0&&!q.cut20&&!q.recoverB)q.g=Math.max(0,q.g-8)
-if(j===2)q.guard=false
+if(j===2||marked)q.guard=false
+if(j===3&&q.tag53&&!q.cut20&&!q.recoverB)advance24(q,-15)
 if(j===4&&!q.cut20&&!q.recoverB)q.g=0
 if(j===6)q.mark=true
 if(j===8)q.poison=0
@@ -58,7 +60,7 @@ let d=damage>0?damage+Math.round(power(p.i)*(targets.length>1?.45:1)):damage
 if(q.guard&&d>0){d=Math.ceil(d/2);q.guard=false}
 d=shield9(q,tune55(p,q,s.toUpperCase(),d));let before=q.hp;q.hp=clamp(q.hp-d,0,d>0?q.max:maxLife(q.i));hits.push([q,before-q.hp])}
 if(j===0&&hits.filter(([,d])=>d>0).length>=2)stamp64('net64')
-p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,time:t,len:1.05}
+p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,spell65:j,time:t,len:1.05}
 ui(p.n+'  /  '+s,hits.map(([q,d])=>q.n+' '+(d<0?'+':'−')+Math.abs(d)).join('  •  '))}
 function spellFx(a,r){weave63(a,r)}
 function groupBars(){
