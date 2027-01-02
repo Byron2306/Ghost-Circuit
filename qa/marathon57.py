@@ -123,6 +123,14 @@ with sync_playwright() as w:
  go('Nursery/Cradle/Sun 1/Sun 2/Sun 3/STORY/Voiceprint/Playback/Rain/Wire/Star/Wire/Glass/STORY')
  go('Last orchard/Listen/Grazer/Alone/Fang/Grazer/Seed/Alone/Grazer/STORY/The mess/Open/STORY/Shelter/Pressure lock/Repair/Fit brass/Outer skin/Ring bell/STORY')
  go('The far side/Confront/Hold on/Hold on/Hold on/Hold on/REMEMBER/Sing back/STORY/CALL HOME/Call home/STORY/Send our song/STORY')
+ go('Take the fare/BIT/STORY/Take the long way/STORY/Roll credits/STORY/Cab Seven')
+ if(!(flags.rides68&2)||!(flags.verses68&1))throw Error('last fare')
+ if(full&&spend){
+  const money=credits,stock=kit
+  go('Last service/Depart/Hold on/Hold on/Hold on/Hold on/REMEMBER/Sing back/STORY/CALL HOME/Call home')
+  if(!flags.trial68||credits!==money||kit!==stock||!newest14(0).flags.trial68)throw Error('last service')
+  console.log('Last service cleared')
+ }
  if(!flags.home29||!flags.seen29||seen.size!==6||flags.reels56!==63||!flags.briggs||!newest14(0)?.flags.home29)throw Error('incomplete')
  if(spend&&(flags.freight66!==127||purchases<12||newest14(0).flags.freight66!==127))throw Error('missing freight or upgrades')
  console.log(JSON.stringify({casts,byChapter,hist,battles:battles.size,actions,steps,seen:[...seen]}))

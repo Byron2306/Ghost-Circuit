@@ -49,6 +49,9 @@ function check14(d){
   if(!f.signal29||!num(lead,7)||!Number.isFinite(x)||!Number.isFinite(y)||!floor291(Math.round(x),Math.round(y)))fail()
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
+ for(const [k,max] of [['rides68',255],['verses68',7],['trial68',1]]){
+  if(k in f&&(!f.home29||!num(f[k],max)))fail()
+ }
  if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
  if(!valid66(d)||!valid67(f))fail()
  if(!valid56(f)||!check45(f))fail()

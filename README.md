@@ -1,4 +1,16 @@
-# Ghost Circuit • R38D No Passenger Left Behind
+# Ghost Circuit • R38E The Long Way Home
+
+Finish Chapter VII and take the waiting fare. If you already have a clear save, board the Peregrine and select **Cab Seven**. The Manifest overview shows your rides, stops and rematch progress after the ending.
+
+- **Take the fare** alone or bring a recruited companion. Cabin decisions and watched bond scenes change the journey. A ride counts when you roll credits.
+- **Other answer** previews the road after the opposite transmission. Your campaign choice, tickets, credits and XP stay intact.
+- Two stops are available immediately. For the third, follow **Kin** through the four Arks and make a decision in the Graveyard. All three Graveyard outcomes have their own follow-up.
+- **Last service** is a harder Interval rematch. Repeating the previous crew command heals the boss and advances its turn. Kits are restored after a win or loss. A clear lights the cab window.
+- The new scenes use text, pixel animation and the existing soundtrack. The lullaby gives way to a character theme and then the title theme. Advance at your own pace. Use **Deck** to continue exploring.
+
+Run `qa/home68.py` against the served web build with GAME_URL set to exercise the epilogue paths. The full-crew marathon below also plays a ride and fights the rematch.
+
+## Ghost Circuit • R38D No Passenger Left Behind
 
 Open **Command Deck → Manifest** during exploration. Start with **Available now** for a lead, a cabin visit or a conversation. Choose **Unfinished only** to clear completed entries from view. **Show hints** reveals more specific directions and puzzle clues for available content. Future destinations and unrecruited names remain hidden in the tracker.
 

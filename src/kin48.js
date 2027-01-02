@@ -164,7 +164,7 @@ function grave48(){
    'On clear nights I can see the nursery from the kitchen. They have left the light on for me.',
    'At dawn a second ship parks beside us. Then a third. None of us moves for a very long time.',
    'She chose a shell. Bit has glued a little bell to it. Sometimes, in the small hours, the two of them race down the length of my spine.'
-  ][flags.dawn48-1],['Graveyard',grave48])],...more)
+  ][flags.dawn48-1],['Graveyard',grave48])],['Cab Seven',()=>station68()],...more)
  }
  page48(6,'The Empty Cradle • choose once',flags.home29===1?'Our song woke a ship with no passengers. She asks for a purpose. Sky gives +4 attack. Stay gives supplies. Four rescues let her choose.':'A ship slipped out of the dark while we kept watch. She asks permission to retire. Sky gives +4 attack. Stay gives supplies. Four rescues let her choose.',
  ...fates48.map(([n],i)=>[n,i===2&&flags.cargo48!==15?null:()=>{

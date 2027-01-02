@@ -381,6 +381,12 @@ function manifest67(rail,body,title,card,act,launch,redraw){
   bar.setAttribute('aria-label',a+' of '+b)
  }
  if(!filter67){
+  if(flags.home29&&!sim29){
+   const count=starsA25(flags.rides68),stops=starsA25(flags.verses68)
+   const box=card('Cab Seven',count+' / '+members().length+' rides • '+stops+' / 3 stops • '+(flags.trial68?'Last service clear':'Rematch available'), 'AFTER VII')
+   if(ship)button31(box,'Return tickets',()=>go31(()=>station68()))
+   else if(mode==='walk')button31(box,'Board Peregrine',()=>go31(enter29))
+  }
   const ready=rows.filter(r=>r.group>=1&&r.group<=3&&r.run&&r.n<r.max)
   title('Available now',ready.length?'Crew leads and conversations within reach.':'Explore the categories to find your next lead.')
   for(const r of ready.slice(0,3)){

@@ -1,6 +1,7 @@
 const songs=['{{assets/03-songs.mp3}}','{{assets/04-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/05-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/06-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/07-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/08-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/09-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/piernine.mp3}}'].map(s=>{let a=audio20(s);a.loop=true;a.volume=.45;return a})
 let music=true,current=-1
-const night=audio20('data:audio/mpeg;base64,{{assets/arkTitle.mp3}}')
+const titleSrc68='data:audio/mpeg;base64,{{assets/arkTitle.mp3}}'
+const night=audio20(titleSrc68)
 night.loop=true;night.volume=.46
 const inTitle=()=>mode==='title'||(mode==='vault'&&home14)
 let nightHold=false,playTicket=0,trying=false
@@ -65,6 +66,8 @@ const [fight28,boss28,final28,phase28,remember28,lullaby28,...crew28]=[
  '{{assets/arkVex.mp3}}','{{assets/arkBit.mp3}}','{{assets/arkOrra.mp3}}','{{assets/arkSenna.mp3}}',
  '{{assets/arkKesh.mp3}}','{{assets/arkAtlas.mp3}}','{{assets/arkBriggs.mp3}}','{{assets/arkNyr.mp3}}'
 ].map(src=>{let a=audio20(src);a.loop=true;return songs.push(a)-1})
+const reprise68=songs.push(audio20(titleSrc68))-1
+songs[reprise68].loop=true
 const hums28=['{{assets/ark1.mp3}}','{{assets/ark2.mp3}}','{{assets/ark3.mp3}}','{{assets/ark4.mp3}}'].map(audio20)
 let humming28=null,quiet28=0,wait28=32+Math.random()*30,lastHum28=-1,stamp28=0
 function stopHum28(){
@@ -91,6 +94,7 @@ let stage28=0,retry28=0
 function pick28(i){
  if(mode==='call29')return remember28
  if(mode==='ark29'){
+  if(page29==='fare68')return film68.track
   if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map'&&page29!=='deck')return remember28
   return art29===2?phase28:lullaby28
  }
@@ -131,6 +135,7 @@ function route28(normal){
  // The first choir entry belongs to the invocation, even after a fast menu skip.
  if(i===remember28&&mode==='call29')next.currentTime=40
  current=i;balance23(1)
+ if(mode==='ark29'&&page29==='fare68')next.volume=0
  next.play().catch(()=>{
   if(current===i&&next.paused){current=-1;retry28=performance.now()+1500}
  })
