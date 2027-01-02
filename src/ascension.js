@@ -85,6 +85,7 @@ function cast24(p){
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10,13,15].includes(id)
  active=null;p.mp-=2;p.g=0
+ const before63=team.map(u=>[u,u.hp,u.shieldD||0])
  const link=primeB24(p,e),targetCount=alive().length
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
@@ -115,29 +116,15 @@ function cast24(p){
  resonateB24(link,p,e,hit)
  const awakened=awakenH(id,p,e,hit,targetCount)
  const relicName=awakened?'★ '+weaponH(id):link.id==null?null:itemB24(p.i,id%2)
- anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
+ const gains63=before63.map(([u,h,s])=>[u,Math.max(0,u.hp-h),Math.max(0,(u.shieldD||0)-s)])
+ anim={gains63,relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
  ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(awakened?dossiers24[id][9]:relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
- const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()
- c.save();c.globalAlpha=Math.sin(r*Math.PI)
- for(const u of targets){
-  const x=u.x,y=u.y-28
-  if(!reduce){
-   if(a.hits.length&&r<.65)beam(a.p.x,a.p.y-26,x,y,2+id%4,k)
-   for(let j=0;j<12;j++){
-    const f=j*Math.PI/6+r*(id%2?4:-4),l=8+36*r
-    if(id===0||id===8){if(j<3)beam(x-30,y+j*9,x+32,y-38+j*9,3,k)}
-    else if(id===11||id===3)beam(x+Math.cos(f)*l,y+Math.sin(f)*l,x+Math.cos(f)*l*1.36,y+Math.sin(f)*l*1.36,3,k)
-    else rect(x+Math.cos(f)*l,y+Math.sin(f)*l,3,5,k)
-   }
-  }
-  ring(x,y,reduce?25:9+34*r,k,3,a.hits.length?1:.65)
-  ring(x,y,reduce?21:30-16*r,'#fff',1)
- }
- rect(164,51,152,16,dark);txt(a.name.toUpperCase(),240,63,11,k);c.restore()
+ const k=paths24[a.specFX][1]
+ rect(164,51,152,16,dark);txt(a.name.toUpperCase(),240,63,11,k)
 }
 
 let lab24=false,preview24=false,hero24=0,draft24=[],side24=[],available24=[]

@@ -395,13 +395,13 @@ function cinema29(){
  }
  const crew=members()
  if(r<.3){
-  sky29(0);stars29()
+  sky29(0);stars29();song63(crew,index,r)
   const p=crew[Math.min(crew.length-1,index)]
   rect(0,182,480,88,'#06051cd9');body16({...p,x:62},62,262,72)
   txt(p.n,123,212,13,gold,'left')
   txt(calls291[p.i],123,239,13,'white','left')
  }else if(r<.73){
-  sky29(1);stars29(3)
+  sky29(1);choir63(r);stars29(3)
   if(!reduce)for(let side of [-1,1])for(let j=0;j<19;j++){
    const a=(j-9)*.082,d=clamp((r-.3-j*.004)*5,0,1),x=240+side*Math.cos(a)*223*d,y=120+Math.sin(a)*139*d
    beam(240,126,x,y,1,'#fff4b848');glowC(x,y,4,gold,.78)
@@ -409,17 +409,10 @@ function cinema29(){
   for(let j=0;j<6;j++)ring(240,126,(j*32+z*48)%196,'#ffd7826c',1,.62)
   chorus48(r,z)
   glowC(240,126,25+80*(r-.3),gold,.68)
+  rect(38,226,404,28,'#050821da')
   txt(r<.55?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
  }else{
-  sky29(2);let h=clamp((r-.73)/.17,0,1)
-  if(!reduce){
-   rect(0,0,480,270,'rgba(0,0,12,'+h+')')
-   for(let j=0;j<150;j++){
-    let a=j*2.4+h*3,d=(1-h)*(j*17%300)
-    rect(240+d*Math.cos(a),135+d*Math.sin(a),2,2,j%3?gold:aqua)
-   }
-   if(r>.9)glowC(240,135,Math.max(1,(r-.9)*4200),'#fff6d1',.9)
-  }
+  sky29(2);dawn63(r)
   txt(r>.91&&void29()?'999,999':'A BILLION YEARS OF GRIEF',240,228,r>.91?23:17,gold)
  }
  if(r>=1)resolve29()

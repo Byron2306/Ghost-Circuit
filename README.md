@@ -1,4 +1,12 @@
-# Ghost Circuit • R37E Ensemble
+# Ghost Circuit • R37F Aurora
+
+Nine learned spells and sixteen active specialisations now use individual effects. Casting and impacts follow the existing turn clock. The display totals weapon echoes per target, shows actual recovery and shield gains from techniques, and draws numbers over the effects. All sixteen legendary weapons have visual accents and the fourteen existing hunt awakenings add gold seals.
+
+CALL HOME follows the crew voices through the genetic song, the Ark opening above the planet, the strike and dawn. Original call timing, linked Arks, replay, skip, restoration, damage and lockout rules are preserved.
+
+Run qa/aurora63.py against the web build with GAME_URL and CHROME set. It exercises both motion modes and two viewport sizes. Set AURORA_SHOTS to an existing directory for samples. Use qa/mother29.py and qa/kin48.py for Chapter VII progression and save checks.
+
+## R37E Ensemble
 
 All eight crew members have four-frame strikes, casts and damage reactions. Close attacks advance while support abilities stay back. Individual colours and shapes follow each performer into the solo, duet and trio cutaways. Replays still use the original combat clock, including fast playback, and reduced motion bypasses the new animation layers.
 

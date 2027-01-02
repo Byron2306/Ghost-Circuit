@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37E • Ensemble</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R37F • Aurora</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -527,7 +527,7 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37E  •  ENSEMBLE',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
+function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();ui('GHOST CIRCUIT   /   R37F  •  AURORA',saved()?'Continue • '+journey56(newest14(0).flags).label+'   /   Chapter practice is separate.':'One campaign • seven chapters. Chapter practice uses separate saves.', ['New shift',newShift54],['Continue',saved()?loadGame:null],['Saves',()=>vault14(true,0)],['Meet the crew',()=>selectHero()],['Chapter practice',chapterMenu54],['Boss practice',labE],['★ Hunts · Y',huntsH],['Crown · R',open27])}
 function start(){silence();reset();mode='talk';score();x=dest=60;stage=boost=0;route='';loot=false;kit=2;party=makeParty14();talk(['VEX|Name’s Vex. I fix things that don’t want to be fixed.','VEX|That includes the taxi.','BIT|Good evening, passenger! Please fasten your organs.','VEX|Bit, why did you land us on a quarantined moon?','BIT|A fare came in from Pier Nine. They paid in advance.','VEX|That pier went vacuum thirty years ago. Show me the booking.','DISPATCH|Cab Seven, your next fare is waiting. Pickup at Pier Nine.','DISPATCH|Six thousand, two hundred and four passengers.','DISPATCH|Special request. Bring my daughter, Vex.'],()=>{walk();checkpoint14(true)})}
 let zone=0,X=27,Y=21,face=0,stride=0,steps=[],flags={},near=null,walking=false,pressed=false,mapOpen=false,areas=[],path=[],focusTarget=null
 const W=56,H=40,T=24,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),here=()=>[X,Y],round=()=>here().map(Math.round),clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
@@ -2380,6 +2380,305 @@ function seal62(a,r){
  }
  c.restore()
 }
+// Aurora • effects sample combat time only. Coordinates inside each pattern
+// are relative to a target chest, including the large solo boss anchor.
+const ark63=stage30(new Image(),'assets/aurora63.webp')
+const inks63=['#52ffff','#71ffbf','#52afff','#ffbd55','#72dfff','#ffdf75','#ee78ff','#ff5494','#52ffd7']
+function facet63(x,y,d,h,col){
+ polygonC([[x-d,y],[x,y-h],[x+d,y],[x,y+h]],col)
+ beam(x,y-h,x,y+h*.55,1,'white')
+}
+function cross63(x,y,n,k){
+ rect(x-n,y-1,n*2,3,k);rect(x-1,y-n,3,n*2,k)
+}
+function shield63(k,u,n=6){
+ const d=28+5*u
+ for(let j=0;j<n;j++){
+  let a=turnC*(j/n+.01),b=a+turnC*.145
+  let x=d*Math.cos(a),y=d*Math.sin(a)
+  beam(x,y,d*Math.cos(b),d*Math.sin(b),3,k)
+  facet63(x,y,2,4,'#fff8de')
+ }
+}
+function pattern63(id,k,r,sourceX,sourceY){
+ const u=easeC((r-.14)/.36),v=unitC((r-.44)/.55),z=Math.floor(r*15),T=turnC
+ const wave=Math.sin(r*Math.PI),R=8+25*u+13*v
+ glowC(0,0,42,k,.32*wave)
+ switch(id){
+ case 0: // Arc Net
+  for(let j=-1;j<=1;j++){
+   let d=j*R*.58
+   beam(-R,d-R*.42,R,d+R*.42,1,k)
+   beam(d+R*.42,-R,d-R*.42,R,1,k)
+  }
+  boltC(-R,-R,R,R,z,k,1);break
+ case 1:case 11:case 15:case 8: // Mend, Hot Swap, Recall, Chorus
+  if(id===11)shield63(k,u)
+  if(id===15)for(let j=0;j<3;j++)ring(0,25-j*20,R-j*3,k,2,.28)
+  if(id===8)for(let j=0;j<5;j++){
+   let x=j*14-28,y=25-(j*17+r*92)%63
+   ring(x,y,4,k,2,.66);beam(x+3,y,x+3,y-13,2,k);beam(x+3,y-13,x+9,y-9,2,k)
+  }
+  for(let j=0;j<8;j++){
+   let f=(r*1.3+j*.37)%1,x=Math.sin(j*2.4+f*3)*23,y=33-f*68
+   if(id===15)facet63(x,y,3,8,k)
+   else cross63(x,y,3+j%3,j%2?k:'white')
+  }
+  break
+ case 2: // Breakwater
+  for(let j=0;j<4;j++){
+   let x=54-103*u+j*13
+   for(let l=0;l<11;l++){
+    let a=l*.26
+    beam(x+Math.cos(a)*23,25-Math.sin(a)*52,x+Math.cos(a+.26)*23,25-Math.sin(a+.26)*52,4,j%2?k:'#b5ffff')
+   }
+  }
+  break
+ case 3:case 12: // Starfall and Road Rage
+  for(let j=0;j<5;j++){
+   let f=unitC((r-.12-j*.074)*4),x=(j-2)*13+(1-f)*(id===3?51:145),y=(j%3-1)*14-(1-f)*(id===3?126:10)
+   if(f<1)surgeC(x,y,x+(id===3?16:39),y-(id===3?38:3),k,2)
+   else flashC(x,y,13*(1-v),j%2?k:'#fff7c3')
+  }
+  break
+ case 4:
+  for(let j=0;j<8;j++){
+   let x=j*9-32,h=(13+22*Math.sin(j*.45))*u
+   facet63(x,22-h*.51,6,h,k)
+  }
+  for(let j=0;j<3;j++)ring(0,16-j*11,36-v*11,'#e5ffff',1,.25)
+  break
+ case 5: // Second Wind
+  for(let side of [-1,1])for(let j=0;j<8;j++){
+   let x=side*(12+j*5)*u,y=13-j*5-18*v
+   polygonC([[0,14],[x,y+12],[x+side*6,y-8]],j%2?k:'#fff5c6')
+  }
+  ring(0,5-u*48,16,k,3,.27);break
+ case 6:case 23:
+  for(let j=0;j<9;j++){
+   let a=j*T/9+r*3,x=R*Math.cos(a),y=R*Math.sin(a)
+   if(id===6){beam(0,0,x,y,2,k);facet63(x,y,5,8,k)}
+   else{ring(x,y,5+j%5,j%2?k:'#ff6183',2);rect(x-1,y-1,3,3,'white')}
+  }
+  break
+ case 7:case 16: // Oblivion / Night Terror
+  c.fillStyle='#09051c';c.beginPath();c.ellipse(0,0,28*wave,24*wave,0,0,T);c.fill()
+  if(id===7){
+   for(let j=0;j<4;j++){c.rotate(.37);ring(0,0,9+R-j*3,k,2,.32)}
+  }else{
+   polygonC([[-40,0],[0,-16*u],[40,0],[0,16*u]],k)
+   facet63(0,0,6,17*u,'#130b30')
+  }
+  break
+ case 9:case 17:
+  for(let j=-1;j<=1;j++){
+   let x=j*13
+   if(id===17)x*=1-v
+   surgeC(x+41-82*u,38-76*u,x+41,38,k,2)
+   if(id===9)beam(-40,31+j*5,40,-31+j*5,1,'white')
+  }
+  break
+ case 10:
+  for(let j=0;j<10;j++){
+   let y=j*8-40,x=Math.sin(j*31+z)*18
+   rect(x-25,y,50,3,k);rect(-x,y+4,8,1,'white')
+  }
+  break
+ case 13:
+  haloC(0,-40,23,16,k,r*3,.34)
+  for(let j=-2;j<=2;j++)beam(j*11,-38,j*15,32,2,k)
+  ring(0,26,R,k,2,.25);break
+ case 14:
+  for(let j=-1;j<=1;j++)boltC(j*31,-111,0,15,z+j,k,1.4)
+  flashC(0,0,24*wave,'white');break
+ case 18:
+  for(let j=0;j<8;j++){
+   let a=T*j/8+r,dx=Math.cos(a),dy=Math.sin(a)
+   beam(dx*R,dy*R,dx*8,dy*8,2,k)
+   ring(dx*R,dy*R,4,k,2)
+  }
+  break
+ case 19:shield63(k,u);shield63('#d8ffff',u-1);break
+ case 20:
+  for(let j of [-1,1])beam(-48,j*7,sourceX,sourceY+j*7,1,k)
+  surgeC(sourceX,sourceY,-36,0,k,2.3*wave+.2)
+  for(let j=0;j<3;j++)ring(j*sourceX/4,j*sourceY/4,10,k,1,1.3)
+  break
+ case 21:case 22:
+  for(let s of [-1,1]){
+   let x=s*(id===21?67-u*53:29)
+   rect(x-5,-32,10,64,'#38283a');rect(x-3,-32,6,64,k)
+   for(let j=-3;j<4;j++)beam(x-5,j*9,x+5,j*9-5,3,'#171528')
+   if(id===22)beam(x,26,0,-18,4,k)
+  }
+  if(id===21)flashC(0,0,24*u,'white')
+  break
+ case 24:
+  for(let j=0;j<14;j++){
+   let x=(j*23%69)-34,y=(j*31+128*r)%84-54
+   beam(x,y,x+3,y-12,2,k)
+  }
+  for(let j=0;j<3;j++)ring(0,25,3+((r+j/3)%1)*31,k,1,.23)
+ }
+}
+// Combine multiple weapon echoes for display without mutating the hit log.
+function weave63(a,r,numbers=false){
+ const spec=a.specFX!=null
+ const id=spec?9+a.specFX:a.home29?25:a.name==='SALVO'?26:a.partner?27:a.j
+ const k=spec?paths24[a.specFX][1]:a.home29?gold:inks63[a.j]||aqua
+ const hits=new Map()
+ for(let [p,d] of a.hits)hits.set(p,(hits.get(p)||0)+d)
+ if(spec){
+  if(!hits.size)for(let p of living24())hits.set(p,0)
+  for(let [p,h,s] of a.gains63||[])if(h||s)hits.set(p,-h)
+ }
+ c.save();c.globalCompositeOperation='source-over'
+ const w=reduce?1:unitC(r*7)*unitC((1-r)*4)
+ if(!numbers){
+ c.save();c.beginPath();c.rect(-margin16,63,cv.width,183);c.clip()
+ c.globalAlpha=w
+ let last=a.p
+ for(let [p,d] of hits){
+  const x=p.x,y=p.y-(foes.includes(p)&&foes.length===1?55:33)
+  let col=d<0?'#8affc6':k
+  c.save()
+  if(!reduce&&r<.54&&last!==p){
+   let f=easeC((r-.05)/.38),X=last.x,Y=last.y-33
+   if(id===0||id===14)boltC(X,Y,X+(x-X)*f,Y+(y-Y)*f,Math.floor(r*18),col,1)
+   else{
+    for(let j=0;j<6;j++){
+     let v=unitC(f-j*.045)
+     rect(X+(x-X)*v,Y+(y-Y)*v-28*Math.sin(v*Math.PI),5-j*.6,3,col)
+    }
+   }
+  }
+  if(id===0)last=p
+  c.translate(x,y)
+  if(reduce)ring(0,0,26,col,2)
+  else if(id===25){
+   surgeC(0,-200,0,29,gold,5*Math.sin(r*Math.PI)+.2)
+   ring(0,17,5+49*r,aqua,2,.31)
+  }else if(id===26||id===27)pattern63(id===26?12:14,col,r)
+  else pattern63(d<0&&id===18?1:id,col,r,a.p.x-x-34,a.p.y-y-42)
+  c.restore()
+ }
+ c.restore()
+ }else if(r>=.44||reduce)for(let [p,d] of hits){
+  const s=a.gains63?.find(row=>row[0]===p)?.[2]||0
+  const msg=(d?(d<0?'+':'')+Math.abs(d):'')+(s?(d?'  ':'')+'◆'+s:'')
+  if(!msg)continue
+  let x=p.x,y=Math.max(99,p.y-50-(reduce?0:16*r)),size=msg.length>5?11:15
+  rect(x-30,y-13,60,18,'#07081bdf');txt(msg,x,y,size,d<0?'#91ffc6':s?aqua:'white')
+ }
+ c.restore()
+}
+function relic63(a){
+ if(!a?.p||!team.includes(a.p))return
+ const i=a.p.i,slot=armB24(a.p)
+ if(slot<0||slot>1)return
+ const r=unitC((t-a.time)/a.len),id=i*2+slot,k=paths24[id][1]
+ const awake=!!a.relicName?.startsWith('★'),linked=!!a.relicName
+ if(!linked&&a.name!=='STRIKE'&&a.name!=='MIND SPIKE'&&a.specFX==null)return
+ c.save()
+ if(!reduce){
+  c.globalAlpha=Math.sin(r*Math.PI)*.92
+  c.beginPath();c.rect(-margin16,64,cv.width,178);c.clip()
+  const x=a.p.x,y=a.p.y-34
+  c.save();c.translate(x,y)
+  if(linked)haloC(0,0,32+8*Math.sin(r*Math.PI),16,k,r*3,.85)
+  for(let j=0;j<(awake?14:linked?8:4);j++){
+   let b=j*2.4+r*(slot?-5:5),d=19+((r+j*.23)%1)*24
+   let X=d*Math.cos(b),Y=d*Math.sin(b)
+   switch(i){
+   case 0:rect(X,Y,slot?11:2,slot?2:9,k);break
+   case 1:if(slot)beam(X,Y,X+7,Y-5,3,k);else cross63(X,Y,4,k);break
+   case 2:ring(X,Y,4,k,1,slot?1.6:.45);break
+   case 3:facet63(X,Y,slot?4:2,slot?4:8,k);break
+   case 4:beam(X,Y,X*.74,Y*.74,slot?1:3,k);if(slot)ring(X,Y,3,k,1);break
+   case 5:rect(X,Y,slot?14:6,slot?1:6,k);break
+   case 6:beam(X,Y,X+5,Y+(slot?6:-6),4,k);break
+   case 7:ring(X,Y,slot?5:2,k,2);break
+   }
+  }
+  c.restore()
+  if(awake){
+   glowC(x,y,78,gold,.5)
+   for(let u of new Set(a.hits.length?a.hits.map(h=>h[0]):living24())){
+    let Y=u.y-32
+    haloC(u.x,Y,37+13*r,12,gold,-r*4,.72)
+    for(let j=-1;j<=1;j++)flashC(u.x+j*21,Y+24-6*Math.abs(j),6,gold)
+   }
+  }
+ }
+ c.restore()
+ if(linked){
+  rect(139,69,202,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,awake?gold:k)
+ }
+}
+// Fit the full composition even on ultrawide screens. Extend the wings of
+// the frame with a dim backdrop instead of stretching the central artwork.
+function plate63(n,fade=1){
+ if(fade<=0)return
+ let x=n%2*768+4,y=(n>>1)*432+4
+ c.save();c.globalAlpha=unitC(fade)
+ c.drawImage(ark63,x,y,760,424,0,0,480,270)
+ if(margin16>0)for(let side of [-1,1]){
+  c.save();c.translate(side===1?480:0,0);c.scale(-1,1)
+  c.drawImage(ark63,x+(side===1?600:0),y,160,424,side===1?-margin16:0,0,margin16,270)
+  rect(side===1?-margin16:0,0,margin16,270,'#03091cbb')
+  c.restore()
+  let edge=side===1?480:0,fade=c.createLinearGradient(edge-side*14,0,edge+side*65,0)
+  fade.addColorStop(0,'#050a2000');fade.addColorStop(.2,'#040619');fade.addColorStop(1,'#050a2000')
+  rect(edge-side*14,0,side*79,270,fade)
+ }
+ c.restore()
+}
+function song63(crew,index,r){
+ if(r>.11)plate63(0,reduce?1:unitC((r-.11)*10))
+ const z=reduce?0:r*19
+ for(let j=0;j<crew.length;j++){
+  let a=turnC*j/crew.length-Math.PI/2,x=240+150*Math.cos(a),y=91+70*Math.sin(a)
+  const k=swatches[crew[j].i]
+  if(j<=index){
+   beam(x,y,240,98,1,k+'88')
+   glowC(x,y,j===index?28:13,k,.8)
+   flashC(x,y,j===index?13:7,k)
+  }else ring(x,y,3,'#c0dfff',1)
+ }
+ for(let j=0;j<32;j++){
+  let h=25+j*4,s=Math.cos(j*.45+z)*22
+  beam(240-s,h,240+s,h,1,'#fff2b977')
+  rect(238-s,h,4,3,gold);rect(238+s,h,4,3,aqua)
+ }
+}
+function choir63(r){
+ plate63(1,reduce?1:unitC((r-.3)*18))
+ const z=reduce?.5:unitC((r-.3)/.43)
+ for(let j=0;j<3;j++)haloC(240,104,29+j*19+z*28,32,j===1?aqua:gold,(j%2?-1:1)*z*3,.97)
+ glowC(240,104,20+54*z,gold,.7)
+}
+function dawn63(r){
+ const f=unitC((r-.73)/.17)
+ if(r<.92){
+  plate63(2,reduce?1:unitC(f*5))
+  if(!reduce){
+   surgeC(367,73,367-284*easeC(f*2),73+110*easeC(f*2),gold,.5+f*4)
+   for(let j=0;j<4;j++){
+    let v=(f+j/4)%1
+    c.save();c.globalAlpha=1-v;ring(84,183,6+v*171,gold,3,.66);c.restore()
+   }
+   glowC(84,183,25+350*f**4,'#fff1b0',.84)
+  }
+ }
+ if(r>.88){
+  plate63(3,reduce?1:unitC((r-.88)*25))
+  if(!reduce)for(let j=0;j<54;j++){
+   let x=315+Math.sin(j*2.4+r*6)*(j%14)*13,y=(j*31-r*250+540)%265
+   rect(x,y,2,2,gold)
+  }
+ }
+ rect(63,204,354,34,'#050821d9')
+}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size=10,col='white',a='center'){c.font='bold '+size+'px monospace';c.textAlign=a;c.fillStyle=dark;c.fillText(s,x+1,y+1);c.fillStyle=col;c.fillText(s,x,y)}
 function sprite(i,x,y,w,flip=false,run=false){let f=reduce?0:Math.sin(t*5+i),bob=i===1||i===5?6+4*f:run&&!reduce?Math.abs(Math.sin(t*13))*5:0
@@ -3155,17 +3454,7 @@ if(q.guard&&d>0){d=Math.ceil(d/2);q.guard=false}
 d=shield9(q,tune55(p,q,s.toUpperCase(),d));let before=q.hp;q.hp=clamp(q.hp-d,0,d>0?q.max:maxLife(q.i));hits.push([q,before-q.hp])}
 p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,time:t,len:1.05}
 ui(p.n+'  /  '+s,hits.map(([q,d])=>q.n+' '+(d<0?'+':'−')+Math.abs(d)).join('  •  '))}
-function spellFx(a,r){
-let col=[aqua,'#8effbc','#58adff',gold,'#78ddff',gold,'#e277ff',pink,aqua][a.j]
-for(let [q,d] of a.hits){
-let x=q.x,y=q.y-(foes.includes(q)&&foes.length===1?56:33)
-c.save();c.globalCompositeOperation='lighter'
-for(let l=0;l<3;l++){let f=(r+l*.12)%1;ring(x,y,5+f*42,col,1,.52+f*.4)}
-for(let i=0;i<10;i++){let angle=i*.628+r*4,dx=Math.cos(angle)*37,dy=Math.sin(angle)*35
-if(a.j===3||a.j===7){let h=(r*2+i*.12)%1;beam(x+dx+48*(1-h),y-110*(1-h),x+dx+36*(1-h),y-80*(1-h),3,col)}
-else if(d<=0)txt('+',x+dx,y+dy+25-r*50,15,col)
-else beam(x+dx,y+dy,x+dx*.45,y+dy*.45,2,col)}
-c.restore();if(r>.38)txt((d<0?'+':'')+Math.abs(d),x,y+8-r*27,19,col)}}
+function spellFx(a,r){weave63(a,r)}
 function groupBars(){
 for(let p of foes){if(!p.hp)continue
 let x=p.x-34,y=p.y+2
@@ -8479,6 +8768,7 @@ function cast24(p){
  if(!row||active!==p||p.mp<2||anim)return
  const name=row[2].split('|')[0],e=enemy,hits=[],support=[2,4,6,10,13,15].includes(id)
  active=null;p.mp-=2;p.g=0
+ const before63=team.map(u=>[u,u.hp,u.shieldD||0])
  const link=primeB24(p,e),targetCount=alive().length
  if(id===5&&armB24(p)===1&&awakeH(id))e.guard=false
  function hit(u,d,pierce=false,echo=false){
@@ -8509,29 +8799,15 @@ function cast24(p){
  resonateB24(link,p,e,hit)
  const awakened=awakenH(id,p,e,hit,targetCount)
  const relicName=awakened?'★ '+weaponH(id):link.id==null?null:itemB24(p.i,id%2)
- anim={relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
+ const gains63=before63.map(([u,h,s])=>[u,Math.max(0,u.hp-h),Math.max(0,(u.shieldD||0)-s)])
+ anim={gains63,relicName,p,q:support?p:e,d:hits[0]?.[1]||0,hits,name,time:t,len:reduce?.72:1.28,specFX:id,logged20:true}
  record20(anim)
  beep(180+id*23,.28,support?980:65)
  ui(p.n+'  /  '+name+(relicName?' ◆ '+relicName:''),(awakened?dossiers24[id][9]:relicName?relics[p.i].arms[id%2][2]:row[2].split('|')[1])+(anim.broken?.length?'  ◆ BREAK':''))
 }
 function fx24(a){
- const id=a.specFX,k=paths24[id][1],r=Math.min(1,(t-a.time)/a.len),targets=a.hits.length?a.hits.map(h=>h[0]):living24()
- c.save();c.globalAlpha=Math.sin(r*Math.PI)
- for(const u of targets){
-  const x=u.x,y=u.y-28
-  if(!reduce){
-   if(a.hits.length&&r<.65)beam(a.p.x,a.p.y-26,x,y,2+id%4,k)
-   for(let j=0;j<12;j++){
-    const f=j*Math.PI/6+r*(id%2?4:-4),l=8+36*r
-    if(id===0||id===8){if(j<3)beam(x-30,y+j*9,x+32,y-38+j*9,3,k)}
-    else if(id===11||id===3)beam(x+Math.cos(f)*l,y+Math.sin(f)*l,x+Math.cos(f)*l*1.36,y+Math.sin(f)*l*1.36,3,k)
-    else rect(x+Math.cos(f)*l,y+Math.sin(f)*l,3,5,k)
-   }
-  }
-  ring(x,y,reduce?25:9+34*r,k,3,a.hits.length?1:.65)
-  ring(x,y,reduce?21:30-16*r,'#fff',1)
- }
- rect(164,51,152,16,dark);txt(a.name.toUpperCase(),240,63,11,k);c.restore()
+ const k=paths24[a.specFX][1]
+ rect(164,51,152,16,dark);txt(a.name.toUpperCase(),240,63,11,k)
 }
 
 let lab24=false,preview24=false,hero24=0,draft24=[],side24=[],available24=[]
@@ -8801,21 +9077,8 @@ forge24.onclick=e=>{
  beep(340,.12,720);drawForge24();forge24.querySelector('[data-forge="'+k+'"]')?.focus({preventScroll:true})
 }
 function glintB24(a){
- if(!a?.relicName)return
- const r=(t-a.time)/a.len,col=coloursB24[a.p.i]
- if(a.relicName.startsWith('★')&&!reduce){
-  const u=a.p,theta=r*Math.PI*2
-  c.save();c.globalAlpha=Math.max(0,Math.sin(r*Math.PI));ring(u.x,u.y-35,30+26*r,gold,2)
-  for(let j=0;j<8;j++){let f=theta+j*Math.PI/4;beam(u.x+Math.cos(f)*28,u.y-35+Math.sin(f)*28,u.x+Math.cos(f)*48,u.y-35+Math.sin(f)*48,2,col)}
-  c.restore()
- }
- c.save();c.globalAlpha=Math.min(1,Math.max(0,Math.sin(r*Math.PI)*2))
- rect(160,69,160,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,col)
- if(!reduce)for(let j=0;j<6;j++){
-  const f=r*3+j*Math.PI/3,x=a.p.x+Math.cos(f)*34,y=a.p.y-30+Math.sin(f)*28
-  beam(x-4,y,x+4,y,1,col);beam(x,y-5,x,y+5,2,'white')
- }
- c.restore()
+ relic63(a)
+ if(a?.hits&&!a.fare)weave63(a,unitC((t-a.time)/a.len),true)
 }
 // Title hunts use a disposable crew. Field hunts never replace the campaign map.
 const titans24=new Image(),lairs24=new Image(),tilesC24=new Image()
@@ -13947,13 +14210,13 @@ function cinema29(){
  }
  const crew=members()
  if(r<.3){
-  sky29(0);stars29()
+  sky29(0);stars29();song63(crew,index,r)
   const p=crew[Math.min(crew.length-1,index)]
   rect(0,182,480,88,'#06051cd9');body16({...p,x:62},62,262,72)
   txt(p.n,123,212,13,gold,'left')
   txt(calls291[p.i],123,239,13,'white','left')
  }else if(r<.73){
-  sky29(1);stars29(3)
+  sky29(1);choir63(r);stars29(3)
   if(!reduce)for(let side of [-1,1])for(let j=0;j<19;j++){
    const a=(j-9)*.082,d=clamp((r-.3-j*.004)*5,0,1),x=240+side*Math.cos(a)*223*d,y=120+Math.sin(a)*139*d
    beam(240,126,x,y,1,'#fff4b848');glowC(x,y,4,gold,.78)
@@ -13961,17 +14224,10 @@ function cinema29(){
   for(let j=0;j<6;j++)ring(240,126,(j*32+z*48)%196,'#ffd7826c',1,.62)
   chorus48(r,z)
   glowC(240,126,25+80*(r-.3),gold,.68)
+  rect(38,226,404,28,'#050821da')
   txt(r<.55?'Close your eyes, children.':'T H E   C H O I R   O F   E X T I N C T I O N',240,245,14,gold)
  }else{
-  sky29(2);let h=clamp((r-.73)/.17,0,1)
-  if(!reduce){
-   rect(0,0,480,270,'rgba(0,0,12,'+h+')')
-   for(let j=0;j<150;j++){
-    let a=j*2.4+h*3,d=(1-h)*(j*17%300)
-    rect(240+d*Math.cos(a),135+d*Math.sin(a),2,2,j%3?gold:aqua)
-   }
-   if(r>.9)glowC(240,135,Math.max(1,(r-.9)*4200),'#fff6d1',.9)
-  }
+  sky29(2);dawn63(r)
   txt(r>.91&&void29()?'999,999':'A BILLION YEARS OF GRIEF',240,228,r>.91?23:17,gold)
  }
  if(r>=1)resolve29()

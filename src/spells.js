@@ -59,17 +59,7 @@ if(q.guard&&d>0){d=Math.ceil(d/2);q.guard=false}
 d=shield9(q,tune55(p,q,s.toUpperCase(),d));let before=q.hp;q.hp=clamp(q.hp-d,0,d>0?q.max:maxLife(q.i));hits.push([q,before-q.hp])}
 p.g=0;active=null;anim={p,q:targets[0],d:damage,name:s.toUpperCase(),hits,j,time:t,len:1.05}
 ui(p.n+'  /  '+s,hits.map(([q,d])=>q.n+' '+(d<0?'+':'−')+Math.abs(d)).join('  •  '))}
-function spellFx(a,r){
-let col=[aqua,'#8effbc','#58adff',gold,'#78ddff',gold,'#e277ff',pink,aqua][a.j]
-for(let [q,d] of a.hits){
-let x=q.x,y=q.y-(foes.includes(q)&&foes.length===1?56:33)
-c.save();c.globalCompositeOperation='lighter'
-for(let l=0;l<3;l++){let f=(r+l*.12)%1;ring(x,y,5+f*42,col,1,.52+f*.4)}
-for(let i=0;i<10;i++){let angle=i*.628+r*4,dx=Math.cos(angle)*37,dy=Math.sin(angle)*35
-if(a.j===3||a.j===7){let h=(r*2+i*.12)%1;beam(x+dx+48*(1-h),y-110*(1-h),x+dx+36*(1-h),y-80*(1-h),3,col)}
-else if(d<=0)txt('+',x+dx,y+dy+25-r*50,15,col)
-else beam(x+dx,y+dy,x+dx*.45,y+dy*.45,2,col)}
-c.restore();if(r>.38)txt((d<0?'+':'')+Math.abs(d),x,y+8-r*27,19,col)}}
+function spellFx(a,r){weave63(a,r)}
 function groupBars(){
 for(let p of foes){if(!p.hp)continue
 let x=p.x-34,y=p.y+2

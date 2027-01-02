@@ -193,19 +193,6 @@ forge24.onclick=e=>{
  beep(340,.12,720);drawForge24();forge24.querySelector('[data-forge="'+k+'"]')?.focus({preventScroll:true})
 }
 function glintB24(a){
- if(!a?.relicName)return
- const r=(t-a.time)/a.len,col=coloursB24[a.p.i]
- if(a.relicName.startsWith('★')&&!reduce){
-  const u=a.p,theta=r*Math.PI*2
-  c.save();c.globalAlpha=Math.max(0,Math.sin(r*Math.PI));ring(u.x,u.y-35,30+26*r,gold,2)
-  for(let j=0;j<8;j++){let f=theta+j*Math.PI/4;beam(u.x+Math.cos(f)*28,u.y-35+Math.sin(f)*28,u.x+Math.cos(f)*48,u.y-35+Math.sin(f)*48,2,col)}
-  c.restore()
- }
- c.save();c.globalAlpha=Math.min(1,Math.max(0,Math.sin(r*Math.PI)*2))
- rect(160,69,160,15,dark);txt('◆ '+a.relicName.toUpperCase()+' ◆',240,80,10,col)
- if(!reduce)for(let j=0;j<6;j++){
-  const f=r*3+j*Math.PI/3,x=a.p.x+Math.cos(f)*34,y=a.p.y-30+Math.sin(f)*28
-  beam(x-4,y,x+4,y,1,col);beam(x,y-5,x,y+5,2,'white')
- }
- c.restore()
+ relic63(a)
+ if(a?.hits&&!a.fare)weave63(a,unitC((t-a.time)/a.len),true)
 }
