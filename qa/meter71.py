@@ -43,7 +43,20 @@ with sync_playwright() as w:
   credits68(0);tap('Next ›');tap('Back')
   await wait(()=>song.currentTime>x+.2,'continuous credits')
   ok(current===meter71&&songs.filter(s=>!s.paused).length===1,'solo')
+  await wait(()=>song.currentTime>1.2,'first phrase')
+  $('#music').click()
+  const pos=song.currentTime
+  ok(song.paused,'pause during credits')
+  $('#music').click()
+  ok(song.currentTime>=pos-.1,'lost position on unmute')
+  await wait(()=>song.currentTime>pos+.1&&!song.paused,'resume')
+  song.currentTime=song.duration-.3
+  await wait(()=>song.ended,'final silence')
+  $('#music').click();$('#music').click()
+  await new Promise(r=>setTimeout(r,250))
+  ok(song.paused,'restarted finished performance')
   tap('Replay score')
+  await wait(()=>!song.paused&&song.currentTime>0,'audible replay')
   ok(song.currentTime<.5,'replay')
   $('#music').click();ok(song.paused,'mute')
   return [songs.length,hums28.length,'prologue, Senna x3, endings x3, credits, replay, mute OK']

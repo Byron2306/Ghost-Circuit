@@ -51,7 +51,7 @@ cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
 function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='bay26'?bay26.page==='duel'?1:2:mode==='med25'?3:mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'||mission==='rootwatch'||mission==='tithe46'||mission==='kinJaw'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 route28(i)}
-$('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();stopScore70()}}
+$('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();pauseScore71()}}
 function effect(k){if(!fx||!ac)return
 let len=[.24,.45,.38,.5,.3][k],buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0),low=0
 for(let i=0;i<d.length;i++){let r=i/d.length,n=Math.random()*2-1,a=i/ac.sampleRate;low=low*.89+n*.11;d[i]=[n*.16*Math.sin(r*3)+.11*Math.sin(6100*a*(1-r*.45)),n*.23*(Math.sin(a*58)>.2?1:.18)+.08*Math.sign(Math.sin(3100*a)),low*.85+.21*Math.sin(a*510/(1+r*2)),.1*Math.sin(a*4400*(1+r))+.08*Math.sin(a*6600),low*.55+.09*Math.sin(a*1450*(1+r))][k]*(1-r)**1.6}
@@ -71,10 +71,19 @@ songs[reprise68].loop=true
 // One performance from the chosen stop through the last credit, then silence.
 const meter71=songs.push(audio20('{{assets/meter71.mp3}}'))-1
 let resumeMeter71=null
+function pauseScore71(){
+ // A second pause (e.g. hiding a muted tab) must preserve the first bookmark.
+ if(current===meter71){
+  const song=songs[current]
+  resumeMeter71=song.ended||resumeMeter71===-1?-1:song.currentTime
+ }
+ stopScore70()
+}
 function replayScore71(){
  if(!music)$('#music').click()
  if(current!==meter71)return
  const song=songs[meter71]
+ resumeMeter71=null
  song.currentTime=0
  if(song.paused)song.play().catch(()=>{if(current===meter71)stopScore70()})
 }
@@ -149,9 +158,9 @@ function stopScore70(){
  change70++;songs.forEach(s=>s.pause());current=-1;tail70=null;fade70=1;retry28=0
 }
 function route28(normal){
- if(!music||document.hidden)return
  let i=pick28(normal)
  if(i!==meter71)resumeMeter71=null
+ if(!music||document.hidden)return
  if(songs[i].error)i=i===meter71?reprise68:normal
  if(current===i||performance.now()<retry28)return
  const next=songs[i],old=songs[current],token=++change70
@@ -168,9 +177,8 @@ function route28(normal){
  if(!reverse){
   next.volume=0
   if(i===meter71&&resumeMeter71!==null){
-   const at=resumeMeter71;resumeMeter71=null
-   if(at<0)return
-   next.currentTime=at
+   if(resumeMeter71<0)return
+   next.currentTime=resumeMeter71;resumeMeter71=null
   }else if(i>=base28)next.currentTime=i===remember28&&mode==='call29'?40:0
  }else fade70=Math.min(.9,next.volume/Math.max(.01,opts23.music*.5))
  next.play().catch(()=>{
@@ -181,8 +189,7 @@ function route28(normal){
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  if(current===meter71)resumeMeter71=songs[current].ended?-1:songs[current].currentTime
-  stopScore70();stopHum28()
+  pauseScore71();stopHum28()
   if(playing&&!playing.paused){playing.pause();clearTimeout(stopTimer18);hiddenVoice70=playing}
  }else{
   const a=hiddenVoice70;hiddenVoice70=null
