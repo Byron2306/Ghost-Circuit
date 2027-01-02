@@ -84,7 +84,7 @@ let z=Math.pow(Math.max(0,Math.sin(t*1.9+j*4)),10);c.globalAlpha=z;rect(u-6*z,v,
 c.restore()
 if(Math.random()<.36)emit(Math.random()*480,267,Math.random()<.5?pink:aqua,1,1,true)
 }
-neon64();c.save();c.translate(25,26);c.scale(.9,.9);themeBar();c.restore()
+neon64();c.save();c.translate(25,full75()&&wide16.matches&&!matchMedia("(min-aspect-ratio:2/1)").matches?0:26);c.scale(.9,.9);themeBar();c.restore()
 }
 const motes=[],swatches=['#4cf9ff','#ffc562','#9e94ff','#ff80ff','#62ffab','#fa7541','#ffbf58','#55eeff']
 function emit(x,y,col,n,power=1,up=false){

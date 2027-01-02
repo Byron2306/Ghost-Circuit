@@ -55,10 +55,10 @@ function paint19(s){
  let seg=cuts19.findIndex(a=>a>s)-1
  let u=s-cuts19[seg],q=u/(cuts19[seg+1]-cuts19[seg]),r=reduce?0:s
  const fade=x=>clamp(x,0,1),smooth=x=>x*x*(3-2*x)
- c.save();rect(0,0,480,270,'#010314')
+ c.save();rect(-margin16,0,cv.width,270,'#010314')
  if(seg<4){
-  const f=reduce?.5:smooth(q),w=482+Math.round((seg%2?1-f:f)*52),h=Math.ceil(w*9/16)
-  let x=Math.round((480-w)*[.66,.27,.5,.57][seg]),y=Math.round((270-h)*[.32,.68,.17,.44][seg])
+  const f=reduce?.5:smooth(q),w=cv.width+2+Math.round((seg%2?1-f:f)*52),h=Math.ceil(w*9/16)
+  let x=-margin16+Math.round((cv.width-w)*[.66,.27,.5,.57][seg]),y=Math.round((270-h)*[.32,.68,.17,.44][seg])
   c.imageSmoothingEnabled=true
   c.drawImage(art19,seg%2*836+4,Math.floor(seg/2)*470+4,828,462,x,y,w,h)
   c.imageSmoothingEnabled=false
@@ -70,13 +70,13 @@ function paint19(s){
   }
   if(seg===0){
    light(.66,.31,43+9*Math.sin(r*2),'#ff924b89')
-   for(let i=0;i<58;i++)rect((i*79+r*(i%3+1))%480,(i*37)%137,1,1,i%2?'#ecffffab':'#87ebff88')
+   for(let i=0;i<58;i++)rect((i*79+r*(i%3+1))%cv.width-margin16,(i*37)%137,1,1,i%2?'#ecffffab':'#87ebff88')
    if(!reduce)for(let i=0;i<3;i++){let a=(u*105+173*i)%770-90,b=120-i*32-a*.12;rect(a,b,3,1,'#ffffff');rect(a-14,b,14,1,'#98faff66')}
   }
   if(seg===1||seg===3){
    if(seg===1)for(let [a,b] of [[.087,.17],[.42,.38],[.97,.24]])light(a,b,20+10*Math.sin(r*4),'#ff5316bc')
    if(!reduce)for(let i=0;i<128;i++){
-    let j=(i*47+r*(125+i%9*24))%270,l=(i*71+540-j*.14)%480
+    let j=(i*47+r*(125+i%9*24))%270,l=(i*71+540-j*.14)%cv.width-margin16
     if(seg===1||l<86&&j<160)rect(l,j,1,3+i%7,'#acebff72')
    }
    if(seg===3)light(.865,.39,13+5*Math.cos(r*12),'#4feaff77')
@@ -87,11 +87,11 @@ function paint19(s){
    for(let i=0;i<4;i++){let a=(r*.42+i*.25)%1;ring(cx,cy,12+a*a*408,'rgba(82,241,255,'+(.52*(1-a))+')',1,.37)}
   }
   const g=c.createLinearGradient(0,155,0,260)
-  g.addColorStop(0,'#03071a00');g.addColorStop(1,'#010416fa');rect(0,155,480,115,g)
+  g.addColorStop(0,'#03071a00');g.addColorStop(1,'#010416fa');rect(-margin16,155,cv.width,115,g)
   c.globalAlpha=fade((u-.4)*2)*fade((1-q)*6)
   txt(captions19[seg][0],240,208,9,aqua)
   txt(captions19[seg][1],240,229,14,'#ffffff')
-  c.globalAlpha=1;rect(0,0,480,270,'rgba(1,3,16,'+(1-Math.min(fade(u*1.6),fade((1-q)*10)))+')')
+  c.globalAlpha=1;rect(-margin16,0,cv.width,270,'rgba(1,3,16,'+(1-Math.min(fade(u*1.6),fade((1-q)*10)))+')')
  }else{
   let age=s-29.72
   if(!reduce)for(let i=0;i<156;i++){
@@ -113,14 +113,14 @@ function paint19(s){
      let a=sx+j*4,b=9*Math.sin(j*Math.PI/7)
      rect(a-b,0,2*b,1,'#e1ffff99');rect(a,-b,1,b*2,'#e2fcff99')
     }
-    rect(-240,-135,480,270,'rgba(166,238,255,'+(v*.8)+')')
+    rect(-240-margin16,-135,cv.width,270,'rgba(166,238,255,'+(v*.8)+')')
     for(let i=0;i<4;i++)ring(0,0,(age*240+i*34)%900,'rgba(64,201,255,'+(.4*fade(1-age))+')',2,.66)
    }
    c.restore()
-   rect(0,0,480,270,'rgba(1,3,16,'+fade((s-35)*1.12)+')')
+   rect(-margin16,0,cv.width,270,'rgba(1,3,16,'+fade((s-35)*1.12)+')')
   }
  }
- rect(0,0,480,10,'#01030c');rect(0,258,480,12,'#01030c')
- rect(0,269,s*480/36,1,'#53dedb')
+ rect(-margin16,0,cv.width,10,'#01030c');rect(-margin16,258,cv.width,12,'#01030c')
+ rect(-margin16,269,s*cv.width/36,1,'#53dedb')
  c.restore()
 }

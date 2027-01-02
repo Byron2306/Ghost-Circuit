@@ -1,6 +1,14 @@
-# Ghost Circuit • R40B Night Watch
+# Ghost Circuit • R40B.1 Night Watch
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.1) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+
+Press **F** or click **Fullscreen** to toggle desktop fullscreen. **Esc** exits browser fullscreen. If the browser blocks the request, try **F11**.
+
+On a 16:9 screen, the title and opening use the whole display. On ultrawide displays, the opening has wider framing and the title menu moves alongside the artwork. Exploration, dialogue and battles use the available width above the controls. Fixed-layout maps and puzzles keep their original proportions, with controls beside them on displays at least twice as wide as they are tall.
+
+Run `python qa/fullscreen75.py` with Playwright and a local server. Set GAME_URL for a custom URL or BROWSER to firefox or webkit. The test logs the actual fullscreen size alongside the requested viewport.
+
+## R40B Night Watch
 
 The title artwork appears early with loading progress. If a download fails twice, **Retry missing artwork** keeps everything that already loaded. After a browser crash, reopen the game in the same browser profile and choose **Continue** to return to your last checkpoint.
 

@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R40B • Night Watch</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R40B.1 • Night Watch</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -358,6 +358,43 @@ main>section nav button{min-width:0;overflow-wrap:anywhere}
 @media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:6/5){
  body[data-screen=deck22] main>section{padding:.3em 1vw;grid-template-columns:32% 1fr}
  body[data-screen=deck22] nav button{min-height:2em;padding:.14em;font-size:.88em}
+}
+/* Fullscreen keeps the original pixel proportions. On wider displays the
+   title menu moves beside the picture instead of covering the cast. */
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:6/5){
+ body.full75 main{grid-template-columns:minmax(0,1fr)}
+ body.full75[data-screen=walk] main{grid-template-rows:minmax(0,1fr) clamp(84px,12vh,180px) clamp(32px,4vh,68px)}
+ body.full75[data-screen=walk] main>section{padding:.36em 1.25vw}
+ body.full75[data-screen=walk] main nav button{min-height:2em;padding:.21em}
+ body.full75[data-screen=opening] main,body.full75[data-screen=title] main{position:relative;grid-template-rows:minmax(0,1fr)}
+ body.full75:is([data-screen=opening],[data-screen=title]) #stage{grid-area:1/1;min-width:0;min-height:0}
+ body.full75:is([data-screen=opening],[data-screen=title]) main>footer{grid-area:auto;position:absolute;right:1vw;top:1.5vh;z-index:4;width:auto;background:#060d20d9;border:1px solid #526080;border-radius:5px;gap:.5em;padding:.35em;min-height:0}
+ body.full75:is([data-screen=opening],[data-screen=title]) main>footer #keys{display:none!important}
+ body.full75[data-screen=opening] main>section{bottom:1.4vh;right:1vw}
+ body.full75[data-screen=title] main>section{position:absolute;bottom:0;width:100%;height:clamp(74px,12vh,166px);padding:.5em 1.35vw;grid-template-columns:30% 1fr;background:linear-gradient(110deg,#08152af7,#0a0e24f7 70%,#281033f7);box-shadow:0 -6px 30px #03051778}
+ body.full75[data-screen=title] main nav{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+ body.full75[data-screen=title] main nav button{min-height:2em;padding:.2em}
+ body.full75[data-screen=title] main>section p{font-size:.92em}
+}
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:2/1){
+ body.full75[data-screen=title] main{grid-template-columns:177.77778dvh minmax(0,1fr)}
+ body.full75[data-screen=title] main>section{grid-area:1/2;position:static;display:flex;flex-direction:column;align-items:stretch;justify-content:center;height:100%;gap:1em;border:0;border-left:2px solid var(--glow);padding:7vh min(2vw,4vh);background:linear-gradient(155deg,#11284a,#080f24 52%,#24132c)}
+ body.full75[data-screen=title] main>section p{flex:none;max-height:23vh}
+ body.full75[data-screen=title] main nav{display:grid;grid-template-columns:1fr;gap:.65em;flex:none;max-height:59vh;align-content:safe start}
+ body.full75[data-screen=title] main nav button{min-height:2.65em}
+ body.full75[data-screen=title] main>footer{top:auto;bottom:1vh;left:177.77778dvh;right:0;border:0;flex-wrap:wrap;background:transparent}
+ body.full75[data-screen=title] main>footer button{padding:.28em;font-size:.95em}
+}
+/* Fixed-coordinate screens keep their original hit targets. Put their
+   controls beside the art when the display has room for both. */
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:2/1){
+ body.full75.fixed75 main{--foot75:clamp(32px,4.15dvh,70px);grid-template-columns:calc((100dvh - var(--foot75)) * 16 / 9) minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--foot75)}
+ body.full75.fixed75 #stage{grid-area:1/1;min-width:0;min-height:0}
+ body.full75.fixed75 main>section{grid-area:1/2;display:flex;flex-direction:column;justify-content:safe center;gap:1em;min-height:0;overflow:auto;padding:2vh 1vw}
+ body.full75.fixed75 main>section p{flex:none;max-height:32vh}
+ body.full75.fixed75 main nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));flex:none;align-content:start}
+ body.full75.fixed75 main nav button{min-height:2.6em;padding:.4em}
+ body.full75.fixed75 main>footer{grid-area:2/1/3/3}
 }
 </style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ EIGHT SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><button id=assist31>Assist · ?</button><button id=deck31>Deck · C</button><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">

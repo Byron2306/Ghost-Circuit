@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R40B • Night Watch</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R40B.1 • Night Watch</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -359,6 +359,43 @@ main>section nav button{min-width:0;overflow-wrap:anywhere}
  body[data-screen=deck22] main>section{padding:.3em 1vw;grid-template-columns:32% 1fr}
  body[data-screen=deck22] nav button{min-height:2em;padding:.14em;font-size:.88em}
 }
+/* Fullscreen keeps the original pixel proportions. On wider displays the
+   title menu moves beside the picture instead of covering the cast. */
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:6/5){
+ body.full75 main{grid-template-columns:minmax(0,1fr)}
+ body.full75[data-screen=walk] main{grid-template-rows:minmax(0,1fr) clamp(84px,12vh,180px) clamp(32px,4vh,68px)}
+ body.full75[data-screen=walk] main>section{padding:.36em 1.25vw}
+ body.full75[data-screen=walk] main nav button{min-height:2em;padding:.21em}
+ body.full75[data-screen=opening] main,body.full75[data-screen=title] main{position:relative;grid-template-rows:minmax(0,1fr)}
+ body.full75:is([data-screen=opening],[data-screen=title]) #stage{grid-area:1/1;min-width:0;min-height:0}
+ body.full75:is([data-screen=opening],[data-screen=title]) main>footer{grid-area:auto;position:absolute;right:1vw;top:1.5vh;z-index:4;width:auto;background:#060d20d9;border:1px solid #526080;border-radius:5px;gap:.5em;padding:.35em;min-height:0}
+ body.full75:is([data-screen=opening],[data-screen=title]) main>footer #keys{display:none!important}
+ body.full75[data-screen=opening] main>section{bottom:1.4vh;right:1vw}
+ body.full75[data-screen=title] main>section{position:absolute;bottom:0;width:100%;height:clamp(74px,12vh,166px);padding:.5em 1.35vw;grid-template-columns:30% 1fr;background:linear-gradient(110deg,#08152af7,#0a0e24f7 70%,#281033f7);box-shadow:0 -6px 30px #03051778}
+ body.full75[data-screen=title] main nav{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+ body.full75[data-screen=title] main nav button{min-height:2em;padding:.2em}
+ body.full75[data-screen=title] main>section p{font-size:.92em}
+}
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:2/1){
+ body.full75[data-screen=title] main{grid-template-columns:177.77778dvh minmax(0,1fr)}
+ body.full75[data-screen=title] main>section{grid-area:1/2;position:static;display:flex;flex-direction:column;align-items:stretch;justify-content:center;height:100%;gap:1em;border:0;border-left:2px solid var(--glow);padding:7vh min(2vw,4vh);background:linear-gradient(155deg,#11284a,#080f24 52%,#24132c)}
+ body.full75[data-screen=title] main>section p{flex:none;max-height:23vh}
+ body.full75[data-screen=title] main nav{display:grid;grid-template-columns:1fr;gap:.65em;flex:none;max-height:59vh;align-content:safe start}
+ body.full75[data-screen=title] main nav button{min-height:2.65em}
+ body.full75[data-screen=title] main>footer{top:auto;bottom:1vh;left:177.77778dvh;right:0;border:0;flex-wrap:wrap;background:transparent}
+ body.full75[data-screen=title] main>footer button{padding:.28em;font-size:.95em}
+}
+/* Fixed-coordinate screens keep their original hit targets. Put their
+   controls beside the art when the display has room for both. */
+@media(min-width:940px) and (min-height:540px) and (min-aspect-ratio:2/1){
+ body.full75.fixed75 main{--foot75:clamp(32px,4.15dvh,70px);grid-template-columns:calc((100dvh - var(--foot75)) * 16 / 9) minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--foot75)}
+ body.full75.fixed75 #stage{grid-area:1/1;min-width:0;min-height:0}
+ body.full75.fixed75 main>section{grid-area:1/2;display:flex;flex-direction:column;justify-content:safe center;gap:1em;min-height:0;overflow:auto;padding:2vh 1vw}
+ body.full75.fixed75 main>section p{flex:none;max-height:32vh}
+ body.full75.fixed75 main nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));flex:none;align-content:start}
+ body.full75.fixed75 main nav button{min-height:2.6em;padding:.4em}
+ body.full75.fixed75 main>footer{grid-area:2/1/3/3}
+}
 </style><main><div id=stage><canvas width=480 height=270 aria-label="Ghost Circuit. On the title screen, click the artwork or press T to toggle the theme."></canvas><button id=open25 onclick="open25()">Field files · V</button><button id=open24 onclick="open24()">◆ SKILLS + GEAR · K</button><button id=open22>♜ PEREGRINE · P</button><button id=open21>✉ NIGHT POST · N</button><button id=openE>◆ BOSSES · H</button><button id=cinema19>▶ OPENING</button><button id=openD>✦ TEAMWORK · J</button><button id=openC>✦ EIGHT SIGNATURES · U</button><button id=practice20>⚡ FIRST BREAK · 0</button></div><div id=radarB><div id=intents aria-label="Choose a target"></div><div id=buttonsC><button id=keyD>Teamwork [J]</button><button id=sigKey>Signatures · U</button><button id=fare hidden><span></span> <strong></strong></button></div></div><section><b>LINKING…</b><p></p><nav></nav></section><footer><button id=assist31>Assist · ?</button><button id=deck31>Deck · C</button><span id=keys>WASD / Arrows · Enter / E · M Map · C Menu · K Skills · G Gear · Y Hunts</span><button id=expand>Fullscreen · F</button><button id=dust>Sparks ON</button><button id=audio23 title="Audio and dialogue history (I)">Mix · I</button><button id=voices>Voice ON</button><input id=gain18 aria-label="Voice volume" title="Voice volume" type=range min=5 max=100 step=1 style="width:clamp(60px,7vw,128px);accent-color:#65fff1"><button id=barks title="Combat and victory voices">Calls ON</button><button id=music>Music ON</button><button id=sound>FX ON</button></footer></main>
 <dialog id=forge24 aria-label="Legendary equipment"></dialog><dialog id=tree24 aria-label="Crew specialisations"></dialog><dialog id=mix23 aria-label="Resonance sound and subtitles">
 <header>RESONANCE   /   R23 <button id=resume23>Resume</button></header>
@@ -496,7 +533,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R40B   /   NIGHT WATCH':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R40B.1   /   NIGHT WATCH':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{
   if(!(mode==='ark29'&&['story','fare68','remember'].includes(page29)))beep()
@@ -2874,7 +2911,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R40B','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R40B.1','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -4174,7 +4211,7 @@ let z=Math.pow(Math.max(0,Math.sin(t*1.9+j*4)),10);c.globalAlpha=z;rect(u-6*z,v,
 c.restore()
 if(Math.random()<.36)emit(Math.random()*480,267,Math.random()<.5?pink:aqua,1,1,true)
 }
-neon64();c.save();c.translate(25,26);c.scale(.9,.9);themeBar();c.restore()
+neon64();c.save();c.translate(25,full75()&&wide16.matches&&!matchMedia("(min-aspect-ratio:2/1)").matches?0:26);c.scale(.9,.9);themeBar();c.restore()
 }
 const motes=[],swatches=['#4cf9ff','#ffc562','#9e94ff','#ff80ff','#62ffab','#fa7541','#ffbf58','#55eeff']
 function emit(x,y,col,n,power=1,up=false){
@@ -5550,14 +5587,17 @@ window.addEventListener('resize',resize16)
 function display16(){
  if(!layout16&&oldMode16===mode)return
  layout16=false;oldMode16=mode
- let wide=wide16.matches,span=mode==='ark29'&&page29==='fare68'||mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
+ let wide=wide16.matches,span=(full75()&&mode==='opening')||mode==='ark29'&&page29==='fare68'||mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
+ document.body.classList.toggle('fixed75',full75()&&!span&&mode!=='title')
  let h=stage16.clientHeight,w=stage16.clientWidth
- margin16=wide&&span&&h?clamp(Math.floor((270*w/h-480)/2),0,230):0
+ margin16=wide&&span&&h?clamp(Math.round((270*w/h-480)/2),0,full75()?440:230):0
  let size=480+2*margin16
  if(cv.width!==size)cv.width=size
  const fit=wide||matchMedia('(orientation:landscape) and (max-height:520px)').matches
- cv.style.height=fit?Math.min(h,w*270/size)+'px':''
- cv.style.width=fit?Math.min(w,h*size/270)+'px':''
+ // Keep the bounding box accurate for pointer-to-world conversion.
+ const edge=wide&&full75()&&span&&Math.abs(size-270*w/h)<=1
+ cv.style.height=edge?h+'px':fit?Math.min(h,w*270/size)+'px':''
+ cv.style.width=edge?w+'px':fit?Math.min(w,h*size/270)+'px':''
  c.setTransform(1,0,0,1,margin16,0)
  let pan=mode==='opening'?mark19:inTitle()?cover:pier15()||mode==='memory'?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:inArk()?ark:bg
  if(pan!==pan16){
@@ -5574,16 +5614,29 @@ function layoutButtons16(opts){
  $('nav').scrollTop=0;$('p').scrollTop=0
 }
 const expand16=$('#expand')
+const screen75=matchMedia('(display-mode: fullscreen)')
+function full75(){return !!(document.fullscreenElement||document.webkitFullscreenElement||screen75.matches)}
+function sync75(){
+ document.body.classList.toggle('full75',full75())
+ expand16.textContent=document.fullscreenElement||document.webkitFullscreenElement?'Exit screen · F':screen75.matches?'Exit · F11':'Fullscreen · F'
+ resize16()
+}
+screen75.addEventListener('change',sync75)
+document.addEventListener('fullscreenchange',sync75)
+document.addEventListener('webkitfullscreenchange',sync75)
+sync75()
 async function toggle16(){
  try{
  if(document.fullscreenElement)await document.exitFullscreen()
- else await document.documentElement.requestFullscreen()
+ else if(document.webkitFullscreenElement)await document.webkitExitFullscreen()
+ else if(screen75.matches){expand16.textContent='Press F11 to exit';return}
+ else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()
+ else await document.documentElement.webkitRequestFullscreen()
  }catch{expand16.textContent='Use F11';expand16.title='Your browser blocked fullscreen. Press F11 to use browser fullscreen.'}
 }
 expand16.onclick=()=>{expand16.blur();toggle16()}
-document.addEventListener('fullscreenchange',()=>{expand16.textContent=document.fullscreenElement?'Exit screen · F':'Fullscreen · F';resize16()})
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(e.target.isContentEditable||e.target.matches?.('input:not([type=range]),textarea,select')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
  if(e.key.toLowerCase()==='f'){e.preventDefault();toggle16()}
 })
 const cuts16=
@@ -6442,10 +6495,10 @@ function paint19(s){
  let seg=cuts19.findIndex(a=>a>s)-1
  let u=s-cuts19[seg],q=u/(cuts19[seg+1]-cuts19[seg]),r=reduce?0:s
  const fade=x=>clamp(x,0,1),smooth=x=>x*x*(3-2*x)
- c.save();rect(0,0,480,270,'#010314')
+ c.save();rect(-margin16,0,cv.width,270,'#010314')
  if(seg<4){
-  const f=reduce?.5:smooth(q),w=482+Math.round((seg%2?1-f:f)*52),h=Math.ceil(w*9/16)
-  let x=Math.round((480-w)*[.66,.27,.5,.57][seg]),y=Math.round((270-h)*[.32,.68,.17,.44][seg])
+  const f=reduce?.5:smooth(q),w=cv.width+2+Math.round((seg%2?1-f:f)*52),h=Math.ceil(w*9/16)
+  let x=-margin16+Math.round((cv.width-w)*[.66,.27,.5,.57][seg]),y=Math.round((270-h)*[.32,.68,.17,.44][seg])
   c.imageSmoothingEnabled=true
   c.drawImage(art19,seg%2*836+4,Math.floor(seg/2)*470+4,828,462,x,y,w,h)
   c.imageSmoothingEnabled=false
@@ -6457,13 +6510,13 @@ function paint19(s){
   }
   if(seg===0){
    light(.66,.31,43+9*Math.sin(r*2),'#ff924b89')
-   for(let i=0;i<58;i++)rect((i*79+r*(i%3+1))%480,(i*37)%137,1,1,i%2?'#ecffffab':'#87ebff88')
+   for(let i=0;i<58;i++)rect((i*79+r*(i%3+1))%cv.width-margin16,(i*37)%137,1,1,i%2?'#ecffffab':'#87ebff88')
    if(!reduce)for(let i=0;i<3;i++){let a=(u*105+173*i)%770-90,b=120-i*32-a*.12;rect(a,b,3,1,'#ffffff');rect(a-14,b,14,1,'#98faff66')}
   }
   if(seg===1||seg===3){
    if(seg===1)for(let [a,b] of [[.087,.17],[.42,.38],[.97,.24]])light(a,b,20+10*Math.sin(r*4),'#ff5316bc')
    if(!reduce)for(let i=0;i<128;i++){
-    let j=(i*47+r*(125+i%9*24))%270,l=(i*71+540-j*.14)%480
+    let j=(i*47+r*(125+i%9*24))%270,l=(i*71+540-j*.14)%cv.width-margin16
     if(seg===1||l<86&&j<160)rect(l,j,1,3+i%7,'#acebff72')
    }
    if(seg===3)light(.865,.39,13+5*Math.cos(r*12),'#4feaff77')
@@ -6474,11 +6527,11 @@ function paint19(s){
    for(let i=0;i<4;i++){let a=(r*.42+i*.25)%1;ring(cx,cy,12+a*a*408,'rgba(82,241,255,'+(.52*(1-a))+')',1,.37)}
   }
   const g=c.createLinearGradient(0,155,0,260)
-  g.addColorStop(0,'#03071a00');g.addColorStop(1,'#010416fa');rect(0,155,480,115,g)
+  g.addColorStop(0,'#03071a00');g.addColorStop(1,'#010416fa');rect(-margin16,155,cv.width,115,g)
   c.globalAlpha=fade((u-.4)*2)*fade((1-q)*6)
   txt(captions19[seg][0],240,208,9,aqua)
   txt(captions19[seg][1],240,229,14,'#ffffff')
-  c.globalAlpha=1;rect(0,0,480,270,'rgba(1,3,16,'+(1-Math.min(fade(u*1.6),fade((1-q)*10)))+')')
+  c.globalAlpha=1;rect(-margin16,0,cv.width,270,'rgba(1,3,16,'+(1-Math.min(fade(u*1.6),fade((1-q)*10)))+')')
  }else{
   let age=s-29.72
   if(!reduce)for(let i=0;i<156;i++){
@@ -6500,15 +6553,15 @@ function paint19(s){
      let a=sx+j*4,b=9*Math.sin(j*Math.PI/7)
      rect(a-b,0,2*b,1,'#e1ffff99');rect(a,-b,1,b*2,'#e2fcff99')
     }
-    rect(-240,-135,480,270,'rgba(166,238,255,'+(v*.8)+')')
+    rect(-240-margin16,-135,cv.width,270,'rgba(166,238,255,'+(v*.8)+')')
     for(let i=0;i<4;i++)ring(0,0,(age*240+i*34)%900,'rgba(64,201,255,'+(.4*fade(1-age))+')',2,.66)
    }
    c.restore()
-   rect(0,0,480,270,'rgba(1,3,16,'+fade((s-35)*1.12)+')')
+   rect(-margin16,0,cv.width,270,'rgba(1,3,16,'+fade((s-35)*1.12)+')')
   }
  }
- rect(0,0,480,10,'#01030c');rect(0,258,480,12,'#01030c')
- rect(0,269,s*480/36,1,'#53dedb')
+ rect(-margin16,0,cv.width,10,'#01030c');rect(-margin16,258,cv.width,12,'#01030c')
+ rect(-margin16,269,s*cv.width/36,1,'#53dedb')
  c.restore()
 }
 // Forecast and resolution use the same living party, initiative order and skill clock.
