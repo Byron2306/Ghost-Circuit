@@ -73,15 +73,15 @@ function audio20(url){
 }
 const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');const bg=new Image,pink='#ff639a',gold='#ffda76',aqua='#62fff0',dark='#080c23'
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
-function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-$('#sound').onclick=e=>{fx=!fx;e.target.textContent=fx?'FX ON':'FX OFF';beep()}
+function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;context();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(mixer);o.start();o.stop(ac.currentTime+d)}
+$('#sound').onclick=e=>{fx=!fx;balanceFX70();e.target.textContent=fx?'FX ON':'FX OFF';beep()}
 function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;document.body.dataset.mother=flags.mother29&&!inTitle()?'yes':'no';
  if(mode==='title'||mode==='walk'){
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38E.1   /   THE LONG WAY HOME':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39B   /   THE DEFINITIVE SOUND':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
@@ -196,4 +196,4 @@ if(k==='arrowup'||k==='arrowdown'){openMenu(tabs[(tabs.indexOf(tab)+(k==='arrowu
 if(k==='0'){$('nav').children[9]?.click();return}}
 keys[k]=true;if(k==='m'&&!e.repeat){if(mode==='map')walk();else if(mode==='walk')showMap()}if(e.repeat)return;if(k==='enter'||k===' '||k==='e'){if(mode==='walk')interact();else $('nav button')?.click()}else if(+k)$('nav').children[+k-1]?.click()}
 onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={}
-function title(){silence();songs.forEach(s=>s.pause());trim30(2);clearFrames30();current=-1;mode='title';playNight();home64()}
+function title(){silence();stopScore70();trim30(2);clearFrames30();current=-1;mode='title';playNight();home64()}

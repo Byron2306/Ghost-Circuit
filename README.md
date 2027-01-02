@@ -1,4 +1,12 @@
-# Ghost Circuit • R38E.1 The Long Way Home
+# Ghost Circuit • R39B The Definitive Sound
+
+**R39A • The Final Frame** fits the battle controls and bond grid into compact landscape screens, separates paired portraits, protects map labels from the checkpoint banner and eases attack movement. The opening has smoother camera moves and a fallback clock if playback stalls.
+
+**R39B • The Definitive Sound** adds 28 Vex recordings across the six crossings, including both answers to Bit. The Mix panel has a separate effects level. Effects soften under dialogue and the outgoing gameplay score waits for the next cue to play before fading away. The two Senna ride variants below still use subtitles. Saves and story decisions carry over.
+
+Run `qa/final70.py` from the project root with GAME_URL pointing at the served web build and CHROME set to Chromium. Set FRAMES to a temporary directory to capture the 24 layouts and seven prologue frames for inspection. The test decodes the released Vex audio. Silent timed media stand in for the songs to test transitions independently of buffering. Use `qa/voice69.py` for the final ride and bond scenes.
+
+## Ghost Circuit • R38E.1 The Long Way Home
 
 The last ride now has 111 new speech cues, including Vex and MOTHER’s closing exchange, both transmission paths and all ten lines of Senna and Nýr’s **The Far Bank**. Turn **Voice** on for the cast and **Mix → Ship reader** on for narration, bond callbacks and the 16 cabin notes. **Replay** repeats the current line. Two Senna ride variants remain marked TEXT because the voice changed in those takes. No save conversion is needed.
 
@@ -154,7 +162,7 @@ Run qa/world58.py against a local web build with GAME_URL and CHROME. It renders
 
 # Ghost Circuit • R36B One Long Journey
 
-Six crossings and the ending now use 64 new dialogue cues. The cast for these scenes is Bit, Copy, Kesh, Atlas, Briggs, Orra, Senna and MOTHER. The voice bank includes alternate routes and uses the main voice volume, mute, replay and dialogue animation systems. These are new performances. Vex's 30 crossing and coda cues remain text-only. Her previous recordings are unchanged.
+Six crossings and the ending now use 64 new dialogue cues. The cast for these scenes is Bit, Copy, Kesh, Atlas, Briggs, Orra, Senna and MOTHER. The voice bank includes alternate routes and uses the main voice volume, mute, replay and dialogue animation systems. These are new performances. R38E.1 later added the coda and R39B added the Vex crossing lines.
 
 The Interval now shows Signal Locked at full resonance until the crew has answered. CALL HOME appears when it can actually be used.
 

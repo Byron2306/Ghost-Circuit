@@ -14,6 +14,7 @@ gain18.oninput=()=>{
  try{localStorage.setItem('gc-dialogue-level',volume18)}catch{}
 }
 function silence(){
+ hiddenVoice70=null
  ++ticket18;clearTimeout(stopTimer18)
  if(playing){if(playing.cancel32)playing.cancel32();else playing.pause();playing=null}
  watch23=null
@@ -110,12 +111,22 @@ c.restore()}
 let particleMode='',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 function updateDust(){motes.length=0;$('#dust').textContent=reduce?'Sparks OFF':'Sparks ON'}
 $('#dust').onclick=()=>{reduce=!reduce;updateDust()};updateDust()
-let mixer
+let mixer,bus70,level70=-1
+function balanceFX70(){
+ if(!bus70)return
+ const gain=fx?opts23.effects*(playing ? .55 : 1):0
+ if(level70===gain)return
+ level70=gain
+ bus70.gain.setTargetAtTime(gain,ac.currentTime,gain===0 ? .004 : .035)
+}
 function context(){
 if(!window.AudioContext)return
 if(!ac)ac=new AudioContext()
 if(ac.state==='suspended')ac.resume().catch(()=>{})
-if(!mixer){mixer=ac.createDynamicsCompressor();mixer.threshold.value=-12;mixer.ratio.value=5;mixer.connect(ac.destination)}
+if(!mixer){mixer=ac.createDynamicsCompressor();mixer.threshold.value=-15;mixer.ratio.value=5
+ mixer.attack.value=.004;mixer.release.value=.14
+ bus70=ac.createGain();bus70.gain.value=0
+ mixer.connect(bus70);bus70.connect(ac.destination);balanceFX70()}
 return ac}
 function swoop(f,end,len,vol,delay=0,type='sine',out=mixer){
 let o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay
@@ -137,6 +148,16 @@ if(type==='INTERRUPTED'){
 }
 if(!wind)for(let [u] of a.hits||[[a.q]])emit(u.x,u.y-(foes.includes(u)&&foes.length===1?60:35),shade,a.hits?9:15,heal?.68:1,heal)
 if(!fx||!context())return
+if(!wind&&a.q&&Number.isFinite(a.q.x)&&ac.createStereoPanner){
+ const pan=ac.createStereoPanner(),hit=ac.createOscillator(),env=ac.createGain(),at=ac.currentTime
+ pan.pan.value=clamp((a.q.x-240)/320,-.65,.65)
+ hit.type=heal?'sine':'triangle'
+ hit.frequency.setValueAtTime(heal?460:hostile?106:164,at)
+ hit.frequency.exponentialRampToValueAtTime(heal?810:42,at+.14)
+ env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(.095,at+.006)
+ env.gain.exponentialRampToValueAtTime(.0001,at+.18)
+ hit.connect(env).connect(pan).connect(mixer);hit.start(at);hit.stop(at+.19)
+}
 if(a.fare){
  if(wind){swoop(110,1320,.28,.085);swoop(1880,490,.14,.043,a.len*.24,'triangle')}
  else{air(5200,190,.31,.34);swoop(190,38,.42,.19);swoop(1140,260,.19,.054,.06,'triangle')}

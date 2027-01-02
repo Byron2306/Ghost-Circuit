@@ -7,13 +7,14 @@ window.addEventListener('resize',resize16)
 function display16(){
  if(!layout16&&oldMode16===mode)return
  layout16=false;oldMode16=mode
- let wide=wide16.matches,span=mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
+ let wide=wide16.matches,span=mode==='ark29'&&page29==='fare68'||mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
  let h=stage16.clientHeight,w=stage16.clientWidth
  margin16=wide&&span&&h?clamp(Math.floor((270*w/h-480)/2),0,230):0
  let size=480+2*margin16
  if(cv.width!==size)cv.width=size
- cv.style.height=wide?Math.min(h,w*270/size)+'px':''
- cv.style.width=wide?Math.min(w,h*size/270)+'px':''
+ const fit=wide||matchMedia('(orientation:landscape) and (max-height:520px)').matches
+ cv.style.height=fit?Math.min(h,w*270/size)+'px':''
+ cv.style.width=fit?Math.min(w,h*size/270)+'px':''
  c.setTransform(1,0,0,1,margin16,0)
  let pan=mode==='opening'?mark19:inTitle()?cover:pier15()||mode==='memory'?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:inArk()?ark:bg
  if(pan!==pan16){

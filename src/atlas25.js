@@ -194,7 +194,7 @@ function turnA25(action,j=0){
    osc.frequency.setValueAtTime(action==='rail'?440:action==='vent'?640:j?164:81,start)
    osc.frequency.exponentialRampToValueAtTime(j?58:34,start+.17)
    g.gain.setValueAtTime(j?.055:.12,start);g.gain.exponentialRampToValueAtTime(.001,start+.22)
-   osc.connect(g);g.connect(ac.destination);osc.start(start);osc.stop(start+.23)
+   osc.connect(g);g.connect(mixer);osc.start(start);osc.stop(start+.23)
   }
  }
  if(!s.hp){

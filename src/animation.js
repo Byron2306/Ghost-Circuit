@@ -1,6 +1,7 @@
 function motion(){
 let a=anim,r=a?clamp((t-a.time)/a.len,0,1):0,h=clamp((r-.44)/.56,0,1),hit=h>0&&h<.22
-let surge=reduce?0:clamp((r-.15)/.26,0,1)**2-clamp((r-.63)/.34,0,1)
+const ease70=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}
+let surge=reduce?0:ease70((r-.15)/.26)-ease70((r-.63)/.34)
 let magic=a&&['STORM','BREACH','PATCH'].includes(a.name)
 if(magic)rect(-margin16,0,cv.width,270,'rgba(5,3,37,'+.54*Math.sin(Math.PI*r)+')')
 c.save()
@@ -10,7 +11,9 @@ let acting=a?.fare?p.i<2&&p!==enemy:a?.p===p,foe=p===enemy,damage=wound61(a,p)
 let kick=damage&&!reduce?Math.sin(Math.PI*Math.min(1,h*2.3)):0;let x=p.x+(foe?-1:1)*kick*(p.hp?10:19),y=p.y-kick*7+(damage&&!p.hp&&!reduce?Math.round(h*18):0)
 if(damage&&!p.hp&&h>0&&!reduce){for(let z=0;z<13;z++)rect(x+Math.cos(z*5)*h*44,y-34+Math.sin(z*5)*h*44,2,2,z%2?pink:gold)}if(!p.hp&&(!damage||h>.55))c.globalAlpha=.25
 if(damage&&hit&&!reduce)c.filter='brightness(1.65)'
+if(!foe)x=Math.min(x,480+margin16-(acting?52:39))
 if(foe){
+x=Math.max(x,(foes.length>1?40:82)-margin16)
 let ranged=wild?['shot','drain','delay','fire'].includes(wild.trait):p.i!==4
 if(acting&&!reduce&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(surge*Math.PI)*24}
 contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)

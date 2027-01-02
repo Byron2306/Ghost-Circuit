@@ -1,5 +1,5 @@
 const songs=['{{assets/03-songs.mp3}}','{{assets/04-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/05-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/06-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/07-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/08-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU.mp3}}','{{assets/09-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo.mp3}}','{{assets/piernine.mp3}}'].map(s=>{let a=audio20(s);a.loop=true;a.volume=.45;return a})
-let music=true,current=-1
+let music=true,current=-1,tail70=null,fade70=1,change70=0
 const titleSrc68='data:audio/mpeg;base64,{{assets/arkTitle.mp3}}'
 const night=audio20(titleSrc68)
 night.loop=true;night.volume=.46
@@ -12,7 +12,7 @@ for(const name of ['pointerdown','keydown'])addEventListener(name,e=>{
  if(inTitle())playNight()
 },{capture:true})
 function playNight(){
- if(inTitle()&&current!==-1){songs[current].pause();current=-1}
+ if(inTitle()&&(current!==-1||tail70))stopScore70()
  if(blocked30||document.hidden||!music||nightHold||!inTitle()||trying||!night.paused)return
  let ticket=++playTicket;trying=true;night.volume=opts23.music*(playing?.paused===false?opts23.duck*.52:.52)
  night.play().then(()=>{if(playTicket===ticket)trying=false}).catch(()=>{if(playTicket===ticket){trying=false;blocked30=true}})
@@ -51,11 +51,11 @@ cv.addEventListener('click',()=>{if(mode==='title')toggleNight()})
 
 function score(){if(mode==='opening')return;if(inTitle()){playNight();return}let i=mode==='bay26'?bay26.page==='duel'?1:2:mode==='med25'?3:mode==='rite25'?6:mode==='hive25'?5:mode==='siege25'?siege25.page==='field'?1:5:mode==='psy25'?7:mode==='wire25'?4:hunt24?4:['introD','lairH','briefH','hunts','wonH','lostH'].includes(mode)?[3,4,7,5,6,7][dossiers24[entryH][5]]:mode==='memory'||pier15()&&mode!=='battle'?7:mission.startsWith('mind')?4:mode==='cathedral'||cathedral()&&mode!=='battle'?6:mission.startsWith('cat')?4:mode==='orch'||orchard()&&mode!=='battle'?5:mission==='rootheart'||mission==='rootwatch'||mission==='tithe46'||mission==='kinJaw'?4:mode==='battle'?(!wild&&enemy.i===3?4:1):metro()||mode==='glass'?2:inArk()||mode==='approach'?3:zone===1||zone>=6?2:zone===3||zone===4||zone===5||mode==='talk'&&speaker==='SENNA'?3:0
 route28(i)}
-$('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();songs.forEach(s=>s.pause());current=-1}}
+$('#music').onclick=e=>{music=!music;stopHum28();theme19.muted=!music;e.target.textContent=music?'Music ON':'Music OFF';if(music){nightHold=false;score()}else{quietNight();stopScore70()}}
 function effect(k){if(!fx||!ac)return
 let len=[.24,.45,.38,.5,.3][k],buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0),low=0
 for(let i=0;i<d.length;i++){let r=i/d.length,n=Math.random()*2-1,a=i/ac.sampleRate;low=low*.89+n*.11;d[i]=[n*.16*Math.sin(r*3)+.11*Math.sin(6100*a*(1-r*.45)),n*.23*(Math.sin(a*58)>.2?1:.18)+.08*Math.sign(Math.sin(3100*a)),low*.85+.21*Math.sin(a*510/(1+r*2)),.1*Math.sin(a*4400*(1+r))+.08*Math.sin(a*6600),low*.55+.09*Math.sin(a*1450*(1+r))][k]*(1-r)**1.6}
-let src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start()}
+let src=ac.createBufferSource();src.buffer=buf;src.connect(mixer);src.start()}
 
 // R28 • All media uses audio20 (preload none). Keep the original area score as fallback.
 const crewTunes28=['Cut the Power, Keep the Lights','Warranty Void If Hugged','A Prayer for Broken Things','Someone Else Woke Up','What the Hive Forgot','The Weight of Orders','Some Assembly Regretted','Before the First Shore']
@@ -124,19 +124,48 @@ function pick28(i){
  if(mode==='deck22'&&room22===-1&&!preview22&&flags.arc22_0===3)return lullaby28
  return i
 }
+
+// Keep only the current cue and its outgoing tail. Never start a fade
+// until the incoming decoder advances, including a slow first network play.
+function stopScore70(){
+ change70++;songs.forEach(s=>s.pause());current=-1;tail70=null;fade70=1;retry28=0
+}
 function route28(normal){
- if(!music)return
+ if(!music||document.hidden)return
  let i=pick28(normal)
  if(songs[i].error)i=normal
  if(current===i||performance.now()<retry28)return
- const old=songs[current],next=songs[i]
- if(old)old.pause()
- if(i>=base28)next.currentTime=0
- // The first choir entry belongs to the invocation, even after a fast menu skip.
- if(i===remember28&&mode==='call29')next.currentTime=40
- current=i;balance23(1)
- if(mode==='ark29'&&page29==='fare68')next.volume=0
+ const next=songs[i],old=songs[current],token=++change70
+ const reverse=tail70?.track===next
+ if(tail70&&!reverse&&old&&!old.paused&&old.volume>.02){
+  tail70.track.pause();tail70=null
+ }
+ if(reverse)tail70=null
+ if(old){
+  if(!tail70&&!old.paused)tail70={track:old,volume:old.volume}
+  else old.pause()
+ }
+ current=i;fade70=0
+ if(!reverse){
+  next.volume=0
+  if(i>=base28)next.currentTime=i===remember28&&mode==='call29'?40:0
+ }else fade70=Math.min(.9,next.volume/Math.max(.01,opts23.music*.5))
  next.play().catch(()=>{
-  if(current===i&&next.paused){current=-1;retry28=performance.now()+1500}
+  if(token!==change70||current!==i)return
+  current=tail70?songs.indexOf(tail70.track):-1
+  tail70=null;fade70=1;retry28=performance.now()+1500
  })
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  stopScore70();stopHum28()
+  if(playing&&!playing.paused){playing.pause();clearTimeout(stopTimer18);hiddenVoice70=playing}
+ }else{
+  const a=hiddenVoice70;hiddenVoice70=null
+  if(a&&playing===a&&voices&&!mix23.open&&!bridge31.open){
+   const token=ticket18
+   a.play().then(()=>{if(token===ticket18)watch23?.()}).catch(()=>{if(token===ticket18)silence()})
+  }
+ }
+})
+let hiddenVoice70=null

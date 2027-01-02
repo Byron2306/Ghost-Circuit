@@ -421,7 +421,7 @@ function heartK25(danger=false){
  gain.gain.setValueAtTime(.001,at)
  gain.gain.exponentialRampToValueAtTime(.135,at+.018)
  gain.gain.exponentialRampToValueAtTime(.001,at+.25)
- osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+.26)
+ osc.connect(gain);gain.connect(mixer);osc.start(at);osc.stop(at+.26)
  }
 }
 function driftK25(w,u){

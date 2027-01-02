@@ -11,8 +11,8 @@ const captions19=[
 ]
 let film19=null
 function begin19(after){
- silence();quietNight();songs.forEach(s=>s.pause());current=-1
- mode='opening';film19={after,stamp:performance.now(),time:0,free:false,paused:false}
+ silence();quietNight();stopScore70()
+ mode='opening';film19={after,stamp:performance.now(),time:0,stall:0,free:false,paused:false}
  theme19.currentTime=0;theme19.volume=.67*opts23.music;theme19.muted=!music
  resume19()
  ui('PIER NINE   /   PROLOGUE','',['Skip',finish19],['Pause',pause19])
@@ -39,13 +39,19 @@ function reel19(){
  const f=film19,now=performance.now()
  if(!f.paused){
   if(f.free)f.time+=(now-f.stamp)/1000
-  else f.time=theme19.currentTime
+  else{
+   const nowTime=theme19.currentTime
+   f.stall=nowTime>f.time?0:f.stall+Math.min(.1,(now-f.stamp)/1000)
+   f.time=nowTime
+   if(f.stall>3){theme19.pause();f.free=true}
+  }
   f.stamp=now
  }
  if(f.time>=35.98||theme19.ended){finish19();return}
  paint19(f.time)
 }
 function paint19(s){
+ s=clamp(s,0,35.999)
  let seg=cuts19.findIndex(a=>a>s)-1
  let u=s-cuts19[seg],q=u/(cuts19[seg+1]-cuts19[seg]),r=reduce?0:s
  const fade=x=>clamp(x,0,1),smooth=x=>x*x*(3-2*x)
@@ -98,7 +104,7 @@ function paint19(s){
    rect(240-width/2,135,width,1,aqua);rect(239,135-18*q,2,36*q,'#fff')
   }else{
    let v=reduce?0:(1-fade(age*2.8))**3
-   let width=410+Math.round(v*190),height=Math.round(width*.563)
+   let width=410+Math.round(v*58),height=Math.round(width*.563)
    c.save();c.translate(240,133);c.globalCompositeOperation='lighter';c.imageSmoothingEnabled=true
    c.drawImage(mark19,-width/2,-height/2,width,height)
    if(!reduce){

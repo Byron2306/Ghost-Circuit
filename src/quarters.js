@@ -157,10 +157,14 @@ function drawDeck22(){
   const ready=r===-1||ready22(id),col=ready?swatches[crew[0]]:'#78849d'
   rect(x,y,w-4,h-4,col);image22(crew[0],x+1,y+1,w-6,h-6)
   rect(x+1,y+1,w-6,h-6,ready?'#090c2533':'#090c25bb')
-  crew.forEach((u,n)=>bustC(u,x+(w-4)*(n+.5)/crew.length,y+3,Math.min(90,h-22)))
+  crew.forEach((u,n)=>{
+   const span=(w-6)/crew.length
+   c.save();c.beginPath();c.rect(x+1+span*n,y+1,span,h-32);c.clip()
+   bustC(u,x+1+span*(n+.5),y+3,Math.min(90,h-24));c.restore()
+  })
   rect(x+1,y+h-31,w-6,26,'#04081bee')
   const name=r===-1?party[id].n:linksD[id].crew,label=r===-1?arcs22[id][1]:pair22[id][0]
-  txt(name,x+w/2-2,y+h-20,10,col)
+  txt(name,x+w/2-2,y+h-20,Math.min(10,(w-11)*1.5/name.length),col)
   txt(label,x+w/2-2,y+h-9,Math.min(10,(w-10)*1.45/label.length),'white')
   const tag=r===-1?done22(id)?'DONE':flags['arc22_'+id]?'ACTIVE':'NEW':flags['bond22_'+id]?flags['off22_'+id]?'OFF':'ON':ready?'READY':'LOCK'
   rect(x+2,y+2,40,12,dark);txt(tag,x+22,y+11,9,gold)
