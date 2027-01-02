@@ -49,7 +49,7 @@ function tune55(p,q,n,d){
   k*=.58;s.report.add('PATTERN READ')
  }
  if(s.spark&&s.spark!==p){
-  k+=.25;s.report.add('SPARK')
+  k+=induction66(p.i)/100;s.report.add('SPARK')
  }
  return Math.max(1,Math.ceil(d*k))
 }
@@ -66,7 +66,9 @@ function resolve55(a,prior){
   const support=!attack&&(spec&&a.gains63?.some(([,h,w])=>h||w)||spell&&a.hits.some(([,d])=>d<0))
   const paid=s.report.has('SPARK')&&attack
   if(paid){
+   s.cashed66=true
    const lead=s.spark
+   if(tune66(lead.i)===3&&lead.hp){advance24(lead,feedback66(lead.i));s.report.add(lead.n+' +'+feedback66(lead.i)+' TURN')}
    if(lead.mp<3){lead.mp++;s.report.add(lead.n+' +1 EN')}
    s.spark=null
   }
@@ -101,7 +103,7 @@ function resolve55(a,prior){
 function hint55(){
  const s=crucible55
  if(!s)return ''
- if(s.spark&&s.spark!==active&&!hot55())return 'Spark from '+s.spark.n+' • Next ally hit adds 25% base damage and restores 1 energy to the caster.'
+ if(s.spark&&s.spark!==active&&!hot55())return 'Spark from '+s.spark.n+' • Next ally hit adds '+(active?induction66(active.i):25)+'% base damage and restores 1 energy to the caster.'
  if(s.open)return 'Open ×'+s.open+' • +35% damage. Use a direct hit, Salvo or a damage spell.'
  if(hot55())return 'PUNISH • Use a tactic, a different damage spell or a specialist skill to reset.'
  if(s.heat===s.limit-1)return 'Punish next • Vary your attack with Spells or Tactics.'
@@ -155,7 +157,7 @@ function spellTip65(p,j){
  if(!s)return ''
 
  const hit=![1,5,8].includes(j),read=read65(p,spells[j][0].toUpperCase())
- if(hit&&s.spark&&s.spark!==p)return (read&&!s.open?' Read.':'')+' Spark +25%.'
+ if(hit&&s.spark&&s.spark!==p)return (read&&!s.open?' Read.':'')+' Spark +'+induction66(p.i)+'%.'
  if(read)return s.open?' Repeat builds pressure.':' Read • 58% power.'
  return s.spark?'':hit?' Sets up Spark.':' Healing sets up Spark.'
 }

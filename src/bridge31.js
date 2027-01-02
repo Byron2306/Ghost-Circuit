@@ -31,7 +31,7 @@ function detail31(dialog,fn){
  const origin=page31,crew=who31
  go31(fn)
  if(dialog.open)dialog.addEventListener('close',()=>{
-  if(mode!=='walk'||document.querySelector('dialog[open]'))return
+  if(mode!=='walk'&&!aboard291()||document.querySelector('dialog[open]'))return
   bridgeOpen31(origin);who31=crew;paint31(origin)
  },{once:true})
 }
@@ -43,7 +43,7 @@ function bridgeOpen31(page=0){
  paused31=playing
  if(paused31){paused31.pause();clearTimeout(stopTimer18)}
  who31=mode==='walk'?lead25():0;pick31=-1
- bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&page===8?page:7)
+ bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&[1,8].includes(page)?page:7)
 }
 bridge31.onclose=()=>{
  keys={};last=performance.now()
@@ -58,15 +58,15 @@ function paint31(page){
  if(page!==page31){pick31=-1;if(page!==8){slot49=-1;file51=-1}}
  page31=page
  const field=mode==='walk'&&!tour21
- const list=field?squad():[],i=who31
+ const list=field||aboard291()?squad():[],i=who31
  bridge31.replaceChildren()
  let head=node31(bridge31,'div','','head31')
  node31(head,'strong',flags.mother29?'◈  MOTHER':'◈  PEREGRINE')
- node31(head,'span',field?place33()+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
+ node31(head,'span',field||aboard291()&&page===1?(field?place33():'PEREGRINE')+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
  button31(head,'Close  ×',()=>bridge31.close())
  if(field){
   const tabs=node31(bridge31,'div','','tabs31')
-  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':n,()=>{if(j===8){slot49=-1;file51=-1};paint31(j)},j===page))
+  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':j===1&&pending66()?'Equipment ◆':n,()=>{if(j===8){slot49=-1;file51=-1};paint31(j)},j===page))
  }
  const grid=node31(bridge31,'div','','grid31'),rail=node31(grid,'div','','rail31'),body=node31(grid,'div','','body31')
  const title=(label,hint='')=>{node31(body,'h2',label);if(hint)node31(body,'div',hint,'hint31')}
@@ -120,7 +120,7 @@ function paint31(page){
    launch('Field skills',open25)
    if(flags.nyr)launch('Gene lab',()=>{mode='crew';tab='Crew';sel=members().findIndex(p=>p.i===7);geneT()})
   }else if(page===1){
-   title(names24[i]+'  /  Loadout',spec+'  •  Shop purchases equip automatically.')
+   title(names24[i]+'  /  Workshop',spec+'  •  '+scrap66()+' salvage  /  Upgrades auto-equip.')
    for(let k=0;k<2;k++){
     const tier=equip[i][k]
     card(gearName(i,k),'+'+tier*(k?4:8)+(k?' DEF':' ATK')+(tier===3?'   •   Max tier':'   →   '+wares[k][i][tier]+'   /   '+gearPrice51(tier)+' CR'),(k?'ARMOUR':'WEAPON')+'  '+tier+'/3')
@@ -128,10 +128,15 @@ function paint31(page){
    const g=gearB24(i)
    card(setName26(i,g),[0,1,2,3].filter(j=>fittedB24(g,j)).map(j=>itemB24(i,j)).join('  ·  ')||'No relics fitted.',(g&12)===12?'SET ACTIVE':'LEGENDARY')
    act('Fit legendary gear',()=>detail31(forge24,()=>armory24(i)))
+   title('Upgrades','Build with salvage for 45% off the credit price, rounded up.')
+   work66(i,card,act,title,redraw)
+   title('Modules')
    card('Module  /  '+mods14[mod14(i)],'Reflex +6 SPD, −16 HP. Bulwark +24 HP, −3 SPD. Grounded resists poison and drain, −4 ATK.')
    mods14.forEach((n,j)=>button31(body,n,()=>{flags['mod14'+i]=j;save()},mod14(i)===j))
   }else{
    title('Specialisations',names24[i]+'   /   '+(points24(xp)-spent24(m))+' points available')
+   const next=milestones24.find(v=>v>xp)
+   card('Progression',next?'Next skill point in '+(next-xp)+' XP.':'All skill points earned. Spend them separately for each crew member.',points24(xp)+' / 5')
    act('Open skill tree',()=>detail31(tree24,()=>open24(i)))
    for(let side=0;side<2;side++){
     const row=paths24[i*2+side],active=m&&(m>>6)===side
@@ -143,7 +148,9 @@ function paint31(page){
  }else if(page===2){
   tip('Supplies',credits+' CR  •  '+Math.ceil(ward)+' tiles of mist left')
   title('Inventory','Medkits are used in battle. Mist takes effect immediately.')
-  items.forEach(([n,price,d],j)=>card(n,d+'  /  '+price+' CR',[kit+' HELD',smoke+' HELD',(flags.drive14||0)+'/8 INSTALLED'][j]))
+  card('Salvage',scrap66()+' held • Equipment → Workshop. Discovery, Spark and mission bonuses stack.')
+  card('Medkit drops',(flags.dry66||0)+' / 5 battles since a kit. The fifth victory guarantees one.')
+  stock66().forEach(([n,price,d],j)=>card(n,d+'  /  '+price+' CR',[kit+' HELD',smoke+' HELD',(flags.drive14||0)+'/8 INSTALLED'][j]))
   act('Use mist capsule',smoke?()=>{smoke--;ward+=100;save()}:null)
   title('Relics')
   list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
@@ -195,7 +202,7 @@ function paint31(page){
    results.replaceChildren()
    roster.forEach((r,j)=>{
     if(!(r.n+' '+r.trait).toLowerCase().includes(input.value.toLowerCase()))return
-    const box=node31(results,'article');node31(box,'small',(flags['kill'+j]||0)+' DEFEATED')
+    const box=node31(results,'article');node31(box,'small',flags['kill'+j]?flags['kill'+j]+' DEFEATED':'NEW • +1 SALVAGE')
     node31(box,'strong',r.n+'   /   '+r.trait);node31(box,'div',r.skill+'   •   HP '+r.hp+'   ATK '+r.d+'   SPD '+r.s)
    })
    if(!results.children.length)node31(results,'div','No matching threats.')

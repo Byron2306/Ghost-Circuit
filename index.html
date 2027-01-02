@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R38B • Design Is Law</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R38C • The Price of Power</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -289,6 +289,7 @@ dialog::backdrop{background:#020616c9}
 .body31 article div,.hint31{font-family:system-ui,sans-serif;color:#bacbe3;line-height:1.5}
 .body31 article small{float:right;color:#ffda84;font-size:.82em;margin-left:.6em}
 .body31 button{margin:.5em .45em 0 0}
+#bridge31 .body31 button{max-width:100%;white-space:normal;overflow-wrap:anywhere}#bridge31 .body31 button:disabled{opacity:.58}.body31 .freight66{scroll-margin-top:3em}
 .body31 input{font:inherit;background:#070f22;padding:.7em;width:100%;border:1px solid #588499;color:#fff}
 #bridge31 .portrait31{float:right;width:min(30%,170px);margin:-.5em 0 .7em .6em;background:radial-gradient(ellipse at 50% 68%,#294566,transparent 70%);image-rendering:pixelated}
 .metrics31{display:flex;gap:.6em;flex-wrap:wrap;margin:1em 0;font-weight:bold}
@@ -433,7 +434,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38B   /   DESIGN IS LAW':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R38C   /   THE PRICE OF POWER':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
 onkeydown=e=>{
@@ -1246,7 +1247,7 @@ function tune55(p,q,n,d){
   k*=.58;s.report.add('PATTERN READ')
  }
  if(s.spark&&s.spark!==p){
-  k+=.25;s.report.add('SPARK')
+  k+=induction66(p.i)/100;s.report.add('SPARK')
  }
  return Math.max(1,Math.ceil(d*k))
 }
@@ -1263,7 +1264,9 @@ function resolve55(a,prior){
   const support=!attack&&(spec&&a.gains63?.some(([,h,w])=>h||w)||spell&&a.hits.some(([,d])=>d<0))
   const paid=s.report.has('SPARK')&&attack
   if(paid){
+   s.cashed66=true
    const lead=s.spark
+   if(tune66(lead.i)===3&&lead.hp){advance24(lead,feedback66(lead.i));s.report.add(lead.n+' +'+feedback66(lead.i)+' TURN')}
    if(lead.mp<3){lead.mp++;s.report.add(lead.n+' +1 EN')}
    s.spark=null
   }
@@ -1298,7 +1301,7 @@ function resolve55(a,prior){
 function hint55(){
  const s=crucible55
  if(!s)return ''
- if(s.spark&&s.spark!==active&&!hot55())return 'Spark from '+s.spark.n+' • Next ally hit adds 25% base damage and restores 1 energy to the caster.'
+ if(s.spark&&s.spark!==active&&!hot55())return 'Spark from '+s.spark.n+' • Next ally hit adds '+(active?induction66(active.i):25)+'% base damage and restores 1 energy to the caster.'
  if(s.open)return 'Open ×'+s.open+' • +35% damage. Use a direct hit, Salvo or a damage spell.'
  if(hot55())return 'PUNISH • Use a tactic, a different damage spell or a specialist skill to reset.'
  if(s.heat===s.limit-1)return 'Punish next • Vary your attack with Spells or Tactics.'
@@ -1352,7 +1355,7 @@ function spellTip65(p,j){
  if(!s)return ''
 
  const hit=![1,5,8].includes(j),read=read65(p,spells[j][0].toUpperCase())
- if(hit&&s.spark&&s.spark!==p)return (read&&!s.open?' Read.':'')+' Spark +25%.'
+ if(hit&&s.spark&&s.spark!==p)return (read&&!s.open?' Read.':'')+' Spark +'+induction66(p.i)+'%.'
  if(read)return s.open?' Repeat builds pressure.':' Read • 58% power.'
  return s.spark?'':hit?' Sets up Spark.':' Healing sets up Spark.'
 }
@@ -2782,7 +2785,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   DESIGN IS LAW',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   THE PRICE OF POWER',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -2798,7 +2801,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R38B','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R38C','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -3365,9 +3368,110 @@ function setup(){plans[12]=null;channel10=-1;mission='';pending=[];postal=false;
 function members(){return party.filter(p=>p.i<2||flags[["","","orra","senn","kesh","atlas","briggs","nyr"][p.i]])}
 function shop(k,i=0,msg=''){if(mode!=='shop')clip7(market7,3.9,7.92);mode='shop';store58=k;buyer58=i
 let heading=['EDGE / WEAPONS','BASTION / ARMOUR','DRIFT / ITEMS'][k]+'   •   '+credits+' CR'
-if(k===2)return ui(heading,msg||'Medkits heal or revive. Mist prevents encounters for 100 tiles. Overdrive +1 attack • '+(flags.drive14||0)+'/8 installed.',...items.map(([n,c,d],j)=>[n+' '+c,credits>=c&&(j!==2||(flags.drive14||0)<8)?()=>{credits-=c;if(!j)kit++;else if(j===1)smoke++;else{boost++;flags.drive14=(flags.drive14||0)+1}effect(3);shop(k,0,n+' purchased. '+d)}:null]),['Leave',walk])
+if(k===2)return ui(heading,msg||'Medkits heal or revive. Mist prevents encounters for 100 tiles. Overdrive +1 attack • '+(flags.drive14||0)+'/8 installed.',...stock66().map(([n,c,d],j)=>[n+' '+c,credits>=c&&(j!==2||(flags.drive14||0)<8)?()=>{credits-=c;if(!j)kit++;else if(j===1)smoke++;else{boost++;flags.drive14=(flags.drive14||0)+1}checkpoint14(true);effect(3);shop(k,0,n+' purchased. '+d)}:null]),['Leave',walk])
 let tier=equip[i][k],price=gearPrice51(tier),obj=wares[k][i]
-ui(heading,party[i].n+' • '+(tier?obj[tier-1]:'Standard issue')+' equipped. '+(tier===3?'Fully upgraded.':obj[tier]+' adds '+(k?'4 defence':'8 damage')+'. Auto-equips on purchase.'),...members().map(p=>[p.n,()=>shop(k,p.i)]),[tier===3?'Max':'Buy '+price+' CR',credits>=price?()=>{equip[i][k]++;credits-=price;effect(3);shop(k,i)}:null],['Legends',()=>armory24(i)],['Leave',walk])}
+ui(heading,party[i].n+' • '+(tier?obj[tier-1]:'Standard issue')+' equipped. '+(tier===3?'Fully upgraded.':obj[tier]+' adds '+(k?'4 defence':'8 damage')+'. Auto-equips. Tune in Equipment.'),...members().map(p=>[p.n,()=>shop(k,p.i)]),[tier===3?'Max':'Buy '+price+' CR',tier<3&&credits>=price?()=>{equip[i][k]++;credits-=price;checkpoint14(true);effect(3);shop(k,i)}:null],['Workshop',()=>{walk();bridgeOpen31(1);who31=i;paint31(1)}],['Legends',()=>armory24(i)],['Leave',walk])}
+
+// R38C. Stored as ordinary campaign flags. Older saves start with no salvage
+// but have access to every completed chapter's unclaimed freight.
+const scrap66=()=>flags.scrap66||0
+const tune66=i=>flags['tune66_'+i]||0
+const rank66=i=>flags['rank66_'+i]||0
+const induction66=i=>tune66(i)===1?45+5*rank66(i):25
+const feedback66=i=>18+4*rank66(i)
+const barrier66=i=>24+6*rank66(i)
+const stock66=()=>items.map(([n,c,d],j)=>[n,j===2?c+25*Math.min(8,flags.drive14||0):c,d])
+const freight66=['Cab 07 • spare fuses','Ark • pressure valves','Meridian • blank permits','Orchard • glass seeds','Cathedral • votive wire','Pier Nine • stopped watches','MOTHER • the first note']
+const cargo66=[
+ ['Transit pass','100 safe tiles and 2 mist capsules',()=>{ward+=100;smoke+=2}],
+ ['Trauma locker','5 medkits and 100 safe tiles',()=>{kit+=5;ward+=100}],
+ ['Academy key','Learn Static Bloom',()=>flags.spell6=true,6],
+ ['Hollow seed','Learn Oblivion',()=>flags.spell7=true,7],
+ ['Votive silver','9 salvage',()=>flags.scrap66=Math.min(9999,scrap66()+9)],
+ ['Returned luggage','4 medkits and 4 mist capsules',()=>{kit+=4;smoke+=4}],
+ ['First light','12 salvage',()=>flags.scrap66=Math.min(9999,scrap66()+12)]
+]
+const pending66=()=>freight66.filter((_,j)=>freightReady66(j)&&!(flags.freight66&(1<<j))).length
+const freightReady66=(j,f=flags)=>!!f[j===6?'mother29':cleared56[j]]
+const circuits66=[
+ ['Induction',i=>'Cash in another crew member’s Spark for +'+(45+5*rank66(i))+'% base damage.'],
+ ['Capacitor',i=>'Start each battle with '+barrier66(i)+' shield.'],
+ ['Feedback',i=>'Gain '+feedback66(i)+' initiative when a teammate spends your Spark.']
+]
+function valid66(d){
+ const f=d.flags
+ for(const [k,v] of Object.entries(f)){
+  if(k==='scrap66'||k==='dry66'||k==='freight66'){
+   if(!Number.isInteger(v)||v<0||v>({scrap66:9999,dry66:4,freight66:127})[k])return false
+  }
+  if(k.startsWith('rank66_')){
+   const i=+k.at(-1)
+   if(!/^rank66_[0-7]$/.test(k)||![1,2].includes(v)||!f['tune66_'+i]||!d.equip[i].every(t=>t>v))return false
+  }
+  if(k.startsWith('tune66_')&&(!/^tune66_[0-7]$/.test(k)||![1,2,3].includes(v)||!d.equip[+k.at(-1)].every(Boolean)))return false
+ }
+ return true
+}
+function haul66(){
+ const fresh=foes.some(f=>!flags['kill'+f.kind.id])
+ const spark=!!crucible55?.cashed66
+ const count=1+Number(fresh)+Number(spark)+Number(!!mission)
+ flags.scrap66=Math.min(9999,scrap66()+count)
+ return '+'+count+' salvage'+(spark?' ◆ Spark':'')+(fresh?' ◆ Discovery':'')
+}
+function work66(i,card,act,title,redraw){
+ const stock=scrap66(),fit=tune66(i),parts=equip[i]
+ if(pending66())act('Freight ◆ '+pending66(),()=>bridge31.querySelector('.body31 .freight66').scrollIntoView({block:'start'}))
+ // Rebuilding the modal invalidates previous quotes and disables stale clicks.
+ const purchase=(name,cost,units,apply,ready=true)=>{
+  const enabled=ready&&credits>=cost&&stock>=units
+  const button=act(name+(cost?' • '+cost+' CR':'')+(units?(cost?' + ':' • ')+units+' salvage':''),enabled?()=>{
+   if(!button.isConnected||!bridge31.open||page31!==1||who31!==i||credits<cost||scrap66()<units)return
+   const y=button.parentNode.scrollTop
+   credits-=cost;flags.scrap66=scrap66()-units;apply()
+   checkpoint14(true);effect(3);redraw()
+   bridge31.querySelector('.body31').scrollTop=y
+  }:null)
+  return button
+ }
+ for(let k=0;k<2;k++){
+  const t=parts[k]
+  if(t===3)continue
+  const name=wares[k][i][t]+'  +'+(k?'4 DEF':'8 ATK')
+  const cost=gearPrice51(t),units=[2,4,7][t],apply=()=>parts[k]++
+  purchase('Buy '+name,cost,0,apply)
+  purchase('Build '+name,Math.ceil(cost*.55),units,apply)
+ }
+ title('Circuit socket',fit?'Socket installed. Switch freely between battles.':parts.every(Boolean)?'Install one circuit to unlock all three. Switching is free.':'Requires a weapon and armour of at least tier 1.')
+ circuits66.forEach(([n,h],j)=>{
+  const on=fit===j+1
+  card(n,h(i),on?'ACTIVE':'')
+  const b=purchase((on?'Fitted • ':fit?'Switch to ':'Install ')+n,fit?0:225,fit?0:5,()=>flags['tune66_'+i]=j+1,!on&&parts.every(Boolean))
+  b.setAttribute('aria-pressed',String(on))
+ })
+ if(fit){
+  const r=rank66(i),tier=r+2,ch=r?5:3
+  const ready=leg54()+1>=ch&&parts.every(t=>t>=tier)
+  card('Socket rank '+(r+1),r===2?'Fully calibrated.':'Next rank adds 5 points to Induction’s percentage, 6 shield to Capacitor or 4 initiative to Feedback. Requires Chapter '+roman56[ch-1]+' and both slots at tier '+tier+'.','ALL CIRCUITS')
+  if(r<2)purchase('Calibrate',r?740:380,r?14:8,()=>flags['rank66_'+i]=r+1,ready)
+ }
+ title('Freight', 'Each shipment pays once for the whole crew. Finish a chapter or awaken MOTHER.')
+ bridge31.querySelector('.body31').lastChild.classList.add('freight66')
+ freight66.forEach((name,j)=>{
+  const bit=1<<j,done=flags.freight66&bit
+  if(!freightReady66(j))return
+  let [item,detail,give,spell]=cargo66[j]
+  if(spell&&knows(spell)){item='Tuition refund';detail='7 salvage';give=()=>flags.scrap66=Math.min(9999,scrap66()+7)}
+  card(name,done?'Delivered to the crew.':'Choose one reward. '+item+' • '+detail+(j===4||j===6?'. Field pack • 4 kits and 2 mist.':'.'),done?'CLAIMED':roman56[j])
+  if(done)return
+  for(const [label,fn] of [[j===4||j===6?'Field pack':'5 salvage',j===4||j===6?()=>{kit+=4;smoke+=2}:()=>flags.scrap66=Math.min(9999,scrap66()+5)],[(100+j*30)+' CR',()=>credits+=100+j*30],[item,give]]){
+   purchase('Claim '+label+' · '+roman56[j],0,0,()=>{flags.freight66=(flags.freight66||0)|bit;fn()})
+  }
+ })
+ title('Recycling','A victory yields one salvage. Earn one extra each for a new species, spending Spark and completing a mission battle.')
+ purchase('Fabricate medkit',0,1,()=>kit++)
+ purchase('Sell for 60 CR',0,3,()=>credits+=60)
+}
 let slot='gc-selene-3'
 const makeParty14=()=>['VEX','BIT','ORRA','SENNA','KESH','ATLAS','BRIGGS','NÝR'].map((n,i)=>({n,i,max:[118,92,108,96,128,162,151,115][i]}))
 const files14=['Campaign','II • Ark','III • Meridian','IV • Orchard','V • Cathedral','VI • Pier Nine'],suffix14=['','-preview','-glass','-orchard','-cathedral','-pier9']
@@ -3420,6 +3524,7 @@ function check14(d){
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
  if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
+ if(!valid66(d))fail()
  if(!valid56(f)||!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()
@@ -3600,12 +3705,14 @@ function reward(){shutter61('win')
 if(first64())flags.lessons64=Math.min(8,(flags.lessons64||0)+1)
 finish52()
 const priorB24=collectionB24()
-let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(mass*.32)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2
+let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(Math.min(mass,350)*.32+Math.max(0,mass-350)*.17)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2||(flags.dry66||0)>=4
+const haul=haul66()
+flags.dry66=drop?0:(flags.dry66||0)+1
 for(let f of foes){let key='kill'+f.kind.id;flags[key]=(flags[key]||0)+1}
 credits+=pay;xp+=gain;if(drop)kit++;wild=null;mode='win';if(mission&&team.some(p=>!p.i&&p.hp))vexLine(31);else if(foes.length>1)callout(5);else say(flags.orra?'ORRA':'BIT',7)
 let key8=mission;mission="";let post=postal;postal=false;if(post)flags.sent=true
 let learned=spells.filter(s=>s[3]>l&&s[3]<=level()&&s[3]<99).map(s=>s[0]).join(', ')
-ui('VICTORY • '+credits+' CR'+(collectionB24()>priorB24?' ◆ New gear • G':''),'+'+pay+' credits   /   +'+gain+' XP'+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
+ui('VICTORY • '+credits+' CR'+(collectionB24()>priorB24?' ◆ New gear • G':''),'+'+pay+' CR  /  +'+gain+' XP  /  '+haul+(drop?'   /   Medkit found':'')+(l!==level()?'   /   LEVEL UP! LV '+level()+(level()>11?' • Stats grow every third level.':' • +2 attack and +8 HP.')+''+(learned?' Learned '+learned:''):'')+(points24(xp)>points24(xp-gain)?' ◆ Skill point earned • K':'')+(post?' Sol is online. Return to Ira.':''),['Continue',()=>key8?shipWin(key8):walk()])}
 function leaveFight(){squad52=null;mission="";postal=false;pending=[];wild=null;active=anim=null;walk()}
 function bigTile(a,b,z){
 if(a<1||b<1||a>71||b>53)return 9
@@ -3716,7 +3823,7 @@ const spells=[
 ['Chorus',2,0,99,'All allies • heal 40 HP and clear poison.']]
 function knows(j){return !!flags['spell'+j]||spells[j][3]>0&&level()>=spells[j][3]&&j!==8}
 function spellInfo(j){let [s,m,c,l,d]=spells[j];return s+' • '+m+' energy • '+d+' '+(knows(j)?'Learned.':j===8?'Complete the letter quest.':c?'Sable City • '+c+' CR.':'Learn at level '+l+'.')}
-function academy(j=4){mode='shop';store58=zone===18?7:3;buyer58=j;let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;effect(3);academy(j)}:null],['Leave',walk])}
+function academy(j=4){mode='shop';store58=zone===18?7:3;buyer58=j;let [s,m,c]=spells[j];ui('LUMEN  /  SPELLS     '+credits+' CR',spellInfo(j),...spells.slice(4,8).map(([n],i)=>[n,()=>academy(i+4)]),[knows(j)?'Owned':'Learn '+c,!knows(j)&&credits>=c?()=>{credits-=c;flags['spell'+j]=true;checkpoint14(true);effect(3);academy(j)}:null],['Leave',walk])}
 let foes=[],pending=[],chosen,casting=false,bookPage=0
 function formation(){
 let list=pending;pending=[]
@@ -9030,6 +9137,7 @@ function begin24(){
   if(has24(p,0,2))p.g=100
   if(has24(p,4,4))pulse=Math.min(4,pulse+1)
   const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:has24(p,13,4)?18:0
+  if(real22()&&tune66(p.i)===2)ward24(p,barrier66(p.i))
   if(h)team.forEach(u=>ward24(u,h))
  }
 }
@@ -9329,7 +9437,7 @@ function iconB24(i,j){
  return '<div class="iconB24" style="background-image:url(&quot;'+relicArt.src+'&quot;);background-position:'+i*20+'% '+[0,33,65,98][j]+'%"></div>'
 }
 function armory24(i=0){
- if(tour21||!['title','crew','walk','shop'].includes(mode)||forge24.open)return
+ if(tour21||(!aboard291()&&!['title','crew','walk','shop'].includes(mode))||forge24.open)return
  keys={};forgeFromTree=tree24.open;forgeDemo=mode==='title';forgeHero=i
  if(forgeDemo&&!forgeFromTree){open24(i);tree24.close()}
  forgeSide=names24.map((_,h)=>forgeFromTree||forgeDemo?side24[h]:mask24(h)>>6)
@@ -14195,7 +14303,7 @@ function map29(n=cell29){
  ops291=op
  let label=['Open','Cradle','Listen','Repair','Playback',flags.home29?'Rematch':'Confront','Ring bell'][n]
  room29('deck',3,'VII  /  '+places29[n].toUpperCase()+'  •  '+[0,1,2].filter(bit29).length+'/3'+(sim29?'  •  REHEARSAL':''),task,
- [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29],...(flags.mother29?[['Kin',menu48]]:sim29?[['Awake preview',()=>{flags.echo29=7;awaken29()}]]:[]),[waiting49()?'World ◆':'World',()=>openWorld49()])
+ [op?label:'Inspect',inspect291],['Deck map',chart291],['Switch',switch291],[sim29?'Title':'Disembark',exit29],...(flags.mother29?[['Kin',menu48]]:sim29?[['Awake preview',()=>{flags.echo29=7;awaken29()}]]:[]),[waiting49()?'World ◆':'World',()=>openWorld49()],['Workshop',()=>bridgeOpen31(1)])
 }
 function gain29(i,rows){
  flags.echo29=(flags.echo29||0)|(1<<i);store29()
@@ -15062,7 +15170,7 @@ function contact51(p){
  return p[5]?migrantTalk50(p[5]):visitorTalk49(p[4])
 }
 function gearPrice51(tier){
- return Math.floor([75,175,340][tier]*(fare49(0)===1 ? .9 : 1))
+ return Math.floor([leg54()>=2?40:65,leg54()>=4?145:195,425][tier]*(fare49(0)===1 ? .9 : 1))
 }
 function travel51(d){
  if(preview30()||!d)return
@@ -15104,7 +15212,7 @@ function detail31(dialog,fn){
  const origin=page31,crew=who31
  go31(fn)
  if(dialog.open)dialog.addEventListener('close',()=>{
-  if(mode!=='walk'||document.querySelector('dialog[open]'))return
+  if(mode!=='walk'&&!aboard291()||document.querySelector('dialog[open]'))return
   bridgeOpen31(origin);who31=crew;paint31(origin)
  },{once:true})
 }
@@ -15116,7 +15224,7 @@ function bridgeOpen31(page=0){
  paused31=playing
  if(paused31){paused31.pause();clearTimeout(stopTimer18)}
  who31=mode==='walk'?lead25():0;pick31=-1
- bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&page===8?page:7)
+ bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&[1,8].includes(page)?page:7)
 }
 bridge31.onclose=()=>{
  keys={};last=performance.now()
@@ -15131,15 +15239,15 @@ function paint31(page){
  if(page!==page31){pick31=-1;if(page!==8){slot49=-1;file51=-1}}
  page31=page
  const field=mode==='walk'&&!tour21
- const list=field?squad():[],i=who31
+ const list=field||aboard291()?squad():[],i=who31
  bridge31.replaceChildren()
  let head=node31(bridge31,'div','','head31')
  node31(head,'strong',flags.mother29?'◈  MOTHER':'◈  PEREGRINE')
- node31(head,'span',field?place33()+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
+ node31(head,'span',field||aboard291()&&page===1?(field?place33():'PEREGRINE')+'   /   LV '+level()+'   /   '+credits+' CR':'GHOST CIRCUIT   /   '+(mode==='title'?'FLIGHT CONTROL':'ASSIST'))
  button31(head,'Close  ×',()=>bridge31.close())
  if(field){
   const tabs=node31(bridge31,'div','','tabs31')
-  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':n,()=>{if(j===8){slot49=-1;file51=-1};paint31(j)},j===page))
+  pages31.forEach((n,j)=>button31(tabs,j===8&&waiting49()?'World ◆':j===1&&pending66()?'Equipment ◆':n,()=>{if(j===8){slot49=-1;file51=-1};paint31(j)},j===page))
  }
  const grid=node31(bridge31,'div','','grid31'),rail=node31(grid,'div','','rail31'),body=node31(grid,'div','','body31')
  const title=(label,hint='')=>{node31(body,'h2',label);if(hint)node31(body,'div',hint,'hint31')}
@@ -15193,7 +15301,7 @@ function paint31(page){
    launch('Field skills',open25)
    if(flags.nyr)launch('Gene lab',()=>{mode='crew';tab='Crew';sel=members().findIndex(p=>p.i===7);geneT()})
   }else if(page===1){
-   title(names24[i]+'  /  Loadout',spec+'  •  Shop purchases equip automatically.')
+   title(names24[i]+'  /  Workshop',spec+'  •  '+scrap66()+' salvage  /  Upgrades auto-equip.')
    for(let k=0;k<2;k++){
     const tier=equip[i][k]
     card(gearName(i,k),'+'+tier*(k?4:8)+(k?' DEF':' ATK')+(tier===3?'   •   Max tier':'   →   '+wares[k][i][tier]+'   /   '+gearPrice51(tier)+' CR'),(k?'ARMOUR':'WEAPON')+'  '+tier+'/3')
@@ -15201,10 +15309,15 @@ function paint31(page){
    const g=gearB24(i)
    card(setName26(i,g),[0,1,2,3].filter(j=>fittedB24(g,j)).map(j=>itemB24(i,j)).join('  ·  ')||'No relics fitted.',(g&12)===12?'SET ACTIVE':'LEGENDARY')
    act('Fit legendary gear',()=>detail31(forge24,()=>armory24(i)))
+   title('Upgrades','Build with salvage for 45% off the credit price, rounded up.')
+   work66(i,card,act,title,redraw)
+   title('Modules')
    card('Module  /  '+mods14[mod14(i)],'Reflex +6 SPD, −16 HP. Bulwark +24 HP, −3 SPD. Grounded resists poison and drain, −4 ATK.')
    mods14.forEach((n,j)=>button31(body,n,()=>{flags['mod14'+i]=j;save()},mod14(i)===j))
   }else{
    title('Specialisations',names24[i]+'   /   '+(points24(xp)-spent24(m))+' points available')
+   const next=milestones24.find(v=>v>xp)
+   card('Progression',next?'Next skill point in '+(next-xp)+' XP.':'All skill points earned. Spend them separately for each crew member.',points24(xp)+' / 5')
    act('Open skill tree',()=>detail31(tree24,()=>open24(i)))
    for(let side=0;side<2;side++){
     const row=paths24[i*2+side],active=m&&(m>>6)===side
@@ -15216,7 +15329,9 @@ function paint31(page){
  }else if(page===2){
   tip('Supplies',credits+' CR  •  '+Math.ceil(ward)+' tiles of mist left')
   title('Inventory','Medkits are used in battle. Mist takes effect immediately.')
-  items.forEach(([n,price,d],j)=>card(n,d+'  /  '+price+' CR',[kit+' HELD',smoke+' HELD',(flags.drive14||0)+'/8 INSTALLED'][j]))
+  card('Salvage',scrap66()+' held • Equipment → Workshop. Discovery, Spark and mission bonuses stack.')
+  card('Medkit drops',(flags.dry66||0)+' / 5 battles since a kit. The fifth victory guarantees one.')
+  stock66().forEach(([n,price,d],j)=>card(n,d+'  /  '+price+' CR',[kit+' HELD',smoke+' HELD',(flags.drive14||0)+'/8 INSTALLED'][j]))
   act('Use mist capsule',smoke?()=>{smoke--;ward+=100;save()}:null)
   title('Relics')
   list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
@@ -15268,7 +15383,7 @@ function paint31(page){
    results.replaceChildren()
    roster.forEach((r,j)=>{
     if(!(r.n+' '+r.trait).toLowerCase().includes(input.value.toLowerCase()))return
-    const box=node31(results,'article');node31(box,'small',(flags['kill'+j]||0)+' DEFEATED')
+    const box=node31(results,'article');node31(box,'small',flags['kill'+j]?flags['kill'+j]+' DEFEATED':'NEW • +1 SALVAGE')
     node31(box,'strong',r.n+'   /   '+r.trait);node31(box,'div',r.skill+'   •   HP '+r.hp+'   ATK '+r.d+'   SPD '+r.s)
    })
    if(!results.children.length)node31(results,'div','No matching threats.')

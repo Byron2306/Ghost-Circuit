@@ -131,7 +131,7 @@ function iconB24(i,j){
  return '<div class="iconB24" style="background-image:url(&quot;'+relicArt.src+'&quot;);background-position:'+i*20+'% '+[0,33,65,98][j]+'%"></div>'
 }
 function armory24(i=0){
- if(tour21||!['title','crew','walk','shop'].includes(mode)||forge24.open)return
+ if(tour21||(!aboard291()&&!['title','crew','walk','shop'].includes(mode))||forge24.open)return
  keys={};forgeFromTree=tree24.open;forgeDemo=mode==='title';forgeHero=i
  if(forgeDemo&&!forgeFromTree){open24(i);tree24.close()}
  forgeSide=names24.map((_,h)=>forgeFromTree||forgeDemo?side24[h]:mask24(h)>>6)

@@ -10,7 +10,7 @@ with sync_playwright() as w:
  E=p.evaluate
  p.wait_for_selector('nav button',timeout=18000)
  p.on("console",lambda msg:print(msg.text) if msg.type=='log' else None)
- E("""([seed,legacy])=>{
+ E("""([seed,legacy,spend])=>{
  music=voices=fx=false;reduce=true
  let hist={},casts=0,byChapter=Array(7).fill(0); Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296); let battles=new Set(),actions=0,steps=0,seen=new Set()
  const nav=()=>[...$('nav').children],btn=s=>nav().find(b=>!b.disabled&&b.textContent.endsWith(s))
@@ -62,9 +62,31 @@ with sync_playwright() as w:
  }
  throw Error('walk timeout')
  }
+ let purchases=0
+ function supply(){
+  if(aboard291())click('Workshop');else bridgeOpen31(1)
+  const find=s=>[...bridge31.querySelectorAll('.body31 button')].find(b=>!b.disabled&&b.textContent.startsWith(s))
+  if(!bridge31.open||page31!==1)throw Error('no workshop')
+  while(find('Claim '))(find('Claim 5')||find('Claim Votive')||find('Claim First light')||find('Claim ')).click()
+  for(const [j,u] of squad().slice(0,4).entries()){
+   ;[...bridge31.querySelectorAll('.rail31 button')][j].click()
+   if(who31!==u.i)throw Error('roster')
+   for(let k=0;k<2;k++){
+    const n=wares[k][u.i][equip[u.i][k]]
+    const b=n&&(find('Build '+n)||find('Buy '+n))
+    if(b){b.click();purchases++}
+   }
+   const fit=find('Install '+['Feedback','Capacitor','Induction','Induction'][j])
+   if(fit)fit.click()
+   while(find("Calibrate"))find("Calibrate").click()
+  }
+  bridge31.close()
+  console.log(JSON.stringify({purchases,credits,salvage:scrap66(),freight:flags.freight66,ranks:party.map(u=>rank66(u.i)),equip}))
+ }
  function go(s){
  for(let k of s.split('/')){
  try{
+ if(spend&&(mode==='walk'&&['@boss','@atlas','@way4','@o_west','@c0_wing1','@m0_d1'].includes(k)||aboard291()&&k==='The far side'))supply()
  if(k.startsWith('@'))visit(k.slice(1))
  else if(k==='PLANT'){
  while(bay26.page==='floor')click(guide26(bay26.hist.at(-1))[0])
@@ -90,7 +112,8 @@ with sync_playwright() as w:
  go('Last orchard/Listen/Grazer/Alone/Fang/Grazer/Seed/Alone/Grazer/STORY/The mess/Open/STORY/Shelter/Pressure lock/Repair/Fit brass/Outer skin/Ring bell/STORY')
  go('The far side/Confront/Hold on/Hold on/Hold on/Hold on/REMEMBER/Sing back/STORY/CALL HOME/Call home/STORY/Send our song/STORY')
  if(!flags.home29||!flags.seen29||seen.size!==6||flags.reels56!==63||!flags.briggs||!newest14(0)?.flags.home29)throw Error('incomplete')
+ if(spend&&(flags.freight66!==127||purchases<12||newest14(0).flags.freight66!==127))throw Error('missing freight or upgrades')
  console.log(JSON.stringify({casts,byChapter,hist,battles:battles.size,actions,steps,seen:[...seen]}))
- }""",[int(os.getenv("SEED","65")),bool(os.getenv("LEGACY"))])
+ }""",[int(os.getenv("SEED","65")),bool(os.getenv("LEGACY")),bool(os.getenv("SPEND"))])
  assert not errors,errors
  b.close()

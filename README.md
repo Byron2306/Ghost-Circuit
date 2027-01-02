@@ -1,4 +1,38 @@
-# Ghost Circuit • R38B Design Is Law
+# Ghost Circuit • R38C The Price of Power
+
+Open **Command Deck → Equipment** and select a crew member. On the awakened Peregrine, choose **Workshop** directly from the deck. A diamond beside Equipment means a shipment is waiting. Returning players keep their gear, credits, XP and legendary unlocks. Check Freight for rewards from earlier chapters.
+
+### Get paid for playing well
+
+A standard victory pays credits and XP plus one salvage. Earn another for each of three feats in that battle — defeat a species for the first time, spend a Spark, and complete a mission fight. The Archive tracks discoveries. Inventory shows the kit counter. After four standard victories without a medkit, the next one guarantees a drop. Scripted encounters with their own rewards still use those rewards.
+
+The early credit curve stays intact. Large packs pay less per point of enemy health above 350 combined HP. Each Overdrive after the first costs 25 CR more. Skill points and XP thresholds stay unchanged.
+
+### Buy, build or save for calibration
+
+| Gear tier | Standard price | Catch-up price | Salvage to build |
+| --- | ---: | ---: | ---: |
+| I | 65 CR | 40 CR from Chapter III | 2 |
+| II | 195 CR | 145 CR from Chapter V | 4 |
+| III | 425 CR | — | 7 |
+
+Buying costs credits alone. Building costs the listed salvage and 55% of the current credit price rounded up. The existing fare discount applies first. You can also make a medkit for one salvage or sell three salvage for 60 CR. Upgrades equip immediately and preserve fitted relics.
+
+Each crew member with a weapon and armour can install a socket for 225 CR and five salvage. Switch freely between three circuits outside battle. One calibration improves all three options for that character.
+
+| Socket | Induction · Spark hit | Capacitor · opening shield | Feedback · initiative when an ally spends your Spark |
+| --- | ---: | ---: | ---: |
+| I | +45% | 24 | 18 |
+| II · Chapter III, both slots T2, 380 CR and 8 salvage | +50% | 30 | 22 |
+| III · Chapter V, both slots T3, 740 CR and 14 salvage | +55% | 36 | 26 |
+
+Try Feedback on Vex and Induction on Orra. Cast Arc Net, then let Orra cash in the Spark. Bit gets a shield if you put Capacitor on him. He will still invoice you.
+
+**Freight** unlocks after each of the first six chapter endings and when MOTHER awakens. Pick one reward per shipment for the entire crew. Glass Meridian can teach Static Bloom and the Orchard can teach Oblivion. If you know the spell already, you can take seven salvage in its place.
+
+Run `qa/price66.py` for workshop transactions, stored rewards, invalid saves, circuit effects and mobile layout. Run `qa/marathon57.py` with and without `SPEND=1` to compare an equipped party with the same route on standard gear. Both use CHROME and GAME_URL. The spending route claims all seven shipments and checks that the last save retains the claims.
+
+## R38B Design Is Law
 
 **Try this in your first fight.** Have Vex cast Arc Net on a pack, then let Bit hit a survivor. Look for the little cyan spark beside Vex. Bit gets extra damage and Vex gets one energy back. Or let Bit cast Mend on someone who needs it and give Vex the payoff.
 

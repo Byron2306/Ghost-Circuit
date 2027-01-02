@@ -50,6 +50,7 @@ function check14(d){
   if(lead>1&&!f[['','','orra','senn','kesh','atlas','briggs','nyr'][lead]])fail()
  }
  if('depart54' in f&&!Object.hasOwn(fare54,f.depart54))fail()
+ if(!valid66(d))fail()
  if(!valid56(f)||!check45(f))fail()
  if(!valid46(f))fail()
  if(!valid47(f))fail()

@@ -170,7 +170,7 @@ function contact51(p){
  return p[5]?migrantTalk50(p[5]):visitorTalk49(p[4])
 }
 function gearPrice51(tier){
- return Math.floor([75,175,340][tier]*(fare49(0)===1 ? .9 : 1))
+ return Math.floor([leg54()>=2?40:65,leg54()>=4?145:195,425][tier]*(fare49(0)===1 ? .9 : 1))
 }
 function travel51(d){
  if(preview30()||!d)return

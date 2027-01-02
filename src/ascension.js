@@ -33,6 +33,7 @@ function begin24(){
   if(has24(p,0,2))p.g=100
   if(has24(p,4,4))pulse=Math.min(4,pulse+1)
   const h=has24(p,2,4)?10:has24(p,6,4)?9:has24(p,10,4)?15:has24(p,13,4)?18:0
+  if(real22()&&tune66(p.i)===2)ward24(p,barrier66(p.i))
   if(h)team.forEach(u=>ward24(u,h))
  }
 }
