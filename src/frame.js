@@ -49,10 +49,45 @@ async function init16(){
  person=texture('{{assets/tex291-20.webp}}')
  group30=texture('{{assets/group30-0.webp}}')
  street30=texture('{{assets/group30-1.webp}}')
- async function worker(){while(sheets30.length)await sheets30.shift()()}
- await Promise.all(Array.from({length:4},worker))
- // Decode other chapter backdrops on demand. Only these are drawn during initialisation.
- await Promise.all([cover,bg].map(im=>im.decode()))
+ const total=sheets30.length
+ let done=0
+ const status=$('section b'),message=$('section p')
+ async function batch(queue){
+  const failed=[]
+  async function worker(){
+   while(queue.length){
+    const job=queue.shift()
+    try{await load74(job)}
+    catch{
+     await new Promise(resolve=>setTimeout(resolve,500))
+     try{await load74(job)}catch{failed.push(job);continue}
+    }
+    if(job.im===cover)c.drawImage(cover,0,0,480,270)
+    status.textContent='LINKING  /  '+Math.floor(++done*100/total)+'%'
+   }
+  }
+  await Promise.all([worker(),worker()])
+  return failed
+ }
+ // No concurrent workers survive into a retry. Keep successful images.
+ const first=sheets30.findIndex(job=>job.im===cover)
+ sheets30.unshift(...sheets30.splice(first,1))
+ let pending=sheets30
+ for(;;){
+  pending=await batch(pending)
+  if(!pending.length)break
+  status.textContent='SIGNAL LOST'
+  message.textContent='Some artwork could not load. Check your connection or offline files.'
+  const retry=document.createElement('button')
+  retry.textContent='Retry missing artwork'
+  $('nav').replaceChildren(retry)
+  await new Promise(resolve=>retry.onclick=resolve)
+  retry.remove();message.textContent='';status.textContent='RECONNECTING…'
+ }
+ // A successful load can still reject decode under memory pressure.
+ // Leave decoding to the first draw in that case.
+ await Promise.allSettled([cover,bg].map(im=>im.decode()))
  title();requestAnimationFrame(frame)
 }
-init16().catch(e=>{console.error(e);$('b').textContent='ASSET LOAD FAILED';$('p').textContent='Close other game tabs and reload the complete offline file.'})
+cv.addEventListener('contextrestored',()=>{layout16=true;pan16=null})
+init16().catch(e=>{console.error(e);$('section b').textContent='STARTUP INTERRUPTED';$('section p').textContent='Reload to reconnect.'})

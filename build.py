@@ -12,7 +12,7 @@ def embed(m):
 source=re.sub(r"'(?:data:[\w/]+;base64,)?\{\{(assets/[\w.-]+)\}\}'",embed,source)
 assert '{{assets/' not in source
 head,engine=source.split('<script>',1)
-target=root/'Ghost-Circuit-R40A-The-Long-Road.html'
+target=root/'Ghost-Circuit-R40B-Night-Watch.html'
 import sys
 if '--web' in sys.argv:sys.exit(0)
 if '--single-file' in sys.argv:
@@ -40,7 +40,7 @@ def local_ref(m):
     return f'assets16[{len(blocks)-1}]'
 body=re.sub(r"'(?:data:[\w/]+;base64,)?\{\{(assets/[\w.-]+)\}\}'",local_ref,''.join((root/name).read_text() for name in parts))
 shell,code=body.split('<script>',1)
-with ZipFile(root/'Ghost-Circuit-R40A-The-Long-Road-offline.zip','w',compression=ZIP_STORED) as z:
+with ZipFile(root/'Ghost-Circuit-R40B-Night-Watch-offline.zip','w',compression=ZIP_STORED) as z:
     for path in sorted(set(files)-set(blocks)):
         z.write(path,path.relative_to(root).as_posix())
     with z.open('index.html','w') as f:
@@ -52,4 +52,4 @@ with ZipFile(root/'Ghost-Circuit-R40A-The-Long-Road-offline.zip','w',compression
             f.write(f'</script><script>cache16("image/webp",{len(blocks)})</script>\n'.encode())
         f.write(b'<script>')
         f.write(code.encode())
-print(root/"Ghost-Circuit-R40A-The-Long-Road-offline.zip")
+print(root/"Ghost-Circuit-R40B-Night-Watch-offline.zip")

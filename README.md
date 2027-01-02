@@ -1,4 +1,12 @@
-# Ghost Circuit • R40A The Long Road
+# Ghost Circuit • R40B Night Watch
+
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+
+The title artwork appears early with loading progress. If a download fails twice, **Retry missing artwork** keeps everything that already loaded. After a browser crash, reopen the game in the same browser profile and choose **Continue** to return to your last checkpoint.
+
+The optional device check runs the same game and uses your usual saves. Expand **Night Watch** to see the latest reading and the previous one after a reload in the same tab. No performance data leaves your device.
+
+## R40A The Long Road
 
 If the Promise defeats you in Chapter VI, **Workshop** takes you back to the platform with your supplies restored. Spend your credits, check equipment and circuits, then try again. The fight and its rewards are unchanged.
 

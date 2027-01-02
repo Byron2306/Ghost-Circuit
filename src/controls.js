@@ -4,12 +4,23 @@ const pool30=new Map()
 let group30,street30
 const sheets30=[]
 function stage30(im,url){
- sheets30.push(()=>new Promise((resolve,reject)=>{
-  im.onload=()=>{im.onload=im.onerror=null;resolve()}
-  im.onerror=()=>reject(Error('Missing image '+url))
-  im.src=url
- }))
+ im.decoding='async'
+ sheets30.push({im,url})
  return im
+}
+function load74({im,url}){
+ return new Promise((resolve,reject)=>{
+  function finish(ok){
+   clearTimeout(timer)
+   im.onload=im.onerror=null
+   if(ok)resolve()
+   else{im.removeAttribute('src');reject(Error('Image unavailable'))}
+  }
+  const timer=setTimeout(()=>finish(false),30000)
+  im.onload=()=>finish(true)
+  im.onerror=()=>finish(false)
+  im.src=url
+ })
 }
 function trim30(limit=8){
  for(const [track,release] of pool30){
@@ -104,7 +115,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R40A   /   THE LONG ROAD':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R40B   /   NIGHT WATCH':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{
   if(!(mode==='ark29'&&['story','fare68','remember'].includes(page29)))beep()

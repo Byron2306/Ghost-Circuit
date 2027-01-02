@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Circuit • Night Watch • Device check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050817;color:#e7edff;font:14px/1.5 system-ui;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{border-bottom:1px solid #293954;background:#0c1227}
+summary{display:flex;align-items:center;gap:1em;padding:8px 12px;cursor:pointer}
+strong{color:#6effe7;font:700 12px monospace;letter-spacing:.08em;white-space:nowrap}
+.reading{margin-left:auto;font:12px monospace;text-align:right}
+summary::after{content:'+';color:#ffce72;font-size:18px}
+details[open] summary::after{content:'−'}
+article{padding:0 12px 12px;max-height:40dvh;overflow:auto}
+p{margin:.3em 0}
+a{color:#6effe7}
+iframe{display:block;border:0;flex:1;width:100%;min-height:0}
+</style>
+<header><details>
+<summary><strong>NIGHT WATCH</strong><span class="reading">Connecting…</span></summary>
+<article>
+<p id="current"></p><p id="previous"></p>
+<p>Frame callbacks measure browser responsiveness. The longest gap excludes hidden time. Rotate the screen, switch tabs and return, then check the counters.</p>
+<p>Only the latest reading stays in this tab. No telemetry is sent. This game uses your usual saves. <a href="./index.html">Open without monitor</a></p>
+</article>
+</details></header>
+<iframe title="Ghost Circuit" allowfullscreen></iframe>
+<script>
+const game=document.querySelector('iframe'),out=document.querySelector('.reading')
+const key='gc-night-watch-74'
+let frames=0,last=0,peak=0,start=0,fps=0,errors=0,lost=0,shown=0,stage='Connecting',boot=0
+try{
+ const old=sessionStorage.getItem(key)
+ if(old)document.querySelector('#previous').textContent='Previous reading • '+old
+}catch{}
+function pulse(now){
+ if(!document.hidden){
+  if(last){peak=Math.max(peak,now-last);shown+=now-last}
+  last=now
+  if(!start)start=now
+  else frames++
+  if(now-start>=1000){
+   fps=Math.round(1000*frames/(now-start));start=now;frames=0
+  }
+ }
+ game.contentWindow.requestAnimationFrame(pulse)
+}
+document.addEventListener('visibilitychange',()=>{last=start=frames=0})
+function measure(){
+ const doc=game.contentDocument
+ if(!doc?.querySelector('canvas'))return
+ stage=doc.body.dataset.screen||doc.querySelector('section b')?.textContent||'Loading'
+ if(!boot&&stage==='title')boot=Math.round(performance.now())
+ out.textContent=stage+' · '+fps+' fps · '+Math.round(peak)+' ms max'
+ const data=[stage,Math.floor(shown/1000)+' s visible',game.clientWidth+' × '+game.clientHeight,boot?'menu '+boot+' ms':'loading',fps+' fps',Math.round(peak)+' ms max',lost+' canvas losses',errors+' script errors'].join(' • ')
+ document.querySelector('#current').textContent=data
+ try{sessionStorage.setItem(key,data)}catch{}
+}
+game.onload=()=>{
+ const win=game.contentWindow
+ if(!win.document.querySelector('canvas')){out.textContent='Game unavailable';return}
+ win.addEventListener('error',()=>errors++)
+ win.addEventListener('unhandledrejection',()=>errors++)
+ win.document.querySelector('canvas').addEventListener('contextlost',()=>lost++)
+ win.requestAnimationFrame(pulse)
+ measure()
+}
+setInterval(measure,1000)
+game.src='./index.html'
+</script>
+</html>
