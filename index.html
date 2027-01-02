@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R39C • The Family Album</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R40A • The Long Road</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -485,7 +485,7 @@ function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.scree
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39C   /   THE FAMILY ALBUM':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R40A   /   THE LONG ROAD':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
  $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{
   if(!(mode==='ark29'&&['story','fare68','remember'].includes(page29)))beep()
@@ -1640,7 +1640,15 @@ if(drill20&&(!alive().length||!team.some(u=>u.hp)))return result20()
 if(!alive().length){if(wild)return reward();if(enemy.i===3)return ending()
 if(enemy.i===5){boost+=7;route='fight';flags.relay=true;return talk(['SALVAGE|Pulse amplifier installed. Everyone gains +7 attack damage.'],walk)}
 flags.beast=true;boost+=6;return talk(['BIT|Conductive claws installed. +6 attack. Please rate your journey so far.','VEX|I had to pull teeth out of my leg.','BIT|Four stars. Thank you!'],walk)}
-if(!team.some(p=>p.hp)){mode='dead';ui('SIGNAL LOST','Your supplies will be restored for the retry.',['Retry',()=>{kit=savedKit;pending=foes.length>1?foes.map(f=>f.kind):[];battle(enemy.i)}],['Retreat',()=>{kit=savedKit;leaveFight()}]);return}}
+if(!team.some(p=>p.hp)){
+ mode='dead'
+ const retreat=()=>{kit=savedKit;leaveFight()}
+ const regroup=mission==='mind4'&&!preview30()&&!bank14(flags)
+ ui('SIGNAL LOST',regroup?'Kits restored on retry or retreat. Workshop returns you to the platform. Upgrade your crew, then face the Promise again.':'Your supplies will be restored for the retry.',
+  ['Retry',()=>{kit=savedKit;pending=foes.length>1?foes.map(f=>f.kind):[];battle(enemy.i)}],
+  ['Retreat',retreat],...(regroup?[['Workshop',()=>{retreat();bridgeOpen31(1)}]]:[]))
+ return
+}}
 if(active)return
 if(mission==='mind4'&&(!duel54||duel54.phase===3)&&foes[1].hp>0&&foes[1].hp<foes[1].max*.5&&!foes[1].split15){split15();return}if(mission==='rootheart'&&!foes[0].hp&&!foes[2].hp)foes[1].s=35
 if(mission==='gmcourt'&&!foes[0].hp&&!foes[2].hp)foes[1].s=29
@@ -2839,7 +2847,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   THE FAMILY ALBUM',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   THE LONG ROAD',file?'Resume '+journey56(file.flags).label+'  •  '+savePlace73(file):'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -2855,7 +2863,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R39C','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R40A','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -3788,9 +3796,12 @@ function vault14(home=false,b=bank14(flags),note=''){
  ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Manual backup','Auto backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
  ...(!home?[['Save now',shelf14===bank14(flags)?saveGame:null],['Export run',()=>export14(snapshot14())]]:[]),['Import',import14],['Back',home?title:walk],...(!home?[['Title',()=>ui('RETURN TO TITLE','Unsaved changes will be lost.',['Cancel',()=>vault14(false,shelf14)],['Title',title])]]:[]))
 }
+function savePlace73(d){
+ return d.deck?'Peregrine • '+places29[nearest291(d.deck.x,d.deck.y)]:place33(d.zone,d.annex||0)
+}
 function confirm14(d,label){
  pending14=d
- ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+(d.deck?'Peregrine':place33(d.zone,d.annex||0))+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+savePlace73(d)+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
  ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
 }
 function import14(){
@@ -14709,8 +14720,12 @@ function finish29(win){
  active=anim=wild=null;mission='';pending=[]
  if(enemy?.encore68){
   kit=savedKit
-  if(win&&!flags.trial68){flags.trial68=1;store29()}
-  return room29('end',1,win?'LAST SERVICE   /   CLEAR':'LAST SERVICE   /   RETRY',win?'The last train makes it across. A gold light now burns in the cab window.':'Avoid repeating the last crew command. Mark before UNNAME. Your kits have been returned.', ['Cab Seven',()=>station68()],['Retry',()=>fight29(true)],['Deck',()=>map29(0)])
+  const firstClear=win&&!flags.trial68
+  if(firstClear)flags.trial68=1
+  room29('end',1,win?'LAST SERVICE   /   CLEAR':'LAST SERVICE   /   RETRY',win?'The last train makes it across. A gold light now burns in the cab window.':'Avoid repeating the last crew command. Mark before UNNAME. Your kits have been returned.', ['Cab Seven',()=>station68()],['Retry',()=>fight29(true)],['Deck',()=>map29(0)])
+  // deck30 serialises the ship only after leaving combat.
+  if(firstClear)store29()
+  return
  }
  if(!win){
   kit=savedKit
