@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R39B.1 • The Definitive Sound</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ghost Circuit • R39C • The Family Album</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442,#050615 72%);color:#f5f7ff;font:clamp(14px,1.8vw,19px)/1.4 monospace;display:grid;place-items:center;min-height:100svh}main{width:min(100%,970px,125vh);padding:8px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none}section{background:#101330;border:2px solid #536795;border-top:3px solid cyan;padding:12px;min-height:9em;box-shadow:inset 0 0 0 3px #090a20}b{color:#64fff2;letter-spacing:.08em}p{margin:6px 0 12px;min-height:2.8em}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;color:white;background:#212b50;border:1px solid #5e76a8;padding:10px 12px;cursor:pointer;flex:auto;touch-action:manipulation}button:hover,button:focus-visible{background:#404078;border-color:cyan}button:first-child{color:#ffe494}button:disabled{opacity:.45}footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9aaecd;padding:6px}footer button{flex:none;padding:4px} @media(max-height:520px) and (orientation:landscape){main{width:100%;display:grid;grid-template-columns:60% 40%}section{font-size:13px}button{padding:5px}}
 footer{flex-wrap:wrap;gap:4px}body[data-screen=title] canvas{cursor:pointer}@media(min-width:760px) and (min-height:521px){body[data-screen=title] nav button:nth-child(-n+3){flex:1 1 29%}body[data-screen=title] nav button:nth-child(n+4){flex:1 1 22%}}body[data-screen=title] section{background:linear-gradient(120deg,#0e1937,#200f2d);border:1px solid #486093;border-top:2px solid #f760a0;min-height:0;padding:14px}body[data-screen=title] button:first-child{background:#64faec;color:#0d0b24;font-weight:bold}body[data-screen=title] p{min-height:0}body[data-screen=title] canvas,body[data-screen=gallery] canvas{image-rendering:auto}body[data-screen=gallery] nav button:hover{color:#73fff9}@media(max-width:540px){footer{font-size:10px}button{padding:8px}footer button{padding:3px}}:root{color-scheme:dark;--edge:#324366;--ink:#94aacd}
@@ -456,15 +456,41 @@ const $=q=>document.querySelector(q),cv=$('canvas');let c=cv.getContext('2d');co
 let mode='boot',t=0,x=60,dest=60,dir=1,stage=0,route='',loot=false,kit=2,party=[],enemy,active,anim,fx=true,ac,keys={},finish,notice='',boost=0
 function beep(f=560,d=.08,end=f/2){if(!fx||!window.AudioContext)return;context();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.value=.036;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(mixer);o.start();o.stop(ac.currentTime+d)}
 $('#sound').onclick=e=>{fx=!fx;balanceFX70();e.target.textContent=fx?'FX ON':'FX OFF';beep()}
+// Keep the interaction, destination and crew in reach. Secondary actions
+// retain their existing callbacks and hotkeys. Rebuild on a change of location.
+function fieldBar72(title,msg,actions,expanded=false){
+ const primary=[],extra=[]
+ actions.forEach((a,i)=>{
+  if(i&&['Formation','Night Post','Jobs','Notes','Crown · R','Saves'].includes(a[0]))extra.push(a)
+  else primary.push(a)
+ })
+ const more=[expanded?'Less':'More',()=>fieldBar72(title,msg,actions,!expanded)]
+ const rows=expanded?[...primary,more,...extra]:[...primary,more]
+ ui(title,msg,...rows)
+ const berth=primary.findIndex(a=>a[0]==='Quarters')
+ if(berth>=0&&known67().some(k=>ready22(k)&&!flags['bond22_'+k])){
+  const button=$('nav').children[berth]
+  button.classList.add('dispatch64')
+  button.title='A new crew scene is ready'
+  button.setAttribute('aria-label','Quarters • New crew scene ready')
+ }
+ const toggle=$('nav').children[primary.length]
+ toggle.setAttribute('aria-expanded',String(expanded))
+ toggle.title=extra.map(a=>a[0]).join(' • ')
+ if(expanded)$('nav').scrollTop=$('nav').scrollHeight
+}
 function ui(title,msg,...opts){$('b').style.color='';document.body.dataset.screen=mode;document.body.dataset.mother=flags.mother29&&!inTitle()?'yes':'no';
  if(mode==='title'||mode==='walk'){
   $('#open25').style.visibility=mode==='walk'&&tour21?'hidden':'visible'
   $('#open25').textContent=mode==='title'?'◆ FIELD FILES · V':names24[lead25()]+' · Q  /  FIELD · V'
  }
  $('#assist31').textContent=mode==='title'?'Simulations · ?':'Assist · ?'
- $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39B.1   /   THE DEFINITIVE SOUND':'GHOST CIRCUIT   /   07'
+ $('#keys').textContent=mode==='battle'?'← → Target   /   L Log':mode==='talk'?'Enter Next   /   I History':mode==='walk'&&first64()?'Move • WASD   Interact • E   Map • M':mode==='walk'?'Q Lead   M Map   V Field   K Skills':mode==='title'?'R39C   /   THE FAMILY ALBUM':'GHOST CIRCUIT   /   07'
  $('#deck31').hidden=!!tour21
- $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{beep();fn()};$('nav').append(b)})}
+ $('b').textContent=title;$('p').textContent=msg;$('nav').replaceChildren();layoutButtons16(opts);opts.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=(mode==='title'&&i===9?'':i<10?((i+1)%10)+' ':'')+label;if(String(label).includes('CALL HOME')||label==='Chapter VII')b.className='home29';if(label==='Dispatch'||label.startsWith('Track '))b.className='dispatch64';b.disabled=!fn;b.onclick=()=>{
+  if(!(mode==='ark29'&&['story','fare68','remember'].includes(page29)))beep()
+  fn()
+ };$('nav').append(b)})}
 onkeydown=e=>{
  if(!document.querySelector('dialog[open]')){
   if(mode==='title'&&e.key==='Escape'&&screen64!=='home'){e.preventDefault();title();return}
@@ -614,7 +640,7 @@ let s=near?label(near):spot21?.name||'Explore'
 if(notice===s)return;notice=s
 if(streetUI21())return
 if(first64())return fieldMenu64(s)
-ui((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':pier15()?'Map • '+loops47[room15()][2]+' booth. '+hint15():cathedral()?'Map • '+cells46[aisle()][2]+' service chapel. '+hint13():orchard()?'Map • '+roots45[grove()][2]+' leads below. '+hint12():inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(route54()&&!flags.end15?[route54()]:[]),...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&flags.enter15&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12&&flags.enter13?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[]))}
+fieldBar72((indoors33()?venues33[room33()]:names[zone]).toUpperCase()+'  /  '+members().map(p=>p.n).join(' • '),near||spot21?'Nearby • '+s+'   —   Enter or tap to interact.':pier15()?'Map • '+loops47[room15()][2]+' booth. '+hint15():cathedral()?'Map • '+cells46[aisle()][2]+' service chapel. '+hint13():orchard()?'Map • '+roots45[grove()][2]+' leads below. '+hint12():inArk()?guide8():indoors33()?'Inspect markers. South exit returns to Sable.':zone===1&&state33()<4?'The Light Tax • '+(state33()?'Command Deck → Quests for breaker locations.':'Find the meter at 39,48 near the south gate.'):zone?'M opens the district map. Leave through the south gate.':'The Peregrine is east of your starting point. Board it to recruit Atlas and Kesh.',[[near||spot21?s:'Use',interact],['Map',showMap],['Command deck',crew],['Formation',()=>lineup()],...(route54()&&!flags.end15?[route54()]:[]),...(pier15()?[['Shift • R',shift15],['Notes',journal15]]:[]),...(flags.end13&&flags.enter15&&cathedral()?[['Pier Nine',approach15]]:[]),...(orchard()||cathedral()||pier15()?[['Save',saveGame]]:[]),...(zone===22&&flags.ending12&&flags.enter13?[['Cathedral',approach13]]:[]),...(metro()?[['Tram',hub11],['Jobs',journal11],['Crown · R',open27],['Save',saveGame]]:[]),...(flags.rescued&&[8,10].includes(zone)?[['Lounge',()=>dock(11,10,8)]]:[]),['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22],...(flags.end15?[['Chapter VII',enter29]]:[])])}
 function showMap(){if(indoors33()){mode='map';return ui(venues33[room33()],'South door to Sable. Gold marks the nearest object.',['Back',walk])}if(pier15())return map15();if(cathedral())return map13();if(orchard())return index12();if(metro())return map11();if(original43()){
  mode='map';return ui(names[zone]+'   /   SALVAGE MAP','Choose a destination to walk there. Three brass tags open Car Seven at 41,25 in the hangar.',['Back',walk],...areas43.flatMap(([z,a,b,,name],i)=>z===zone?[[name,()=>{walk();navigate(a,b,points[z].find(p=>p[3]==='ark43_'+i))}]]:[]))
 }if(inArk()){mode="map";return ui(names[zone]+" / PEREGRINE",guide8(),["Back",walk])}if(large()){mode='map';return ui(names[zone]+' / DISTRICT MAP','Gold • crew   /   Cyan • stashes   /   Pink • landmarks. The south lift returns you to the entrance.',['Back',walk])}mode='map';ui('SELENE  /  FIELD MAP','Gold marks your position. Find Orra northeast, security southwest and the pier east. Purple woods are passable. Mountains and water block travel.',['Back',walk])}
@@ -2813,7 +2839,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   THE DEFINITIVE SOUND',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   THE FAMILY ALBUM',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -2829,7 +2855,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R39B.1','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R39C','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -2976,9 +3002,9 @@ function fieldMenu64(s){
  if(local)tip='Nearby • '+s+'   /   E or tap to interact.'
  if(!local&&flags.lessons64===1&&!flags.fare64&&!flags.orra&&!flags.senn)tip='Dispatch → Cab licence tracks your combat challenges. Orra waits at the temple.'
  if(!help64&&!local)tip='Pier Nine • 6,204 passengers. One asked for you by name.'
- ui(names[zone].toUpperCase()+'   /   '+(help64?name.toUpperCase():'CAB 07'),tip,
+ fieldBar72(names[zone].toUpperCase()+'   /   '+(help64?name.toUpperCase():'CAB 07'),tip,[
  [local?s:'Use',interact],['Dispatch',dispatch64],['Map',showMap],['Command deck',crew],
- ['Formation',()=>lineup()],['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22])
+ ['Formation',()=>lineup()],['Saves',()=>vault14()],['Night Post',log21],['Quarters',open22]])
 }
 // Optional terminal. It supplies a clue and changes no security outcome.
 function trace64(seq){
@@ -3218,6 +3244,7 @@ function pick28(i){
  if(mode==='call29')return remember28
  if(mode==='ark29'){
   if(page29==='fare68')return film68.track
+  if(page29==='story'&&answered29&&!void29()&&(chorus72<0||chorus72>=3))return lullaby28
   if(page29==='erase'||page29==='remember'||void29()&&split29||answered29&&page29!=='map'&&page29!=='deck')return remember28
   return art29===2?phase28:lullaby28
  }
@@ -8333,12 +8360,23 @@ function open22(){
 }
 $('#open22').onclick=open22
 function leave22(){silence();aboard22=false;if(preview22){reset();title()}else walk()}
+// Choose one invitation from actual crew state. Opening it grants nothing.
+function invitation72(){
+ const pending=known67().filter(k=>!flags['bond22_'+k])
+ const ready=pending.find(ready22)
+ if(ready!==undefined)return {name:pair22[ready][0],hint:linksD[ready].crew+' • A shared scene is ready.',open:()=>pairMenu22(ready)}
+ const ids=members().map(p=>p.i).filter(i=>!done22(i))
+ const next=ids.find(i=>flags['arc22_'+i])??ids.find(i=>pending.some(k=>linksD[k].ids.includes(i)&&linksD[k].ids.some(done22)))??ids[0]
+ if(next===undefined)return null
+ const arc=arcs22[next],step=flags['arc22_'+next]||0
+ return {name:arc[1],hint:party[next].n+' • '+['Inspect the '+arc[2].toLowerCase()+'.','A puzzle is waiting.','A decision is waiting.'][step],open:()=>cabin22(next)}
+}
 function deck22(){
  picking67=true;mode='deck22';room22=-1
- const crew=members()
- ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),crew.filter(u=>done22(u.i)).length+' / '+crew.length+' stories • Finish two cabin stories to see their shared scene. Completed stories grant +8 starting initiative.',
+ const crew=members(),invite=invitation72()
+ ui('THE PEREGRINE   /   '+(preview22?'PREVIEW • UNSAVED':'CREW QUARTERS'),crew.filter(u=>done22(u.i)).length+' / '+crew.length+' stories • '+(invite?invite.hint+' '+invite.name:'All available cabin stories and bonds complete.'),
  ...crew.map(({n,i})=>[n+(done22(i)?' ✓':flags['arc22_'+i]?' ◆':''),()=>cabin22(i)]),
- ...(flags.atlas?[['Chess',()=>chess22()]]:[]),['Bonds',bonds22],...(flags.briggs?[['Bay 13',enter26]]:[]),[preview22?'Title':'Return',leave22])
+ ...(flags.atlas?[['Chess',()=>chess22()]]:[]),...(invite?[['Visit',invite.open]]:[]),['Bonds',bonds22],...(flags.briggs?[['Bay 13',enter26]]:[]),[preview22?'Title':'Return',leave22])
 }
 function cabin22(i,hint=''){
  if(!present22(i))return deck22()
@@ -8382,6 +8420,7 @@ function pairMenu22(k){
  let l=linksD[k],on='bond22_'+k,off='off22_'+k,got=flags[on]
  let needs=l.ids.map(i=>!present22(i)?'Recruit '+party[i].n:k!==4&&!done22(i)?'Finish '+arcs22[i][1]:'').filter(Boolean)
  ui(l.crew+'   /   '+pair22[k][0],(needs.length?needs.join(' • ')+'. ':'')+l.name+' ◆ '+pair22[k][1],
+ ...(!ready22(k)?l.ids.filter(i=>present22(i)&&!done22(i)).map(i=>[party[i].n+' • Cabin',()=>cabin22(i)]):[]),
  [got?'Replay':'Watch',ready22(k)?()=>k===4?chess22():talk(pair22[k][2],()=>{if(!got)set22(on,true);pairMenu22(k)}):null],
  ...(got?[[flags[off]?'Enable':'Disable',()=>{set22(off,!flags[off]);pairMenu22(k)}]]:[]),['Bonds',bonds22],['Deck',deck22])
 }
@@ -14252,10 +14291,17 @@ function inspect291(){
  let line=flags.mother29?sample291[cell29]:['I am afraid.',sample291[1],sample291[2],'I have forgotten how.',sample291[4],'Were we going somewhere?',sample291[6]][cell29]
  story29([[3,lines291[line]?'PEREGRINE':'DECK LOG',line]],()=>map29())
 }
+function course72(){
+ if(flags.home29)return sim29?'Kin follows the other Arks.':'Cab Seven is waiting. Kin follows the other Arks.'
+ if(flags.mother29)return 'The far side • Confront the Interval. Kin can wait.'
+ const missing=['Nursery','Last orchard','Voiceprint'].filter((_,i)=>!bit29(i))
+ return missing.length?'Memories left • '+missing.join(' / '):'The mess • Open the new door.'
+}
 function chart291(){
  route291=[];target291=null
- room29('map',3,'PEREGRINE  /  '+places29[cell29].toUpperCase(),'Select a destination to walk there. Gold lights mark the three memories.',
- ['Back',()=>map29()],...places29.map((name,i)=>[name,()=>{map29();walkTo291(...deck291[i])}]))
+ room29('map',3,'PEREGRINE  /  '+places29[cell29].toUpperCase(),course72()+' Select a stop to walk there.',
+ ['Back',()=>map29()],...places29.map((name,i)=>[name,()=>{map29();walkTo291(...deck291[i])}]),
+ ...(flags.mother29?[['Family album',()=>album48(0,chart291)]]:[]))
 }
 function switch291(){
  const crew=members()
@@ -14420,7 +14466,7 @@ const blocked57=()=>void29()&&!answered29
 const canCall57=()=>ready29()&&!used29&&res29>=100&&!blocked57()
 function store29(){if(!sim29)checkpoint14(true)}
 function room29(page,img,head,text,...buttons){
- silence();keys={};mode='ark29';age29=t;page29=page;art29=img
+ chorus72=-1;silence();keys={};mode='ark29';age29=t;page29=page;art29=img
  ui(head,text,...buttons)
  const local=cue69(head,text)
  const cue=cueIndex18.get(key18(head,text))
@@ -14435,11 +14481,17 @@ function room29(page,img,head,text,...buttons){
   replay69(buttons,play)
  }
 }
-function story29(rows,after,i=0){
+let chorus72=-1,chorusStart72=0
+function story29(rows,after,i=0,chorus=false){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
  record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||!!cue69(who,line)||cueIndex18.get(key18(who,line))?.[0]===crossingBank57)
- room29('story',pic,who,line,['Next ›',()=>story29(rows,after,i+1)],['Skip scene',after])
+ const show=j=>story29(rows,after,j,chorus)
+ room29('story',pic,who,line,['Next ›',()=>show(i+1)],['Skip scene',after],...(i?[['Back',()=>show(i-1)]]:[]))
+ if(chorus){
+  chorus72=i
+  if(i<=3)chorusStart72=t
+ }
 }
 function rehearsal29(bossOnly=false){
  reset();sim29=true;silence();party=makeParty14();xp=1760;boost=23;kit=12;credits=2400;equip=party.map(()=>[2,2])
@@ -14474,7 +14526,7 @@ const solved29=()=>flags.echo29===7
 function map29(n=cell29){
  if(!helm291||nearest291(helm291.x,helm291.y)!==n)embark291(n)
  cell29=n
- let task=[flags.home29?'Open Kin to trace the Arks, or revisit the far side.':flags.mother29?'Open Kin to follow the Arks. The Interval waits on the far side.':solved29()?'The mess has grown another door. Open it.':'Trace the three gold memories in any order.',
+ let task=[solved29()&&!flags.mother29?'The mess has grown another door. Open it.':course72(),
  'The cradle stops turning when a light goes out.','A living sample. Something is tapping on the glass.','A maintenance ticket filed before this hull existed.',
  'Mum’s recording has a second voice underneath it.','The stars behind you are going out, one by one.','There is a bicycle bell welded to the outer hull.'][n]
  let op=[solved29()&&!flags.mother29?awaken29:null,bit29(0)?null:()=>lights29(5),bit29(1)?null:()=>river29(0,0),flags.hull29?null:repair29,bit29(2)?null:()=>song29([]),flags.mother29?fight29:null,bell29][n]
@@ -14665,9 +14717,12 @@ function finish29(win){
   return room29('story',2,'SIGNAL LOST','You can still hear her counting. Mark before UNNAME. Patch, revive and alternate attacks to charge CALL HOME.',['Retry',fight29],['Deck',()=>map29(0)])
  }
  answered29=true
+ return reunion72()
+}
+function reunion72(){
  story29([[2,'THE INTERVAL','You carry a dead galaxy. Why will you not put it down?'],[0,'MOTHER','I thought I had lost you.'],[3,'SENNA','Listen.'],[1,'THE FIRST LULLABY','In Glass Meridian a stranger hums into a disconnected phone. In the Orchard, a billion wings pick up the next note.'],[1,'MOTHER','There are so many…'],[3,'VEX','Yeah, Mum. We grew up.']],
  ()=>room29('story',1,'CONTINUITY   /   THE LAST INSTRUCTION','There are other Arks out there. Broadcasting will reveal us. Listening will leave them to choose.',
- ...(flags.home29?[[ 'Recall decision',()=>end29(flags.home29)]]:['Send our song','Keep watch'].map((n,i)=>[n,()=>end29(i+1)]))))
+ ...(flags.home29?[[ 'Recall decision',()=>end29(flags.home29)]]:['Send our song','Keep watch'].map((n,i)=>[n,()=>end29(i+1)])),['Revisit scene',reunion72]),0,true)
 }
 function end29(choice){
  if(flags.home29)choice=flags.home29
@@ -14723,6 +14778,27 @@ function rail29(){
  }
  txt('M • '+msg,36-margin16,y,9,gold,'left')
 }
+// The voices reach the ship from outside. Each family of lights answers
+// in its own colour. Keep the centre clear for the ship's waveform.
+function answer72(z){
+ const age=reduce?6:Math.max(t-chorusStart72,(chorus72-3)*1.4)
+ const palette=['#7efaf3','#ffd184','#ff96ca','#c4b3ff']
+ rect(0,0,480,224,'#08082088')
+ for(let j=0;j<32;j++){
+  const a=j*2.39996,r=83+(j*47%94)
+  const x=240+Math.cos(a)*r*1.26,y=112+Math.sin(a)*r*.55
+  const dt=age-j*.105,col=palette[j%4]
+  if(dt<0)continue
+  const pulse=Math.max(0,1-dt/1.2)
+  glowC(x,y,10+pulse*17,col,.48)
+  if(pulse)ring(x,y,3+18*(1-pulse),col+'99',1)
+  for(let k=0;k<12;k++){
+   if(dt<k*.044)break
+   const phase=a+k*2.4+z*.12,d=k*1.8
+   rect(x+d*Math.cos(phase),y+d*.6*Math.sin(phase),k?2:3,k?1:3,k?col:'white')
+  }
+ }
+}
 function draw29(){
  if(page29==='fare68'&&mode==='ark29')return draw68()
  if(on48())return draw48()
@@ -14731,13 +14807,11 @@ function draw29(){
  const z=reduce?0:t
  sky29(art29)
  if(page29==='story'&&art29===1){
-  const count=members().length
-  for(let j=0;j<count;j++){
-   const a=j*Math.PI*2/count+z*.18
-   glowC(240+115*Math.cos(a),123+72*Math.sin(a),7,gold,.9)
+  if(chorus72>=3)answer72(z)
+  else for(let j=0;j<4;j++){
+   const a=j*Math.PI/2+z*.12
+   glowC(240+124*Math.cos(a),116+74*Math.sin(a),13,gold,.8)
   }
-  rect(147,201,186,17,'#090720de')
-  txt('ARK VII    /    DEPENDANTS  0'+count,240,213,10,gold)
  }
  if(art29!==3)stars29(.32)
  if(page29==='story'){arkMemory39();arkShot32()}
@@ -14751,7 +14825,10 @@ function draw29(){
    rect(x+(u-x)*h,y+(v-y)*h,3,3,gold)
   }))
   coords29.forEach(([x,y],i)=>{
-   let b=[1,2,4].indexOf(i),col=i===cell29?'#ffffff':b>=0&&!bit29(b)?gold:i===5?pink:aqua
+   let b=[1,2,4].indexOf(i)
+   const goal=solved29()?i===(flags.mother29?5:0)&&!flags.home29:b>=0&&!bit29(b)
+   let col=i===cell29?'#ffffff':goal?gold:aqua
+   if(goal)ring(x,y,17,gold,1)
    glowC(x,y,23,col,.4);ring(x,y,i===cell29?13+Math.sin(z*3):7,col,2)
    rect(x-2,y-2,5,5,col);txt(places29[i],x,y+25,10,col)
   })
@@ -14876,7 +14953,7 @@ function station68(first=false){
  const back=['Deck',()=>map29(0)]
  if(first)return show68(lullaby28,0,0,'03:14   /   SABLE CITY','ONE FARE WAITING','VII COMPLETE   /   CAB SEVEN',
  'Pick-up under the old bridge. Destination blank. In the back seat, the little dent where you used to put your feet.',
- ['Take the fare',()=>seats68(false)],['Later',back[1]])
+ ['Take the fare',()=>seats68(false)],['Later',back[1]],['Family album',()=>album48(0,()=>station68(true))])
  const next=flags.arks48!==15?'Kin • wake the four Arks.':!flags.dawn48?'Kin • visit the graveyard.':!flags.jaw48?'Kin • a hunt remains.':'The last stop remembers the Empty Ark.'
  show68(lullaby28,0,0,'CAB 07   /   NIGHT SERVICE','THE LONG WAY HOME','RETURN TICKETS   /   '+seats+' OF '+members().length+' RIDES   •   '+starsA25(flags.verses68)+'/3 STOPS',
  (flags.home29===1?'Song sent. ':'Watch kept. ')+next+' CALL HOME retained. Replays never replace your decision.',
@@ -15637,7 +15714,7 @@ function guide31(){
  if(mode==='walk'&&first64())return target64().slice(1).join(' • ')+' Open Dispatch to walk there.'
  if(mode==='battle'&&tip64(active))return tip64(active)
  if(mode==='title')return 'New shift begins the campaign. Chapter practice runs separately. Use Continue to keep your crew and rewards.'
- if(aboard291())return $('p').textContent+'  •  E inspect   Q switch   M deck map'
+ if(aboard291())return course72()+'   M opens the deck map. E inspects.'
  if(mode==='battle'&&crucible55)return 'Pressure rises with Strike, Mind Spike, Salvo and Rend. Clear it with a damaging tactic, Breach or spell. L shows each resistance and counter.'
  if(mode==='battle')return 'Read enemy intent above the commands. Use ← → to target. Breach marks an enemy for Storm. L opens the battle log.'
  if(mode==='talk')return 'Enter advances. Replay repeats this line. Auto follows the performance. I opens the dialogue history.'
@@ -15714,6 +15791,13 @@ function paint31(page){
  if(field&&page===7)tip("Navigation","Q / E or controller shoulders change tabs. Select a crew member from the roster.")
  const redraw=()=>paint31(page)
  const save=()=>{checkpoint14();redraw()}
+ if(field&&[0,4,5].includes(page)){
+  const invite=invitation72()
+  if(invite){
+   const box=card(invite.name,invite.hint,'OFF DUTY')
+   button31(box,'Visit',()=>go31(()=>{open22();invite.open()}))
+  }
+ }
  if(page===9)manifest67(rail,body,title,card,act,launch,redraw)
  else if(page===8&&file51>=0)casebook51(rail,title,card,launch,redraw)
  else if(page===8)world49(rail,title,card,launch,redraw)
@@ -18384,7 +18468,9 @@ function petition48(j){
  page48(6,n+'  /  '+l,boon48(j)?s+' '+b:'Bring both survivors through their gates. '+b+'. Link the heart before touching the gold shell.',
  ['Next',()=>petition48(1-j)],['Kin',menu48])
 }
-function album48(j){
+function album48(j,back=null){
+ // This is a memory, separate from the rescue board and its counters.
+ ark48={i:-1,wall:j,back}
  let lines=[
  ['MOTHER','Before I had a name I was a room. My first memory is of somebody drawing a line on the wall to see how much taller her son had grown.'],
  ['MOTHER','The last thing my builders asked of me was to save the wall. I carried it across the dark between galaxies.'],
@@ -18395,7 +18481,8 @@ function album48(j){
  ['MOTHER',flags.mother29===1?'You asked me to shelter you. My first children asked me to leave the door open. I am trying to do both.':'You asked me to listen. There is a little scratching above us. Somebody is still growing.']
  ]
  let [who,line]=lines[j]
- page48(j<4?0:7,who+'   /   The wall',line,...(j+1<lines.length?[['Next',()=>album48(j+1)]]:[]),['Kin',menu48])
+ page48(j<4?0:7,who+'   /   The wall',line,...(j+1<lines.length?[['Next',()=>album48(j+1,back)]]:[]),
+ ...(j?[['Previous',()=>album48(j-1,back)]]:[]),...(back?[['Return',back]]:[]),['Kin',menu48])
 }
 const on48=()=>mode==='ark29'&&page29==='kin48'
 const tile48=(p,w=ark48)=>decks48[w.i].join('')[p]
@@ -18515,7 +18602,7 @@ function finish48(win){
  store29()
 }
 function key48(k){
- if(k==='escape'){map29();return true}
+ if(k==='escape'){if(ark48.back)ark48.back();else map29();return true}
  if(!ark48.field)return false
  let d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
  if(d>=0)move48(d%4)
@@ -18544,9 +18631,71 @@ function ports48(z){
   rect(x-38,y-75,76,14,dark);txt((safe48(i)?'◆ ':'')+name,x,y-65,10,h)
  })
 }
+function wall72(j){
+ const u=reduce?1:clamp((t-age29)*.8,0,1)
+ // Two generations of height marks share the same doorframe.
+ rect(0,0,480,270,'#100d23a8')
+ glowC(231,163,158,'#ffaa55',.35)
+ for(let i=0;i<6;i++){
+  const x=115+i*42
+  rect(x,48,41,222,i%2?'#482b37':'#54333d')
+  rect(x,48,1,222,'#c38259')
+  for(let a=0;a<13;a++)rect(x+3+(a*13+i*9)%36,50+(a*47)%202,1,11+a%7,'#230f2544')
+ }
+ // Brass fittings catch the light from the old galley.
+ for(let x of [106,357]){
+  rect(x,44,18,226,'#241828');rect(x+3,45,11,224,'#754139')
+  rect(x+5,45,2,225,'#ca7750')
+  for(let y of [65,184]){
+   rect(x-2,y,22,9,'#351f29');rect(x-1,y,20,6,'#995442')
+   rect(x,y,18,1,gold);rect(x+8,y+2,2,2,gold)
+  }
+ }
+ rect(100,39,282,5,'#482937')
+ rect(102,42,278,2,'#f7bd76')
+ rect(110,43,262,5,'#d39361')
+ rect(110,48,262,6,'#29182a')
+ rect(227,48,26,222,'#241a2a')
+ rect(229,48,22,222,'#83503c')
+ for(let i=0;i<16;i++){
+  rect(124,54+i*2,233,2,'rgba(15,6,26,'+(.54-i*.032)+')')
+  rect(124,219-i*2,233,2,'rgba(15,6,26,'+(.54-i*.032)+')')
+ }
+ glowC(179,166,109,'#ff993e',.39)
+ glowC(320,66,102,'#a680ff',.21)
+ for(let i=0;i<27;i++){
+  const x=127+i*53%218,y=66+(i*71+(reduce?0:t*3))%145
+  rect(x,y,1,1,'#ffdfa88a')
+ }
+ const rows=[207,194,173,159,147,129,106,85,74,60,45,30,16,4]
+ const n=[1,6,6,7,10,14,14][j],prev=[0,1,6,6,7,10,14][j]
+ for(let i=0;i<n;i++){
+  const y=rows[i],col=i===6?aqua:i<6?'#f8be78':'#fff4bd'
+  const k=i<prev?1:clamp(u*(n-prev)-(i-prev),0,1)
+  if(k===0)continue
+  rect(225-i%3,y,Math.round((27+i%3*4)*k),2,col)
+  if(i===6&&k===1)txt('VEX   4',262,y+4,10,col,'left')
+  if(i>=10)glowC(240,y,12,col,.55)
+ }
+ if(j<3)return
+ for(let i=0;i<18;i++)rect(61-i*3,221+i,358+i*6,1,i%4?'#8f503c':'#b86c43')
+ rect(9,239,462,31,'#271728');rect(10,239,460,2,'#f4ab64');rect(11,243,458,4,'#583041')
+ for(const x of [169,306]){
+  const d=x===169?1:-1,ink=d>0?'#d58b56':'#57989c'
+  rect(x-19,226,41,3,'#34172cbb')
+  ring(x+d*13,216,6,ink,3)
+  rect(x-10,205,21,20,ink);rect(x-8,225,17,2,ink)
+  rect(x+6,207,5,18,'#35193466');rect(x-7,208,2,15,'#fff6bd99')
+  rect(x-11,204,23,4,'#ffe4ac');rect(x-9,205,19,2,'#45202a')
+  if(d>0)rect(x-5,204,3,3,'#612d25')
+  for(let i=0;i<14;i++)rect(x+3*Math.sin(i*.48+(reduce?0:t*2)),202-i*1.4,2,2,'#ffeac544')
+ }
+
+}
 function draw48(){
  let {i,p,pic,field,tide}=ark48,f=reduce?0:t
  sky48(pic)
+ if(ark48.wall!==undefined)return wall72(ark48.wall)
  rect(-margin16,0,cv.width,270,field?'#06081995':'#05091939')
  for(let j=0;j<58;j++)rect((j*79+f*(5+j%7))%cv.width-margin16,(j*37+Math.sin(j+f)*6+6)%270,2,1,'#ffffffaa')
  rect(-margin16,0,cv.width,24,'#060918ed')
