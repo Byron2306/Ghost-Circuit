@@ -1,4 +1,10 @@
-# Ghost Circuit • R37C Hostile Design
+# Ghost Circuit • R37D Impact
+
+Enemy attacks now cut from anticipation to a dedicated contact pose. Every damaged target in a group recoils. The 76 R37C bestiary slots have strike and recoil sheets, the 14 hunts and two opening foes have recoil art, and eight mission enemies have new idle, strike and hit poses. Existing bespoke boss and R37B strips take priority.
+
+Encounter and victory wipes use the outgoing frame. Focus lines, impact shards and finishing blows follow the combat clock. Reduced motion skips these effects. Run qa/impact61.py with CHROME and GAME_URL set to check the 200 new cells, 108 attack/recoil pairs and both wipes at desktop and portrait widths.
+
+## R37C Hostile Design
 
 The remaining 76 bestiary slots have new illustrations. Wingbeats, undulation, hover and attack motions use the battle clock. The eight R37B enemies keep their own pose strips. The seven chapter bosses use new ready, anticipation, contact and recoil frames, including a second form for the Interval. All 14 hunts and both early encounters have attack art. The Picker and Bailiff Zero now use transparent cutouts in the hunt gallery, on the map and in combat.
 

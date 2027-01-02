@@ -194,6 +194,7 @@ function drawE(a){
    rect(-m,Y-25,cv.width,43,'#060b22ee');txt(briefE?'CHANNEL CLOSED':finaleE[i][6],240,Y+4,21,A)
   }
  }else{
+  lens61(a)
   body16(a.p,x+(reduce?0:12*Math.sin(r*Math.PI)),207,138,-1,true)
   for(let u of team){
    if(!u.hp&&u!==a.q)continue
@@ -203,7 +204,7 @@ function drawE(a){
   if(a.negatedE){
    for(let k of [-1,1])surgeC(x-44,y-44*k,x+44,y+44*k,aqua,2)
   }else if(!reduce)volleyE(i,r,x,y,a.q,A,B)
-  contactFX60(a)
+  contactFX60(a);burst61(a)
   if(reduce||r>.45){
    let u=a.q
    rect(u.x-23,u.y-78,46,21,dark);txt(a.d?String(a.d):'SAFE',u.x,u.y-62,15,a.d?'#fff':aqua)

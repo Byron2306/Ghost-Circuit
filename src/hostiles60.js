@@ -68,6 +68,7 @@ function sovereign60(p,i,x,y,w,frame){
 }
 function hostile60(p,x,y,w,frame){
  const hunt=p.kind?.id>=100&&p.kind.id<114?p.kind.id-100:!p.kind&&p.i>=4&&p.i<=5?p.i+10:-1
+ if(hunt>=0&&frame===3){exposure61(poses61[8],hunt,4,x,y-(hunt===15?10:0),w);return true}
  if(hunt>=0&&frame===2){
   cell60(hunters60,hunt,x,y-(hunt===15?10:0),w,w,4)
   if(hunt===13)ring(x+w*.28,y-w*.32,w*.17,gold,2,.65)
@@ -84,6 +85,12 @@ function hostile60(p,x,y,w,frame){
  let h=size*(1+s*.019+[0,-.105,.025,-.045][frame])
  let width=size*(1+[0,.04,.07,-.03][frame]+(wing&&!reduce?.065*Math.sin(z*2):0))
  y-=air?size*.085+s*3:0
+ if(frame===2||frame===3){
+  const plate=Math.floor(n/20)+(frame===3?4:0)
+  const reach=frame===2?1.13:1.02
+  exposure61(poses61[plate],n%20,5,x,y,size*reach)
+  return true
+ }
  c.save()
  c.translate(Math.round(x),Math.round(y))
  let lean=[0,.08,-.105,.14][frame]

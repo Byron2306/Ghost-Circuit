@@ -50,7 +50,7 @@ function acting59(p,x,y,w){
  let a=mode==='battle'&&!reduce?anim:null
  let r=a?clamp((t-a.time)/a.len,0,1):0
  let turn=a&&(a.p===p||a.partner52===p)&&!a.endE&&!a.huntEnd&&a.name!=='INTERRUPTED'
- let hit=a&&r>.44&&r<.73&&((a.q===p&&a.d>0)||a.hits?.some(([q,d])=>q===p&&d>0))
+ let hit=r>=.44&&r<.78&&wound61(a,p)
  let frame=hit?3:turn&&r<.8?(r<.34||r>.65?1:2):0
  let trait=p.kind?.trait,colour=tell59[trait]||pink
  if(turn&&r<.44){

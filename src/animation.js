@@ -6,13 +6,13 @@ if(magic)rect(-margin16,0,cv.width,270,'rgba(5,3,37,'+.54*Math.sin(Math.PI*r)+')
 c.save()
 if(!reduce&&hit&&a.d>0)c.translate(Math.round(3*Math.sin(h*90)),Math.round(2*Math.cos(h*80)))
 for(let p of [enemy,...team]){
-let acting=a?.fare?p.i<2&&p!==enemy:a?.p===p,foe=p===enemy,damage=a?.q===p&&a.d>0
+let acting=a?.fare?p.i<2&&p!==enemy:a?.p===p,foe=p===enemy,damage=wound61(a,p)
 let kick=damage&&!reduce?Math.sin(Math.PI*Math.min(1,h*2.3)):0;let x=p.x+(foe?-1:1)*kick*(p.hp?10:19),y=p.y-kick*7+(damage&&!p.hp&&!reduce?Math.round(h*18):0)
 if(damage&&!p.hp&&h>0&&!reduce){for(let z=0;z<13;z++)rect(x+Math.cos(z*5)*h*44,y-34+Math.sin(z*5)*h*44,2,2,z%2?pink:gold)}if(!p.hp&&(!damage||h>.55))c.globalAlpha=.25
-if(damage&&hit)c.filter='brightness(3)'
+if(damage&&hit&&!reduce)c.filter='brightness(1.65)'
 if(foe){
 let ranged=wild?['shot','drain','delay','fire'].includes(wild.trait):p.i!==4
-if(acting&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(surge*Math.PI)*24}
+if(acting&&!reduce&&a.name!=='INTERRUPTED'){x+=surge*(ranged?25:a.q.x-x-73);y-=Math.sin(surge*Math.PI)*24}
 contact16(p,x,p.y);body16(p,x,y,hunt24?164:foes.length>1?79:wild?144:[156,148,110][p.i-3],-1,true)
 if(p.guard)ring(x,y-40,43,aqua,2)
 }else if(p.i>=4){let k=acting?(r<.25?1:r<.65?2:3):0

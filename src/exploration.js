@@ -12,7 +12,7 @@ if(flags.orra&&lead25()===2&&(flags.sealF&seal)&&!(flags.spentF&seal)){
 if(flags.ready25===4){delete flags.ready25;flash14('SENNA  /  PATROL DIVERTED');return}
 let pool=regions[zone];wild=roster[pool[Math.floor(Math.random()*pool.length)]]
 path=[];focusTarget=null;if(!flags.introPack||Math.random()<.72)pack();flags.introPack=true;battle(5);if(foes.length>1)callout(foes.length===3?1:0);else say('BIT',4)}
-function reward(){
+function reward(){shutter61('win')
 finish52()
 const priorB24=collectionB24()
 let mass=foes.reduce((sum,f)=>sum+(f.rewardE??f.max),0),pay=Math.floor(mass*.32)+12*foes.length,gain=18+Math.floor(mass/10)+5*(foes.length-1),l=level(),drop=Math.random()<.2
