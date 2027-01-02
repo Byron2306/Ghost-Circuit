@@ -22,7 +22,15 @@ if(drill20&&(!alive().length||!team.some(u=>u.hp)))return result20()
 if(!alive().length){if(wild)return reward();if(enemy.i===3)return ending()
 if(enemy.i===5){boost+=7;route='fight';flags.relay=true;return talk(['SALVAGE|Pulse amplifier installed. Everyone gains +7 attack damage.'],walk)}
 flags.beast=true;boost+=6;return talk(['BIT|Conductive claws installed. +6 attack. Please rate your journey so far.','VEX|I had to pull teeth out of my leg.','BIT|Four stars. Thank you!'],walk)}
-if(!team.some(p=>p.hp)){mode='dead';ui('SIGNAL LOST','Your supplies will be restored for the retry.',['Retry',()=>{kit=savedKit;pending=foes.length>1?foes.map(f=>f.kind):[];battle(enemy.i)}],['Retreat',()=>{kit=savedKit;leaveFight()}]);return}}
+if(!team.some(p=>p.hp)){
+ mode='dead'
+ const retreat=()=>{kit=savedKit;leaveFight()}
+ const regroup=mission==='mind4'&&!preview30()&&!bank14(flags)
+ ui('SIGNAL LOST',regroup?'Kits restored on retry or retreat. Workshop returns you to the platform. Upgrade your crew, then face the Promise again.':'Your supplies will be restored for the retry.',
+  ['Retry',()=>{kit=savedKit;pending=foes.length>1?foes.map(f=>f.kind):[];battle(enemy.i)}],
+  ['Retreat',retreat],...(regroup?[['Workshop',()=>{retreat();bridgeOpen31(1)}]]:[]))
+ return
+}}
 if(active)return
 if(mission==='mind4'&&(!duel54||duel54.phase===3)&&foes[1].hp>0&&foes[1].hp<foes[1].max*.5&&!foes[1].split15){split15();return}if(mission==='rootheart'&&!foes[0].hp&&!foes[2].hp)foes[1].s=35
 if(mission==='gmcourt'&&!foes[0].hp&&!foes[2].hp)foes[1].s=29

@@ -187,9 +187,12 @@ function vault14(home=false,b=bank14(flags),note=''){
  ['◀',()=>vault14(home,b-1)],['▶',()=>vault14(home,b+1)],...['Manual','Auto','Manual backup','Auto backup'].map((v,i)=>[v,rows14[i]?()=>confirm14(rows14[i],v):null]),
  ...(!home?[['Save now',shelf14===bank14(flags)?saveGame:null],['Export run',()=>export14(snapshot14())]]:[]),['Import',import14],['Back',home?title:walk],...(!home?[['Title',()=>ui('RETURN TO TITLE','Unsaved changes will be lost.',['Cancel',()=>vault14(false,shelf14)],['Title',title])]]:[]))
 }
+function savePlace73(d){
+ return d.deck?'Peregrine • '+places29[nearest291(d.deck.x,d.deck.y)]:place33(d.zone,d.annex||0)
+}
 function confirm14(d,label){
  pending14=d
- ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+(d.deck?'Peregrine':place33(d.zone,d.annex||0))+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
+ ui(label.toUpperCase()+'  /  '+files14[bank14(d.flags)],journey56(d.flags).label+' / '+savePlace73(d)+' • LV '+(1+Math.floor(d.xp/100))+' • '+d.credits+' CR. Loading replaces the active run. Manual saves stay intact.',
  ['Cancel',()=>vault14(home14,shelf14)],['Load',()=>restore14(d)],['Export',()=>export14(d)])
 }
 function import14(){

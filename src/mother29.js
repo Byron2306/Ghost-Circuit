@@ -252,8 +252,12 @@ function finish29(win){
  active=anim=wild=null;mission='';pending=[]
  if(enemy?.encore68){
   kit=savedKit
-  if(win&&!flags.trial68){flags.trial68=1;store29()}
-  return room29('end',1,win?'LAST SERVICE   /   CLEAR':'LAST SERVICE   /   RETRY',win?'The last train makes it across. A gold light now burns in the cab window.':'Avoid repeating the last crew command. Mark before UNNAME. Your kits have been returned.', ['Cab Seven',()=>station68()],['Retry',()=>fight29(true)],['Deck',()=>map29(0)])
+  const firstClear=win&&!flags.trial68
+  if(firstClear)flags.trial68=1
+  room29('end',1,win?'LAST SERVICE   /   CLEAR':'LAST SERVICE   /   RETRY',win?'The last train makes it across. A gold light now burns in the cab window.':'Avoid repeating the last crew command. Mark before UNNAME. Your kits have been returned.', ['Cab Seven',()=>station68()],['Retry',()=>fight29(true)],['Deck',()=>map29(0)])
+  // deck30 serialises the ship only after leaving combat.
+  if(firstClear)store29()
+  return
  }
  if(!win){
   kit=savedKit

@@ -1,4 +1,12 @@
-# Ghost Circuit • R39C The Family Album
+# Ghost Circuit • R40A The Long Road
+
+If the Promise defeats you in Chapter VI, **Workshop** takes you back to the platform with your supplies restored. Spend your credits, check equipment and circuits, then try again. The fight and its rewards are unchanged.
+
+**Continue** shows the room where you saved, including aboard the Peregrine. Winning Last Service now saves you back on the ship.
+
+[Seven-chapter campaign results and test instructions](qa/R40A.md)
+
+## R39C The Family Album
 
 **More** holds secondary field actions. Keep an eye on **Quarters** for a highlighted crew scene. The Command Deck offers one optional visit at a time. A locked bond can take you straight to either unfinished cabin. Visits and replays leave your choices to you.
 
