@@ -284,3 +284,18 @@ function limitT(a){
  rect(0,231,480,39,'#040f23ed')
  txt(a.link?'BIT   /   Can we keep him?':r<.65?'Before your gods learned to speak…':'I taught life to breathe.',240,254,13,gold)
 }
+
+// A small voice on the far bank. Generational Trauma keeps its original effect.
+pair22[14]=['The far bank','Both gain 20 initiative.',[
+ 'SENNA|There are voices in your bowl.',
+ 'NÝR|Naturally. I contain the entire history of a civilisation.',
+ 'SENNA|One of them is asking if you got home safely.',
+ 'NÝR|Which one?',
+ 'SENNA|She calls you Little Drop.',
+ 'NÝR|You will tell no one.',
+ 'SENNA|What do I tell her?',
+ 'NÝR|Tell her I have a castle. Tell her I have staff.',
+ 'SENNA|And the wheels?',
+ 'NÝR|Tell her I get out quite a lot.'
+]]
+order22.push(14)

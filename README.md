@@ -1,4 +1,19 @@
-# Ghost Circuit • R38C The Price of Power
+# Ghost Circuit • R38D No Passenger Left Behind
+
+Open **Command Deck → Manifest** during exploration. Start with **Available now** for a lead, a cabin visit or a conversation. Choose **Unfinished only** to clear completed entries from view. **Show hints** reveals more specific directions and puzzle clues for available content. Future destinations and unrecruited names remain hidden in the tracker.
+
+- **Recruitment** reads your current save and offers shortcuts where the crew can act. You still play the encounters yourself.
+- **Cabins** tracks each of eight personal stories in three steps. Return for **Afterward** to see what your decision changed. There are two versions per companion. Only your chosen version counts.
+- **Bonds** tracks 13 pair scenes. Open a pair to check its requirements, replay a conversation or switch its combat bonus off without losing credit. One pair insists the rules of chess are negotiable.
+- **Field ops, Hunts, Side quests and Discoveries** count assignments, weapon awakenings, regional work, cases and collectibles separately. A full category means the listed objectives are complete. Mutually exclusive endings and every line of incidental dialogue are outside these totals.
+
+Existing saves retain credit for recorded decisions. Look for unread follow-ups in completed cabins. On the awakened ship you can check the Manifest and disembark to visit the cabins.
+
+### Campaign checks
+
+With the web build served locally and GAME_URL set, run `python qa/manifest67.py` for the seeded cabin, bond, spoiler and reload checks. Run `FULL_CREW=1 SPEND=1 python qa/marathon57.py` for an accelerated seven-chapter route with recruitment, equipment purchases and a final save restore. With seed 65 this route cleared the finale with upgrades. The same automated full-crew strategy without shopping fell in Chapter VI.
+
+## Ghost Circuit • R38C The Price of Power
 
 Open **Command Deck → Equipment** and select a crew member. On the awakened Peregrine, choose **Workshop** directly from the deck. A diamond beside Equipment means a shipment is waiting. Returning players keep their gear, credits, XP and legendary unlocks. Check Freight for rewards from earlier chapters.
 

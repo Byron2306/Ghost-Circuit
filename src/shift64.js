@@ -10,7 +10,7 @@ function home64(){
  const file=newest14(0)
  screen64='home';arrival64=t
  const start=['New shift',newShift54],resume=['Continue',file?()=>loadGame():null]
- ui('CAB 07   /   THE PRICE OF POWER',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
+ ui('CAB 07   /   NO PASSENGER LEFT BEHIND',file?'Resume '+journey56(file.flags).label+'  •  '+names[file.zone]:'A call from a dead pier. A fare in your mother’s name.',
  ...(file?[resume,start]:[start,resume]),['Saves',()=>vault14(true,0)],['Archives',archives64],['Settings',settings64],['Credits',credits64])
 }
 function archives64(){
@@ -26,7 +26,7 @@ function settings64(){
 }
 function credits64(){
  screen64='credits'
- ui('GHOST CIRCUIT   /   R38C','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
+ ui('GHOST CIRCUIT   /   R38D','Game design and direction by Byron. Art, code and music made with AI assistance. Title theme • The Long Way Home.',
  ['Play / pause theme',toggleNight],['Meet the crew',()=>selectHero()],['Back',title])
 }
 function neon64(){
@@ -82,6 +82,7 @@ function dispatch64(){
   if(id!==3&&!flags.orra)opts.push(['Find Orra',()=>ride64(3)])
   if(id!==5&&!teamMissing()&&opts.length<5)opts.push(['Pier Nine',()=>ride64(5)])
  }else if(id!=='exit')opts.push(['South gate',()=>ride64('exit')])
+ if(zone===1&&!flags.senn)opts.push(['Ticket window',()=>ride64('senn')])
  if(zone===1)for(let s of ['weapons','armour','items'])opts.push([labels[s],()=>ride64(s)])
  if(zone===5&&id==='record')opts.push(['Loader IX',()=>ride64('boss')])
  opts.push([flags.licence64?'◆ Licence':flags.net64&&flags.storm64?'Claim licence':'Cab licence',stamps64],['Field notes',()=>notes64(0)],['Guidance '+(help64?'on':'off'),()=>switch64(dispatch64)],['Back',walk])
@@ -115,7 +116,7 @@ function offer64(){
  [k?'Track beacon':'Accept fare',()=>{flags.fare64=1;checkpoint14(true);ride64('echo')}],back)
 }
 function message64(id){
- if(!first64())return false
+ if(!first64()&&zone!==0)return false
  if(id==='echo'&&flags.fare64===1){
   mode='choice'
   ui('NORTH BEACON   /   VOICE MAIL 01','“Mum, the driver said I could sit up front. I can see the whole moon from here.”',
@@ -213,7 +214,7 @@ function stamps64(){
  }]]:[]),['Dispatch',dispatch64],['Back',walk])
 }
 function stamp64(key){
- if(!first64()||flags[key])return
+ if(preview30()||flags[key])return
  flags[key]=true
  flash14(flags.net64&&flags.storm64?'◆ LICENCE • CLAIM 80 CR':key==='net64'?'◆ ARC NET':'◆ BREACH + STORM')
 }

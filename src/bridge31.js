@@ -1,5 +1,5 @@
 // One modal shell, sharing live campaign values with the field and combat.
-const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System','World']
+const bridge31=$('#bridge31'),pages31=['Crew','Equipment','Inventory','Skills','Quests','Bonds','Archive','System','World','Manifest']
 let page31=0,who31=0,pick31=-1,savedFocus31,paused31
 function guide31(){
  if(mode==='walk'&&first64())return target64().slice(1).join(' • ')+' Open Dispatch to walk there.'
@@ -37,13 +37,14 @@ function detail31(dialog,fn){
 }
 function bridgeOpen31(page=0){
  if(document.querySelector('dialog[open]')||!$('nav').children.length)return
+ filter67=0;missing67=false;hints67=false
  savedFocus31=document.activeElement
  keys={};axis21=[0,0];pressed=false
  if(mode==='walk'){path=[];focusTarget=null}
  paused31=playing
  if(paused31){paused31.pause();clearTimeout(stopTimer18)}
  who31=mode==='walk'?lead25():0;pick31=-1
- bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&[1,8].includes(page)?page:7)
+ bridge31.showModal();paint31(mode==='walk'&&!tour21||aboard291()&&[1,8,9].includes(page)?page:7)
 }
 bridge31.onclose=()=>{
  keys={};last=performance.now()
@@ -81,7 +82,8 @@ function paint31(page){
  if(field&&page===7)tip("Navigation","Q / E or controller shoulders change tabs. Select a crew member from the roster.")
  const redraw=()=>paint31(page)
  const save=()=>{checkpoint14();redraw()}
- if(page===8&&file51>=0)casebook51(rail,title,card,launch,redraw)
+ if(page===9)manifest67(rail,body,title,card,act,launch,redraw)
+ else if(page===8&&file51>=0)casebook51(rail,title,card,launch,redraw)
  else if(page===8)world49(rail,title,card,launch,redraw)
  else if([0,1,3].includes(page)){
   list.forEach((p,j)=>{
@@ -155,6 +157,7 @@ function paint31(page){
   title('Relics')
   list.forEach(({i,n})=>card(n,[0,1,2,3].filter(j=>unlockB24(i,j).ready).map(j=>itemB24(i,j)).join('   ·   ')||'None unlocked'))
  }else if(page===4){
+  button31(rail,'Passenger manifest',()=>paint31(9))
   campaign54(rail,card)
   card('The long fare',waiting49()?'World → '+stops49[next49()][4]+' is calling.':'Calls resume as the story advances.',next49()+' / 7')
   const ch=chapter25(),f=file25()
@@ -182,15 +185,16 @@ function paint31(page){
   card('Weapon awakenings',dossiers24.map((r,j)=>(awakeH(j)?'◆ ':'◇ ')+r[0]).join('   '),dossiers24.filter((_,j)=>awakeH(j)).length+' / '+dossiers24.length)
   if(flags.signal29)card('The Things Between Galaxies',['Cradle','Orchard','Voiceprint'].map((v,j)=>(bit29(j)?'◆ ':'◇ ')+v).join('   '),flags.home29?'COMPLETE':'VII')
  }else if(page===5){
+  button31(rail,'Manifest',()=>{filter67=2;paint31(9)})
   tip('Personal stories','Finish both cabin stories to open a bond. Bit and Atlas only need a chessboard.')
   list.forEach(({n,i})=>button31(rail,(done22(i)?'◆ ':'◇ ')+n,()=>go31(()=>{open22();cabin22(i)})))
-  title('Crew bonds','Open a cabin from the roster to continue a personal story.')
+  title('Crew bonds','Open a cabin from the roster. '+known67().filter(k=>ready22(k)&&!flags['bond22_'+k]).length+' scenes ready.')
   for(const k of order22){
    const link=linksD[k],pair=pair22[k]
    if(!pair||!link||!link.ids.every(present22))continue
    const got=flags['bond22_'+k],ready=ready22(k)
    let box=card(pair[0]+'   /   '+link.crew,link.name+'   •   '+pair[1],got?flags['off22_'+k]?'OFF':'ACTIVE':ready?'READY':'LOCKED')
-   button31(box,k===4?'Play chess':got?'Replay or toggle':'View bond',()=>go31(()=>{open22();k===4&&!got?chess22():pairMenu22(k)}))
+   button31(box,got?'Replay or toggle':k===4?'Play chess':ready22(k)?'Watch':'View bond',()=>go31(()=>{open22();k===4&&!got?chess22():pairMenu22(k)}))
   }
  }else if(page===6){
   tip('Bestiary','Search by threat or trait. Combat records are taken from this save.')
@@ -254,3 +258,157 @@ addEventListener('keydown',e=>{
   e.preventDefault();e.stopImmediatePropagation();bridgeOpen31(7)
  }
 },true)
+
+// Read the live campaign on each redraw. The manifest never advances a quest.
+let filter67=0,missing67=false,hints67=false
+function valid67(f){
+ for(const [k,v] of Object.entries(f)){
+  if(k.startsWith('after67_')&&(!/^after67_[0-7]$/.test(k)||v!==true||f['arc22_'+k.at(-1)]!==3))return false
+ }
+ return true
+}
+function entries67(){
+ const f=flags,ch=leg54(),ship=aboard291(),field=mode==='walk',rows=[]
+ const add=(group,name,n,max,note='',button='',run=null,tip='')=>{
+  rows.push({group,name,n:Number(n)||0,max,note,button,run,tip})
+ }
+ const bits=starsA25
+ const here=id=>field&&visible().some(q=>q[3]===id)
+ const leads=[
+  [2,0,'Temple of Static','Look for a signal inside the temple.',zone===0?3:'orra'],
+  [3,0,'Sable City','The ticket window north of the shops is occupied.',zone===0?1:'senn'],
+  [5,1,'Hangar 12',f.metA?'Look for a lift jack on the east side.':'Someone is holding up the west bay.',f.metA?'jack':'atlas'],
+  [4,1,'Seed Vault',f.metK?'Follow the sound to the root bell.':'Check the south lift in the garden.',zone===8?'garden':f.metK?'root':'kesh'],
+  [6,1,'A call for help',f.bayStage?'Continue the interrupted rescue.':'Listen to the southwest receiver in the lounge.','radio9'],
+  [7,2,'An unusual lot','Check the resistance board in Glass Meridian. Look for an auction.']
+ ]
+ for(const [i,min,place,hint,id] of leads){
+  if(present22(i)||ch<min&&!(min===1&&f.boarded))continue
+  let go,action
+  if(i===6&&field&&f.chapter2){go=enter26;action=f.bayStage?'Resume rescue':'Answer distress call'}
+  else if(i===7&&field&&metro()){go=()=>{open27();sceneT(0)};action='Attend auction'}
+  else if(i===7&&field&&f.landed11){go=()=>cityDock(7);action='Return to Meridian'}
+  else if(id!=null&&here(id)){go=()=>ride64(id);action='Walk to signal'}
+  else if(i<4&&field&&ch>0&&zone>5&&!indoors33()){go=()=>dock(0,27,20);action='Return to Selene'}
+  add(1,place,0,1,hint,action,go)
+ }
+ const unknown=8-members().length-rows.length
+ if(unknown>0)add(1,'Further signals',0,unknown,'Keep travelling. New leads appear as the journey unfolds.')
+ // One tick per recruited member even when later chapters are concealed.
+ for(const p of members())add(1,p.n,1,1,'Aboard')
+ for(const {i,n} of members()){
+  const a=arcs22[i],s=f['arc22_'+i]||0
+  const visit=()=>{open22();cabin22(i)}
+  add(2,n+' • '+a[1],s,3,['Inspect the '+a[2].toLowerCase()+'.','The cabin puzzle is waiting.','A decision remains.','+8 starting initiative.'][s],
+   s===3?'Revisit':'Visit cabin',field?visit:null,s===1?a[7]:'')
+  add(2,n+' • Afterward',!!f['after67_'+i],1,s===3?'See what changed in the cabin.':'Finish the personal story.',s===3?'Read note':'',field&&s===3?()=>{visit();after67(i)}:null)
+ }
+ const vacant=8-members().length
+ if(vacant)add(2,'Unoccupied cabins',0,vacant*4,'Cabin stories become available on recruitment.')
+ const pairs=known67()
+ for(const k of pairs){
+  const link=linksD[k],got=f['bond22_'+k],ready=ready22(k)
+  const needs=link.ids.filter(i=>!done22(i)).map(i=>party[i].n).join(' + ')
+  add(3,link.crew,!!got,1,got?pair22[k][0]+' • '+pair22[k][1]+(f['off22_'+k]?' Bonus disabled.':''):ready?k===4?'There is a disputed move on the chessboard.':'A conversation is ready.':'Finish cabin stories for '+needs+'.',
+   got?'Replay or toggle':k===4?'Play chess':'Meet pair',field&&ready?()=>{open22();if(k===4&&!got)chess22();else pairMenu22(k)}:null)
+ }
+ if(pairs.length<order22.length)add(3,'Future pairings',0,order22.length-pairs.length,'Meet more crew to reveal these connections.')
+ const ops=[
+  ['clearW','Netrun',openW25],['savedG','Clinic',openG25],['sealF','Rites',openF25],
+  ['heardP','Mindwalk',openP25],['bloomK','Hive',openK25],['warA','Siege',openA25]
+ ]
+ ops.forEach(([key,label,fn],i)=>{
+  const seen=present22(i),ready=seen&&(i!==5||f.kesh)
+  add(4,seen?party[i].n+' • '+label:'Unknown discipline',bits(f[key]),6,!ready?'Another crew member is needed.':i===1&&f.briggs?rating26(f)+'. Each distinct rescue fits a part.':'Field operation • some routes require a later region.',
+   'Open '+label,ready&&field?fn:null)
+ })
+ for(let id=0;id<dossiers24.length;id++){
+  const i=id>>1,done=awakeH(id),present=present22(i),front=squad().slice(0,4).some(u=>u.i===i)
+  if(!present)continue
+  add(5,party[i].n+' • '+weaponH(id),done,1,done?'Awakened':front?'The owner is in the field team.':'Put the owner in the first four.',
+   front?'Scout lair':'Formation',field?front?()=>{huntsH();briefH(id)}:()=>lineup():null)
+ }
+ const locked=dossiers24.filter((_,j)=>!present22(j>>1)).length
+ if(locked)add(5,'Unidentified weapons',0,locked,'Their owners have yet to join.')
+ const region=(i,label,checks,hint)=>{
+  const labels=[
+   ['Fare','Licence','Power','Radio','Soup','Transfer'],
+   ['Shift','Lung','Channel','Car Seven','Echo'],
+   [...wards.map(w=>w+' job'),...wards.map(w=>w+' seat'),'Charter',...sites27.map(a=>a[0]+' operation')],
+   ['Wake','Watch'],['Hour','Idol'],['Reply','Punch card'],['Jaw','Dawn']
+  ][i]
+  const pending=labels.filter((_,j)=>!checks[j])
+  if(pending.length)hint+=' Remaining • '+pending.join(' · ')
+  const show=ch>=i
+  add(6,roman56[i]+' • '+(show?label:'Uncharted'),checks.filter(Boolean).length,checks.length,show?hint:'Continue the campaign.')
+ }
+ region(0,'Sable City',[f.fare64>=3,f.licence64,f.grid33===4,f.radio33,f.soup33===2,f.fare33],'Check the cab and neighbourhood interiors.')
+ region(1,'Derelict Ark',[f.shift43,f.lung43,f.channel43,f.end43,f.echo43],'Check the hangar, garden, spire, Car Seven and return signal.')
+ region(2,'Glass Meridian',[...wards.map((_,j)=>f['q'+j]===3),...wards.map((_,j)=>f['seat44_'+j]),f.law44,...sites27.map((_,j)=>done27(f,j))],'District jobs, council seats, a charter and resistance operations.')
+ region(3,'Orchard',[f.wake45,f.watch45],'Search below the roots. Revisit the receiver.')
+ region(4,'Cathedral',[f.hour46,f.idol46],'Light the chapels and return at midnight.')
+ region(5,'Pier Nine',[f.reply47,f.punch47],'Synchronise the booths, then check the first stop.')
+ region(6,'Peregrine',[f.jaw48,f.dawn48],'Revisit Kin after your final confrontation.')
+ if(field&&zone===0&&!(f.fare64>=3))add(0,'Lost fare',0,1,'The cab has an undelivered message.','Trace fare',()=>{mode='map';offer64()})
+ if(field&&!f.licence64)add(0,'Cab licence',0,1,'Two combat stamps pay 80 CR.','Check stamps',()=>{mode='map';stamps64()})
+ if(field&&metro())add(0,'District work',0,1,'Check the status of local jobs.','City jobs',journal11)
+ if(ship&&f.mother29)add(0,'Kin',0,1,'Trace the other vessels.','Open Kin',menu48)
+ add(6,'Field cases',files25.filter((_,i)=>closed25(i)).length,files25.length,'Three study sites per region.','Field files',field?open25:null)
+ add(6,'Unfinished Business',files51.filter((_,i)=>stage51(i)>=2).length,files51.length,'Follow each case through its second location.','Casebook',()=>desk51(first51()))
+ add(6,'The long fare',next49(),7,'Check World for incoming calls.','World',()=>openWorld49())
+ const marks=[
+  ['Selene caches',points.slice(1,6).flat().filter(p=>String(p[3]).startsWith('vault')).map(p=>!!f[p[3]])],
+  ['Ark records','find43',12],['District exhibits','notes44',27],['Orchard reels','reels45',12],['Chapel lamps','lamps46',7],['Memory traces','trace47',12],['Ship scans','scan48',8]]
+ marks.forEach(([name,key,total],i)=>add(7,ch>=i?name:roman56[i]+' • Uncharted',i?bits(f[key]):key.filter(Boolean).length,total||key.length,ch>=i?'Explore Chapter '+roman56[i]+'.':'Keep travelling.'))
+ return rows
+}
+function manifest67(rail,body,title,card,act,launch,redraw){
+ const rows=entries67(),ship=aboard291()
+ const groups=['Overview','Recruitment','Cabins','Bonds','Field ops','Hunts','Side quests','Discoveries']
+ body.classList.add('manifest67')
+ const choose=j=>{filter67=j;redraw()}
+ const total=j=>rows.filter(r=>r.group===j).reduce(([a,b],r)=>[a+r.n,b+r.max],[0,0])
+ groups.forEach((name,j)=>{
+  const [a,b]=total(j)
+  button31(rail,name+(j?'  '+a+'/'+b:''),()=>choose(j),filter67===j)
+ })
+ title('Passenger manifest',ship?'Deck view • Disembark for cabin visits and field operations.':'This save only • Future identities stay hidden. Hints are optional.')
+ const controls=node31(body,'div','','actions67')
+ button31(controls,missing67?'Show all':'Unfinished only',()=>{missing67=!missing67;redraw()},missing67)
+ button31(controls,hints67?'Hide hints':'Show hints',()=>{hints67=!hints67;redraw()},hints67)
+ const meter=(parent,a,b)=>{
+  const bar=node31(parent,'progress');bar.max=b;bar.value=a
+  bar.setAttribute('aria-label',a+' of '+b)
+ }
+ if(!filter67){
+  const ready=rows.filter(r=>r.group>=1&&r.group<=3&&r.run&&r.n<r.max)
+  title('Available now',ready.length?'Crew leads and conversations within reach.':'Explore the categories to find your next lead.')
+  for(const r of ready.slice(0,3)){
+   const box=card(r.name,hints67?r.note:groups[r.group],r.n+' / '+r.max)
+   button31(box,r.button,()=>go31(r.run))
+  }
+  for(let j=1;j<groups.length;j++){
+   const [a,b]=total(j)
+   if(missing67&&a===b)continue
+   const box=card(groups[j],['','Crew aboard','Three steps and a follow-up per cabin','Watched scenes count even if switched off','Six assignments per discipline','Weapons awakened','Local jobs, field cases and returning contacts','Caches, records and traces'][j],a+' / '+b)
+   meter(box,a,b)
+   button31(box,'Review '+groups[j].toLowerCase(),()=>choose(j))
+  }
+  return
+ }
+ const [n,max]=total(filter67)
+ title(groups[filter67]+'   /   '+n+' of '+max)
+ meter(body,n,max)
+ const list=rows.filter(r=>r.group===filter67&&(!missing67||r.n<r.max))
+ if(!list.length)card('All clear','Everything tracked here is complete.')
+ for(const r of list.sort((a,b)=>Number(a.n===a.max)-Number(b.n===b.max))){
+  const done=r.n===r.max
+  const box=card(r.name,(hints67||done||filter67>=2&&filter67<=5?r.note:'')+(hints67&&r.tip?' '+r.tip:''),done?'◆ DONE':r.n+' / '+r.max)
+  if(done)box.classList.add('cleared67')
+  if(r.max>1)meter(box,r.n,r.max)
+  if(r.run)button31(box,r.button,()=>go31(r.run))
+ }
+ if(filter67===6)for(const r of rows.filter(r=>!r.group))launch(r.button,r.run)
+ if(filter67===4&&flags.briggs&&!ship)launch('Service record • '+starsA25(flags.savedG)+'/6',()=>{enter26();bench26(flags,hub26)})
+ if(filter67===4&&flags.nyr&&!ship)launch('Gene lab',()=>{mode='crew';tab='Crew';sel=members().findIndex(p=>p.i===7);geneT()})
+}

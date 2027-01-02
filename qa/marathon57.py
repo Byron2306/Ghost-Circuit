@@ -10,7 +10,7 @@ with sync_playwright() as w:
  E=p.evaluate
  p.wait_for_selector('nav button',timeout=18000)
  p.on("console",lambda msg:print(msg.text) if msg.type=='log' else None)
- E("""([seed,legacy,spend])=>{
+ E("""([seed,legacy,spend,full])=>{
  music=voices=fx=false;reduce=true
  let hist={},casts=0,byChapter=Array(7).fill(0); Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296); let battles=new Set(),actions=0,steps=0,seen=new Set()
  const nav=()=>[...$('nav').children],btn=s=>nav().find(b=>!b.disabled&&b.textContent.endsWith(s))
@@ -98,10 +98,22 @@ with sync_playwright() as w:
  }catch(e){console.log(JSON.stringify([k,mode,zone,round(),$('b').textContent,$('p').textContent,nav().map(b=>b.textContent),visible().map(a=>a[3]),mission]));throw e}
  }
  }
- go('New shift/Skip/@cell/@3/@orra/@exit/@2/@relay/Forge ID/@exit/@5/@boss/Engage/Take Mum/Continue • II/Keep Mum’s place')
+ go('New shift/Skip/@cell')
+ if(full)go('@1/@senn/Take my hand/@exit')
+ go('@3/@orra/@exit/@2/@relay/Forge ID/@exit/@5/@boss/Engage/Take Mum/Continue • II/Keep Mum’s place')
  go('@atlas/@jack/Defend Atlas/@garden/@kesh/@root/Free the bell/@back/@bridge/@helm/Take the bridge')
  go('@radio9/Enter plant/NEXT/PLANT/NEXT/PRESS/NEXT/Union hall/Return to ark/@radio9/Sever uplink/Broadcast • +3 attack/Deck 12/Enter deck')
  go('@relay10/@trace10/@lock10/@cradle10/Tap meter/Hear amber/Hear blue/Trust blue/Protect Mum/Continue • III/Land')
+ if(full){
+  bridgeOpen31(9);filter67=1;paint31(9)
+  const lot=[...bridge31.querySelectorAll('.body31 button')].find(b=>b.textContent==='Attend auction')
+  if(!lot)throw Error('no auction')
+  lot.click()
+  for(let n=0;n<30&&mode==='crown27'&&!flags.nyr;n++)click(0)
+  click('Streets')
+  if(!flags.nyr||members().length!==8||!newest14(0)?.flags.nyr)throw Error('recruitment')
+  console.log('Eight aboard and saved')
+ }
  go('@way4/@core4/@way3/@core3/@way4/@way5/@core5/Wait in silence/@way2/@core2/Engage/@way1/@core1/Engage/Offer shells/Continue • IV/Land')
  go('@o_west/@o_petal1/@o_bell/Low/High/Low/Engage/@o_exit/@o_east/@o_petal2/@o_eggs/@o_bone/Engage/@o_exit/@o_north/@o_petal3/@o_baton/@o_organ/Engage/@o_exit/@o_cradle/@o_bed/@o_exit/@o_stump/@o_heart/Engage/Keep the voices/Continue • V/Dock')
  go('@c0_wing1/@c1_cot/@c1_god/Face the god/Ask/@c1_back/@c0_wing2/@c2_sin/@c2_god/Face the god/Ask/@c2_back/@c0_wing3/@c3_bell/Name/Fault/Power/Consent/@c3_god/Face the god/Ask/@c3_back/@c0_ward/@c4_birth/@c4_back/@c0_throne/@c6_vicar/Face the god/Take the chair/Continue • VI/Answer')
@@ -114,6 +126,8 @@ with sync_playwright() as w:
  if(!flags.home29||!flags.seen29||seen.size!==6||flags.reels56!==63||!flags.briggs||!newest14(0)?.flags.home29)throw Error('incomplete')
  if(spend&&(flags.freight66!==127||purchases<12||newest14(0).flags.freight66!==127))throw Error('missing freight or upgrades')
  console.log(JSON.stringify({casts,byChapter,hist,battles:battles.size,actions,steps,seen:[...seen]}))
- }""",[int(os.getenv("SEED","65")),bool(os.getenv("LEGACY")),bool(os.getenv("SPEND"))])
+ }""",[int(os.getenv("SEED","65")),bool(os.getenv("LEGACY")),bool(os.getenv("SPEND")),bool(os.getenv("FULL_CREW"))])
  assert not errors,errors
+ if os.getenv('FULL_CREW'):
+  assert E("()=>{restore14(newest14(0));return flags.home29&&members().length===8&&flags.nyr}")
  b.close()
