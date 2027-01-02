@@ -25,7 +25,7 @@ with sync_playwright() as w:
   const x=data.getChannelData(0)
   let last=0
   for(let [n,m,a,b] of homeLines69){
-   ok(a>=last&&b<=data.duration&&(n==='SENNA'?cue69(n,m).cue[0]===senna76:cue69(n,m).cue[1]===a),m)
+   ok(a>=last&&b<=data.duration&&(n==='ATLAS'?cue69(n,m).cue[0]===atlas77:n==='SENNA'?cue69(n,m).cue[0]===senna76:cue69(n,m).cue[1]===a),m)
    const segment=x.subarray(Math.floor(a*data.sampleRate),Math.floor(b*data.sampleRate))
    const mx=q=>q.reduce((v,s)=>Math.max(v,Math.abs(s)),0)
    ok(mx(segment)>.04&&mx(segment.subarray(0,300))<.01&&mx(segment.slice(-300))<.01,'bounds '+m)

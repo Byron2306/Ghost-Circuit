@@ -102,6 +102,25 @@ function face17(name,side,lead,s,level){
  
  return x
 }
+// Blend the fixed-width card into its location art, without reading pixels
+// back from the active canvas or stretching the central illustration.
+function extendCard77(){
+ const pan=pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
+ const h=cv.width*9/16
+ for(const right of [false,true]){
+  c.save()
+  c.beginPath();c.rect(right?480:-margin16,0,margin16,270);c.clip()
+  c.drawImage(pan,-margin16,(270-h)/2,cv.width,h)
+  rect(-margin16,0,cv.width,270,'#04071fc4')
+  c.restore()
+  const x=right?480:0,sign=right?1:-1
+  const shade=c.createLinearGradient(x-sign*72,0,x+sign*margin16,0)
+  shade.addColorStop(0,'#060a2000')
+  shade.addColorStop(72/(72+margin16),'#060a20')
+  shade.addColorStop(1,'#060a201c')
+  rect(right?480-72:-margin16,0,72+margin16,270,shade)
+ }
+}
 function scene(){
  const s=shot17
  if(!s)return
@@ -112,6 +131,7 @@ function scene(){
   rect(-margin16,0,cv.width,270,'#070d29bf')
   if(speaker==='INSPECTOR'&&aboard22){board22();rect(108,98,264,53,dark);txt('PARKING VIOLATION',240,119,17,pink);txt('B6   /   CAB 07   /   IMPOUNDED',240,139,11,gold)}
   else tableau17()
+  if(margin16)extendCard77()
  }else{
   let pan=crossing56?lounge:pier15()?station15:cathedral()?rose13:orchard()?black12:metro()?cityBG:zone===12?choir10:inArk()?ark:bg
   let w=cv.width+18,h=Math.round(w*9/16)

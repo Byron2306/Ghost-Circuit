@@ -675,7 +675,7 @@ function draw68(){
   }
  }
  rect(left,0,W,30,'#06091ae6');rect(left,226,W,44,'#06091af5')
- if((playing===homeBank69||playing===senna76)&&!reduce){
+ if((playing===homeBank69||playing===senna76||playing===atlas77)&&!reduce){
   const amp=level32()
   for(let i=0;i<15;i++){
    const h=1+Math.abs(Math.sin(i*1.3+t*6))*Math.min(8,amp)

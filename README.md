@@ -1,6 +1,8 @@
-# Ghost Circuit • R40B.2 Night Watch
+# Ghost Circuit • R40B.3 Night Watch
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.2) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.3) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+
+R40B.3 gives Atlas a dedicated vocoder mix across 61 cues, reunites Senna’s clock and next-shift dialogue with his recruitment voice, and extends the backgrounds behind narrative cards on wide displays.
 
 R40B.2 fixes Atlas’s cropped shoulder in widescreen dialogue, redraws the Sable City stalls and brings Senna’s voice back to his original male performance across the campaign, battle calls and cab ride.
 
