@@ -47,7 +47,7 @@ function live21(dt){
   let d=a.n/speed,w=d+rest,u=(clock21%30+a.id*4.31)%(2*w)
   // Advance toward the current shift's destination without teleporting at a changeover.
   let goal=Math.min(a.n,(u<w?u:2*w-u)*speed)
-  if(zone===1&&a.id===0)goal=[0,Math.floor(a.n/2),a.n][phase]
+  if(zone===1&&a.id===0)goal=clamp(Math.round(counters76[phase])-a.x0,0,a.n)
   let at=(a.x-a.x0)*a.dx+(a.y-a.y0)*a.dy
   let step=clamp(goal-at,-dt*1.65,dt*1.65)
   a.moving=Math.abs(step)>.001
@@ -79,25 +79,33 @@ function cab21(x,y,flip,col,tram){
  if(!tram){rect(-6,-19,12,5,gold);for(let i=-16;i<12;i+=6)rect(i,-3,3,3,dark)}
  c.restore()
 }
+const kiosks76=stage30(new Image(),'{{assets/market76.webp}}')
+const counters76=[32,34,38.5]
+function marketRow76(ox,oy,p){
+ const cell=kiosks76.width/3
+ for(let j=0;j<3;j++){
+  const x=ox+counters76[j]*T,y=oy+41*T+11
+  if(x< -margin16-26||x>506+margin16||y< -8||y>348)continue
+  const col=['#ff884b','#66edff','#ff89de'][j]
+  c.save()
+  if(Math.abs(X-counters76[j])<1.25&&Y<=41&&Y>38)c.globalAlpha=.48
+  c.fillStyle='#03062199';c.beginPath();c.ellipse(x,y,27,6,0,0,7);c.fill()
+  glowC(x,y-24,35,col,j===p?.38:.16)
+  c.imageSmoothingEnabled=false
+  c.drawImage(kiosks76,j*cell+2,13,cell-4,kiosks76.height-24,x-22,y-61,44,61)
+  if(!reduce&&j!==1)for(let m=0;m<3;m++){
+   const u=(t*.61+m/3)%1
+   rect(x+(j?4:-1)+Math.sin(u*6+j)*2,y-56-u*13,2,3,'rgba(235,241,255,'+(.65*(1-u))+')')
+  }
+  if(j===p){rect(x-16,y+1,32,1,col);rect(x-11,y+3,22,1,col+'88')}
+  c.restore()
+ }
+}
 function lifeArt21(ox,oy){
  let i=index21(),p=phase21()
  if(city21()){
   if(zone===1){
-   for(let j=0;j<3;j++){
-    let x=ox+[33,35,38][j]*T,y=oy+41*T+8
-    if(x< -margin16-35||x>515+margin16||y< -14||y>340)continue
-    let col=tone21[j],on=p===j
-    rect(x-22,y+2,44,6,'#0b061cac')
-    rect(x-21,y-22,42,24,'#171431');rect(x-19,y-21,38,4,col)
-    for(let h=-15;h<=15;h+=10){rect(x+h-2,y-28,5,7,'#ffebba');rect(x+h-2,y-26,5,2,col)}
-    rect(x-23,y-51,46,12,'#10142b')
-    txt(['SOUP','PARTS','TEA'][j],x,y-42,10,on?col:'#b4b0ce')
-    for(let k=0;k<6;k++)rect(x-21+7*k,y-38,7,6,k%2?'#242146':on?col:'#675574')
-    rect(x-20,y-34,2,14,col);rect(x+18,y-34,2,14,col)
-    if(on){glowC(x,y-19,38,col,.32)
-     if(!reduce)for(let h=0;h<7;h++)rect(x-12+3*Math.sin(h+t*3),y-26-(t*14+h*3)%18,3,3,'#ffffdd88')
-    }
-   }
+   marketRow76(ox,oy,p)
   }
   let col=zone===1?tone21[p]:hues[district()]
   rect(-margin16,0,cv.width,270,['#ff93650d','#23ebff08','#20104f30'][p])
@@ -116,7 +124,7 @@ function lifeArt21(ox,oy){
    let x=ox+a.x*T,y=oy+a.y*T+10
    if(x< -margin16-18||x>498+margin16||y<0||y>312)continue
    walker21(a,x,y)
-   if(zone===1&&!a.id&&spot21?.actor!==a){rect(x-22,y-51,44,12,dark);txt('TOMA',x,y-42,10,gold)}
+   if(zone===1&&!a.id){rect(x-18,y+2,36,11,dark);txt('Toma',x,y+11,9,spot21?.actor===a?aqua:gold);continue}
    if(spot21?.actor===a){rect(x-25,y-55,50,13,dark);txt(a.name,x,y-45,10,aqua)}
   }
  }

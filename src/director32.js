@@ -44,7 +44,7 @@ function stage32(s,col){
 function arkShot32(){
  const msg=$('p').textContent,role=lines291[msg]?.[2]
  const name=({V:'VEX',S:'SENNA',A:'ATLAS',O:'ORRA',B:'BIT',N:'NÝR',G:'BRIGGS',K:'KESH'})[role]
- const level=playing===speech291&&!reduce?+levels17.get(speech291)[Math.floor(speech291.currentTime*20)]||0:0
+ const level=(playing===speech291||playing===senna76)&&!reduce?+levels17.get(playing)[Math.floor(playing.currentTime*20)]||0:0
  const u=reduce?1:Math.min(1,(t-age29)*4)
  if(name){
   const k=id17(name),side=[1,3,5,15].includes(k)?1:0

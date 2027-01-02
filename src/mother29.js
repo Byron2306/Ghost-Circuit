@@ -18,8 +18,8 @@ function room29(page,img,head,text,...buttons){
   play69(local)
   return replay69(buttons,()=>play69(local))
  }
- if(cue?.[0]===crossingBank57||lines291[text]){
-  const play=()=>cue?.[0]===crossingBank57?clip7(...cue):narrate291(text)
+ if(storyCue76(cue)||lines291[text]){
+  const play=()=>storyCue76(cue)?clip7(...cue):narrate291(text)
   play()
   replay69(buttons,play)
  }
@@ -28,7 +28,7 @@ let chorus72=-1,chorusStart72=0
 function story29(rows,after,i=0,chorus=false){
  if(i>=rows.length)return after()
  let [pic,who,line]=rows[i]
- record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||!!cue69(who,line)||cueIndex18.get(key18(who,line))?.[0]===crossingBank57)
+ record32(who,line,'PEREGRINE  /  VII',!!lines291[line]||!!cue69(who,line)||storyCue76(cueIndex18.get(key18(who,line))))
  const show=j=>story29(rows,after,j,chorus)
  room29('story',pic,who,line,['Next ›',()=>show(i+1)],['Skip scene',after],...(i?[['Back',()=>show(i-1)]]:[]))
  if(chorus){
@@ -675,7 +675,7 @@ function draw68(){
   }
  }
  rect(left,0,W,30,'#06091ae6');rect(left,226,W,44,'#06091af5')
- if((playing===homeBank69||playing===sennaBank71)&&!reduce){
+ if((playing===homeBank69||playing===senna76)&&!reduce){
   const amp=level32()
   for(let i=0;i<15;i++){
    const h=1+Math.abs(Math.sin(i*1.3+t*6))*Math.min(8,amp)

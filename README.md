@@ -1,6 +1,8 @@
-# Ghost Circuit • R40B.1 Night Watch
+# Ghost Circuit • R40B.2 Night Watch
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.1) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.2) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+
+R40B.2 fixes Atlas’s cropped shoulder in widescreen dialogue, redraws the Sable City stalls and brings Senna’s voice back to his original male performance across the campaign, battle calls and cab ride.
 
 Press **F** or click **Fullscreen** to toggle desktop fullscreen. **Esc** exits browser fullscreen. If the browser blocks the request, try **F11**.
 

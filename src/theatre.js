@@ -68,6 +68,15 @@ function face17(name,side,lead,s,level){
  c.save();c.translate(x,y);focus38(s,lead,d);pose32(s,k,lead,d,level);blocking32(s,k,lead,d);act39(k,s,lead,d)
  if((k===0)!==!!side)c.scale(-1,1)
  if(!lead)c.globalAlpha=reduce?.72:.68+.19*Math.sin(Math.min(Math.PI,Math.max(0,t-s.born-.35)*3))
+ // Atlas's cropped armour starts 17 source pixels inside the cell. Keep
+ // that hard edge beyond the screen even during zoom, lean and reversal.
+ if(k===5&&mode==='talk'&&s===shot17){
+  const m=c.getTransform(),edge=-Math.floor(w/2)+w*18/276
+  const outside=side?Math.min:Math.max
+  const border=outside(m.e+m.a*edge,m.e+m.a*edge-m.c*w)
+  const dx=(side?cv.width+1:-1)-border
+  m.e+=dx;c.setTransform(m);x+=dx
+ }
  if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return x}
  if(name==="BRIGGS"){bustC(6,0,-w,w,open?1+Math.floor(t*9)%2:0);act32(k,w,w,s,lead,level,blink);c.restore();return x}
  if(name==='OTHER SENNA'||name==='RIGHT EAR')c.filter='hue-rotate(104deg)'
