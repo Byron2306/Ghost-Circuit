@@ -181,7 +181,7 @@ function switchW25(j){
  else lockW25()
 }
 function tapW25(e){
- const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*270/b.height,w=w25
+ const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height,w=w25
  if(w.page==='map'){
  let i=Math.floor((x-7)/29),j=Math.floor((y-40)/29)
  if(i>=0&&i<11&&j>=0&&j<7)moveW25(i+j*11-w.pos)

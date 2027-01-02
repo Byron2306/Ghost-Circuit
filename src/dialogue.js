@@ -1,6 +1,7 @@
 const cast=['{{assets/14-cast.mp3}}','{{assets/15-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg.mp3}}','{{assets/16-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ.mp3}}'].map(a=>audio20(a))
 function say(n,j){
  if(j<0){silence();return}
+ if(n==='ORRA')return playRole18(n,orraCalls78[j])
  if(n==='BIT'&&cues37[j]?.[0]==='BIT')return playRole18(n,cues37[j][1])
  const a=cast[n==='BIT'?0:1],cuts=[0,4.85,11.82,17.85,20.86,23.09,25.34,27.81,30]
  clip7(a,cuts[j],cuts[j+1]-.015)

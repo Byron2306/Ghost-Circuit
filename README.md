@@ -1,6 +1,8 @@
-# Ghost Circuit • R40B.3 Night Watch
+# Ghost Circuit • R40C The Final Cut
 
-[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40B.3) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+[Play Ghost Circuit](https://byron2306.github.io/Ghost-Circuit/?v=R40C) · [Device check](https://byron2306.github.io/Ghost-Circuit/device.html) · [Stability report](qa/R40B.md)
+
+R40C extends the widescreen presentation to optional encounters and the final chapter. It also adds both Bay 13 hunt voices and times CALL HOME against the active crew recordings. See [The Final Cut](qa/R40C.md) for the test scope and remaining limitations.
 
 R40B.3 gives Atlas a dedicated vocoder mix across 61 cues, reunites Senna’s clock and next-shift dialogue with his recruitment voice, and extends the backgrounds behind narrative cards on wide displays.
 

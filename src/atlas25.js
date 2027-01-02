@@ -246,7 +246,7 @@ function keyA25(k){
 function tapA25(e){
  let w=siege25
  if(w.page!=='field')return
- let b=cv.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)*480/b.width-5)/37),y=Math.floor(((e.clientY-b.top)*270/b.height-32)/37)
+ let b=cv.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)*cv.width/b.width-margin16-5)/37),y=Math.floor(((e.clientY-b.top)*270/b.height-32)/37)
  if(x<0||y<0||x>=9||y>=6)return
  let dx=x-w.s.p%9,dy=y-Math.floor(w.s.p/9)
  if((!dx||!dy)&&(dx||dy))driveA25(dx?dx>0?1:3:dy>0?2:0)

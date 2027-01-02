@@ -428,7 +428,7 @@ function key27(e){
  return true
 }
 function tap27(e){
- let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*270/b.height,w=op27
+ let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height,w=op27
  if(w.page==='floor'){
   let dx=x-17-w.x*26,dy=y-42-w.y*26
   if(x<344)step27(Math.hypot(dx,dy)<12?4:Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)

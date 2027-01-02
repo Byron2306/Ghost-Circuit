@@ -219,7 +219,8 @@ function invoke29(p,short){
  used29=true;res29=0;active=null;p.g=0
  const crew=members(),at=[0]
  for(let u of crew){
-  let [a,b]=lines291[calls291[u.i]]
+  const msg=calls291[u.i],cue=cueIndex18.get(key18(u.n,msg))
+  const [,a,b]=cue||[null,...lines291[msg]]
   at.push(at.at(-1)+b-a+.17)
  }
  cut29={p,start:t,len:short||reduce?3:at.at(-1)+12,at,spoken:-1}
@@ -456,7 +457,7 @@ function cinema29(){
  if(r<.3){
   sky29(0);stars29();song63(crew,index,r)
   const p=crew[Math.min(crew.length-1,index)]
-  rect(0,182,480,88,'#06051cd9');body16({...p,x:62},62,262,72)
+  rect(-margin16,182,cv.width,88,'#06051cd9');body16({...p,x:62},62,262,72)
   txt(p.n,123,212,13,gold,'left')
   txt(calls291[p.i],123,239,13,'white','left')
  }else if(r<.73){
@@ -675,7 +676,7 @@ function draw68(){
   }
  }
  rect(left,0,W,30,'#06091ae6');rect(left,226,W,44,'#06091af5')
- if((playing===homeBank69||playing===senna76||playing===atlas77)&&!reduce){
+ if((playing===homeBank69||castBanks78.has(playing))&&!reduce){
   const amp=level32()
   for(let i=0;i<15;i++){
    const h=1+Math.abs(Math.sin(i*1.3+t*6))*Math.min(8,amp)

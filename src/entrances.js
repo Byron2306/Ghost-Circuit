@@ -30,6 +30,7 @@ const duetsD=[
  [partsD[11][0],"VEX|That’s your voice.","ATLAS|I will stop it."],
 ]
 for(const [i,[key,a]] of partsD.entries()){
+ if([7,9,11].includes(i))envelopeD[i]='00'+envelopeD[i]+'0000'
  cueIndex18.set(key18(...key.split('|')),[a,0,envelopeD[i]?.length/20||6])
  if(envelopeD[i])levels17.set(a,envelopeD[i])
 }
@@ -164,7 +165,7 @@ function omenD(i,x,y,h,u,p){
 function drawIntroD(){
  const s=shotD,i=entryH,[name,place,power,,h]=dossiers24[i],age=t-s.start
  const crew=s.index>0,u=reduce?0:t,p=reduce?1:Math.min(1,age/.78),q=(1-p)**3
- const level=signal17(s),v=reduce?0:level,x=crew?128:240,y=123
+ const level=signal17(s),v=reduce?0:level,x=crew?128-margin16*.52:240,y=123
  skyH(i);rect(-margin16,0,cv.width,270,'#05062278')
  let halo=c.createRadialGradient(x,y,12,x,y,167)
  halo.addColorStop(0,h+'bc');halo.addColorStop(1,h+'00')
@@ -183,7 +184,7 @@ function drawIntroD(){
  c.restore()
  if(crew){
   rect(240,0,240+margin16,270,'#060b20bd');beam(240,0,240,270,2,h)
-  let z=360+q*115
+  let z=360+margin16*.52+q*115
   c.save();c.translate(z-240*.84,19);c.scale(.84,.84)
   face17(s.name,1,true,s,v)
   c.restore()
@@ -193,12 +194,12 @@ function drawIntroD(){
  txt('HUNT  '+String(i+1).padStart(2,'0')+'   /   '+place.toUpperCase(),12,15,11,h,'left')
  txt(s.status,468,15,10,aqua,'right')
  rect(-margin16,222,cv.width,48,dark);rect(-margin16,222,cv.width,2,h)
- txt(name.toUpperCase(),crew?120:240,244,crew?15:19,h)
- txt(power.toUpperCase(),crew?120:240,260,10,gold)
- if(crew)txt(s.name,360,248,17,aqua)
+ txt(name.toUpperCase(),crew?120-margin16*.52:240,244,crew?15:19,h)
+ txt(power.toUpperCase(),crew?120-margin16*.52:240,260,10,gold)
+ if(crew)txt(s.name,360+margin16*.52,248,17,aqua)
  for(let j=-8;j<=8;j++){
   let d=1+v*Math.abs(Math.cos(u*12+j*2))
-  rect((crew?360:94)+j*4,258-d/2,2,d,h)
+  rect((crew?360+margin16*.52:94)+j*4,258-d/2,2,d,h)
  }
  if(!document.hidden&&!playing&&age>s.read*opts23.pace&&t-s.last>.38)takeD(s.index+1,s.preview)
 }

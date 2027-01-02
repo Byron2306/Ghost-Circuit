@@ -4,10 +4,31 @@ let margin16=0,layout16=true,oldMode16='',pan16=null
 function resize16(){layout16=true}
 new ResizeObserver(resize16).observe(stage16)
 window.addEventListener('resize',resize16)
+// These panels have a 480 x 270 interaction grid. Keep its hit targets
+// aligned, and paint the wider surroundings independently of that grid.
+const panels78=new Set(['deck22','chess22','crown27','bay26','field25','med25','rite25','hive25','siege25','psy25','wire25','civic44','archive43','coach43','burrow45','vespers46','echo47','vista33','gallery','end','memory','orch','cathedral','glass','choir','approach','bossResult','dead'])
+const framed78=()=>panels78.has(mode)||mode==='ark29'&&!['story','fare68'].includes(page29)||mode==='walk'&&indoors33()
+function wings78(){
+ const image=mode==='crown27'||mode==='glass'||mode==='civic44'?cityBG:
+  mode==='bay26'?bayArt26:mode==='deck22'||mode==='chess22'?lounge:
+  mode==='siege25'||mode==='archive43'||mode==='coach43'?ark:
+  mode==='burrow45'||mode==='orch'||mode==='hive25'?black12:
+  mode==='rite25'||mode==='vespers46'||mode==='cathedral'?rose13:
+  mode==='memory'||mode==='psy25'||mode==='echo47'?station15:bg
+ const h=cv.width*9/16
+ c.drawImage(image,-margin16,(270-h)/2,cv.width,h)
+ rect(-margin16,0,cv.width,270,'#060c25a8')
+ for(const x of [0,480]){
+  const d=x?1:-1,g=c.createLinearGradient(x,0,x+margin16*d,0)
+  g.addColorStop(0,'#02051eff');g.addColorStop(.48,'#07132536');g.addColorStop(1,'#05123166')
+  rect(x,0,margin16*d,270,g)
+  rect(x+(x?0:-1),0,1,270,'#4782a969')
+ }
+}
 function display16(){
  if(!layout16&&oldMode16===mode)return
  layout16=false;oldMode16=mode
- let wide=wide16.matches,span=(full75()&&mode==='opening')||mode==='ark29'&&page29==='fare68'||mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
+ let wide=wide16.matches,span=(full75()&&(framed78()||['opening','introD','lairH','call29','ark29'].includes(mode)))||mode==='ark29'&&page29==='fare68'||mode==='talk'||mode==='battle'||mode==='walk'&&(zone===0||large()&&zone!==11)
  document.body.classList.toggle('fixed75',full75()&&!span&&mode!=='title')
  let h=stage16.clientHeight,w=stage16.clientWidth
  margin16=wide&&span&&h?clamp(Math.round((270*w/h-480)/2),0,full75()?440:230):0

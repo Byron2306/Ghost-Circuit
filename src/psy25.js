@@ -205,7 +205,7 @@ function keyP25(k){
 function tapP25(e){
  let w=psy25
  if(w.page!=='walk')return
- let b=cv.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)*480/b.width-8)/40),y=Math.floor(((e.clientY-b.top)*270/b.height-39)/40)
+ let b=cv.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)*cv.width/b.width-margin16-8)/40),y=Math.floor(((e.clientY-b.top)*270/b.height-39)/40)
  if(x<0||x>=7||y<0||y>=5)return
  let p=x+y*7,j=dirP25.indexOf(p-w.state[0])
  if(j>=0)moveP25(j)

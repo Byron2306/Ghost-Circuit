@@ -18,5 +18,5 @@ for(const [name,bank,rows] of [['SENNA',senna76,takes76],['ATLAS',atlas77,atlasT
  }
 }
 function storyCue76(cue){
- return cue?.[0]===crossingBank57||cue?.[0]===senna76||cue?.[0]===atlas77
+ return cue?.[0]===crossingBank57||castBanks78.has(cue?.[0])
 }

@@ -258,8 +258,8 @@ function rig26(x,y,size,k=0){
  c.drawImage(rigArt26,k%3*256,Math.floor(k/3)*256,256,256,-size/2,-size*[.93,.93,.93,.95,.98,.98][k],size,size);c.restore()
 }
 function plant26(){
- c.drawImage(bayArt26,0,0,480,320)
- rect(0,0,480,270,'#03092249')
+ c.drawImage(bayArt26,-margin16,0,cv.width,320)
+ rect(-margin16,0,cv.width,270,'#03092249')
  if(!reduce)for(let j=0;j<45;j++)rect((j*83+12*Math.sin(j+t))%480,270-(j*37+t*(10+j%18))%270,2,1,amber26)
 }
 function draw26(){

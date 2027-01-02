@@ -70,11 +70,12 @@ function face17(name,side,lead,s,level){
  if(!lead)c.globalAlpha=reduce?.72:.68+.19*Math.sin(Math.min(Math.PI,Math.max(0,t-s.born-.35)*3))
  // Atlas's cropped armour starts 17 source pixels inside the cell. Keep
  // that hard edge beyond the screen even during zoom, lean and reversal.
- if(k===5&&mode==='talk'&&s===shot17){
+ if(k===5&&(mode==='talk'&&s===shot17||mode==='introD'||mode==='siege25')){
   const m=c.getTransform(),edge=-Math.floor(w/2)+w*18/276
   const outside=side?Math.min:Math.max
   const border=outside(m.e+m.a*edge,m.e+m.a*edge-m.c*w)
-  const dx=(side?cv.width+1:-1)-border
+  const inset=mode==='siege25'?margin16:0
+  const dx=(side?cv.width-inset+1:inset-1)-border
   m.e+=dx;c.setTransform(m);x+=dx
  }
  if(name==="NÝR"){bowlT(0,0,w,open?2:0);c.restore();return x}

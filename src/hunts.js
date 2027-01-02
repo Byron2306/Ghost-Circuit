@@ -89,7 +89,7 @@ function prepareH(){
  }
 }
 function skyH(id){
- if(id>=12){plant26();if(id===13)rect(0,0,480,270,"#123fa878");return}
+ if(id>=12){plant26();if(id===13)rect(-margin16,0,cv.width,270,"#123fa878");return}
  const w=lairs24.width/4,h=lairs24.height/3
  c.drawImage(lairs24,w*(id%4)+3,h*Math.floor(id/4)+3,w-6,h-6,-margin16,0,cv.width,270)
  if(reduce)return
@@ -180,7 +180,7 @@ function lairUI(note=''){
 }
 const openTileH=(x,y)=>x>=1&&x<=17&&y>=1&&y<=9&&!mazeH.walls.has(y*19+x)
 function travelH(event){
- const b=cv.getBoundingClientRect(),x=Math.floor(((event.clientX-b.left)*cv.width/b.width-12)/24),y=Math.floor(((event.clientY-b.top)*270/b.height-3)/24)
+ const b=cv.getBoundingClientRect(),x=Math.floor(((event.clientX-b.left)*cv.width/b.width-margin16-12)/24),y=Math.floor(((event.clientY-b.top)*270/b.height-3)/24)
  const a=mazeH,q=[[a.x,a.y,[]]],seen=new Set()
  for(let [i,j,path] of q){
   const k=j*19+i
@@ -202,7 +202,7 @@ function stepH(x,y){
 function drawLairH(){
  prepareH()
  const a=mazeH,id=entryH,r=dossiers24[id],h=r[4],row=r[5]
- skyH(id);rect(0,0,480,270,'#0608218a')
+ skyH(id);rect(-margin16,0,cv.width,270,'#0608218a')
  for(let j=1;j<10;j++)for(let i=1;i<18;i++){
   const u=i*24+12,v=j*24+3,wall=!openTileH(i,j)
   c.drawImage(texturesH[row*6+(wall?((i+j)%4?3:4):(i*j+id)%7?0:1)],u,v)

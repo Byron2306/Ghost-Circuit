@@ -254,7 +254,7 @@ function keyK25(k){
  return true
 }
 function tapK25(e){
- let w=hiveK25,b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*270/b.height
+ let w=hiveK25,b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width-margin16,y=(e.clientY-b.top)*270/b.height
  if(w.page==='den'&&x>=0&&x<480&&y>=35&&y<243){let i=Math.floor(x/160)+3*Math.floor((y-35)/104);$('nav').children[i]?.click();return}
  if(w.page!=='walk')return
  let n=sitesK25.findIndex(([a,b])=>Math.hypot(x-a,y-b)<26),p=w.s.p

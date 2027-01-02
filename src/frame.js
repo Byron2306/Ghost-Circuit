@@ -3,6 +3,8 @@ function frame(ms){if(document.hidden){last=ms;requestAnimationFrame(frame);retu
 if(mode==="opening"){reel19();requestAnimationFrame(frame);return}
 if(aboard291())move291(dt)
 if(mode==='battle')tick(dt)
+const framed=margin16>0&&framed78()
+if(framed){wings78();c.save();c.beginPath();c.rect(0,0,480,270);c.clip()}
 if(mode!=='title')c.drawImage(bg,-Math.round(12),-14,536,302)
 if(mode==='ark29'||mode==='call29')draw29();else if(mode==='battle'){show20();arena16();if(!wild&&enemy.i===3){rect(-margin16,0,cv.width,270,'#60073544');for(let i=0;i<5;i++)rect(-margin16,(t*65+i*54)%270,cv.width,1,'#ff469855')}else if(zone===3||zone===4)rect(-margin16,0,cv.width,270,'#30074859');if(anim?.castE||anim?.endE)drawE(anim);else if(anim?.sig){drawSigC(anim);crescendo62(anim)}
 else{fight();impact16();effectsT(anim);if(anim?.specFX!=null)fx24(anim);glintB24(anim);if(pier15())battleHud15();hudE();if(hunt24)huntFX()}}
@@ -20,6 +22,7 @@ field64()
 if(mode==='battle'&&first64()&&t<until14&&toast14?.startsWith('◆ ')){
  rect(132,225,216,18,dark);txt(toast14,240,238,12,gold)
 }
+if(framed)c.restore()
 splice61()
 requestAnimationFrame(frame)}
 stage30(bg,'data:image/png;base64,{{assets/42-media.webp}}')

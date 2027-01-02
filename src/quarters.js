@@ -190,7 +190,7 @@ function grid67(){
 cv.addEventListener('pointerdown',e=>{
  if(!picking67||mode!=='deck22'||room22>=0||document.querySelector('dialog[open]'))return
  const {ids,cols,w,h}=grid67(),b=cv.getBoundingClientRect()
- const x=(e.clientX-b.left)*480/b.width-8,y=(e.clientY-b.top)*270/b.height-30
+ const x=(e.clientX-b.left)*cv.width/b.width-margin16-8,y=(e.clientY-b.top)*270/b.height-30
  const j=Math.floor(x/w)+cols*Math.floor(y/h)
  if(x>=0&&x<cols*w&&y>=0&&x%w<w-4&&y%h<h-4&&j<ids.length)$('nav').children[j]?.click()
 })
